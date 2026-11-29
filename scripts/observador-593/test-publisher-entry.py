@@ -79,4 +79,18 @@ class Tests(unittest.TestCase):
  def test_release_never_claims_or_reprocesses(self):
   self.claim();self.calls=[];self.e.call=lambda path,body:self.calls.append(body)
   self.e.release();self.assertEqual([x['status'] for x in self.calls],['release'])
+ def test_canonical_block_reason_is_safe_and_specific(self):
+  self.claim()
+  with patch.object(m,'run',return_value=SimpleNamespace(returncode=1,stderr='ERROR_593 SOURCE_CANONICAL_BLOCKED CABL166 PRIVATE CONTENT\n',stdout='')):
+   with self.assertRaisesRegex(ValueError,'^SOURCE_CANONICAL_BLOCKED$'):self.e.prepare()
+  self.assertFalse((self.repo/m.CUT).exists())
+ def test_embedded_error_text_is_not_trusted(self):
+  self.claim()
+  with patch.object(m,'run',return_value=SimpleNamespace(returncode=1,stderr='private text ERROR_593 SOURCE_CANONICAL_BLOCKED\n',stdout='')):
+   with self.assertRaisesRegex(ValueError,'^ORIGINAL_VALIDATOR_REJECTED$'):self.e.prepare()
+ def test_partial_error_prefix_is_not_accepted(self):
+  self.claim()
+  with patch.object(m,'run',return_value=SimpleNamespace(returncode=1,stderr='ERROR_593 SOURCE_CANONICAL_BLOCKED_SECRET=PRIVATE\n',stdout='')):
+   with self.assertRaisesRegex(ValueError,'^ORIGINAL_VALIDATOR_REJECTED$'):self.e.prepare()
 if __name__=='__main__':unittest.main()
+
