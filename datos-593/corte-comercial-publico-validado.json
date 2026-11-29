@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
   "cantidad_sku_original": 1601,
-  "cantidad_sku_web": 1217,
+  "cantidad_sku_web": 1220,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -6089,6 +6089,21 @@
       "stock": 1,
       "promo_centavos": 3631,
       "pvp_centavos": 4176
+    },
+    "PARL017": {
+      "stock": 3,
+      "promo_centavos": 1600,
+      "pvp_centavos": 2000
+    },
+    "MOUS047": {
+      "stock": 1,
+      "promo_centavos": 1993,
+      "pvp_centavos": 2491
+    },
+    "PET001": {
+      "stock": 1,
+      "promo_centavos": 2993,
+      "pvp_centavos": 3741
     }
   },
   "verificacion": {
@@ -6120,7 +6135,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "0c25d02f32e2410c20d83afc22ca0ab4c66a9399c6ed0f8d7207d698886046f0",
+    "projection_sha256": "d07bfadd13a6e9a025ccbe0282637755a613b97aff938eebc7e121044091779f",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -6981,6 +6996,7 @@
       "MOUS041": "1d9d7ae55801fc3006b0ea6056c4355bb8dfe76773a4e35d5e8f1f78f7cc6746",
       "MOUS043": "6fd01e635d112ebcd6d7533bc54f82a67e6398486016d3d81f83cf3993c7abbe",
       "MOUS045": "41adf56c2696f5d413ec13069fbbf734f3d544f1527308afef9c0e1c2cb685b9",
+      "MOUS047": "9e170ca2500af31601a655987c9fc92af6d70c9d1cae9ee3cbcfe06c68c72e6d",
       "MOUSE046": "5d22fea5f8bbae90c7cde6731fe1b773b04e76027145fae68dc7622afb43c97f",
       "PAD001": "9d6d10b07957892dcd399d358cd787efb2f2f2c81460408633de0e16787ffbf3",
       "PADM001": "6ac53e8a04d51b24f2046f8aa74acc9124158db605b340393827b00f07f3b8f9",
@@ -6998,6 +7014,7 @@
       "PARL011": "d90cd940ee2834602c5295cd05983041f7d5f805c7ebb17f3f38d4386dabac67",
       "PARL013": "4a972e2bef81dde195902946d216cd351904f23f1ee25864e590a19c0cd5ac9a",
       "PARL016": "3dedbb51ff0eaaecf20b9972c9360bd0123a1491f262796009e259cc1d472f92",
+      "PARL017": "a3986722f2841efc80076a2f28a28e141d53c347263adaa5a82fa4bb4db0fc2c",
       "PARL020": "cda048612268b50ef3faa59f2166e98674ee2aee5905a3600a38dd193c698f2c",
       "PARL022": "213896214080127c439af5756d389b073a28cbbd7914fa03ef5ea92f7a3fa2ee",
       "PARL025": "4ccf414e0b77f039a4289e02237660c0e03b93b2c7a663228509b0dd892623dc",
@@ -7017,6 +7034,7 @@
       "PARL042": "290b203910722d0f682a9430306550569f4f8998a43bb34131f086db3af25da1",
       "PARL043": "e66b0a5e934c8435eb8f11d9a63da8ce13900423dbca5d467172a902e2f5c2a6",
       "PARL044": "f687bfb0c82a0e3e98a49c78a085ba524c308771e4f3e860ed36c3e16329a96a",
+      "PET001": "2501d2210359f27b0a9095eeab9db5d7bca9413d0413ae67d2a410d8e3ec7efb",
       "PILA001": "0ba47bc26a1f97e7a9414aa1262db6ff81c644f9e78e702e04e7716e0903529f",
       "PILA003": "a32887e75b004b43eab38119f2406b7e6bc73d9a44a6907eae140c2e023db349",
       "PILA004": "010f9bef3d6b59de50a863f8b1d71c09baaa428a93c9a4cf191150c5099a6225",
@@ -7340,7 +7358,7 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "0a2c805d4db823e5555930addd6947904f9e9dd77c85d4248eed1ef99160147c"
+    "attestation_sha256": "0b68b3060056e19c0ff531d4d3d065578817dd298d5a936bddb18174dece3451"
   },
   "altas_validadas": [
     {
@@ -7404,6 +7422,18 @@
       "fuente": "Reporte-Inventario.xlsx",
       "sha256_original": "4b1b392666d193fd82d7c36466598e4d781c9c0137801956ccbb1fb4c6d19532",
       "evidencia": "reportes/continuacion-135/base-593.json",
+      "alcance": "Sólo altas nuevas. Todos los registros anteriores y exclusiones vigentes se conservan; no es una sincronización global."
+    },
+    {
+      "fecha": "2026-11-28",
+      "skus": [
+        "PARL017",
+        "MOUS047",
+        "PET001"
+      ],
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+      "evidencia": "reportes/continuacion-136/base-593.json",
       "alcance": "Sólo altas nuevas. Todos los registros anteriores y exclusiones vigentes se conservan; no es una sincronización global."
     }
   ]
