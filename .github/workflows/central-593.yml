@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   ingresar:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && !contains(github.event.head_commit.message, '[checkout-install-388]') && !contains(github.event.head_commit.message, '[checkout-compare-388]') && !contains(github.event.head_commit.message, '[checkout-revision-read]') && !contains(github.event.head_commit.message, '[checkout-private-396]') && !contains(github.event.head_commit.message, '[observer593-read]') && !contains(github.event.head_commit.message, '[observer593-install]') && !contains(github.event.head_commit.message, '[observer593-probe]') && !contains(github.event.head_commit.message, '[observer593-prepare]') && !contains(github.event.head_commit.message, '[observer593-credential]') && !contains(github.event.head_commit.message, '[observer593-ready]') && !contains(github.event.head_commit.message, '[checkout-source-396]') && !contains(github.event.head_commit.message, '[observer593-retry-repair]')
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && !contains(github.event.head_commit.message, '[checkout-install-388]') && !contains(github.event.head_commit.message, '[checkout-compare-388]') && !contains(github.event.head_commit.message, '[checkout-revision-read]') && !contains(github.event.head_commit.message, '[checkout-private-396]') && !contains(github.event.head_commit.message, '[observer593-read]') && !contains(github.event.head_commit.message, '[observer593-install]') && !contains(github.event.head_commit.message, '[observer593-probe]') && !contains(github.event.head_commit.message, '[observer593-prepare]') && !contains(github.event.head_commit.message, '[observer593-credential]') && !contains(github.event.head_commit.message, '[observer593-ready]') && !contains(github.event.head_commit.message, '[checkout-source-396]') && !contains(github.event.head_commit.message, '[observer593-retry-repair]') && !contains(github.event.head_commit.message, '[observer593-retire-superseded]')
     environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -609,7 +609,10 @@ jobs:
           retention-days: 7
 
   reparar_reintentos_593:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[observer593-retry-repair]')
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && (contains(github.event.head_commit.message, '[observer593-retry-repair]') || contains(github.event.head_commit.message, '[observer593-retire-superseded]'))
+    permissions:
+      contents: read
+      actions: read
     environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -629,12 +632,15 @@ jobs:
           sparse-checkout: |
             /automatizacion/scoped_content.py
             /automatizacion/scoped_policy.py
+            /automatizacion/central-http.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Comprobar reparacion y rollback acotado sin datos comerciales
+        if: contains(github.event.head_commit.message, '[observer593-retry-repair]')
         run: python integration/scripts/observador-593/test-repair-retries.py
       - name: Conservar reintentos por SHA en un solo modulo del receptor existente
+        if: contains(github.event.head_commit.message, '[observer593-retry-repair]')
         env:
           CT593_INSTALL_AUTHORIZATION: DG29_REPARAR_REINTENTOS_593_V1
           CT593_ORIGINAL_TRANSPORT: ${{ github.workspace }}/original/automatizacion
@@ -643,4 +649,65 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: python integration/scripts/observador-593/repair-retries.py
 
+      - uses: actions/checkout@v4
+        if: contains(github.event.head_commit.message, '[observer593-retire-superseded]')
+        with:
+          ref: ${{ github.sha }}
+          path: execution
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v4
+        if: contains(github.event.head_commit.message, '[observer593-retire-superseded]')
+        with:
+          node-version: '22'
+      - name: Probar conciliacion estricta de la fuente sustituida
+        if: contains(github.event.head_commit.message, '[observer593-retire-superseded]')
+        run: node execution/.github/scripts/test-retire-superseded.mjs
+      - id: superseded_prepare
+        name: Respaldar cifrado el pendiente agotado sin modificarlo
+        if: contains(github.event.head_commit.message, '[observer593-retire-superseded]')
+        env:
+          CT593_INSTALL_AUTHORIZATION: DG29_REPARAR_REINTENTOS_593_V1
+          CT593_ORIGINAL_HTTP: ${{ github.workspace }}/original/automatizacion/central-http.mjs
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          node execution/.github/scripts/retire-superseded.mjs prepare
+          --work "$RUNNER_TEMP/ct593-superseded"
+      - uses: actions/upload-artifact@v4
+        id: superseded_backup
+        if: steps.superseded_prepare.outputs.backup_required == 'true'
+        with:
+          name: ${{ steps.superseded_prepare.outputs.artifact_name }}
+          path: ${{ runner.temp }}/ct593-superseded/sealed.json
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 9
+      - uses: actions/download-artifact@v4
+        if: steps.superseded_prepare.outputs.backup_required == 'true'
+        with:
+          artifact-ids: ${{ steps.superseded_backup.outputs.artifact-id }}
+          run-id: ${{ github.run_id }}
+          repository: conectatech-ec/conectatech-ec.github.io
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ct593-superseded-restored
+          merge-multiple: true
+      - name: Retirar exclusivamente el pendiente sustituido tras verificar su respaldo
+        if: steps.superseded_prepare.outputs.backup_required == 'true'
+        env:
+          CT593_INSTALL_AUTHORIZATION: DG29_REPARAR_REINTENTOS_593_V1
+          CT593_ORIGINAL_HTTP: ${{ github.workspace }}/original/automatizacion/central-http.mjs
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CT593_BACKUP_ARTIFACT_ID: ${{ steps.superseded_backup.outputs.artifact-id }}
+          CT593_BACKUP_ARTIFACT_DIGEST: ${{ steps.superseded_backup.outputs.artifact-digest }}
+          CT593_EXPECTED_BACKUP_SHA: ${{ steps.superseded_prepare.outputs.backup_sha256 }}
+        run: >-
+          node execution/.github/scripts/retire-superseded.mjs retire
+          --work "$RUNNER_TEMP/ct593-superseded"
+          --restored "$RUNNER_TEMP/ct593-superseded-restored"
+
 # Merchant 29/11: releer identidades vigentes para propuesta privada, sin instalar ni probar pedidos.
+
