@@ -1,12 +1,12 @@
 {
   "schema": "conectatech.checkout-private-test-proposal.v1",
-  "status": "PREPARED_PENDING_SPECIFIC_AUTHORIZATION",
-  "base_commit": "60f05e9f3c566a9f3b75193b2746b6cf4e194d3d",
+  "status": "PREPARED_BLOCKED_OFFICIAL_SOURCE_PUBLICATION",
+  "base_commit": "cddb5b074b9c6ddf893f9697a6b8202ce379c927",
   "modules": [
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "52f29578bf6b83f9da5bc4c2ab472b839f876c0688c213fbcbf449ee69efff53"
+      "candidate_sha256": "df453241e63a0635060ae1595cc46c53a77e1b9939a4f51ed0fb8b3ada93c45d"
     },
     {
       "module": "checkout-store.mjs",
@@ -14,8 +14,8 @@
       "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
     }
   ],
-  "patch_sha256": "99ae311573baba50540a84063b754310206e98221f8e5e5a40d55c7916581bc1",
-  "expiry_utc": "2026-11-27T02:26:39Z",
+  "patch_sha256": "aa39ea959f995ab059a43e4636a9cb12a525ebe11653066ef1d97ad570d7d21e",
+  "expiry_utc": "2026-11-30T03:19:27Z",
   "public_checkout_enabled": false,
   "public_deliveries": [],
   "new_permissions": false,
@@ -32,13 +32,31 @@
   "remote_test_executed": false,
   "new_targeted_checks_passed": 4,
   "source_preflight": {
-    "official_cut": "2026-11-25",
-    "sequence": 6,
-    "source_sha256": "a2609eff408b43fbecaf75dc2b4e04624154a448f5c8cd30192cdf348d8875f4",
-    "generated_at": "2026-11-26T02:31:39.000Z",
-    "expires_at": "2026-11-27T02:31:39.000Z",
+    "candidate_original_sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+    "cut_date_candidate": "2026-11-28",
+    "generated_at_verified_by_original_reader": "2026-11-29T03:24:27Z",
+    "expires_at_24h": "2026-11-30T03:24:27Z",
+    "officially_validated": false,
+    "officially_published": false,
+    "commercial_sequence": null,
+    "official_publication_commit": null,
     "effective_worker_source_check_required_before_put": true,
+    "adap004_original_read": {
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    },
     "source_reader_installed_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
   },
-  "renewal_only_change": "checkout-entry.mjs testUntil; checkout-store.mjs identical; source and active Worker identities updated in execution wrapper"
+  "renewal_only_change": "testUntil; store unchanged; no new test idempotency key",
+  "identity_read": {
+    "run": 46283571653,
+    "job": 141411000831,
+    "commit": "cddb5b074b9c6ddf893f9697a6b8202ce379c927"
+  },
+  "authorization_granted": false,
+  "installation_blocked_until": [
+    "PUBLICACION_OFICIAL_VIGENTE_DEL_MISMO_SHA",
+    "AUTORIZACION_ESPECIFICA_DE_LA_NUEVA_PRUEBA"
+  ]
 }

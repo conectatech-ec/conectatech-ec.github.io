@@ -1,0 +1,137 @@
+{
+  "fecha": "2026-11-29",
+  "estado": "PREPARACION_SIN_ACTIVACION",
+  "cuenta_merchant": "5874003439",
+  "instalacion_pr396": "CONSERVADA; NO REPETIDA",
+  "worker_read": {
+    "run": 46283571653,
+    "job": 141411000831,
+    "commit": "cddb5b074b9c6ddf893f9697a6b8202ce379c927"
+  },
+  "runtime_modules_sha256": {
+    "observer-dispatch.mjs": "2360a3a445c17bdab966b1d442f9eb12d57b739004e90afeaa3b1573c7008d78",
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-config.mjs": "291531ae313419e9f897fe639df956590d1c04490eafc17cbc4ec0f8965241c6",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+    "commercial-reception.mjs": "10e5705d99c34fd98719f6ec19f2ae07d528e45fc3c18dcba8ac229c15653668",
+    "observer-auth.mjs": "a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723",
+    "source-attestations.mjs": "a8686008f2386c8839af0b90d3c408dffa932faf1e6803cec940404959148ece",
+    "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+  },
+  "fuente_publicada_actual": {
+    "cut_date": "2026-11-25",
+    "sequence": 6,
+    "sha256": "a2609eff408b43fbecaf75dc2b4e04624154a448f5c8cd30192cdf348d8875f4",
+    "expires_at": "2026-11-27T02:31:39Z",
+    "current": false
+  },
+  "nuevo_original_preparado": {
+    "file_id": "1c_aAdbJFY81tk6vp2O59WY6wDou-NDyi",
+    "bytes": 181987,
+    "sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+    "zip_integrity": true,
+    "internal_created": "2026-11-28T22:24:27-05:00",
+    "internal_modified": "2026-11-28T22:24:27-05:00",
+    "internal_times_equal": true,
+    "expires_at_24h": "2026-11-29T22:24:27-05:00",
+    "within_24h": true,
+    "officially_published": false,
+    "commercial_approval_inferred": false
+  },
+  "lector_original": {
+    "acepto_estructura": true,
+    "normalizador_pin": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+    "adap004": {
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    },
+    "validacion_comercial_completa": false
+  },
+  "coordinacion": {
+    "supervisor_original": "6adad3f094348191a06cddc02be4686c",
+    "habilitado": true,
+    "frecuencia_modificada": false,
+    "comentario_pr416": 7258824252,
+    "bloqueos": [
+      "RECUPERAR_PREVIOUS_XLSX_R6_AUTENTICO_EN_EL_RUNNER_ORIGINAL",
+      "PERSISTENCIA_CONTADOR_POR_SHA_SIN_REINICIO_POR_RETENCION_24H",
+      "VALIDACION_Y_PUBLICACION_OFICIAL_DEL_NUEVO_SHA"
+    ],
+    "nuevo_proceso": false
+  },
+  "merchant_observado": {
+    "fecha": "2026-11-29",
+    "estado": "VERIFICADO_EN_SESION_EMPRESARIAL",
+    "cuenta_objetivo": "5874003439",
+    "sesion_empresarial_identificada": true,
+    "recuento_actual_no_verificado": false,
+    "productos_en_lista": 439,
+    "registros_ultima_actualizacion": 441,
+    "productos_visibles": 0,
+    "estado_productos_observado": "EN_PROCESO_DE_REVISION",
+    "ultima_actualizacion_fuente": "2026-11-29T10:00:00-05:00",
+    "dominio_verificado": true,
+    "dominio_reclamado": true,
+    "incidencias_de_cuenta": 0,
+    "problemas_basicos_archivo": 0,
+    "politicas_devoluciones_en_cuenta": 0,
+    "configuracion_modificada": false,
+    "fuente_id": "10791678121",
+    "url_evidencia": "https://merchants.google.com/mc/products/sources/detail?a=5874003439&afmDataSourceId=10791678121&tab=processing"
+  },
+  "feed": {
+    "file_commit": "9405a48d268faebd677ec98de4c1cb71e884dbe7",
+    "items": 441,
+    "unique_ids": 441,
+    "in_stock": 411,
+    "out_of_stock": 30,
+    "free_listings_excluded": 441,
+    "shopping_ads_excluded": 441,
+    "feed_sha256": "834263a851c5a1c7dc07869c42563248ef2b32a390d38d5102d70558560b62c5",
+    "merchant_rows_observed": 439,
+    "merchant_visible_observed": 0,
+    "records_last_processed_observed": 441
+  },
+  "politicas": {
+    "texto_aprobado_conservado": true,
+    "plazo_reembolso_ya_aprobado": 7,
+    "unidad": "dias_calendario",
+    "capacidad_abono_por_confirmar": true,
+    "configuracion_devoluciones_google": "RECOMENDADA; NO ES SUSTITUTO DE POLITICA WEB",
+    "publicacion_web_autorizada": false,
+    "pr313_commit": "1bb2cb8013d84852780ed26f74b9703757ed2518"
+  },
+  "entregas": {
+    "piloto_quito_propuesta_centavos": 500,
+    "cobertura_confirmada": null,
+    "calendario_confirmado": null,
+    "servicio_google_existente_centavos": 690,
+    "servicio_google_nacional_incompleto": true,
+    "activar_nacional": false
+  },
+  "etapas_independientes": {
+    "cuenta_dominio_contacto": "VERIFICADO",
+    "fuente_conectada_ec_es_usd": "VERIFICADO",
+    "diagnosticos_de_cuenta": "SIN_INCIDENCIAS",
+    "atributos_e_imagenes_del_feed_preparado": "PROCESADO_SIN_ERRORES; NO ELEGIBILIDAD FINAL",
+    "politicas_y_enlaces_borrador": "CONSERVADOS_EN_PR313",
+    "envios_y_devoluciones_en_cuenta": "BLOQUEOS_OPERATIVOS_IDENTIFICADOS_SIN_CAMBIAR_CONFIGURACION"
+  },
+  "etapas_dependientes": {
+    "prueba_checkout": "PUBLICACION_VIGENTE_DEL_MISMO_SHA_Y_AUTORIZACION_ESPECIFICA",
+    "lista_final_candidatos": "CONCILIACION_CON_CORTE_OFICIAL_NUEVO; NO TOMAR_411_O_922_COMO_ELEGIBLES",
+    "activacion_fichas": "COMPRA_PUBLICA_AUTORIZADA_FUNCIONAL; POLITICAS_PUBLICAS_Y_ENTREGAS_REALES"
+  },
+  "alternativa_local": {
+    "fichas_locales_sin_coste_ec_disponibles": false,
+    "referencia": "https://support.google.com/merchants/answer/14615117?hl=es",
+    "no_usar_ads_como_sustituto": true
+  },
+  "compra_publica": false,
+  "pedidos_reales": 0,
+  "prueba_remota_ejecutada": false,
+  "costo_adicional_usd": 0
+}
