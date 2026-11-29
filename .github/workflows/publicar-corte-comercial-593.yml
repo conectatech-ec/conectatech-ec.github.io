@@ -18,6 +18,7 @@ on:
         type: boolean
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: publicacion-stock-593-web
   cancel-in-progress: false
@@ -90,6 +91,58 @@ jobs:
           --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input"
           --transport transport/automatizacion/central-http.mjs
           --validator original-validator/automatizacion --sha "$SOURCE_SHA256"
+      - id: cache
+        name: Localizar original anterior cifrado por SHA en artefactos autenticados
+        if: inputs.source_sha256 != '' && !inputs.verify_only && steps.source.outputs.ready == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+        run: >-
+          node integration/scripts/observador-593/source-cache.mjs lookup
+          --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256"
+      - uses: actions/download-artifact@v4
+        if: steps.cache.outputs.previous_artifact_id != ''
+        with:
+          artifact-ids: ${{ steps.cache.outputs.previous_artifact_id }}
+          run-id: ${{ steps.cache.outputs.previous_artifact_run_id }}
+          repository: conectatech-ec/conectatech-ec.github.io
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ct593-previous-artifact
+          merge-multiple: true
+      - name: Restaurar previous.xlsx autenticado y comprobar su SHA exacto
+        if: steps.cache.outputs.previous_artifact_id != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+        run: >-
+          node integration/scripts/observador-593/source-cache.mjs restore
+          --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256"
+          --restored "$RUNNER_TEMP/ct593-previous-artifact"
+          --artifact-id "${{ steps.cache.outputs.previous_artifact_id }}"
+      - id: source_cache
+        name: Preparar cache cifrada del original recibido sin autorizar sus datos
+        if: inputs.source_sha256 != '' && !inputs.verify_only && steps.source.outputs.ready == 'true'
+        env:
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+        run: >-
+          node integration/scripts/observador-593/source-cache.mjs pack
+          --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256"
+          --transport transport/automatizacion/central-http.mjs
+      - uses: actions/upload-artifact@v4
+        id: cache_upload
+        if: steps.source_cache.outputs.pack_required == 'true'
+        continue-on-error: true
+        with:
+          name: ${{ steps.source_cache.outputs.source_artifact_name }}
+          path: ${{ runner.temp }}/ct593-input/source-cache/sealed.json
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 9
+      - name: Registrar cache no disponible sin omitir el validador original
+        if: steps.cache_upload.outcome == 'failure'
+        run: echo "::notice::SOURCE_CACHE_STORE_UNAVAILABLE_ORIGINAL_VALIDATOR_STILL_REQUIRED"
       - name: Aplicar corte exacto, regenerar fichas y exportaciones
         if: inputs.source_sha256 == '' || steps.source.outputs.ready == 'true'
         env:
@@ -143,3 +196,4 @@ jobs:
           --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input"
           --transport transport/automatizacion/central-http.mjs
           --validator original-validator/automatizacion --sha "$SOURCE_SHA256"
+
