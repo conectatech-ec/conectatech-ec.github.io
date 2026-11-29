@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "fecha": "2026-11-29T17:22:00+00:00",
+  "estado": "VERIFICADO_PUBLICO_HTTP_Y_CHROMIUM",
+  "alcance": "Comprobación de Pages en Chromium público de escritorio, enlazada a la comprobación móvil de la misma cabeza exacta y a los bytes HTTP públicos coincidentes.",
+  "publicacion": {
+    "merge_commit": "f5816edb981e20451b643dbcfaf6b471944d16bf",
+    "head_servida": "e61fd370721c4cbd0bc41ab6c6a4c2f3befaf2cf",
+    "head_servida_incluye_merge": true,
+    "informe_http": "reportes/continuacion-136/http-publicacion.json",
+    "sha256_informe_http": "b7d191911f2c04d24d99f459d42389a25f66ff03228892e66fd87159a2433e8e",
+    "pdp_http_200": 3,
+    "webp_http_sha_verificados": 9
+  },
+  "chromium_publico_escritorio": {
+    "viewport": [
+      1363,
+      936
+    ],
+    "sin_desbordamiento_horizontal": true,
+    "busqueda": {
+      "PARL017": 1,
+      "MOUS047": 1,
+      "PET001": 1
+    },
+    "resultados": [
+      {
+        "sku": "PARL017",
+        "url": "https://conectatech-ec.github.io/productos/parl017-parlante-mini-bluetooth-rca-3w/",
+        "titulo": "Parlante mini Bluetooth RCA",
+        "promo": "$16,00",
+        "pvp": "PVP $20,00",
+        "stock_schema": "https://schema.org/InStock",
+        "imagen_cargada": true,
+        "imagenes_fallidas": 0
+      },
+      {
+        "sku": "MOUS047",
+        "url": "https://conectatech-ec.github.io/productos/mous047-mouse-vertical-inalambrico-monster/",
+        "titulo": "Mouse vertical inalámbrico Monster",
+        "promo": "$19,93",
+        "pvp": "PVP $24,91",
+        "stock_schema": "https://schema.org/InStock",
+        "imagen_cargada": true,
+        "imagenes_fallidas": 0
+      },
+      {
+        "sku": "PET001",
+        "url": "https://conectatech-ec.github.io/productos/pet001-localizador-rca-petfinder-collar-mascotas/",
+        "titulo": "Localizador RCA para collar de mascotas",
+        "promo": "$29,93",
+        "pvp": "PVP $37,41",
+        "stock_schema": "https://schema.org/InStock",
+        "imagen_cargada": true,
+        "imagenes_fallidas": 0
+      }
+    ]
+  },
+  "chromium_movil_cabeza_exacta": {
+    "viewport": [
+      390,
+      844
+    ],
+    "workflow": "https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46287220086",
+    "head_sha": "09ab0813767abc44a0a551cf58bf420dbf16730a",
+    "conclusion": "success",
+    "artifact_id": 15320224953,
+    "artifact_sha256": "83e4134b1e5ebbb1b40cdeb4f58fc709e1337003a3473cd6923ed3fd557bd9a7",
+    "html_publico_coincide_con_archivo_revisado": true,
+    "nota": "El navegador público administrado no permite DevTools ni cambiar su viewport. No se desactivaron controles: la prueba móvil real corresponde a la cabeza exacta aprobada, cuyos HTML y medios fueron cotejados después por HTTP público."
+  },
+  "costo_adicional": 0
+}

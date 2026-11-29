@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "lote": "continuacion-136",
+  "estado": "PUBLICADO_VERIFICADO",
+  "fecha_publicacion_http": "2026-11-29T17:20:25.764883+00:00",
+  "costo_adicional_usd": 0,
+  "fuente_593": {
+    "fecha_corte": "2026-11-28",
+    "secuencia": 7,
+    "sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+    "productos_fuente": 1601
+  },
+  "preparacion_publicada": {
+    "pr": "https://github.com/conectatech-ec/conectatech-ec.github.io/pull/423",
+    "merge_sha": "f5816edb981e20451b643dbcfaf6b471944d16bf",
+    "ci": "https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46287220086",
+    "ci_head_sha": "09ab0813767abc44a0a551cf58bf420dbf16730a",
+    "artefacto_sha256": "83e4134b1e5ebbb1b40cdeb4f58fc709e1337003a3473cd6923ed3fd557bd9a7"
+  },
+  "resultado": {
+    "publicados": 3,
+    "pendientes": 0,
+    "errores": 0,
+    "webp_http_verificados": 9,
+    "contratos_aprobados": 3,
+    "contratos_pendientes": 0
+  },
+  "productos": [
+    {
+      "sku": "PARL017",
+      "url": "https://conectatech-ec.github.io/productos/parl017-parlante-mini-bluetooth-rca-3w/",
+      "promo": 16,
+      "pvp": 20,
+      "stock": 3,
+      "approved_media_1200_sha256": "7503123c8a06deccf25fe982cbbb9a7e75fa4719cf776ea4c861fabe6025e725",
+      "ficha_sha256": "763177bafb0d6ca293988518c1a8bd09ac7eddd9e7dd019487bff408cde61a5d"
+    },
+    {
+      "sku": "MOUS047",
+      "url": "https://conectatech-ec.github.io/productos/mous047-mouse-vertical-inalambrico-monster/",
+      "promo": 19.93,
+      "pvp": 24.91,
+      "stock": 1,
+      "approved_media_1200_sha256": "456f5375632ed59a22d58a098fbe1158f0b553b0cae4475d33f95b98df17ef5f",
+      "ficha_sha256": "b1c30812a949d72a81c7a7cce7b5e3418f24095a9688228a775eb9acfe563d47"
+    },
+    {
+      "sku": "PET001",
+      "url": "https://conectatech-ec.github.io/productos/pet001-localizador-rca-petfinder-collar-mascotas/",
+      "promo": 29.93,
+      "pvp": 37.41,
+      "stock": 1,
+      "approved_media_1200_sha256": "6ef526557be9803207f2c82bd02a1c35da25c83ffcaae68374595e73e7ddc057",
+      "ficha_sha256": "b522eb70430cc52ce624c37b1ac3339c2d9d8c086c46cd3a8e955e6c23b67329"
+    }
+  ],
+  "evidencia": {
+    "http": "reportes/continuacion-136/http-publicacion.json",
+    "chromium_publico": "reportes/continuacion-136/qa-publica/chromium-publico.json",
+    "movil_ci_cabeza_exacta": "reportes/continuacion-136/qa-publica/movil-ci-cabeza-exacta.json",
+    "contratos_publicacion": "reportes/continuacion-136/contratos-publicacion.json",
+    "resultados_cola": "reportes/continuacion-136/resultados-sku.json"
+  },
+  "pendientes_conservados": [
+    {
+      "sku": "TECL034",
+      "causa": "fidelidad fotográfica pendiente; no usar las dos ediciones descartadas"
+    }
+  ],
+  "destinos_externos": {
+    "estado": "SIN_RECIBO_NUEVO_EN_ESTA_TAREA",
+    "merchant_feeds_meta_publicacion_habilitada_modificados": false,
+    "nota": "La verificación web no acredita ningún canal externo."
+  }
+}
