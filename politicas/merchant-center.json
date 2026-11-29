@@ -66,7 +66,10 @@
     "tarifa_quito_cotizable": null,
     "nacional_no_es_bloqueo_del_mvp": true,
     "cobertura_merchant_confirmada": false,
-    "nota_cobertura": "La documentación de Google indica regiones de Ecuador por provincia. No equiparar Quito con toda Pichincha ni mantener una promesa de envío nacional al activar la etapa Quito. Verificar la representación real antes de habilitar fichas; no se alteró Merchant."
+    "nota_cobertura": "La documentación de Google indica regiones de Ecuador por provincia. No equiparar Quito con toda Pichincha ni mantener una promesa de envío nacional al activar la etapa Quito. Verificar la representación real antes de habilitar fichas; no se alteró Merchant.",
+    "tarifa_quito_propuesta_centavos": 500,
+    "tarifa_no_habilitada": true,
+    "sectores_y_calendario_confirmados": false
   },
   "politica_en_cuenta_es_recomendacion": true,
   "politica_web_clara_es_requisito": true,
@@ -118,12 +121,53 @@
     ]
   },
   "verificacion_cuenta_actual": {
-    "fecha": "2026-11-06",
-    "estado": "SESION_CERRADA",
+    "fecha": "2026-11-29",
+    "estado": "VERIFICADO_EN_SESION_EMPRESARIAL",
     "cuenta_objetivo": "5874003439",
     "sesion_empresarial_identificada": true,
-    "recuento_actual_no_verificado": true,
-    "ultimo_recuento_verificado_historico": 370,
-    "configuracion_modificada": false
+    "recuento_actual_no_verificado": false,
+    "productos_en_lista": 439,
+    "registros_ultima_actualizacion": 441,
+    "productos_visibles": 0,
+    "estado_productos_observado": "EN_PROCESO_DE_REVISION",
+    "ultima_actualizacion_fuente": "2026-11-29T10:00:00-05:00",
+    "dominio_verificado": true,
+    "dominio_reclamado": true,
+    "incidencias_de_cuenta": 0,
+    "problemas_basicos_archivo": 0,
+    "politicas_devoluciones_en_cuenta": 0,
+    "configuracion_modificada": false,
+    "fuente_id": "10791678121",
+    "url_evidencia": "https://merchants.google.com/mc/products/sources/detail?a=5874003439&afmDataSourceId=10791678121&tab=processing"
+  },
+  "envio_existente_observado": {
+    "nombre": "CONECTATECH - Envíos Ecuador",
+    "estado": "FINALIZA_LA_CONFIGURACION",
+    "pais": "EC",
+    "todos_los_productos": true,
+    "tarifa_cliente_centavos": 690,
+    "plazo_total_dias_habiles": {
+      "desde": 1,
+      "hasta": 4
+    },
+    "modalidad": "TARIFA_FIJA",
+    "modificado": false,
+    "compatible_con_piloto_quito_confirmado": false,
+    "accion_preparada": "Alinear sólo tras confirmación real de cobertura/calendario y autorización final; no reutilizar la cobertura nacional para el piloto Quito."
+  },
+  "requisitos_adelantables_sin_checkout": {
+    "cuenta_dominio_contacto": "COMPROBADOS",
+    "fuente_pais_idioma_procesamiento": "COMPROBADOS",
+    "politicas_y_enlaces_borrador": "CONSERVAR_APROBADOS_SIN_PUBLICAR",
+    "configuracion_de_devoluciones_en_google": "RECOMENDADA_OPCIONAL; NO CREAR DATOS NO CONFIRMADOS",
+    "datos_tecnicos_feed": "441 CON DESTINOS EXCLUIDOS; 411 IN_STOCK SEGUN R6 HISTORICO, NO ELEGIBILIDAD ACTUAL",
+    "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION"
+  },
+  "fichas_locales_gratuitas_ec": {
+    "disponible_segun_documentacion_oficial": false,
+    "ads_locales_no_son_sustituto_autorizado": true,
+    "documentacion": "https://support.google.com/merchants/answer/14615117?hl=es",
+    "verificado": "2026-11-29",
+    "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
   }
 }
