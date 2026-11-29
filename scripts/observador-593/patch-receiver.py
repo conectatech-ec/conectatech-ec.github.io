@@ -15,14 +15,18 @@ def patch_receiver(raw):
     start=s.index('async function dispatch(env){');end=s.index('\nasync function triggerPending(',start)
     s=s[:start]+'async function dispatch(env,sha){return dispatchReport(env,sha);}\n'+s[end:]
     s=one(s,'await dispatch(box.env);','await dispatch(box.env,sha);')
-    s=one(s,"sha);if(!found)return null;","sha);if(!found||found.status==='expired')return null;")
+    s=one(s,"sha);if(!found)return null;","sha);if(!found||(found.status==='expired'&&found.attempts<MAX_TRIGGERS))return null;")
+    s=one(s,"const trigger=found.status==='received'?await triggerPending(box,sha):'not_pending';","const trigger=found.attempts>=MAX_TRIGGERS&&found.status!=='processed'?'retry_limit':found.status==='received'?await triggerPending(box,sha):'not_pending';")
     anchor=" box.sql.exec('INSERT OR IGNORE INTO commercial_receipts(sha,filename,received,status,error) SELECT sha,filename,received,status,error FROM commercial_inbox');"
     s=one(s,anchor,anchor+"\n const columns=new Set(box.sql.exec('PRAGMA table_info(commercial_receipts)').toArray().map(r=>r.name));\n for(const [name,type] of [['published_commit','TEXT'],['published_at','TEXT'],['detected_at','TEXT']])if(!columns.has(name))box.sql.exec('ALTER TABLE commercial_receipts ADD COLUMN '+name+' '+type);")
-    s=one(s,'sha256:r.sha,original_name:r.filename,','sha256:r.sha,published_commit:r.published_commit||null,published_at:r.published_at||null,detected_at:r.detected_at||null,original_name:r.filename,')
+    s=one(s,'sha256:r.sha,original_name:r.filename,','sha256:r.sha,published_commit:r.published_commit||null,published_at:r.published_at||null,detected_at:r.detected_at||null,attempts:r.attempts,retry_limit:MAX_TRIGGERS,last_trigger_at:r.last_trigger?new Date(r.last_trigger).toISOString():null,trigger_state:r.trigger_state||null,original_name:r.filename,')
     s=one(s,'automatic_trigger_configured:!!box.env.COMMERCIAL_ACTIONS_TOKEN,','observer_contract:observerContract,automatic_trigger_configured:observerReady(box.env),')
     anchor="  box.sql.exec('INSERT INTO commercial_receipts(sha,filename,received,status) VALUES(?,?,?,?)',sha,filename,now,'received');"
     s=one(s,anchor,anchor+"\n  const detected=req.headers.get('X-Report-Detected-At');\n  if(detected&&Number.isFinite(Date.parse(detected))&&Date.parse(detected)<=now)box.sql.exec('UPDATE commercial_receipts SET detected_at=? WHERE sha=?',new Date(detected).toISOString(),sha);")
-    s=one(s,"'INSERT INTO commercial_receipts(sha,filename,received,status) VALUES(?,?,?,?)',sha,filename,now,'received'", "\"INSERT INTO commercial_receipts(sha,filename,received,status) VALUES(?,?,?,?) ON CONFLICT(sha) DO UPDATE SET received=excluded.received,status=excluded.status,error=NULL,lease=NULL,lease_until=0,attempts=0,last_trigger=0,trigger_state=NULL WHERE commercial_receipts.status='expired'\",sha,filename,now,'received'")
+    # Inbox bytes expire after 24 h; the SHA's dispatch budget and cooldown do not.
+    # An exhausted expired SHA returns its existing receipt, without occupying
+    # the single inbox again and preventing a genuinely new SHA from arriving.
+    s=one(s,"'INSERT INTO commercial_receipts(sha,filename,received,status) VALUES(?,?,?,?)',sha,filename,now,'received'", "\"INSERT INTO commercial_receipts(sha,filename,received,status) VALUES(?,?,?,?) ON CONFLICT(sha) DO UPDATE SET received=excluded.received,status=excluded.status,error=NULL,lease=NULL,lease_until=0 WHERE commercial_receipts.status='expired' AND commercial_receipts.attempts<?\",sha,filename,now,'received',MAX_TRIGGERS")
     anchor="  box.sql.exec('UPDATE commercial_receipts SET status=?,cut_date=?,generated_at=?,error=?,lease=NULL,lease_until=0 WHERE sha=?',b.status,b.status==='processed'?v.cut_date:null,b.status==='processed'?v.generated_at:null,error,row.sha);"
     replacement="""  if(b.status==='processed'){
    if(!await verifyPublished593(row.sha,b.published_commit,v))return json({error:'PUBLISHED_COMMIT_REQUIRED'},409);

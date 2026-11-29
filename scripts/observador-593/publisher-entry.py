@@ -81,7 +81,7 @@ class Entry:
         if completed.returncode:
             record.update(stage='validation_blocked',validation_started_at=start,validation_finished_at=stamp());save(self.journal,record)
             # Never print arbitrary subprocess output: it can contain file data.
-            known=re.search(r'ERROR_593 (PREVIOUS_[A-Z_]+|APPROVED_ALTA_[A-Z_]+)',completed.stderr)
+            known=re.search(r'(?:^|\n)ERROR_593 (PREVIOUS_[A-Z_]+|APPROVED_ALTA_[A-Z_]+|SOURCE_CANONICAL_BLOCKED)(?=\s|$)',completed.stderr)
             raise ValueError(known.group(1) if known else 'ORIGINAL_VALIDATOR_REJECTED')
         cut=read(candidate)
         if cut.get('sha256_original')!=self.sha or cut.get('revision_fuente',{}).get('anterior_sha256')!=state['origen_sha256']:raise ValueError('PREPARED_SOURCE_MISMATCH')
@@ -125,3 +125,4 @@ if __name__=='__main__':
     except Exception as e:
         code=str(e) if type(e) is ValueError and re.fullmatch(r'[A-Z0-9_]{1,80}',str(e)) else 'PUBLISHER_INPUT_FAILED'
         print('::error::'+code);raise SystemExit(1)
+

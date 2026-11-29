@@ -83,5 +83,91 @@ await test('copia vencida puede recibirse otra vez sin segundo registro',async()
  b.sql.exec("UPDATE commercial_receipts SET status='expired',lease=NULL,lease_until=0").toArray();b.sql.exec('DELETE FROM commercial_inbox').toArray();
  globalThis.fetch=async()=>new Response(null,{status:204});const r=await receiver.commercialFetch('/commercial/report',upload(),b);assert.equal(r.status,202);assert.equal(b.sql.exec('SELECT COUNT(*) AS n FROM commercial_receipts').toArray()[0].n,1);assert.equal(b.sql.exec('SELECT status FROM commercial_receipts').toArray()[0].status,'received');
 });
+// Exercise the real receiver, SQLite and TTL cleanup without provider access.
+// A raw-file TTL is not permission to erase its persistent SHA retry budget.
+async function ttlFixture(fn){
+ const x=box();receiver.commercialInit(x);const originalNow=Date.now;
+ let now=Date.parse('2026-11-26T23:00:00Z'),dispatches=0;
+ Date.now=()=>now;
+ globalThis.fetch=async()=>{dispatches++;return new Response(null,{status:204});};
+ try{
+  assert.equal((await receiver.commercialFetch('/commercial/report',upload(),x)).status,202);
+  const seed=({attempts,lastAgo=20*60*1000,trigger='triggered'}={})=>{
+   x.sql.exec('UPDATE commercial_receipts SET attempts=?,last_trigger=?,trigger_state=? WHERE sha=?',attempts,now-lastAgo,trigger,sourceSha);
+  };
+  const expire=()=>{now+=86400001;receiver.commercialCleanup(x,now);};
+  const receipt=()=>x.sql.exec('SELECT * FROM commercial_receipts WHERE sha=?',sourceSha).toArray()[0];
+  await fn({x,seed,expire,receipt,setNow:value=>{now=value;},now:()=>now,dispatches:()=>dispatches});
+ }finally{Date.now=originalNow;x.db.close();}
+}
+await test('TTL preserves the accumulated count; reopening increments rather than resets',async()=>{
+ await ttlFixture(async({x,seed,expire,receipt,dispatches})=>{
+  seed({attempts:4});expire();const r=await receiver.commercialFetch('/commercial/report',upload(),x);
+  assert.equal(r.status,202);assert.equal(receipt().attempts,5);assert.equal(dispatches(),2);
+ });
+});
+await test('TTL preserves a recent dispatch cooldown and trigger state',async()=>{
+ await ttlFixture(async({x,seed,expire,receipt,now,dispatches})=>{
+  seed({attempts:4,lastAgo:-86400000});expire();const last=receipt().last_trigger;
+  const r=await receiver.commercialFetch('/commercial/report',upload(),x),d=await r.json();
+  assert.equal(r.status,202);assert.equal(d.trigger,'retry_deferred');assert.equal(receipt().attempts,4);
+  assert.equal(receipt().last_trigger,last);assert.equal(receipt().trigger_state,'triggered');assert.equal(dispatches(),1);
+ });
+});
+await test('eighth exhausted SHA cannot dispatch a ninth time after TTL',async()=>{
+ await ttlFixture(async({x,seed,expire,receipt,dispatches})=>{
+  seed({attempts:8});expire();const before=receipt();
+  const r=await receiver.commercialFetch('/commercial/report',upload(),x),d=await r.json();
+  assert.equal(r.status,200);assert.equal(d.duplicate,true);assert.equal(d.trigger,'retry_limit');
+  assert.equal(d.attempts,8);assert.equal(d.retry_limit,8);assert.equal(receipt().status,'expired');
+  assert.equal(receipt().attempts,8);assert.equal(receipt().last_trigger,before.last_trigger);
+  assert.equal(x.sql.exec('SELECT COUNT(*) n FROM commercial_inbox').toArray()[0].n,0);assert.equal(dispatches(),1);
+ });
+});
+await test('repeated daily TTL uploads never reset an exhausted SHA budget',async()=>{
+ await ttlFixture(async({x,seed,expire,receipt,dispatches})=>{
+  seed({attempts:8});
+  for(let day=0;day<3;day++){
+   expire();const r=await receiver.commercialFetch('/commercial/report',upload(),x);
+   assert.equal((await r.json()).trigger,'retry_limit');assert.equal(receipt().attempts,8);
+  }
+  assert.equal(dispatches(),1);assert.equal(x.sql.exec('SELECT COUNT(*) n FROM commercial_inbox').toArray()[0].n,0);
+ });
+});
+await test('historical counts above eight are conserved, never reduced to zero or eight',async()=>{
+ await ttlFixture(async({x,seed,expire,receipt,dispatches})=>{
+  seed({attempts:24});expire();const d=await (await receiver.commercialFetch('/commercial/report',upload(),x)).json();
+  assert.equal(d.attempts,24);assert.equal(d.trigger,'retry_limit');assert.equal(receipt().attempts,24);assert.equal(dispatches(),1);
+ });
+});
+await test('concurrent TTL reopening at seven produces only the eighth dispatch',async()=>{
+ await ttlFixture(async({x,seed,expire,receipt,dispatches})=>{
+  seed({attempts:7});expire();
+  const result=await Promise.all([receiver.commercialFetch('/commercial/report',upload(),x),receiver.commercialFetch('/commercial/report',upload(),x)]);
+  assert.deepEqual(result.map(r=>r.status).sort(),[200,202]);assert.equal(receipt().attempts,8);assert.equal(dispatches(),2);
+  assert.equal(x.sql.exec('SELECT COUNT(*) n FROM commercial_receipts').toArray()[0].n,1);
+ });
+});
+await test('exhausted old SHA leaves the single inbox free for a genuinely new SHA',async()=>{
+ await ttlFixture(async({x,seed,expire,receipt,dispatches})=>{
+  seed({attempts:8});expire();await receiver.commercialFetch('/commercial/report',upload(),x);
+  const changed=Buffer.from(bytes),at=changed.indexOf(Buffer.from('<fixture/>'));
+  assert.ok(at>=0);changed.set(Buffer.from('<changed/>'),at);
+  const nextSha=Buffer.from(await crypto.subtle.digest('SHA-256',changed)).toString('hex');assert.notEqual(nextSha,sourceSha);
+  const req=new Request('https://inbox/commercial/report',{method:'POST',body:changed,headers:{'X-Report-Filename':'Reporte-Inventario.xlsx','X-Report-SHA256':nextSha}});
+  assert.equal((await receiver.commercialFetch('/commercial/report',req,x)).status,202);
+  assert.equal(receipt().attempts,8);assert.equal(receipt().status,'expired');
+  assert.equal(x.sql.exec('SELECT attempts FROM commercial_receipts WHERE sha=?',nextSha).toArray()[0].attempts,1);
+  assert.equal(x.sql.exec('SELECT sha FROM commercial_inbox').toArray()[0].sha,nextSha);assert.equal(dispatches(),2);
+ });
+});
+await test('idempotent migration and private receipt readback preserve retry evidence',async()=>{
+ await ttlFixture(async({x,seed,receipt})=>{
+  seed({attempts:7});const before=receipt();receiver.commercialInit(x);receiver.commercialInit(x);
+  const d=await (await receiver.commercialFetch('/commercial/status',new Request('https://inbox/commercial/status?sha256='+sourceSha),x)).json();
+  assert.equal(d.attempts,7);assert.equal(d.retry_limit,8);assert.equal(d.last_trigger_at,new Date(before.last_trigger).toISOString());
+  assert.equal(d.trigger_state,before.trigger_state);assert.equal(receipt().attempts,7);
+ });
+});
 globalThis.fetch=realFetch;b.db.close();await rm(root,{recursive:true});
 console.log(JSON.stringify({tests:passed,passed,synthetic:true,remote_execution:false}));
