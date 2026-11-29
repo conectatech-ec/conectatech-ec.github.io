@@ -261,9 +261,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/mous047-mouse-vertical-inalambrico-monster/",
-  "fecha_verificacion": "2026-11-29T16:41:16.791388+00:00",
+  "fecha_verificacion": "2026-11-29T17:20:25.764883+00:00",
   "descripcion": "Dale a tu escritorio una forma distinta de trabajar con este mouse vertical inalámbrico Monster. Su silueta elevada incorpora apoyo lateral, rueda y botones al alcance de la mano. Elige entre 800, 1200 y 1600 DPI según tu forma de usar el cursor; su acabado negro con detalle plateado aporta una presentación sobria para tu espacio.",
   "descripcion_seo": "Dale a tu escritorio una forma distinta de trabajar con este mouse vertical inalámbrico Monster. Su silueta elevada incorpora apoyo lateral, rueda y botone",
   "contenido_venta": "Un mouse vertical inalámbrico Monster. La alimentación requiere una pila AA; su inclusión no está confirmada.",
@@ -383,6 +383,49 @@
         "promo_centavos": 1993,
         "pvp_centavos": 2491
       }
+    },
+    "movil": {
+      "estado": "VERIFICADO",
+      "sku": "MOUS047",
+      "fecha": "2026-11-29T17:03:50.298Z",
+      "url": "https://conectatech-ec.github.io/productos/mous047-mouse-vertical-inalambrico-monster/",
+      "url_comprobada": "http://127.0.0.1:8765/productos/mous047-mouse-vertical-inalambrico-monster/",
+      "archivo_html": "productos/mous047-mouse-vertical-inalambrico-monster/index.html",
+      "sha256_html": "b1c30812a949d72a81c7a7cce7b5e3418f24095a9688228a775eb9acfe563d47",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "archivo": "reportes/continuacion-136/qa-publica/capturas/MOUS047-390.png",
+      "sha256": "24fd39b7cf8c5e8d911b1762e7ad140e732bd9140c536fd3c7769e8eb1f80fff",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-136/qa-publica/capturas/MOUS047-1280.png",
+        "sha256": "fc14d88bba4f90015be237838a165e13a515dfbf50805dd12e11c33a51688084",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      },
+      "reporte_ci": {
+        "archivo": "reportes/continuacion-136/qa-publica/movil-ci-cabeza-exacta.json",
+        "sha256": "c42337fafb5c35b1ee1293de1bd4e9e0efd8ee67789a164567c6be163c3fe5f9",
+        "run_url": "https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46287220086",
+        "head_sha": "09ab0813767abc44a0a551cf58bf420dbf16730a",
+        "artifact_digest": "83e4134b1e5ebbb1b40cdeb4f58fc709e1337003a3473cd6923ed3fd557bd9a7"
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA"
+    },
+    "publicacion_http": {
+      "estado": "VERIFICADO",
+      "fecha": "2026-11-29T17:20:25.764883+00:00",
+      "archivo": "reportes/continuacion-136/http-publicacion.json",
+      "sha256": "b7d191911f2c04d24d99f459d42389a25f66ff03228892e66fd87159a2433e8e",
+      "http": 200,
+      "webp_verificados": 3
+    },
+    "chromium_publico": {
+      "estado": "VERIFICADO",
+      "archivo": "reportes/continuacion-136/qa-publica/chromium-publico.json",
+      "sha256": "f28d5b650bb5e5bc263406b9f263d7fc5dffa24e9f159b81bc9fbe4b23b48d61"
     }
   }
 }

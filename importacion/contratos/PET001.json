@@ -157,9 +157,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/pet001-localizador-rca-petfinder-collar-mascotas/",
-  "fecha_verificacion": "2026-11-29T16:41:16.791388+00:00",
+  "fecha_verificacion": "2026-11-29T17:20:25.764883+00:00",
   "descripcion": "Integra el Findmy Tag PetFinder de RCA al collar de tu mascota con su diseño de doble sujeción. Sus dos ranuras laterales permiten pasar el collar por el cuerpo del accesorio, mientras su acabado negro ofrece una presentación discreta para acompañarla cada día.",
   "descripcion_seo": "Integra el Findmy Tag PetFinder de RCA al collar de tu mascota con su diseño de doble sujeción. Sus dos ranuras laterales permiten pasar el collar por el c",
   "contenido_venta": "Un localizador RCA Findmy Tag PetFinder.",
@@ -263,6 +263,49 @@
         "promo_centavos": 2993,
         "pvp_centavos": 3741
       }
+    },
+    "movil": {
+      "estado": "VERIFICADO",
+      "sku": "PET001",
+      "fecha": "2026-11-29T17:03:51.026Z",
+      "url": "https://conectatech-ec.github.io/productos/pet001-localizador-rca-petfinder-collar-mascotas/",
+      "url_comprobada": "http://127.0.0.1:8765/productos/pet001-localizador-rca-petfinder-collar-mascotas/",
+      "archivo_html": "productos/pet001-localizador-rca-petfinder-collar-mascotas/index.html",
+      "sha256_html": "b522eb70430cc52ce624c37b1ac3339c2d9d8c086c46cd3a8e955e6c23b67329",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "archivo": "reportes/continuacion-136/qa-publica/capturas/PET001-390.png",
+      "sha256": "63e1cc5afaaa427b969f449ae793d9ef2d52d8cd123c4c00972be276e081e21a",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-136/qa-publica/capturas/PET001-1280.png",
+        "sha256": "53053f1eda99c49ef940e7dc3e8a63c82b2634dc9d932cc4919aef7b5556076c",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      },
+      "reporte_ci": {
+        "archivo": "reportes/continuacion-136/qa-publica/movil-ci-cabeza-exacta.json",
+        "sha256": "c42337fafb5c35b1ee1293de1bd4e9e0efd8ee67789a164567c6be163c3fe5f9",
+        "run_url": "https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46287220086",
+        "head_sha": "09ab0813767abc44a0a551cf58bf420dbf16730a",
+        "artifact_digest": "83e4134b1e5ebbb1b40cdeb4f58fc709e1337003a3473cd6923ed3fd557bd9a7"
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA"
+    },
+    "publicacion_http": {
+      "estado": "VERIFICADO",
+      "fecha": "2026-11-29T17:20:25.764883+00:00",
+      "archivo": "reportes/continuacion-136/http-publicacion.json",
+      "sha256": "b7d191911f2c04d24d99f459d42389a25f66ff03228892e66fd87159a2433e8e",
+      "http": 200,
+      "webp_verificados": 3
+    },
+    "chromium_publico": {
+      "estado": "VERIFICADO",
+      "archivo": "reportes/continuacion-136/qa-publica/chromium-publico.json",
+      "sha256": "f28d5b650bb5e5bc263406b9f263d7fc5dffa24e9f159b81bc9fbe4b23b48d61"
     }
   }
 }

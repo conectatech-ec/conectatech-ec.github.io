@@ -249,9 +249,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/parl017-parlante-mini-bluetooth-rca-3w/",
-  "fecha_verificacion": "2026-11-29T16:41:16.791388+00:00",
+  "fecha_verificacion": "2026-11-29T17:20:25.764883+00:00",
   "descripcion": "Lleva tu música en un formato que ocupa muy poco espacio. Este parlante mini RCA combina conexión Bluetooth 5.0 y potencia de 3W en un cuerpo de aleación de aluminio de 50 × 35 mm. Su micrófono integrado reúne otra función práctica en un diseño fácil de llevar contigo.",
   "descripcion_seo": "Lleva tu música en un formato que ocupa muy poco espacio. Este parlante mini RCA combina conexión Bluetooth 5.0 y potencia de 3W en un cuerpo de aleación d",
   "contenido_venta": "Un parlante mini RCA.",
@@ -366,6 +366,49 @@
         "promo_centavos": 1600,
         "pvp_centavos": 2000
       }
+    },
+    "movil": {
+      "estado": "VERIFICADO",
+      "sku": "PARL017",
+      "fecha": "2026-11-29T17:03:48.057Z",
+      "url": "https://conectatech-ec.github.io/productos/parl017-parlante-mini-bluetooth-rca-3w/",
+      "url_comprobada": "http://127.0.0.1:8765/productos/parl017-parlante-mini-bluetooth-rca-3w/",
+      "archivo_html": "productos/parl017-parlante-mini-bluetooth-rca-3w/index.html",
+      "sha256_html": "763177bafb0d6ca293988518c1a8bd09ac7eddd9e7dd019487bff408cde61a5d",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "archivo": "reportes/continuacion-136/qa-publica/capturas/PARL017-390.png",
+      "sha256": "9a7f517f74ac03f8f06c22a44a385c3da1aa739d4ca06e1297e05a52f340efd2",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-136/qa-publica/capturas/PARL017-1280.png",
+        "sha256": "4eee79a8313a4c2471913587256aca475b9cd2c5292ec8558291bd90a688db8e",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      },
+      "reporte_ci": {
+        "archivo": "reportes/continuacion-136/qa-publica/movil-ci-cabeza-exacta.json",
+        "sha256": "c42337fafb5c35b1ee1293de1bd4e9e0efd8ee67789a164567c6be163c3fe5f9",
+        "run_url": "https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46287220086",
+        "head_sha": "09ab0813767abc44a0a551cf58bf420dbf16730a",
+        "artifact_digest": "83e4134b1e5ebbb1b40cdeb4f58fc709e1337003a3473cd6923ed3fd557bd9a7"
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA"
+    },
+    "publicacion_http": {
+      "estado": "VERIFICADO",
+      "fecha": "2026-11-29T17:20:25.764883+00:00",
+      "archivo": "reportes/continuacion-136/http-publicacion.json",
+      "sha256": "b7d191911f2c04d24d99f459d42389a25f66ff03228892e66fd87159a2433e8e",
+      "http": 200,
+      "webp_verificados": 3
+    },
+    "chromium_publico": {
+      "estado": "VERIFICADO",
+      "archivo": "reportes/continuacion-136/qa-publica/chromium-publico.json",
+      "sha256": "f28d5b650bb5e5bc263406b9f263d7fc5dffa24e9f159b81bc9fbe4b23b48d61"
     }
   }
 }
