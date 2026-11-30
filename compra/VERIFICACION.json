@@ -52,10 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Aplicar parche verificado al Worker existente tras autorización de publicación",
-    "Configurar cobertura y fecha estimada aprobadas; conectar URL pública del cliente",
-    "Verificar integración real HTTPS y comportamiento de cobertura en Merchant",
-    "Completar aviso de datos conforme almacenamiento operativo"
+    "Completar prueba remota privada ya autorizada con siguiente fuente oficial vigente y reversión",
+    "Configurar sectores/códigos, tarifa final, días, corte y plazo total confirmados; conectar cliente sólo al autorizar lanzamiento",
+    "Renovar lista de SKU candidatos con mismo corte y restricciones; autorización final de publicación selectiva"
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -107,7 +106,7 @@
       "fallidas": 0,
       "pagina_local_verificada": true
     },
-    "plazo_reembolso_confirmado": false,
+    "plazo_reembolso_confirmado": true,
     "paginas_independientes": 2,
     "texto_comercial_exacto_verificado": true,
     "garantias_url": "/garantias/",
@@ -118,7 +117,8 @@
     "pruebas_repetidas_revision_7": {
       "aprobadas": 11,
       "fallidas": 0
-    }
+    },
+    "capacidad_operativa_reembolso_por_confirmar": true
   },
   "datahub_preparado": {
     "worker_base_sha": "c92ed56ca378e950babbb38d078d29f442ff78c9",
@@ -126,11 +126,12 @@
     "sqlite_real_pruebas_locales": true,
     "parche_verificado": true,
     "parche_aplicado_a_rama_operativa": false,
-    "desplegado": false,
+    "desplegado": true,
     "reserva_nativa_593": false,
     "registro_durable_implementado": true,
     "api_publica_cliente_configurada": false,
-    "actualizacion_base_preserva_signature": true
+    "actualizacion_base_preserva_signature": true,
+    "checkout_publico_habilitado": false
   },
   "merchant_comprobacion_06_11": {
     "cuenta": "5874003439",
@@ -611,5 +612,83 @@
       "worker_base_revalidada": "c92ed56ca378e950babbb38d078d29f442ff78c9",
       "desplegado": false
     }
+  },
+  "actualizacion_operativa_20261129": {
+    "instalacion_checkout": 44160098418,
+    "lector_permanente_conservado": true,
+    "lectura_efectiva_worker": {
+      "operation": "checkout-effective-source-read-only",
+      "run_id": "46346203317",
+      "worker_puts": 0,
+      "synthetic_posts": 0,
+      "order_created": false,
+      "effective_source": {
+        "cutDate": "2026-11-28",
+        "sourceHash": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+        "sourceGeneratedAt": "2026-11-29T03:24:27.000Z",
+        "sourceTimestampBasis": "original_workbook_core",
+        "product": {
+          "sku": "ADAP004",
+          "stock": 11,
+          "priceCents": 350,
+          "pvpCents": 402
+        }
+      },
+      "effective_source_read_ok": true,
+      "selected_sha256": {
+        "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
+        "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+        "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+        "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+        "checkout-config.mjs": "291531ae313419e9f897fe639df956590d1c04490eafc17cbc4ec0f8965241c6",
+        "commercial-reception.mjs": "0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92",
+        "observer-auth.mjs": "a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723",
+        "observer-dispatch.mjs": "2360a3a445c17bdab966b1d442f9eb12d57b739004e90afeaa3b1573c7008d78",
+        "source-attestations.mjs": "a8686008f2386c8839af0b90d3c408dffa932faf1e6803cec940404959148ece",
+        "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047"
+      },
+      "public_checkout_http": 503,
+      "admin_anonymous_http": 401,
+      "authenticated_admin_disabled_http": 503,
+      "private_route_http": 404,
+      "stable_during_read": true,
+      "observed_at_utc": "2026-11-30T03:18:22Z"
+    },
+    "fuente_oficial": {
+      "cut_date": "2026-11-28",
+      "sequence": 7,
+      "sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+      "generated_at": "2026-11-29T03:24:27Z",
+      "expires_at": "2026-11-30T03:24:27Z",
+      "officially_published": true,
+      "current": false,
+      "publication_run": 46283661673,
+      "feed_validation_run": 46286560545,
+      "publication_not_pending": true
+    },
+    "siguiente_original_pendiente": {
+      "sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+      "bytes": 181994,
+      "created": "2026-11-29T21:42:23-05:00",
+      "modified": "2026-11-29T21:42:23-05:00",
+      "zip_integrity": true,
+      "expires_at": "2026-11-30T21:42:23-05:00",
+      "current": true,
+      "published": false,
+      "official_validation_confirmed": false,
+      "officially_published": false,
+      "commercial_approval_inferred": false,
+      "blocking_dependency": "FLUJO_ORIGINAL_DE_SINCRONIZACION: VALIDAR_Y_PUBLICAR_NUEVO_ORIGINAL; NO_FALTA_OTRA_CARGA"
+    },
+    "fuente_publicada_no_es_bloqueo_historico": true,
+    "prueba_privada_ya_autorizada": true,
+    "prueba_privada_ejecutada": false,
+    "no_repetir_suites_concluidas": true,
+    "politica_aprobada_sha_git": "f2c8159aa1507737aadb2b05cae2850960927c9a",
+    "politicas_no_reescritas": true,
+    "aviso_datos_alineado_con_almacenamiento_real": true,
+    "nacional_retirado_de_oferta_piloto_borrador": true,
+    "condiciones_nacionales_historicas_conservadas_en_politicas_merchant_center": true,
+    "configuracion_publica_sigue_cerrada": true
   }
 }

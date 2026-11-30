@@ -35,9 +35,10 @@
     "no_defectuoso": "A cargo del comprador cuando la devolución sea por su decisión y legalmente proceda."
   },
   "bloqueos": [
-    "Publicar condiciones completas solo después de verificar el cómputo y la capacidad de reembolso",
-    "Precisar reparto de gastos por causa y reflejar la operativa real",
-    "Autorizar publicación e integración comercial"
+    "Prueba remota privada con el siguiente inventario oficialmente validado/publicado y vigente",
+    "Confirmar cobertura, tarifa y calendario reales del repartidor",
+    "Confirmar capacidad de acreditar reembolsos procedentes dentro de los siete días ya aprobados o plazo obligatorio menor",
+    "Autorizar publicación selectiva de web/checkout y fichas online para la lista final validada; mantener Ads y nacional deshabilitados"
   ],
   "configuracion_cuenta_modificada": false,
   "feed_modificado": false,
@@ -66,10 +67,18 @@
     "tarifa_quito_cotizable": null,
     "nacional_no_es_bloqueo_del_mvp": true,
     "cobertura_merchant_confirmada": false,
-    "nota_cobertura": "La documentación de Google indica regiones de Ecuador por provincia. No equiparar Quito con toda Pichincha ni mantener una promesa de envío nacional al activar la etapa Quito. Verificar la representación real antes de habilitar fichas; no se alteró Merchant.",
+    "nota_cobertura": "Google no incluye Ecuador entre países donde exige shipping para fichas gratuitas. No ofrecer una cobertura más amplia para completar un formulario opcional. La web/compra debe informar cobertura real, tarifa y plazo total antes de confirmar. No se modifica Merchant ahora.",
     "tarifa_quito_propuesta_centavos": 500,
     "tarifa_no_habilitada": true,
-    "sectores_y_calendario_confirmados": false
+    "sectores_y_calendario_confirmados": false,
+    "tarifa_5_es_propuesta_no_aprobada": true,
+    "quito_no_equivale_a_pichincha": true,
+    "shipping_google_obligatorio_para_fichas_online_ec": false,
+    "shipping_google_dato_no_confirmado_no_enviar": true,
+    "documentacion_shipping": [
+      "https://support.google.com/merchants/answer/6324484?hl=en",
+      "https://support.google.com/merchants/answer/15406457?hl=en"
+    ]
   },
   "politica_en_cuenta_es_recomendacion": true,
   "politica_web_clara_es_requisito": true,
@@ -153,14 +162,14 @@
     "modalidad": "TARIFA_FIJA",
     "modificado": false,
     "compatible_con_piloto_quito_confirmado": false,
-    "accion_preparada": "Alinear sólo tras confirmación real de cobertura/calendario y autorización final; no reutilizar la cobertura nacional para el piloto Quito."
+    "accion_preparada": "Al autorizar el lanzamiento, deshabilitar el servicio nacional incompleto de6,90USD/1–4 días. No sustituirlo por5USD nacional ni región Pichincha. Publicar cobertura Quito real en web/checkout; no crear una zona ficticia en Google."
   },
   "requisitos_adelantables_sin_checkout": {
     "cuenta_dominio_contacto": "COMPROBADOS",
     "fuente_pais_idioma_procesamiento": "COMPROBADOS",
     "politicas_y_enlaces_borrador": "CONSERVAR_APROBADOS_SIN_PUBLICAR",
     "configuracion_de_devoluciones_en_google": "RECOMENDADA_OPCIONAL; NO CREAR DATOS NO CONFIRMADOS",
-    "datos_tecnicos_feed": "441 CON DESTINOS EXCLUIDOS; 411 IN_STOCK SEGUN R6 HISTORICO, NO ELEGIBILIDAD ACTUAL",
+    "datos_tecnicos_feed": "441 CONCILIADOS SIN DIFERENCIAS CON R7 PUBLICADO: 405 IN_STOCK Y36 OUT_OF_STOCK; NO ELEGIBILIDAD FINAL; TODOS LOS DESTINOS EXCLUIDOS",
     "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION"
   },
   "fichas_locales_gratuitas_ec": {
@@ -169,5 +178,29 @@
     "documentacion": "https://support.google.com/merchants/answer/14615117?hl=es",
     "verificado": "2026-11-29",
     "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
+  },
+  "estado_inventario_checkout": {
+    "cut_date": "2026-11-28",
+    "sequence": 7,
+    "sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+    "generated_at": "2026-11-29T03:24:27Z",
+    "expires_at": "2026-11-30T03:24:27Z",
+    "officially_published": true,
+    "current": false,
+    "publication_run": 46283661673,
+    "feed_validation_run": 46286560545,
+    "publication_not_pending": true
+  },
+  "aviso_datos_preparado": {
+    "ruta": "/compra/privacidad.html",
+    "responsable_identificado": true,
+    "contacto_existente": true,
+    "finalidad_y_base": true,
+    "destinatarios_repartidor_y_alojamiento": true,
+    "cloudflare_posible_tratamiento_internacional": true,
+    "contacto_cifrado": true,
+    "retencion_real": "mientras_abierto;30dias_tras_cierre;limpieza_en_siguiente_solicitud",
+    "derechos_y_autoridad": true,
+    "publicado": false
   }
 }

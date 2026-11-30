@@ -1,4 +1,22 @@
-# Conexión preparada al Data Hub, sin desplegar
+# Conexión al Data Hub: instalada, compra pública cerrada
+
+## Estado vigente — 29/11/2026
+
+Esta sección sustituye los pendientes históricos de instalación y publicación que aparecen más abajo. Se conservan como evidencia de las pruebas realizadas; no ordenan reinstalar componentes ni repetir auditorías.
+
+El checkout inactivo fue instalado mediante la ejecución 44160098418. El lector permanente de inventario `shared-hub.mjs` está instalado y verificado con SHA-256 `10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9`. No falta instalar ni reconstruir el Data Hub. Se conservan el receptor y las integraciones #416/#421/#422.
+
+La lectura autenticada [46346203317](https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46346203317), realizada el 29/11 a las 22:18:22 de Quito, capturó los módulos activos y ejecutó su lector sin sustituir datos. Consumía efectivamente el corte oficial del 28/11, secuencia 7, SHA `9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6`, generado el 28/11 a las 22:24:27 de Quito. ADAP004: 11 unidades, USD 3,50 contado / USD 4,02 PVP. La compra pública respondió 503 (cerrada), la administración anónima 401 (protegida) y la ruta temporal 404 (retirada). Cero PUT y cero pedidos.
+
+El corte fue publicado oficialmente y las 441 referencias Merchant se conciliaron sin diferencias en 46286560545. Su ventana de prueba y margen de recuperación finalizaron; no se reutiliza para un ensayo nuevo. Ya existe un original posterior de 181.994 bytes, generado el 29/11 a las 21:42:23 Quito, SHA `3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657`, íntegro y todavía pendiente de validación/publicación por el flujo ORIGINAL de Sincronización. No falta otra exportación ni debe volver a publicarse el corte anterior.
+
+Dirección General ya autorizó una sola prueba privada con ADAP004: dos módulos temporales, misma clave de duplicados `CT_PRIVATE_TEST_20261119_V1`, comprobación previa de ejecución concluida, un POST sintético máximo y reversión específica. La dependencia es una fuente oficial vigente con margen suficiente, no otra autorización del mismo alcance. El estado y recibos se coordinan en PR #396 e issue #91. No se fusiona esta rama completa sobre el Worker.
+
+Para el lanzamiento falta el resultado remoto, la cobertura real del repartidor (sectores/códigos, días, hora de corte, plazo total), la confirmación de la tarifa propuesta de USD 5 y la capacidad de acreditar los reembolsos procedentes dentro de los siete días calendario ya aprobados o del plazo obligatorio menor. El envío ficticio de USD 5 no aprueba una tarifa comercial. Nacional y transferencia permanecen fuera del piloto. Los 922 conciliados y 36 aislados se conservan; no son automáticamente una lista de ofertas autorizada.
+
+El aviso de datos ya describe el almacenamiento privado existente, cifrado, destinatarios, alojamiento internacional del proveedor, bases/finalidades, derechos y limpieza de contactos cerrados tras 30 días en la siguiente solicitud. No se añade cron ni un servicio paralelo. Debe publicarse junto con los enlaces y las condiciones reales únicamente tras autorizar el lanzamiento.
+
+## Historial técnico conservado — no ejecutar de nuevo
 
 Código ejecutable para recibir pedidos contraentrega en el **Worker existente** y el mismo Durable Object `MESSENGER_TEST_INBOX` / `messenger-development`. No se creó otro Worker, D1, binding, Data Hub ni inventario. La demostración local conserva sus pedidos de prueba.
 
@@ -90,3 +108,4 @@ El exportador reconoce las cuatro portadas selladas del PR #364 por SKU y hash e
 Para los 36 pendientes, validar primero las 18 ausencias y las 15 marcas de precio contra el catálogo privado vigente. Para las tres diferencias de identidad, exigir evidencia vinculada al corte antes de considerar el SKU. Mantenerlos fuera de la compra mientras no pasen los controles.
 
 Piloto de contraentrega desde Multicentro: tarifa propuesta de USD 5 solo en la zona y los turnos confirmados por el repartidor. Incorporar códigos postales, días de reparto y plazo máximo cuando haya confirmación. Mantener la configuración de entrega vacía y deshabilitada mientras tanto. Dirección General aprobó el máximo operativo de siete días calendario para reembolsos procedentes, sujeto a verificar capacidad de acreditación y respetar plazos obligatorios menores.
+
