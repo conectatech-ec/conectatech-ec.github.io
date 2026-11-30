@@ -1,15 +1,25 @@
-# Renovación preparada, pendiente del corte oficial — 29/11/2026
+# Prueba privada única ya autorizada — preparación vigente
 
-Se conserva la instalación satisfactoria de #396. La lectura autenticada 46283571653 confirmó intactos el lector permanente, checkout, receptor y adaptadores #416. No se repitió instalación, ingestión, suite histórica ni prueba de pedidos.
+Dirección General autorizó este mismo ensayo y los ajustes de ventana, inventario auténtico, rama y huellas. **No falta otra aprobación para ese alcance.** Este chat es el único ejecutor; el apoyo técnico no debe iniciar otra prueba ni intervención concurrente.
 
-El original del 28/11 está disponible: SHA `9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6`, 181.987 bytes, generación interna 28/11 22:24:27 Quito y vencimiento 29/11 22:24:27 Quito. ZIP y lectura estructural originales correctos; ADAP004 conserva stock11, contado350centavos y PVP402centavos. **Faltan conciliación comercial y publicación oficiales. No es una fuente aprobada para ejecutar todavía.**
+## Inventario y dependencia real
 
-Se coordinó con el supervisor original la recuperación de previous.xlsx R6 auténtico y la persistencia del contador por SHA, sin otro escritor ni cambio de frecuencia. La tarea responsable debe conservar receptor, reservas, validador, CAS y límites existentes. Un archivo nuevo en Drive y un estado genérico de recepción no acreditan que ese SHA se haya procesado.
+El corte del 28/11, secuencia 7, SHA `9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6`, ya fue publicado y sus 441 referencias Merchant conciliadas sin diferencias. La lectura autenticada 46346203317 confirmó que el lector instalado consume ese mismo corte. La ventana y su vigencia ya vencieron: no se reingiere ni se prolonga.
 
-La ventana propuesta termina el **29/11/2026 a las 22:19:27 Quito**, cinco minutos antes del vencimiento de la fuente. El ejecutor requiere además tres minutos mínimos de margen. Si la dependencia no se resuelve a tiempo, no se amplía ninguna vigencia ni se instala el parche.
+El siguiente original está disponible: 181.994 bytes, generación interna 29/11/2026 21:42:23 Quito, SHA `3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657`, vencimiento real 30/11/2026 21:42:23 Quito. ZIP íntegro y estructura aceptada por el lector original; ADAP004 conserva stock11 y contado350/PVP402 centavos. La ejecución original 46347073341 se detuvo en `scripts/test-venta-cruzada.cjs:31` con «Falta módulo en ficha», antes de publicar. Main conserva R7. No falta otro Excel; falta que el flujo original corrija ese impedimento y publique el nuevo SHA. Coordinación: issue91 comentario7267894816.
 
-El delta de runtime sigue limitado a checkout-entry.mjs y checkout-store.mjs. Sólo cambia testUntil respecto de la propuesta anterior; store y el identificador de idempotencia se conservan. Los hashes y la base exacta figuran en autorizacion-prueba-renovada.json. Los artefactos están en 6a8dc0cbf18155f66023b5be8a3dfff7c546f31d.
+## Paquete conservado
 
-Antes de solicitar una autorización ejecutable se exige: publicación oficial vigente del mismo SHA; recibo y commit auténticos; comprobación del ADAP004 efectivo mediante el lector instalado; conciliación de cualquier cambio posterior de Worker/rama. Después se solicitará una autorización específica para un PUT temporal, un único POST sintético autenticado, persistencia, consulta administrativa separada, deduplicación, cancelación y una reversión específica. No se reutilizan permisos anteriores.
+- Artefactos fijados en `7439ac8040d6fac4219f9bca145b3897015d4bb9`.
+- Únicos módulos temporales: `checkout-entry.mjs` y `checkout-store.mjs`. Cambia sólo la fecha de cierre del entry respecto de la propuesta anterior; store y comportamiento no cambian.
+- Ventana preparada hasta30/11/2026 21:37:23 Quito (`2026-12-01T02:37:23Z`); comenzar con al menos180segundos de margen adicional. No amplía las24horas del original. Antes de PUT se exige el mismo SHA oficialmente publicado, generación auténtica y condiciones de ADAP004.
+- Misma clave `CT_PRIVATE_TEST_20261119_V1`: primero consultar la ejecución almacenada. Si ya existe una prueba íntegra y cancelada, verificar y reutilizarla sin crear otra. Cualquier estado ambiguo detiene la creación.
+- Máximo un PUT temporal, un POST autenticado sintético y un PUT de reversión específica. La recuperación se ejecuta también si la prueba falla; no hay reintentos automáticos ni otra clave para evadir un ensayo consumido.
+- Captura cifrada recuperable antes de escribir; comprobación exacta de los módulos originales, demás módulos, settings, revisión de rama y concurrencia. Se conserva el receptor reparado por#421 (`0b318288…`), el lector permanente y#416/#422.
+- La preparación del wrapper cambia sólo el ref del artefacto en el job existente y su ejecutor. No se cambia el workflow original en el piloto mientras falte publicación. No se fusiona esta rama completa.
 
-La renovación está preparada con sintaxis y parche/inversa comprobados. No se ha instalado ni ejecutado. Checkout público, entregas y fichas permanecen cerrados; Ads no se activa; costo adicional $0.
+Al terminar deben acreditarse un registro sintético cancelado, cotización/confirmación/consulta separada/deduplicación, SHA originales de ambos módulos, compra pública503, administración anónima401 y ruta temporal404. Conservar sólo el registro sintético y los recibos sin credenciales ni datos de clientes. El envío ficticio deUSD5 no aprueba la tarifa comercial.
+
+Validación nueva: cuatro comprobaciones del control previo de ejecución existente, sintaxis y parche/inversa exactos. Las suites históricas de fuente, checkout y políticas no se repitieron. Esta preparación no instala módulos ni crea pedidos.
+
+El lanzamiento comercial requiere una decisión posterior y separada: publicación selectiva de web/políticas/compra, cobertura y calendario confirmados, tarifa real, lista final de SKU del mismo inventario vigente y retiro de exclusión Free_listings sólo para esa lista. Shopping_ads, nacional y transferencia permanecen deshabilitados. Costo adicionalUSD0.

@@ -7,11 +7,11 @@ import base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.re
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = '6a8dc0cbf18155f66023b5be8a3dfff7c546f31d'
-PATCH_SHA = 'aa39ea959f995ab059a43e4636a9cb12a525ebe11653066ef1d97ad570d7d21e'
-SOURCE_SHA = '9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6'
-EXPIRY = 1796008767  # 2026-11-30T03:19:27Z
-SOURCE_GENERATED = '2026-11-29T03:24:27Z'
+APPROVED_COMMIT = '7439ac8040d6fac4219f9bca145b3897015d4bb9'
+PATCH_SHA = 'd8889147557571748ba0ff0a0d7595057465173459e53040a2f207855f6135e4'
+SOURCE_SHA = '3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657'
+EXPIRY = 1796092643  # 2026-12-01T02:37:23Z
+SOURCE_GENERATED = '2026-11-30T02:42:23Z'
 BASE = 'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'
 ROOT = Path(os.environ.get('CHECKOUT_APPROVED_REPO', '.')).resolve()
 OUT = Path(os.environ.get('CHECKOUT_EXECUTION_OUTPUT', 'checkout-pr396-evidence')).resolve()
@@ -40,7 +40,7 @@ def permission(fresh=True):
         'APPROVED_COMMIT_MISMATCH')
     executor=Path(os.environ['CHECKOUT_EXECUTOR_REPO'])
     git=lambda *args: subprocess.check_output(['git',*args],cwd=executor,text=True).strip()
-    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='cddb5b074b9c6ddf893f9697a6b8202ce379c927',
+    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49',
         'EXECUTION_COMMIT_OR_PARENT_CHANGED')
     require(set(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())=={
         '.github/workflows/central-593.yml','.github/scripts/checkout-pr396-run.py'},'EXECUTION_WRAPPER_SCOPE_CHANGED')
@@ -92,7 +92,7 @@ def source_preflight(capture,report):
     except Exception: raise Blocked('LIVE_SOURCE_EVALUATION_FAILED') from None
     report['effective_source_preflight']=observed;save(report)
     require(result.returncode==0,observed.get('error','LIVE_SOURCE_EVALUATION_FAILED'))
-    require(observed.get('cutDate')=='2026-11-28' and observed.get('sourceHash')==SOURCE_SHA,
+    require(observed.get('cutDate')=='2026-11-29' and observed.get('sourceHash')==SOURCE_SHA,
         'EFFECTIVE_SOURCE_IDENTITY_MISMATCH')
     from scoped_policy import source_time
     require(source_time(observed.get('sourceGeneratedAt'))==source_time(SOURCE_GENERATED),
@@ -165,6 +165,12 @@ def prepare():
     require(source_install.get('status')=='INSTALLED_VERIFIED_BY_INDEPENDENT_READ' and source_install.get('installed_sha256')=='10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9','SOURCE_INSTALLATION_NOT_VERIFIED')
     installed.update(source_install['selected_before_sha256'])
     installed['shared-hub.mjs']=source_install['installed_sha256']
+    verified_read=load(ROOT/'automatizacion/revision-checkout/resultado-lectura-46346203317.json')
+    require(verified_read.get('effective_source_read_ok') is True and verified_read.get('stable_during_read') is True
+        and verified_read.get('worker_puts')==0 and verified_read.get('order_created') is False
+        and verified_read['selected_sha256'].get('commercial-reception.mjs')=='0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92','LATEST_READ_BASELINE_NOT_VERIFIED')
+    # PR421 repaired only the receiver retry budget; preserve the installed exact module.
+    installed.update(verified_read['selected_sha256'])
     parts={p.name:p for p in capture['bundle'].parts}
     require(all(name in parts and digest(parts[name].body)==value for name,value in installed.items()),
         'INSTALLED_CHECKOUT_BASELINE_CHANGED')
@@ -175,6 +181,29 @@ def prepare():
     (OUT/'backup.sealed.json').write_text(sealed)
     report.update(status='PREPARED_AUTHENTICATED',backup_sealed_sha256=digest(sealed.encode()))
     save(report)
+def run_once_or_verify(report):
+    # Same installed authenticated verifier and permanent idempotency key.
+    # A completed existing receipt is reused; any ambiguous response blocks creation.
+    report.update(phase='check_existing_synthetic_test');save(report)
+    status,existing=http('/api/compra/admin/prueba')
+    report['existing_test_http']=status;save(report)
+    if status==200:
+        require(existing.get('syntheticTest') is True and existing.get('verifiedInSeparateRequest') is True
+            and existing.get('allocation')=='cancelled' and existing.get('duplicatePrevented') is True
+            and existing.get('orderCount')==1 and bool(existing.get('id')),'EXISTING_SYNTHETIC_RECEIPT_NOT_VERIFIED')
+        report['existing_completed_test_reused']=True;save(report)
+        return existing
+    require(status==503 and existing.get('syntheticTest') is True
+        and existing.get('error')=='PEDIDO_PRUEBA_NO_ENCONTRADO','EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION')
+    require(report.get('synthetic_post_attempts')==0,'SYNTHETIC_POST_ALREADY_CONSUMED')
+    report.update(phase='synthetic_test',synthetic_post_attempts=1);save(report)
+    status,result=http('/api/compra/admin/prueba','POST')
+    report['test_http']=status;save(report)
+    require(status==200 and result.get('syntheticTest') is True,'SYNTHETIC_TEST_FAILED')
+    require(result.get('quote')==200 and result.get('confirm')==201 and result.get('allocation')=='cancelled'
+        and result.get('duplicatePrevented') is True and result.get('orderCount')==1,'SYNTHETIC_RESULT_NOT_VERIFIED')
+    return result
+
 def execute(recovery_only=False):
     report=load(OUT/'receipt.json');api=client()
     sealed=(OUT/'backup.sealed.json').read_text()
@@ -189,12 +218,7 @@ def execute(recovery_only=False):
         permission();report.update(phase='installation',installation_puts=1);save(report)
         api.put_bundle(after);settled(api,after,capture['settings']);closure()
         exact(api,after,capture['settings']);permission()
-        report.update(phase='synthetic_test',synthetic_post_attempts=1);save(report)
-        status,result=http('/api/compra/admin/prueba','POST')
-        report['test_http']=status
-        require(status==200 and result.get('syntheticTest') is True,'SYNTHETIC_TEST_FAILED')
-        require(result.get('quote')==200 and result.get('confirm')==201 and result.get('allocation')=='cancelled'
-            and result.get('duplicatePrevented') is True and result.get('orderCount')==1,'SYNTHETIC_RESULT_NOT_VERIFIED')
+        result=run_once_or_verify(report)
         status,verified=http('/api/compra/admin/prueba')
         require(status==200 and verified.get('verifiedInSeparateRequest') is True and verified.get('id')==result.get('id')
             and verified.get('allocation')=='cancelled' and verified.get('duplicatePrevented') is True
