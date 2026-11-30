@@ -1,0 +1,12 @@
+diff --git a/.github/workflows/central-593.yml b/.github/workflows/central-593.yml
+--- a/.github/workflows/central-593.yml
++++ b/.github/workflows/central-593.yml
+@@ -261,7 +261,7 @@
+           sparse-checkout: .github/scripts
+       - uses: actions/checkout@v4
+         with:
+-          ref: 7439ac8040d6fac4219f9bca145b3897015d4bb9
++          ref: bc8037057919b7224a49e92ea7ac82951120a728
+           path: approved
+           persist-credentials: false
+           sparse-checkout: automatizacion

@@ -7,7 +7,7 @@ import base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.re
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = '7439ac8040d6fac4219f9bca145b3897015d4bb9'
+APPROVED_COMMIT = 'bc8037057919b7224a49e92ea7ac82951120a728'
 PATCH_SHA = 'c27090d32f856fba1e78b889ba217850d7b1ba1a85b0baa2ffebf5aefed323c3'
 SOURCE_SHA = 'ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc'
 EXPIRY = 1796092643  # 2026-12-01T02:37:23Z

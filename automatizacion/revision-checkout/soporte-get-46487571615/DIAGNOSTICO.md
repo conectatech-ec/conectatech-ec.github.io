@@ -66,6 +66,22 @@ identidades de propuesta y pruebas relacionadas. `manifest.json` conserva el
 vínculo al intento anterior. El parche del ejecutor se entrega para aplicar al
 **mismo ejecutor original**; no es otro workflow o sistema de prueba.
 
+### Paquete para la continuación exclusiva de WORK
+
+Los módulos y su manifiesto quedan fijados en
+`bc8037057919b7224a49e92ea7ac82951120a728`.
+`ejecutor-get.patch` se calcula contra el ejecutor realmente utilizado en
+`476c0a40a415717cb88dfe975ccd29fa38aa5cdd`; conserva su fuente del 30, ventana,
+padre y permisos. `workflow-ref.patch` propone únicamente el nuevo ref de artefactos
+del mismo job. No se aplica ninguno de esos parches a la rama operativa.
+
+Las tres líneas de precondiciones de fuente que diferían en la plantilla histórica
+se alinean con el ejecutor ya utilizado el 30; no cambian el lector ni sus datos.
+Los hashes del ejecutor y de ambos parches figuran en `manifest.json`.
+El padre de ejecución consumido no se rearma: WORK debe conciliar explícitamente
+su base y los presupuestos registrados antes de cualquier continuación. No es
+una instrucción para repetir el intento con contadores a cero.
+
 ## Validación efectuada
 
 ```sh
