@@ -1,27 +1,25 @@
 {
   "schema": "conectatech.checkout-private-execution-authorization.v1",
-  "status": "AUTHORIZED_PREPARATION_BLOCKED_NEXT_OFFICIAL_PUBLICATION",
+  "status": "ATTEMPT_BLOCKED_PRIVATE_GET_404_RESTORATION_VERIFIED",
   "authorization_granted": true,
   "artifact_commit": "7439ac8040d6fac4219f9bca145b3897015d4bb9",
   "execution_parent": "611203db1cd56888895e0cc7c67bc75a7af77e89",
   "expiry_utc": "2026-12-01T02:37:23Z",
   "expiry_quito": "2026-11-30T21:37:23-05:00",
   "source": {
-    "candidate_original_sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
-    "cut_date_candidate": "2026-11-29",
-    "generated_at_verified_by_original_reader": "2026-11-30T02:42:23Z",
-    "expires_at_24h": "2026-12-01T02:42:23Z",
-    "officially_validated": false,
-    "officially_published": false,
-    "commercial_sequence": null,
-    "official_publication_commit": null,
-    "effective_worker_source_check_required_before_put": true,
-    "adap004_original_read": {
+    "verified_source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+    "cut_date": "2026-11-30",
+    "generated_at": "2026-11-30T15:09:45.000Z",
+    "expires_at_24h": "2026-12-01T15:09:45Z",
+    "officially_published": true,
+    "current_at_attempt": true,
+    "effective_worker_source_verified_by_run": 46487571615,
+    "adap004": {
+      "sku": "ADAP004",
       "stock": 11,
       "priceCents": 350,
       "pvpCents": 402
-    },
-    "source_reader_installed_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+    }
   },
   "modules": [
     {
@@ -36,7 +34,7 @@
     }
   ],
   "patch_sha256": "d8889147557571748ba0ff0a0d7595057465173459e53040a2f207855f6135e4",
-  "executor_sha256": "8bd48e62f35671613358e335f350b371b1fb620e9aa52d5db20927b6acba7000",
+  "executor_sha256": "330face99e0ee06f4a2df5d758f407d89ed0747f22bee4a49900268dbe74910f",
   "execution_patch_sha256": "cf30847e446d43ef824eb5ff7546d148b6b8ca84d052a3d724381064252f3c09",
   "max_installation_puts": 1,
   "max_specific_reversion_puts": 1,
@@ -63,18 +61,77 @@
     "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047"
   },
   "blocked_until": [
-    "MISMO_SHA_VALIDADO_Y_PUBLICADO_POR_FLUJO_ORIGINAL",
-    "FUENTE_EFECTIVA_VIGENTE_Y_COINCIDENTE_INMEDIATAMENTE_ANTES_DE_PUT",
-    "CONCURRENCIA_Y_RESPALDO_RECUPERABLE_VERIFICADOS"
+    "CORRECCION_PUBLICADA_EN_PR396",
+    "DISPONIBILIDAD_REAL_RUTA_DISTINTA_DE_AUSENCIA_DE_REGISTRO",
+    "REVISION_DEL_DELTA_Y_PRESUPUESTOS_CONSUMIDOS_SIN_REINICIARLOS",
+    "IDENTIDADES_CONCURRENCIA_VIGENCIA_Y_RECUPERACION_ANTES_DE_CUALQUIER_ESCRITURA"
   ],
   "base_commit": "611203db1cd56888895e0cc7c67bc75a7af77e89",
   "precreation_control_test_passed": 4,
   "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
   "authorization_scope": "DG_CONTINUA_ESTADO_REAL_UNA_PRUEBA_PRIVADA",
   "new_owner_approval_required_for_same_scope": false,
-  "private_test_run_not_started": true,
-  "publication_failure_run": 46347073341,
-  "publication_failure": "scripts/test-venta-cruzada.cjs:31 Falta módulo en ficha",
+  "private_test_run_not_started": false,
   "diagnostic_helper_removed": true,
-  "original_workflow_restored_to": "f23a8e4763624990236ea3c8c065d25c20280e4c"
+  "original_workflow_restored_to": "f23a8e4763624990236ea3c8c065d25c20280e4c",
+  "preparacion_historica_antes_del_intento": {
+    "status": "AUTHORIZED_PREPARATION_BLOCKED_NEXT_OFFICIAL_PUBLICATION",
+    "source": {
+      "candidate_original_sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+      "cut_date_candidate": "2026-11-29",
+      "generated_at_verified_by_original_reader": "2026-11-30T02:42:23Z",
+      "expires_at_24h": "2026-12-01T02:42:23Z",
+      "officially_validated": false,
+      "officially_published": false,
+      "commercial_sequence": null,
+      "official_publication_commit": null,
+      "effective_worker_source_check_required_before_put": true,
+      "adap004_original_read": {
+        "stock": 11,
+        "priceCents": 350,
+        "pvpCents": 402
+      },
+      "source_reader_installed_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+    },
+    "executor_sha256": "8bd48e62f35671613358e335f350b371b1fb620e9aa52d5db20927b6acba7000",
+    "private_test_run_not_started": true,
+    "publication_failure_run": 46347073341,
+    "publication_failure": "scripts/test-venta-cruzada.cjs:31 Falta módulo en ficha"
+  },
+  "attempt_started": true,
+  "remote_test_completed": false,
+  "execution_revision": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+  "consumed_counters": {
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1
+  },
+  "attempt_receipt": {
+    "run": 46487571615,
+    "execution_commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+    "receipt_path": "automatizacion/revision-checkout/resultado-46487571615.json",
+    "receipt_commit": "7ba20e83d9e0251ec3a2a49629e4adc94849edfa",
+    "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1,
+    "existing_test_http": 404,
+    "phase": "check_existing_synthetic_test",
+    "error": "EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION",
+    "restored_sha256": {
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+    },
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "private_route_after_reversion_http": 404,
+    "new_orders_created_by_attempt": 0,
+    "previous_test_absence_proven": false,
+    "automatic_repeat_permitted": false,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
+  },
+  "automatic_repeat_permitted": false,
+  "correction_owner": "MERCHANT CENTER - CODEX",
+  "driver_confirmation_required_for_private_test": false
 }

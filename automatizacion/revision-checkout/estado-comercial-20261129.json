@@ -1,16 +1,15 @@
 {
-  "fecha": "2026-11-29",
-  "estado": "PREPARACION_SIN_ACTIVACION",
+  "fecha": "2026-11-30",
+  "estado": "INTENTO_PRIVADO_RESTAURADO_PENDIENTE_CORRECCION_GET",
   "cuenta_merchant": "5874003439",
   "instalacion_pr396": "CONSERVADA; NO REPETIDA",
   "worker_read": {
-    "run": 46346203317,
-    "job": 141608949372,
-    "commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49",
+    "run": 46487571615,
+    "commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
     "effective_source": {
-      "cutDate": "2026-11-28",
-      "sourceHash": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
-      "sourceGeneratedAt": "2026-11-29T03:24:27.000Z",
+      "cutDate": "2026-11-30",
+      "sourceHash": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+      "sourceGeneratedAt": "2026-11-30T15:09:45.000Z",
       "sourceTimestampBasis": "original_workbook_core",
       "product": {
         "sku": "ADAP004",
@@ -19,8 +18,8 @@
         "pvpCents": 402
       }
     },
-    "zero_puts": true,
-    "zero_orders": true
+    "result": "FUENTE_VERIFICADA_Y_MODULOS_ORIGINALES_RESTAURADOS",
+    "no_new_read_performed_for_this_record": true
   },
   "runtime_modules_sha256": {
     "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
@@ -35,34 +34,25 @@
     "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047"
   },
   "fuente_publicada_actual": {
-    "cut_date": "2026-11-28",
-    "sequence": 7,
-    "sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
-    "generated_at": "2026-11-29T03:24:27Z",
-    "expires_at": "2026-11-30T03:24:27Z",
+    "cut_date": "2026-11-30",
+    "sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+    "generated_at": "2026-11-30T15:09:45.000Z",
+    "expires_at": "2026-12-01T15:09:45Z",
     "officially_published": true,
-    "current": false,
-    "publication_run": 46283661673,
-    "feed_validation_run": 46286560545,
+    "publication_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
+    "current_at_attempt": true,
+    "verified_by_run": 46487571615,
+    "freshness_recheck_before_future_write": true,
     "publication_not_pending": true
   },
   "nuevo_original_preparado": {
-    "sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
-    "bytes": 181994,
-    "created": "2026-11-29T21:42:23-05:00",
-    "modified": "2026-11-29T21:42:23-05:00",
-    "zip_integrity": true,
-    "expires_at": "2026-11-30T21:42:23-05:00",
-    "current": true,
-    "published": false,
-    "official_validation_confirmed": false,
-    "officially_published": false,
-    "commercial_approval_inferred": false,
-    "blocking_dependency": "FLUJO_ORIGINAL_DE_SINCRONIZACION: VALIDAR_Y_PUBLICAR_NUEVO_ORIGINAL; NO_FALTA_OTRA_CARGA",
-    "publication_attempt_run": 46347073341,
-    "publication_status": "FAILED_BEFORE_OFFICIAL_PUBLICATION",
-    "failure": "scripts/test-venta-cruzada.cjs:31 Falta módulo en ficha",
-    "reservation_released_at": "2026-11-30T03:28:36.065Z"
+    "cut_date": "2026-11-30",
+    "sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+    "generated_at": "2026-11-30T15:09:45.000Z",
+    "expires_at": "2026-12-01T15:09:45Z",
+    "officially_published": true,
+    "verified_by_run": 46487571615,
+    "no_repetir_validacion_ni_ingestion": true
   },
   "lector_original": {
     "acepto_estructura": true,
@@ -80,7 +70,7 @@
     "frecuencia_modificada": false,
     "comentario_pr416": 7258824252,
     "bloqueos": [
-      "PUBLICADOR_ORIGINAL: scripts/test-venta-cruzada.cjs:31 Falta módulo en ficha; nuevo SHA3c2a2676… no publicado; no falta otro Excel"
+      "CORRECCION_TECNICA_DE_GET_PRIVADO_404_EN_PR396"
     ],
     "nuevo_proceso": false,
     "comentario_issue91": 7267894816,
@@ -89,7 +79,11 @@
     "ejecutor_unico_prueba": "ESTE_CHAT_MERCHANT_CENTER",
     "auxiliar_lectura_retirado": true,
     "flujo_original_restaurado_arbol": "3e36b0cc7dd61808c1217b131ee507b9eed00bcb",
-    "revision_piloto_actual": "611203db1cd56888895e0cc7c67bc75a7af77e89"
+    "revision_piloto_actual": "611203db1cd56888895e0cc7c67bc75a7af77e89",
+    "revision_piloto_ultima_observada": "72e62c03ff98c6fc3e9d400ec9ccf271dd7c80ea",
+    "responsable_correccion_codigo": "MERCHANT CENTER - CODEX",
+    "responsable_ensayo": "ESTE_CHAT",
+    "repartidor_es_condicion_del_ensayo": false
   },
   "merchant_observado": {
     "fecha": "2026-11-29",
@@ -112,20 +106,16 @@
     "url_evidencia": "https://merchants.google.com/mc/products/sources/detail?a=5874003439&afmDataSourceId=10791678121&tab=processing"
   },
   "feed": {
-    "file_commit": "81872b2c29e3e34e3ddda6aae0e4e55c199b7e95",
-    "items": 441,
-    "unique_ids": 441,
-    "in_stock": 405,
-    "out_of_stock": 36,
-    "free_listings_excluded": 441,
-    "shopping_ads_excluded": 441,
-    "feed_sha256": "c7dfad4f1846387c4797af595611577e7b636ca0131e0b68da5390d5b81cf2b5",
-    "merchant_rows_observed": 439,
-    "merchant_visible_observed": 0,
-    "records_last_processed_observed": 441,
-    "source_sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+    "file_commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
+    "items": 443,
+    "unique_ids": 443,
+    "in_stock": 406,
+    "out_of_stock": 37,
+    "free_listings_excluded": 443,
+    "shopping_ads_excluded": 443,
+    "feed_sha256": "3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac",
+    "source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
     "conciliacion_sin_diferencias": true,
-    "validacion_run": 46286560545,
     "candidatos_solo_por_stock": [
       "ADAP004",
       "ADAP005",
@@ -341,7 +331,6 @@
       "JUGU076",
       "JUGU079",
       "JUGU080",
-      "JUGU081",
       "JUGU082",
       "JUGU087",
       "JUGU088",
@@ -418,6 +407,7 @@
       "MONI004",
       "MOUS013",
       "MOUS014",
+      "MOUS047",
       "MOUSE046",
       "PALA001",
       "PARL001",
@@ -425,6 +415,7 @@
       "PARL009",
       "PARL011",
       "PARL013",
+      "PARL017",
       "PARL025",
       "PARL028",
       "PARL031",
@@ -434,6 +425,7 @@
       "PARL035",
       "PARL038",
       "PARL042",
+      "PET001",
       "PILA032",
       "PILA044",
       "PILA045",
@@ -507,7 +499,6 @@
       "TECL032",
       "TELF003",
       "TELF008",
-      "TELF011",
       "TELF014",
       "TELF017",
       "TELF018",
@@ -563,6 +554,7 @@
       "TELF004",
       "TELF005",
       "TELF010",
+      "TELF011",
       "TELF013",
       "TELF016",
       "TELF021",
@@ -572,7 +564,10 @@
       "WEBC002"
     ],
     "lista_final_autorizable": false,
-    "nota": "Los 36 agotados del XML no equivalen a los 36 SKU históricamente aislados. No descontar cantidades sin cruzar identificadores. Los destinos siguen excluidos; renovar contra el siguiente corte oficial y conservar restricciones e identidades."
+    "nota": "406 disponibles sólo según stock del feed preparado. No equivalen automáticamente a elegibles; falta cruce final con los 36 aislados y aceptación de Google. Los 37 agotados son otro conjunto. Todos los destinos permanecen excluidos; STEREN no figura en el XML.",
+    "recibo_validacion": "ca8490dbcde4e7a0c456a6924b74fd79712198f2/google-merchant/validacion.json",
+    "regenerado_en_esta_continuacion": false,
+    "importacion_google_de_esta_version_confirmada": false
   },
   "politicas": {
     "texto_aprobado_conservado": true,
@@ -581,7 +576,9 @@
     "capacidad_abono_por_confirmar": true,
     "configuracion_devoluciones_google": "RECOMENDADA; NO ES SUSTITUTO DE POLITICA WEB",
     "publicacion_web_autorizada": false,
-    "pr313_commit": "1bb2cb8013d84852780ed26f74b9703757ed2518"
+    "pr313_commit": "1bb2cb8013d84852780ed26f74b9703757ed2518",
+    "datos_repartidor_solo_para_apertura": true,
+    "politicas_aprobadas_sin_cambios": true
   },
   "entregas": {
     "piloto_quito_propuesta_centavos": 500,
@@ -605,13 +602,13 @@
     "cuenta_dominio_contacto": "VERIFICADO",
     "fuente_conectada_ec_es_usd": "VERIFICADO",
     "diagnosticos_de_cuenta": "SIN_INCIDENCIAS",
-    "atributos_e_imagenes_del_feed_preparado": "PROCESADO_SIN_ERRORES; NO ELEGIBILIDAD FINAL",
+    "atributos_e_imagenes_del_feed_preparado": "REUTILIZADA_VALIDACION_30NOV_443; SIN_REGENERAR_NI_REAUDITAR",
     "politicas_y_enlaces_borrador": "CONSERVADOS_EN_PR313",
     "envios_y_devoluciones_en_cuenta": "BLOQUEOS_OPERATIVOS_IDENTIFICADOS_SIN_CAMBIAR_CONFIGURACION"
   },
   "etapas_dependientes": {
-    "prueba_checkout": "YA_AUTORIZADA; SIGUIENTE_FUENTE_OFICIAL_VIGENTE_CON_MARGEN; CONSULTAR_MISMA_CLAVE_ANTES_DE_CREAR",
-    "lista_final_candidatos": "405 DISPONIBLES SEGUN R7; NO LISTA FINAL NI AUTORIZACION. RENOVAR_CON_SIGUIENTE_CORTE_Y_CRUZAR_AISLADOS",
+    "prueba_checkout": "CORRECCION_DE_CONSULTA_PRIVADA_Y_CONCILIACION_DEL_ALCANCE; NO_REPETIR_INSTALACION_NI_REINICIAR_CONTADORES",
+    "lista_final_candidatos": "406 POR STOCK DEL FEED30NOV; MANTENER AISLADOS/RESTRINGIDOS Y CONCILIAR IDENTIFICADORES ANTES DE AUTORIZAR",
     "activacion_fichas": "COMPRA_PUBLICA_AUTORIZADA_FUNCIONAL; POLITICAS_PUBLICAS_Y_ENTREGAS_REALES"
   },
   "alternativa_local": {
@@ -623,7 +620,7 @@
   "pedidos_reales": 0,
   "prueba_remota_ejecutada": false,
   "costo_adicional_usd": 0,
-  "actualizado_en_utc": "2026-11-30T03:33:44.597986Z",
+  "actualizado_en_utc": "2026-11-30T19:16:03.611303Z",
   "prueba_privada_autorizada": {
     "authorization": "DG_CONTINUA_ESTADO_REAL_UNA_PRUEBA_PRIVADA",
     "modules": [
@@ -636,11 +633,20 @@
     "max_reversion_puts": 1,
     "reuse_completed_record": true,
     "do_not_ask_again_same_scope": true,
-    "current_status": "PREPARADA_BLOQUEADA_POR_SIGUIENTE_FUENTE_OFICIAL",
+    "current_status": "INTENTO_DETENIDO_GET_404_RESTAURADO; CORRECCION_TECNICA_PENDIENTE",
     "original_publication_missing": false,
     "public_enabled": false,
     "precreation_control_new_targeted_checks": 4,
-    "previous_suites_rerun": false
+    "previous_suites_rerun": false,
+    "attempt_started": true,
+    "consumed_counters": {
+      "installation_puts": 1,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 1
+    },
+    "receipt_run": 46487571615,
+    "automatic_repeat_permitted": false,
+    "preserved_budget_not_reset": true
   },
   "ci_general_automatico": {
     "run": 46348118083,
@@ -661,5 +667,62 @@
       "suite_general_no_repetida": true
     },
     "ci_anterior_se_conserva_como_historico": true
-  }
+  },
+  "historico_fuente_28nov": {
+    "cut_date": "2026-11-28",
+    "sequence": 7,
+    "sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+    "generated_at": "2026-11-29T03:24:27Z",
+    "expires_at": "2026-11-30T03:24:27Z",
+    "officially_published": true,
+    "current": false,
+    "publication_run": 46283661673,
+    "feed_validation_run": 46286560545,
+    "publication_not_pending": true
+  },
+  "historico_espera_publicacion_29nov": {
+    "sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+    "bytes": 181994,
+    "created": "2026-11-29T21:42:23-05:00",
+    "modified": "2026-11-29T21:42:23-05:00",
+    "zip_integrity": true,
+    "expires_at": "2026-11-30T21:42:23-05:00",
+    "current": true,
+    "published": false,
+    "official_validation_confirmed": false,
+    "officially_published": false,
+    "commercial_approval_inferred": false,
+    "blocking_dependency": "FLUJO_ORIGINAL_DE_SINCRONIZACION: VALIDAR_Y_PUBLICAR_NUEVO_ORIGINAL; NO_FALTA_OTRA_CARGA",
+    "publication_attempt_run": 46347073341,
+    "publication_status": "FAILED_BEFORE_OFFICIAL_PUBLICATION",
+    "failure": "scripts/test-venta-cruzada.cjs:31 Falta módulo en ficha",
+    "reservation_released_at": "2026-11-30T03:28:36.065Z"
+  },
+  "intento_remoto_46487571615": {
+    "run": 46487571615,
+    "execution_commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+    "receipt_path": "automatizacion/revision-checkout/resultado-46487571615.json",
+    "receipt_commit": "7ba20e83d9e0251ec3a2a49629e4adc94849edfa",
+    "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1,
+    "existing_test_http": 404,
+    "phase": "check_existing_synthetic_test",
+    "error": "EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION",
+    "restored_sha256": {
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+    },
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "private_route_after_reversion_http": 404,
+    "new_orders_created_by_attempt": 0,
+    "previous_test_absence_proven": false,
+    "automatic_repeat_permitted": false,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
+  },
+  "intento_remoto_ejecutado": true,
+  "prueba_remota_completa": false
 }

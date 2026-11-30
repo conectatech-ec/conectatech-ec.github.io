@@ -1,4 +1,16 @@
-# Prueba privada única ya autorizada — preparación vigente
+# Estado vigente — intento privado detenido y restaurado, 30/11/2026
+
+Prevalece el recibo íntegro `resultado-46487571615.json`, fijado en `7ba20e83d9e0251ec3a2a49629e4adc94849edfa`. Se conserva sin modificar. El intento consumió **una instalación temporal y una reversión específica, con cero POST sintéticos**. El presupuesto no se reinicia por modificar el preparador ni por cambiar de rama.
+
+El inventario del 30/11 ya está publicado: SHA `ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc`, generación original 30/11 10:09:45 Quito, vencimiento real 01/12 10:09:45 Quito. El procedimiento original verificó que el lector instalado lo consume y ADAP004 conserva 11 unidades y USD 3,50 contado / USD 4,02 PVP. No repetir la comprobación histórica, publicación o ingestión. Revalidar vigencia sólo antes de una intervención futura legítima.
+
+La consulta autenticada previa de existencia respondió **HTTP 404**, antes de cualquier POST. No demuestra que falte el pedido ni identifica el código que respondió. No debe reinterpretarse como `PEDIDO_PRUEBA_NO_ENCONTRADO`, suprimirse la consulta o repetir a ciegas el intento. MERCHANT CENTER — CODEX debe dejar en PR #396 la corrección técnica y su evidencia; este chat conserva el único ensayo. A esta actualización no consta una corrección posterior a `7ba20e83…`.
+
+La restauración de los dos módulos originales, del resto del bundle y de los settings quedó verificada. La segunda comprobación no consumió otro PUT. Compra pública 503, administración anónima 401 y ruta temporal retirada 404. Los contadores acumulados son instalación 1 / POST 0 / reversión 1; la clave `CT_PRIVATE_TEST_20261119_V1` se conserva.
+
+La preparación técnica puede continuar. Los sectores, tarifa, calendario del repartidor y capacidad operativa del reembolso corresponden a la apertura posterior, no al ensayo sintético. No hay autorización nueva para ventas, Ads ni cambios de inventario. Costo adicional USD 0.
+
+## Preparación anterior conservada como historial — no ejecutar de nuevo
 
 Dirección General autorizó este mismo ensayo y los ajustes de ventana, inventario auténtico, rama y huellas. **No falta otra aprobación para ese alcance.** Este chat es el único ejecutor; el apoyo técnico no debe iniciar otra prueba ni intervención concurrente.
 
@@ -20,8 +32,8 @@ El siguiente original está disponible: 181.994 bytes, generación interna 29/11
 
 Finalizada la lectura, se retiró su auxiliar y se restauró exactamente el árbol original del piloto `f23a8e4763624990236ea3c8c065d25c20280e4c`, conservando #416/#421/#422. No queda otro job de diagnóstico. La revisión actual resultante es `611203db1cd56888895e0cc7c67bc75a7af77e89`: es el padre exigido por la preparación de ejecución. La revisión `c3dbc500…` del manifiesto/recibo corresponde a la lectura ya realizada, no a una autorización para sobrescribir una rama posterior. Si cambia el padre, volver a conciliarlo antes de escribir.
 
-Al terminar deben acreditarse un registro sintético cancelado, cotización/confirmación/consulta separada/deduplicación, SHA originales de ambos módulos, compra pública503, administración anónima401 y ruta temporal404. Conservar sólo el registro sintético y los recibos sin credenciales ni datos de clientes. El envío ficticio deUSD5 no aprueba la tarifa comercial.
+Al terminar deben acreditarse un registro sintético cancelado, cotización/confirmación/consulta separada/deduplicación, SHA originales de ambos módulos, compra pública 503, administración anónima 401 y ruta temporal404. Conservar sólo el registro sintético y los recibos sin credenciales ni datos de clientes. El envío ficticio deUSD 5 no aprueba la tarifa comercial.
 
 Validación nueva: cuatro comprobaciones del control previo de ejecución existente, sintaxis y parche/inversa exactos. Las suites históricas de fuente, checkout y políticas no se repitieron. Esta preparación no instala módulos ni crea pedidos.
 
-El lanzamiento comercial requiere una decisión posterior y separada: publicación selectiva de web/políticas/compra, cobertura y calendario confirmados, tarifa real, lista final de SKU del mismo inventario vigente y retiro de exclusión Free_listings sólo para esa lista. Shopping_ads, nacional y transferencia permanecen deshabilitados. Costo adicionalUSD0.
+El lanzamiento comercial requiere una decisión posterior y separada: publicación selectiva de web/políticas/compra, cobertura y calendario confirmados, tarifa real, lista final de SKU del mismo inventario vigente y retiro de exclusión Free_listings sólo para esa lista. Shopping_ads, nacional y transferencia permanecen deshabilitados. Costo adicionalUSD 0.
