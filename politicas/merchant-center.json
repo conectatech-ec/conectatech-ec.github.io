@@ -170,7 +170,8 @@
     "politicas_y_enlaces_borrador": "CONSERVAR_APROBADOS_SIN_PUBLICAR",
     "configuracion_de_devoluciones_en_google": "RECOMENDADA_OPCIONAL; NO CREAR DATOS NO CONFIRMADOS",
     "datos_tecnicos_feed": "443 CONCILIADOS CON CORTE30NOV: 406 DISPONIBLES,37 AGOTADOS; TODOS LOS DESTINOS EXCLUIDOS; NO LISTA FINAL ELEGIBLE",
-    "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION"
+    "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION",
+    "procesamiento_google": "OBSERVADO_30NOV_10H:442_SIN_ERRORES_BASICOS; IMPORTACION_XML_443_POSTERIOR_NO_ACREDITADA"
   },
   "fichas_locales_gratuitas_ec": {
     "disponible_segun_documentacion_oficial": false,
@@ -262,5 +263,44 @@
     "reembolso_7_dias": "PLAZO_YA_APROBADO; CAPACIDAD_OPERATIVA_SOLO_PARA_APERTURA",
     "activacion_google": "SOLO_Free_listings_PARA_LISTA_FINAL_VERIFICADA; Shopping_ads_EXCLUIDO",
     "costo_adicional_usd": 0
+  },
+  "verificacion_fuente_merchant_actual": {
+    "account": "5874003439",
+    "source_id": "10791678121",
+    "observation_date_quito": "2026-11-30",
+    "observed_url": "https://merchants.google.com/mc/products/sources/detail?a=5874003439&afmDataSourceId=10791678121&tab=processing",
+    "last_update_quito": "2026-11-30T10:00:00-05:00",
+    "products_updated": 442,
+    "products_source_link": 442,
+    "new_products_reported": 5,
+    "attributes": "Todos reconocidos",
+    "file_issues": "No se han encontrado problemas",
+    "source_update_forced": false,
+    "configuration_modified": false,
+    "prepared_xml_records": 443,
+    "prepared_xml_source_generated_quito": "2026-11-30T10:09:45-05:00",
+    "prepared_xml_import_confirmed": false,
+    "individual_google_eligibility_not_newly_verified": true,
+    "observed_at_utc": "2026-11-30T19:20:00Z"
+  },
+  "delta_xml_entre_versiones": {
+    "previous_feed_commit": "3338ed07534cb5aa7174bdb9cf232f5f9c217cc2",
+    "previous_feed_at_utc": "2026-11-30T05:13:54Z",
+    "previous_feed_count": 442,
+    "prepared_feed_commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
+    "prepared_feed_count": 443,
+    "added_ids": [
+      "SOPO048",
+      "SWIT002"
+    ],
+    "removed_ids": [
+      "JUGU081"
+    ],
+    "google_imported_ids_export_not_obtained": true,
+    "note": "Delta entre archivos publicados. La pantalla de Google muestra442 a10h, pero sin exportación por ID no certifica identidad byte a byte del archivo descargado.",
+    "removed_reason_existing_generator": {
+      "JUGU081": "http_publico: HTTP Error 503: Service Unavailable"
+    },
+    "no_manual_reinclusion": true
   }
 }
