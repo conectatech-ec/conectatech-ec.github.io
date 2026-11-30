@@ -89,7 +89,7 @@
     document.documentElement.style.setProperty('--pw-season-secondary',theme.secundario);
     if(brandCampaign&&brandCampaign.dataset.tema!==theme.id){
       const art=theme.id==='navidad'
-        ?{src:'/assets/presentacion-web/navidad-marca-detalle.svg',size:180,label:'Navidad en CONECTATECH: regalos por tus compras'}
+        ?{src:'/assets/presentacion-web/navidad-marca-realista-20261129.webp',size:512,label:'Navidad en CONECTATECH: regalos por tus compras'}
         :theme.id==='black-month'?{src:'/assets/presentacion-web/black-month-emblema-negro-dorado-rojo-20261103.webp',size:1254,label:'Black Month: regalos por tus compras'}:null;
       brandCampaign.dataset.tema=theme.id;
       brandCampaign.setAttribute('aria-label',art?.label||'');

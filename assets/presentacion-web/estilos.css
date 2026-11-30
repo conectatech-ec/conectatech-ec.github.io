@@ -661,7 +661,7 @@ footer.pw-footer{padding:40px 24px 18px;text-align:left;font-family:var(--ct-fon
 [data-ct-temporada=navidad] .pw-carousel-controls button{border-color:#d0b57766;background:#0b2624c9}
 [data-ct-temporada=navidad] .pw-carousel-dots button[aria-pressed=true] span{background:#f0d59d}
 [data-ct-temporada=navidad] header .brandrow{padding-bottom:calc(var(--pw-logo-size) * .32)}
-[data-ct-temporada=navidad] .pw-brand-campaign{display:block;left:calc(var(--pw-logo-size) * -.16);top:calc(50% - var(--pw-logo-size) * .82);width:calc(var(--pw-logo-size) * 1.32);height:calc(var(--pw-logo-size) * 1.32);mask-image:none}
+[data-ct-temporada=navidad] .pw-brand-campaign{display:block;left:calc(var(--pw-logo-size) * -.16);top:calc(50% - var(--pw-logo-size) * .82);width:calc(var(--pw-logo-size) * 1.32);height:calc(var(--pw-logo-size) * 1.32);mask-image:none;z-index:1}
 [data-ct-temporada=navidad] .pw-stars{display:none}
 @media(max-width:900px){[data-ct-temporada=navidad] .pw-hero{background-size:100% 100%,auto 540px;background-position:center,right top}[data-ct-temporada=navidad] .pw-hero .pw-christmas-title{font-size:49px;max-width:620px}}
 @media(max-width:600px){[data-ct-temporada=navidad] .pw-hero{background-image:linear-gradient(90deg,#031c1c8c,#031c1c66),url('./navidad-escenario.svg');background-size:100% 100%,auto 430px}[data-ct-temporada=navidad] .pw-hero .pw-christmas-title{font-size:37px;letter-spacing:-1.25px}[data-ct-temporada=navidad] .pw-hero .pw-christmas-intro{font-size:11px}[data-ct-temporada=navidad] .pw-christmas-intro strong{font-size:14px}}
