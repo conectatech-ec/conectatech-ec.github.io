@@ -6,18 +6,18 @@
   "costo_autorizado": 0,
   "publicacion_habilitada": false,
   "estado": "SOLO_VALIDACION_COMERCIAL_PENDIENTE",
-  "source_commit": "4c9c96bc6b0e9105f4b8e0d1397db1bd7e18b486",
+  "source_commit": "922e7c2c038cb2c6e10bda87a560e2ec400a70cd",
   "validacion": "local_y_http_publico",
   "inventario_corregido": {
-    "fecha_corte": "2026-11-28",
+    "fecha_corte": "2026-11-29",
     "archivo_origen": "Reporte-Inventario.xlsx",
-    "sha256_xlsx_privado": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
+    "sha256_xlsx_privado": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
     "fuente_publica": "datos-593/corte-comercial-publico-validado.json",
-    "fuente_publica_sha256": "d94c9f5590f7b347f12fac1d1a26bd0d9e9ec0d39a1445b84528900bd9950106",
-    "fuente_commit": "4c9c96bc6b0e9105f4b8e0d1397db1bd7e18b486",
+    "fuente_publica_sha256": "96225c6bbd4487e71f71d9595278a49c4708ebe29f7555e70c9121e0956e16f3",
+    "fuente_commit": "922e7c2c038cb2c6e10bda87a560e2ec400a70cd",
     "alcance": "Solo SKU del catálogo web presentes en el corte comercial público validado; disponibilidad binaria y precios ya públicos. Sin cantidades.",
     "stock_tiempo_real": false,
-    "referencias_exportadas": 1212,
+    "referencias_exportadas": 1215,
     "campos_publicos": [
       "sku",
       "availability",
@@ -31,14 +31,15 @@
       "costos",
       "márgenes"
     ],
-    "sha256_productos": "00cc52f4be3609ff3aafc5817ab4cf30a3764acad97b09f3eb21a1ef9b20b615"
+    "sha256_productos": "343e8db20fff06de6f06da75a4f68bcbd58492bbb4df6081d2ea77e116ae740b"
   },
-  "productos_origen": 1212,
-  "incluidos": 441,
-  "excluidos": 771,
+  "productos_origen": 1215,
+  "incluidos": 442,
+  "excluidos": 773,
   "motivos": {
     "enlaces_ficha_no_coinciden": 1,
     "fotografia_no_aprobada": 4,
+    "http_publico: HTTP Error 503: Service Unavailable": 2,
     "identidad_pendiente": 4,
     "imagen_no_coincide": 551,
     "producto_no_aprobado": 194,
@@ -47,7 +48,7 @@
     "sin_contrato": 1,
     "titulo_catalogo_no_coincide": 6
   },
-  "feed_sha256": "c7dfad4f1846387c4797af595611577e7b636ca0131e0b68da5390d5b81cf2b5",
+  "feed_sha256": "8b87ab588cb2a149fddb113c2ebd4c2a7632bdce3743089830cee271c2ace5af",
   "advertencias": [
     "Stock registrado: no implica inventario en tiempo real.",
     "Faltan verificar compra online, precio final, envíos y devoluciones; XML válido no garantiza aprobación de Google.",
