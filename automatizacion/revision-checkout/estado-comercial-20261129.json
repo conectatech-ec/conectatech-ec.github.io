@@ -567,7 +567,27 @@
     "nota": "406 disponibles sólo según stock del feed preparado. No equivalen automáticamente a elegibles; falta cruce final con los 36 aislados y aceptación de Google. Los 37 agotados son otro conjunto. Todos los destinos permanecen excluidos; STEREN no figura en el XML.",
     "recibo_validacion": "ca8490dbcde4e7a0c456a6924b74fd79712198f2/google-merchant/validacion.json",
     "regenerado_en_esta_continuacion": false,
-    "importacion_google_de_esta_version_confirmada": false
+    "importacion_google_de_esta_version_confirmada": false,
+    "delta_xml_por_identificadores": {
+      "previous_feed_commit": "3338ed07534cb5aa7174bdb9cf232f5f9c217cc2",
+      "previous_feed_at_utc": "2026-11-30T05:13:54Z",
+      "previous_feed_count": 442,
+      "prepared_feed_commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
+      "prepared_feed_count": 443,
+      "added_ids": [
+        "SOPO048",
+        "SWIT002"
+      ],
+      "removed_ids": [
+        "JUGU081"
+      ],
+      "google_imported_ids_export_not_obtained": true,
+      "note": "Delta entre archivos publicados. La pantalla de Google muestra442 a10h, pero sin exportación por ID no certifica identidad byte a byte del archivo descargado.",
+      "removed_reason_existing_generator": {
+        "JUGU081": "http_publico: HTTP Error 503: Service Unavailable"
+      },
+      "no_manual_reinclusion": true
+    }
   },
   "politicas": {
     "texto_aprobado_conservado": true,
@@ -600,7 +620,7 @@
   },
   "etapas_independientes": {
     "cuenta_dominio_contacto": "VERIFICADO",
-    "fuente_conectada_ec_es_usd": "VERIFICADO",
+    "fuente_conectada_ec_es_usd": "PROCESAMIENTO30NOV_10H:442_SIN_ERRORES_BASICOS; VERSION_PREPARADA443_PENDIENTE_DE_IMPORTACION_ACREDITADA",
     "diagnosticos_de_cuenta": "SIN_INCIDENCIAS",
     "atributos_e_imagenes_del_feed_preparado": "REUTILIZADA_VALIDACION_30NOV_443; SIN_REGENERAR_NI_REAUDITAR",
     "politicas_y_enlaces_borrador": "CONSERVADOS_EN_PR313",
@@ -724,5 +744,24 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "intento_remoto_ejecutado": true,
-  "prueba_remota_completa": false
+  "prueba_remota_completa": false,
+  "merchant_fuente_observada_20261130": {
+    "account": "5874003439",
+    "source_id": "10791678121",
+    "observation_date_quito": "2026-11-30",
+    "observed_url": "https://merchants.google.com/mc/products/sources/detail?a=5874003439&afmDataSourceId=10791678121&tab=processing",
+    "last_update_quito": "2026-11-30T10:00:00-05:00",
+    "products_updated": 442,
+    "products_source_link": 442,
+    "new_products_reported": 5,
+    "attributes": "Todos reconocidos",
+    "file_issues": "No se han encontrado problemas",
+    "source_update_forced": false,
+    "configuration_modified": false,
+    "prepared_xml_records": 443,
+    "prepared_xml_source_generated_quito": "2026-11-30T10:09:45-05:00",
+    "prepared_xml_import_confirmed": false,
+    "individual_google_eligibility_not_newly_verified": true,
+    "observed_at_utc": "2026-11-30T19:20:00Z"
+  }
 }
