@@ -4,12 +4,14 @@ const dir=__dirname,root=path.resolve(dir,'../..'),sandbox={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(dir,'config.js'),'utf8'),sandbox);
 const cfg=sandbox.window.CONECTATECH_PRESENTACION,automatico={...cfg,tema:'automatico'},api=require('./temporadas.js');let count=0;
 function check(label,actual,expected){assert.deepEqual(actual,expected,label);count++}
-for(const [date,id] of [['2026-10-31','halloween'],['2026-11-01','black-month'],['2026-11-26','black-month'],['2026-11-27','black-month'],['2026-11-29','black-month'],['2026-11-30','black-month'],['2026-12-01','navidad'],['2026-12-31','navidad'],['2027-01-01','identidad'],['2027-11-26','black-month']])check('Calendario '+date,api.resolver(automatico,date).id,id);
+for(const [date,id] of [['2026-10-31','halloween'],['2026-11-01','black-month'],['2026-11-26','black-month'],['2026-11-27','black-month'],['2026-11-28','black-month'],['2026-11-29','navidad'],['2026-11-30','navidad'],['2026-12-01','navidad'],['2026-12-31','navidad'],['2027-01-01','identidad'],['2027-11-26','black-month'],['2027-11-29','navidad']])check('Calendario '+date,api.resolver(automatico,date).id,id);
 check('Medianoche de Quito, antes',api.resolver(automatico,new Date('2026-11-01T04:59:59Z')).id,'halloween');
 check('Medianoche de Quito, después',api.resolver(automatico,new Date('2026-11-01T05:00:00Z')).id,'black-month');
-for(const [date,id] of [['2026-11-03','black-month'],['2026-11-30','black-month'],['2026-12-01','navidad'],['2027-11-03','black-month'],['2027-12-01','navidad']])check('Campaña noviembre y relevo automático '+date,api.resolver(automatico,date).id,id);
-check('Cambio de noviembre a diciembre, antes',api.resolver(automatico,new Date('2026-12-01T04:59:59Z')).id,'black-month');
-check('Cambio de noviembre a diciembre, después',api.resolver(automatico,new Date('2026-12-01T05:00:00Z')).id,'navidad');
+for(const [date,id] of [['2026-11-03','black-month'],['2026-11-30','navidad'],['2026-12-01','navidad'],['2027-11-03','black-month'],['2027-12-01','navidad']])check('Campaña noviembre y relevo automático '+date,api.resolver(automatico,date).id,id);
+check('Inicio de Navidad en Quito, antes',api.resolver(automatico,new Date('2026-11-29T04:59:59Z')).id,'black-month');
+check('Inicio de Navidad en Quito, después',api.resolver(automatico,new Date('2026-11-29T05:00:00Z')).id,'navidad');
+check('Fin de Navidad en Quito, antes',api.resolver(automatico,new Date('2027-01-01T04:59:59Z')).id,'navidad');
+check('Fin de Navidad en Quito, después',api.resolver(automatico,new Date('2027-01-01T05:00:00Z')).id,'identidad');
 check('Cambio manual',api.resolver({...cfg,tema:'navidad'},'2026-10-25').id,'navidad');
 check('Valor inválido seguro',api.resolver(cfg,'2026-10-25','no-existe').id,'identidad');
 const custom={...cfg,blackFridayAutomatico:false,calendario:[{desde:'12-15',hasta:'01-06',tema:'navidad'}]};
