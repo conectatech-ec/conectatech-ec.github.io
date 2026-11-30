@@ -83,3 +83,65 @@ test('caducidad del acceso privado cierra el ensayo sin escribir', async t => {
   assert.equal((await s.call('run')).status, 503);
   assert.equal(s.rows("SELECT name FROM sqlite_master WHERE name LIKE 'checkout_%'").length, 0);
 });
+
+test('GET identifica entry y store y prueba ausencia sin crear pedido ni consumir permiso', async t => {
+  const s = await fixture(t);
+  t.mock.method(Date, 'now', s.deps.clock);
+  const env = s.box.env;
+  env.MESSENGER_TEST_INBOX = {idFromName: name => name, get(name) {
+    assert.equal(name, 'messenger-development');
+    return {fetch(url, options) {
+      assert.equal(new URL(url).pathname, '/web-checkout/private-test/verify');
+      assert.equal(options.method, 'POST'); // Existing internal RPC for the external GET.
+      return runPrivateCheckout(new URL(url).pathname, new Request(url, options), s.box, s.deps);
+    }};
+  }};
+  const response = await handleCheckoutAdmin(new Request('https://pilot/api/compra/admin/prueba', {
+    headers: {Authorization: 'Bearer ' + env.PILOT_TOKEN}
+  }), env);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), {error: 'PEDIDO_PRUEBA_NO_ENCONTRADO', syntheticTest: true});
+  assert.equal(response.headers.get('X-CT-PR396-Entry'), 'CT_PR396_STATE_V1');
+  assert.equal(response.headers.get('X-CT-PR396-Store'), 'CT_PR396_STATE_V1');
+  assert.equal(s.rows('SELECT count(*) AS n FROM checkout_orders')[0].n, 0);
+  assert.equal(s.rows("SELECT count(*) AS n FROM checkout_rate WHERE scope LIKE 'private-test:%'")[0].n, 0);
+});
+
+test('entry nuevo y store anterior dan 404 distinguible de ausencia confirmada', async t => {
+  const s = await fixture(t);
+  t.mock.method(Date, 'now', s.deps.clock);
+  const response = await handleCheckoutAdmin(new Request('https://pilot/api/compra/admin/prueba', {
+    headers: {Authorization: 'Bearer ' + s.box.env.PILOT_TOKEN}
+  }), {...s.box.env, MESSENGER_TEST_INBOX: {idFromName: name => name, get: () => ({
+    fetch: async () => Response.json({error: 'RUTA_NO_DISPONIBLE'}, {status: 404})
+  })}});
+  assert.equal(response.status, 404);
+  assert.equal(response.headers.get('X-CT-PR396-Entry'), 'CT_PR396_STATE_V1');
+  assert.equal(response.headers.get('X-CT-PR396-Store'), null);
+  assert.deepEqual(await response.json(), {error: 'RUTA_NO_DISPONIBLE'});
+});
+
+test('GET sin autorización no alcanza el store ni expone el marcador privado', async () => {
+  let calls = 0;
+  const response = await handleCheckoutAdmin(new Request('https://pilot/api/compra/admin/prueba'), {
+    PILOT_TOKEN: 'synthetic-only', MESSENGER_TEST_INBOX: {idFromName() {calls++;}}
+  });
+  assert.equal(response.status, 401);assert.equal(calls, 0);
+  assert.equal(response.headers.get('X-CT-PR396-Entry'), null);
+  assert.equal(response.headers.get('X-CT-PR396-Store'), null);
+});
+
+test('GET detecta permiso durable consumido sin pedido y no invita a otro POST', async t => {
+  const s = await fixture(t), provider = s.deps.sourceProvider;
+  s.deps.sourceProvider = async () => ({...await provider(), products: (await provider()).products.map(p => ({...p, stock: 0}))});
+  assert.equal((await s.call('run')).status, 503);
+  assert.equal(s.rows('SELECT count(*) AS n FROM checkout_orders')[0].n, 0);
+  const before = s.rows("SELECT * FROM checkout_rate WHERE scope LIKE 'private-test:%'");
+  assert.equal(before.length, 1);
+  const response = await s.call('verify');
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error, 'PRUEBA_PRIVADA_YA_CONSUMIDA');
+  assert.equal(response.headers.get('X-CT-PR396-Store'), 'CT_PR396_STATE_V1');
+  assert.deepEqual(s.rows("SELECT * FROM checkout_rate WHERE scope LIKE 'private-test:%'"), before);
+  assert.equal(s.rows('SELECT count(*) AS n FROM checkout_orders')[0].n, 0);
+});

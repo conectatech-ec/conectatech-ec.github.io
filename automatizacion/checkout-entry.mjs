@@ -12,6 +12,12 @@ export const handleCheckoutPublic = (req, env) => checkoutPublic(req, env, confi
 const privatePath = '/api/compra/admin/prueba';
 const privateStorePath = '/web-checkout/private-test/';
 const testKey = 'CT_PRIVATE_TEST_20261119_V1';
+const privateStateProtocol = 'CT_PR396_STATE_V1';
+const stamped = (response, layer) => {
+  const headers = new Headers(response.headers);
+  headers.set('X-CT-PR396-' + layer, privateStateProtocol);
+  return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+};
 const testUntil = Date.parse('2026-12-01T02:37:23Z');
 const json = (value, status = 200) => Response.json(value, {status, headers: {'Cache-Control': 'no-store'}});
 const contact = Object.freeze({name: 'Cliente sintético prueba privada', phone: '0000000000', email: '',
@@ -32,10 +38,10 @@ export async function handleCheckoutAdmin(req, env) {
       req.headers.get('Authorization') !== 'Bearer ' + env.PILOT_TOKEN) return json({error: 'Unauthorized'}, 401);
   if (!['GET', 'POST'].includes(req.method)) return json({error: 'METODO_NO_DISPONIBLE'}, 405);
   if (config.enabled || config.deliveries.length || Date.now() >= testUntil ||
-      env.FREE_TIER_VERIFIED !== 'true' || !env.MESSENGER_TEST_INBOX) return json({error: 'PRUEBA_PRIVADA_CERRADA'}, 503);
+      env.FREE_TIER_VERIFIED !== 'true' || !env.MESSENGER_TEST_INBOX) return stamped(json({error: 'PRUEBA_PRIVADA_CERRADA'}, 503), 'Entry');
   const action = req.method === 'POST' ? 'run' : 'verify';
   const stub = env.MESSENGER_TEST_INBOX.get(env.MESSENGER_TEST_INBOX.idFromName(config.objectName));
-  return stub.fetch('https://inbox' + privateStorePath + action, {method: 'POST'});
+  return stamped(await stub.fetch('https://inbox' + privateStorePath + action, {method: 'POST'}), 'Entry');
 }
 export const initCheckoutStore = box => checkoutInit(box, config);
 export function handleCheckoutStore(path, req, box) {
@@ -46,6 +52,9 @@ export function handleCheckoutStore(path, req, box) {
 // Reuses checkoutFetch, the existing SQLite tables, encryption and cancellation.
 // No sender, payment API or 593 write is invoked by this route.
 export async function runPrivateCheckout(path, req, box, deps) {
+  return stamped(await privateCheckoutResult(path, req, box, deps), 'Store');
+}
+async function privateCheckoutResult(path, req, box, deps) {
   const clock = deps.clock || Date.now;
   const action = path.slice(privateStorePath.length);
   if (req.method !== 'POST' || !['run', 'verify'].includes(action)) return json({error: 'RUTA_NO_DISPONIBLE'}, 404);
@@ -88,6 +97,9 @@ export async function runPrivateCheckout(path, req, box, deps) {
     await currentSource();
     checkoutInit(box, privateConfig);
     if (action === 'verify') {
+      if (!lookup() && box.sql.exec('SELECT scope FROM checkout_rate WHERE scope=?', 'private-test:' + testKey).toArray().length) {
+        throw Error('PRUEBA_PRIVADA_YA_CONSUMIDA');
+      }
       const result = await checkStored();
       if (result.allocation !== 'cancelled') throw Error('CIERRE_PRUEBA_PENDIENTE');
       return json({syntheticTest: true, verifiedInSeparateRequest: true, ...result});

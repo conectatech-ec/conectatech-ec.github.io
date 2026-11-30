@@ -6,7 +6,7 @@
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "0cb19870c32348182e8dda7b655357994e4a2042054e399fc8d90ac0c37a868e"
+      "candidate_sha256": "4548751f51b13dae70c46168ee1afa0a77e9d66a9bc168626365542b74240b6e"
     },
     {
       "module": "checkout-store.mjs",
@@ -14,7 +14,7 @@
       "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
     }
   ],
-  "patch_sha256": "d8889147557571748ba0ff0a0d7595057465173459e53040a2f207855f6135e4",
+  "patch_sha256": "c27090d32f856fba1e78b889ba217850d7b1ba1a85b0baa2ffebf5aefed323c3",
   "expiry_utc": "2026-12-01T02:37:23Z",
   "public_checkout_enabled": false,
   "public_deliveries": [],
@@ -62,5 +62,7 @@
   ],
   "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
   "preexisting_completed_test_check_required": true,
-  "synthetic_shipping_is_commercial_approval": false
+  "synthetic_shipping_is_commercial_approval": false,
+  "precreation_protocol": "CT_PR396_STATE_V1",
+  "get_route_support_receipt": "46487571615"
 }
