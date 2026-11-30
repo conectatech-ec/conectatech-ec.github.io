@@ -14,7 +14,7 @@ jobs:
           sparse-checkout: scripts/observador-593
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -28,3 +28,6 @@ jobs:
           python test-publisher-entry.py
           python test-install-receiver.py
           python test-repair-auth.py
+          node test-source-cache.mjs
+          node test-source-mirror.mjs
+
