@@ -713,3 +713,41 @@ jobs:
 
 
 # PR422 instalado desde merge 4e7a085a: comprobar recuperacion vigente sin reingreso.
+
+  verificar_fuente_checkout_lectura:
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[checkout-effective-read]')
+    environment: conectatech-piloto-gratis
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: execution
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/checkout@v4
+        with:
+          ref: 8680c13d29dee246305d84cd112f233473e7b0c2
+          path: approved
+          persist-credentials: false
+          sparse-checkout: automatizacion
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Leer inventario efectivo y cierres sin instalar ni crear pedidos
+        run: python execution/.github/scripts/checkout-effective-read.py
+        env:
+          CHECKOUT_APPROVED_REPO: ${{ github.workspace }}/approved
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkout-effective-read-only
+          path: checkout-effective-read/receipt.json
+          retention-days: 7
