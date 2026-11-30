@@ -93,13 +93,13 @@ jobs:
           --validator original-validator/automatizacion --sha "$SOURCE_SHA256"
       - id: cache
         name: Localizar original anterior cifrado por SHA en artefactos autenticados
-        if: inputs.source_sha256 != '' && !inputs.verify_only && steps.source.outputs.ready == 'true'
+        if: inputs.source_sha256 != '' && (inputs.verify_only || steps.source.outputs.ready == 'true')
         env:
           GITHUB_TOKEN: ${{ github.token }}
           CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
-        run: >-
-          node integration/scripts/observador-593/source-cache.mjs lookup
-          --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256"
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; import crypto from "node:crypto"; console.log(JSON.stringify({stage:"source_cache_version",sha256:crypto.createHash("sha256").update(fs.readFileSync("integration/scripts/observador-593/source-cache.mjs")).digest("hex")}));'
+          node integration/scripts/observador-593/source-cache.mjs lookup --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256"
       - uses: actions/download-artifact@v4
         if: steps.cache.outputs.previous_artifact_id != ''
         with:
@@ -109,17 +109,20 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/ct593-previous-artifact
           merge-multiple: true
-      - name: Restaurar previous.xlsx autenticado y comprobar su SHA exacto
-        if: steps.cache.outputs.previous_artifact_id != ''
+      - name: Restaurar previous.xlsx autentico desde espejo o cache
+        if: steps.cache.outputs.previous_source != ''
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
           CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
-        run: >-
-          node integration/scripts/observador-593/source-cache.mjs restore
-          --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256"
-          --restored "$RUNNER_TEMP/ct593-previous-artifact"
-          --artifact-id "${{ steps.cache.outputs.previous_artifact_id }}"
+          CT593_PREVIOUS_ARTIFACT: ${{ steps.cache.outputs.previous_artifact_id }}
+        shell: bash
+        run: |
+          extra=()
+          if [ -n "$CT593_PREVIOUS_ARTIFACT" ]; then
+            extra=(--restored "$RUNNER_TEMP/ct593-previous-artifact" --artifact-id "$CT593_PREVIOUS_ARTIFACT")
+          fi
+          node integration/scripts/observador-593/source-cache.mjs restore --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256" "${extra[@]}"
       - id: source_cache
         name: Preparar cache cifrada del original recibido sin autorizar sus datos
         if: inputs.source_sha256 != '' && !inputs.verify_only && steps.source.outputs.ready == 'true'
@@ -144,7 +147,7 @@ jobs:
         if: steps.cache_upload.outcome == 'failure'
         run: echo "::notice::SOURCE_CACHE_STORE_UNAVAILABLE_ORIGINAL_VALIDATOR_STILL_REQUIRED"
       - name: Aplicar corte exacto, regenerar fichas y exportaciones
-        if: inputs.source_sha256 == '' || steps.source.outputs.ready == 'true'
+        if: "!inputs.verify_only && (inputs.source_sha256 == '' || steps.source.outputs.ready == 'true')"
         env:
           PILOT_TOKEN: ${{ inputs.source_sha256 != '' && secrets.PILOT_TOKEN || '' }}
           CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
@@ -163,14 +166,23 @@ jobs:
           for intento in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            if [ -n "$SOURCE_SHA256" ]; then entry prepare; fi
+            if [ -n "$SOURCE_SHA256" ]; then
+              entry prepare
+              node integration/scripts/observador-593/source-cache.mjs publish-mirror --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$SOURCE_SHA256"
+            fi
             node scripts/aplicar-corte-comercial-593.cjs
             APLICAR_COMERCIAL_593=SI node scripts/aplicar-corte-comercial-593.cjs
+            CT593_BACKUP_CURRENT_SHA=$(node -p "require('./datos-593/corte-comercial-publico-validado.json').sha256_original")
+            if [ -n "$SOURCE_SHA256" ]; then
+              node integration/scripts/observador-593/source-cache.mjs assert-current --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$CT593_BACKUP_CURRENT_SHA"
+            else
+              node scripts/observador-593/source-cache.mjs assert-current --repo "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/ct593-input" --sha "$CT593_BACKUP_CURRENT_SHA"
+            fi
             node scripts/generar-seo.cjs
             node scripts/test-venta-cruzada.cjs
             node scripts/exportar-canales.cjs
             if [ -n "$SOURCE_SHA256" ]; then git add datos-593/corte-comercial-publico-validado.json; fi
-            git add index.html datos-593/estado-ultimo-corte.json productos sitemap.xml seo-pages.json exportaciones
+            git add index.html datos-593/estado-ultimo-corte.json productos sitemap.xml seo-pages.json exportaciones datos-593/original-validado-cifrado.json
             if git diff --cached --quiet; then
               echo "Web y exportaciones ya actualizadas al corte comercial validado."
               if [ -n "$SOURCE_SHA256" ]; then entry complete; fi

@@ -11,6 +11,7 @@ export const WORKFLOW='.github/workflows/publicar-corte-comercial-593.yml';
 export const CONTRACT='CT593_SOURCE_CACHE_V1';
 export const PREFIX='ct593-source-';
 export const BUDGET=8*1024*1024;
+export const MIRROR='datos-593/original-validado-cifrado.json';
 const HASH=/^[a-f0-9]{64}$/;
 const FAIL=code=>{throw new Error(code);};
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -19,8 +20,9 @@ const regular=p=>{try{const s=fs.lstatSync(p);return s.isFile()&&!s.isSymbolicLi
 const output=(env,values)=>{if(env.GITHUB_OUTPUT)fs.appendFileSync(env.GITHUB_OUTPUT,Object.entries(values).map(([k,v])=>k+'='+String(v)).join('\n')+'\n');};
 const event=data=>process.stdout.write(JSON.stringify(data)+'\n');
 
-export function context(options,env=process.env){
- if(env.GITHUB_REPOSITORY!==REPO||env.GITHUB_REF!=='refs/heads/'+BRANCH||env.CF_FREE_ONLY_CONFIRMED!=='true')FAIL('SOURCE_CACHE_SCOPE');
+export function context(options,env=process.env,{assertOnly=false}={}){
+ const branchAllowed=env.GITHUB_REF==='refs/heads/'+BRANCH||(assertOnly&&env.GITHUB_REF==='refs/heads/main');
+ if(env.GITHUB_REPOSITORY!==REPO||!branchAllowed||(!assertOnly&&env.CF_FREE_ONLY_CONFIRMED!=='true'))FAIL('SOURCE_CACHE_SCOPE');
  if(!HASH.test(options.sha||''))FAIL('SOURCE_CACHE_SHA');
  const repo=fs.realpathSync(options.repo);
  fs.mkdirSync(options.work,{recursive:true,mode:0o700});
@@ -28,7 +30,21 @@ export function context(options,env=process.env){
  if(relative===''||(!relative.startsWith('..'+path.sep)&&relative!=='..'&&!path.isAbsolute(relative)))FAIL('SOURCE_CACHE_PRIVATE_WORK');
  const state=readJSON(path.join(repo,'datos-593/estado-ultimo-corte.json'));
  if(!HASH.test(state.origen_sha256||''))FAIL('SOURCE_CACHE_PREVIOUS_SHA');
- return {repo,work,sha:options.sha,previous:state.origen_sha256,env};
+ return {repo,work,sha:options.sha,previous:state.origen_sha256,env,assertOnly};
+}
+const mutable=ctx=>{if(ctx.assertOnly)FAIL('SOURCE_CACHE_ASSERT_ONLY');};
+function mirrorPath(ctx){
+ const filename=path.join(ctx.repo,MIRROR),parent=path.dirname(filename);
+ if(fs.realpathSync(parent)!==parent)FAIL('SOURCE_CACHE_PATH');
+ if(fs.existsSync(filename)&&(!regular(filename)||fs.realpathSync(filename)!==filename))FAIL('SOURCE_CACHE_PATH');
+ return filename;
+}
+export function mirror(ctx,expected=ctx.previous){
+ const filename=mirrorPath(ctx);if(!fs.existsSync(filename))return null;
+ if(fs.statSync(filename).size>1500000)FAIL('SOURCE_CACHE_ENVELOPE');
+ const bytes=fs.readFileSync(filename),envelope=JSON.parse(bytes);
+ if(envelope.source_sha256!==expected)FAIL('SOURCE_CACHE_CURRENT_BACKUP_MISMATCH');
+ return {sha256:expected,cipher_sha256:digest(bytes),bytes,envelope};
 }
 export function writePrivate(filename,body){
  if(fs.existsSync(filename)&&!regular(filename))FAIL('SOURCE_CACHE_PATH');
@@ -101,12 +117,23 @@ export async function budget(api){
  return {bytes,can_upload:seen>=total&&bytes+1400000<=BUDGET,complete:seen>=total};
 }
 export async function lookup(ctx,api=apiReader(ctx.env)){
+ mutable(ctx);
+ const durable=mirror(ctx);
+ if(durable){
+  const selection={contract:CONTRACT,source_sha256:ctx.sha,previous_sha256:ctx.previous,previous_kind:'mirror',previous_mirror:{sha256:durable.sha256,cipher_sha256:durable.cipher_sha256},previous_artifact:null,source_artifact:null,budget:{bytes:null,can_upload:false,complete:true}};
+  // The persistent, single-current backup avoids metadata scans and downloads.
+  writePrivate(path.join(ctx.work,'cache-selection.json'),JSON.stringify(selection));
+  output(ctx.env,{previous_source:'mirror',previous_artifact_id:'',previous_artifact_run_id:'',previous_artifact_digest:'',source_cache_exists:ctx.sha===ctx.previous,cache_upload_allowed:false,source_artifact_name:PREFIX+ctx.sha});
+  event({stage:'source_cache_lookup',source_sha256:ctx.sha,previous_sha256:ctx.previous,previous_source:'mirror',previous_cache_found:true,source_cache_found:ctx.sha===ctx.previous,cache_budget_bytes:null,cache_budget_exhausted:false});
+  return selection;
+ }
  const previous=await findArtifact(ctx.previous,api);
+ if(!previous)FAIL('SOURCE_CACHE_PREVIOUS_BACKUP_UNAVAILABLE');
  const source=ctx.sha===ctx.previous?previous:await findArtifact(ctx.sha,api);
  const capacity=source?{bytes:null,can_upload:false,complete:true}:await budget(api);
- const selection={contract:CONTRACT,source_sha256:ctx.sha,previous_sha256:ctx.previous,previous_artifact:previous,source_artifact:source,budget:capacity};
+ const selection={contract:CONTRACT,source_sha256:ctx.sha,previous_sha256:ctx.previous,previous_kind:previous?'artifact':'none',previous_artifact:previous,source_artifact:source,budget:capacity};
  writePrivate(path.join(ctx.work,'cache-selection.json'),JSON.stringify(selection));
- const result={previous_artifact_id:previous?.id||'',previous_artifact_run_id:previous?.run_id||'',previous_artifact_digest:previous?.digest||'',source_cache_exists:!!source,cache_upload_allowed:capacity.can_upload,source_artifact_name:PREFIX+ctx.sha};
+ const result={previous_source:selection.previous_kind,previous_artifact_id:previous?.id||'',previous_artifact_run_id:previous?.run_id||'',previous_artifact_digest:previous?.digest||'',source_cache_exists:!!source,cache_upload_allowed:capacity.can_upload,source_artifact_name:PREFIX+ctx.sha};
  output(ctx.env,result);event({stage:'source_cache_lookup',source_sha256:ctx.sha,previous_sha256:ctx.previous,previous_cache_found:!!previous,source_cache_found:!!source,cache_budget_bytes:capacity.bytes,cache_budget_exhausted:!source&&!capacity.can_upload});
  return selection;
 }
@@ -135,12 +162,17 @@ export async function runTransport(transport,requestPath,env){
  });
 }
 export async function pack(ctx,transport,request=runTransport){
+ mutable(ctx);
  const selected=selection(ctx);reservation(ctx);
- if(selected.source_artifact||!selected.budget.can_upload){
-  output(ctx.env,{pack_required:false});event({stage:selected.source_artifact?'source_cache_already_present':'source_cache_budget_exhausted',source_sha256:ctx.sha,downloaded:false});return false;
+ if(ctx.sha===ctx.previous&&selected.previous_kind==='mirror'){
+  const prior=mirror(ctx);if(!prior||prior.cipher_sha256!==selected.previous_mirror.cipher_sha256)FAIL('SOURCE_CACHE_BACKUP_CHANGED');
+  unseal(prior.envelope,ctx.sha,ctx.env);
+  output(ctx.env,{pack_required:false,mirror_prepared:true,mirror_unchanged:true});
+  event({stage:'source_mirror_already_current',source_sha256:ctx.sha,downloaded:false,mirror_unchanged:true});return false;
  }
  let raw,downloaded=false;const source=path.join(ctx.work,'Reporte-Inventario.xlsx');
  if(fs.existsSync(source)){if(!regular(source)||fs.statSync(source).size>1000000)FAIL('SOURCE_CACHE_PATH');raw=fs.readFileSync(source);}
+ else if(ctx.sha===ctx.previous&&regular(path.join(ctx.work,'previous.xlsx'))){raw=fs.readFileSync(path.join(ctx.work,'previous.xlsx'));}
  else{
   const result=await request(transport,'/commercial/report?sha256='+ctx.sha,ctx.env);
   if(result?.status!==200||typeof result.bytes_b64!=='string')FAIL('SOURCE_CACHE_RECEIVER_READ');
@@ -151,12 +183,24 @@ export async function pack(ctx,transport,request=runTransport){
  if(fs.realpathSync(folder)!==folder)FAIL('SOURCE_CACHE_PATH');
  const sealed=Buffer.from(JSON.stringify(seal(raw,ctx.sha,ctx.env)));
  const filename=path.join(folder,'sealed.json');writePrivate(filename,sealed);
- const result={pack_required:true,source_artifact_name:PREFIX+ctx.sha,sealed_sha256:digest(sealed)};
+ // Artifact retention and quota are optional. The single-current backup must
+ // still be prepared when upload is unavailable, before any public promotion.
+ const upload=!selected.source_artifact&&selected.budget.can_upload;
+ const result={pack_required:upload,mirror_prepared:true,mirror_unchanged:false,source_artifact_name:PREFIX+ctx.sha,sealed_sha256:digest(sealed)};
  output(ctx.env,result);event({stage:'source_cache_packed',source_sha256:ctx.sha,bytes:raw.length,downloaded,raw_logged:false});
  return true;
 }
 export async function restore(ctx,restored,artifactId,api=apiReader(ctx.env)){
- const selected=selection(ctx),expected=selected.previous_artifact;
+ mutable(ctx);
+ const selected=selection(ctx);
+ if(selected.previous_kind==='mirror'){
+  const current=mirror(ctx);
+  if(!current||current.cipher_sha256!==selected.previous_mirror.cipher_sha256)FAIL('SOURCE_CACHE_BACKUP_CHANGED');
+  const raw=unseal(current.envelope,ctx.previous,ctx.env);
+  writePrivate(path.join(ctx.work,'previous.xlsx'),raw);
+  event({stage:'previous_mirror_restored',source_sha256:ctx.sha,previous_sha256:ctx.previous,bytes:raw.length,raw_sha256_verified:true,raw_logged:false});return 'mirror';
+ }
+ const expected=selected.previous_artifact;
  if(!expected||String(expected.id)!==String(artifactId))FAIL('SOURCE_CACHE_ARTIFACT_IDENTITY');
  const metadata=await api('/actions/artifacts/'+expected.id);
  const observed=await verifyArtifact(metadata,ctx.previous,api);
@@ -166,18 +210,56 @@ export async function restore(ctx,restored,artifactId,api=apiReader(ctx.env)){
  const raw=unseal(readJSON(filename),ctx.previous,ctx.env);
  // The original normalizer still performs all schema/date/identity checks.
  writePrivate(path.join(ctx.work,'previous.xlsx'),raw);
- event({stage:'previous_cache_restored',source_sha256:ctx.sha,previous_sha256:ctx.previous,artifact_id:observed.id,raw_sha256_verified:true,raw_logged:false});
+ event({stage:'previous_cache_restored',source_sha256:ctx.sha,previous_sha256:ctx.previous,artifact_id:observed.id,bytes:raw.length,raw_sha256_verified:true,raw_logged:false});
  return observed.id;
+}
+export function publishMirror(ctx){
+ mutable(ctx);
+ const selected=selection(ctx),r=reservation(ctx);
+ const state=readJSON(path.join(ctx.repo,'datos-593/estado-ultimo-corte.json'));
+ const cut=readJSON(path.join(ctx.repo,'datos-593/corte-comercial-publico-validado.json'));
+ if(cut.sha256_original!==ctx.sha)FAIL('SOURCE_CACHE_VALIDATED_CANDIDATE_REQUIRED');
+ const already=state.origen_sha256===ctx.sha;
+ if(!already&&(state.origen_sha256!==ctx.previous||r.stage!=='prepared'||r.base_sha256!==ctx.previous||cut.revision_fuente?.anterior_sha256!==ctx.previous))FAIL('SOURCE_CACHE_VALIDATED_CANDIDATE_REQUIRED');
+ const target=mirrorPath(ctx);
+ if(fs.existsSync(target)){
+  if(fs.statSync(target).size>1500000)FAIL('SOURCE_CACHE_ENVELOPE');
+  const bytes=fs.readFileSync(target),envelope=JSON.parse(bytes);
+  if(envelope.source_sha256===ctx.sha){
+   unseal(envelope,ctx.sha,ctx.env);
+   event({stage:'validated_source_mirror_unchanged',source_sha256:ctx.sha,writes:0});return false;
+  }
+  if(envelope.source_sha256!==ctx.previous)FAIL('SOURCE_CACHE_CURRENT_BACKUP_MISMATCH');
+  if(selected.previous_kind==='mirror'&&digest(bytes)!==selected.previous_mirror.cipher_sha256)FAIL('SOURCE_CACHE_BACKUP_CHANGED');
+ }
+ const prepared=path.join(ctx.work,'source-cache/sealed.json');
+ if(!regular(prepared)||fs.statSync(prepared).size>1500000||fs.realpathSync(prepared)!==prepared)FAIL('SOURCE_CACHE_PATH');
+ const encrypted=fs.readFileSync(prepared);unseal(JSON.parse(encrypted),ctx.sha,ctx.env);
+ writePrivate(target,encrypted);
+ event({stage:'validated_source_mirror_staged',source_sha256:ctx.sha,cipher_sha256:digest(encrypted),writes:1,scope:MIRROR,commercial_publication_performed:false});return true;
+}
+export function assertCurrent(ctx){
+ const state=readJSON(path.join(ctx.repo,'datos-593/estado-ultimo-corte.json'));
+ const cut=readJSON(path.join(ctx.repo,'datos-593/corte-comercial-publico-validado.json'));
+ if(state.origen_sha256!==ctx.sha||cut.sha256_original!==ctx.sha)FAIL('SOURCE_CACHE_ATOMIC_BACKUP_MISMATCH');
+ const current=mirror(ctx,ctx.sha);if(!current)FAIL('SOURCE_CACHE_PREVIOUS_BACKUP_UNAVAILABLE');
+ const e=current.envelope;
+ if(Object.keys(e).sort().join(',')!=='algorithm,ciphertext,contract,iv,salt,source_sha256,tag'||e.contract!==CONTRACT||e.algorithm!=='AES-256-GCM-HKDF-SHA256')FAIL('SOURCE_CACHE_ENVELOPE');
+ strict64(e.salt,32);strict64(e.iv,12);strict64(e.tag,16);
+ const cipher=strict64(e.ciphertext);if(cipher.length<100||cipher.length>1000000)FAIL('SOURCE_CACHE_ENVELOPE');
+ event({stage:'source_mirror_atomic_consistency',source_sha256:ctx.sha,headers_only:true,writes:0,commercial_validation_performed:false});return true;
 }
 function options(args){
  const o={};for(let i=0;i<args.length;i+=2){if(!['--repo','--work','--sha','--transport','--restored','--artifact-id'].includes(args[i])||!args[i+1])FAIL('SOURCE_CACHE_ARGUMENTS');o[args[i].slice(2).replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]=args[i+1];}
  if(!o.repo||!o.work||!o.sha)FAIL('SOURCE_CACHE_ARGUMENTS');return o;
 }
 async function main(){
- const [mode,...args]=process.argv.slice(2),o=options(args),ctx=context(o);
+ const [mode,...args]=process.argv.slice(2),o=options(args),ctx=context(o,process.env,{assertOnly:mode==='assert-current'});
  if(mode==='lookup')await lookup(ctx);
  else if(mode==='pack'){if(!o.transport)FAIL('SOURCE_CACHE_ARGUMENTS');await pack(ctx,o.transport);}
- else if(mode==='restore'){if(!o.restored||!o.artifactId)FAIL('SOURCE_CACHE_ARGUMENTS');await restore(ctx,o.restored,o.artifactId);}
+ else if(mode==='restore')await restore(ctx,o.restored,o.artifactId);
+ else if(mode==='publish-mirror')publishMirror(ctx);
+ else if(mode==='assert-current')assertCurrent(ctx);
  else FAIL('SOURCE_CACHE_ARGUMENTS');
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(error=>{

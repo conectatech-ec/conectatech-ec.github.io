@@ -96,14 +96,17 @@ test('already-published cache miss fetches exact authenticated receiver once wit
  });
  assert.equal(count,1);assert(!fs.existsSync(path.join(x.work,'Reporte-Inventario.xlsx')));
 });
-test('existing source cache is a true no-download/no-pack operation',async t=>{
+test('existing source artifact avoids re-upload but still prepares the persistent mirror from the received original',async t=>{
  const x=setup(t);await lookup(x.ctx,apiFixture({source:true}));
- assert.equal(await pack(x.ctx,'unused',async()=>assert.fail('no download')),false);
- assert(!fs.existsSync(path.join(x.work,'source-cache/sealed.json')));
+ writePrivate(path.join(x.work,'Reporte-Inventario.xlsx'),RAW);
+ assert.equal(await pack(x.ctx,'unused',async()=>assert.fail('no download')),true);
+ assert.deepEqual(unseal(JSON.parse(fs.readFileSync(path.join(x.work,'source-cache/sealed.json'))),SHA,env),RAW);
 });
-test('exhausted encrypted-cache budget never downloads/uploads new raw',async t=>{
+test('exhausted artifact budget never prevents preparing the last-valid encrypted original',async t=>{
  const x=setup(t);const s=await lookup(x.ctx,apiFixture({tooLarge:true}));assert.equal(s.budget.can_upload,false);
- assert.equal(await pack(x.ctx,'unused',async()=>assert.fail('no download')),false);
+ writePrivate(path.join(x.work,'Reporte-Inventario.xlsx'),RAW);
+ assert.equal(await pack(x.ctx,'unused',async()=>assert.fail('no second download')),true);
+ assert.deepEqual(unseal(JSON.parse(fs.readFileSync(path.join(x.work,'source-cache/sealed.json'))),SHA,env),RAW);
 });
 test('unknown/incomplete artifact budget cannot open storage consumption',async()=>{
  const b=await budget(async()=>({total_count:2500,artifacts:[]}));
