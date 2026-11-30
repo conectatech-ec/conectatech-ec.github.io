@@ -25,6 +25,7 @@ jobs:
           node test-observer.cjs
           node test-observer-auth.mjs
           node test-integration.mjs
+          node test-observer-published-resilience.mjs
           python test-publisher-entry.py
           python test-install-receiver.py
           python test-repair-auth.py
