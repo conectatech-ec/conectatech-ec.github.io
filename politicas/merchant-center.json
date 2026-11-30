@@ -35,10 +35,9 @@
     "no_defectuoso": "A cargo del comprador cuando la devolución sea por su decisión y legalmente proceda."
   },
   "bloqueos": [
-    "Prueba remota privada con el siguiente inventario oficialmente validado/publicado y vigente",
-    "Confirmar cobertura, tarifa y calendario reales del repartidor",
-    "Confirmar capacidad de acreditar reembolsos procedentes dentro de los siete días ya aprobados o plazo obligatorio menor",
-    "Autorizar publicación selectiva de web/checkout y fichas online para la lista final validada; mantener Ads y nacional deshabilitados"
+    "Corrección técnica de consulta privada GET404 en PR396; recibo46487571615 conserva instalación1/POST0/reversión1",
+    "Preparar lista final por SKU del mismo inventario oficial, manteniendo aislados/restringidos y agotados fuera de habilitación",
+    "Apertura posterior: confirmar cobertura/tarifa/calendario reales, capacidad del reembolso aprobado y autorización comercial final"
   ],
   "configuracion_cuenta_modificada": false,
   "feed_modificado": false,
@@ -78,7 +77,8 @@
     "documentacion_shipping": [
       "https://support.google.com/merchants/answer/6324484?hl=en",
       "https://support.google.com/merchants/answer/15406457?hl=en"
-    ]
+    ],
+    "estado": "PREPARADO_NO_ABIERTO; REPARTIDOR_SOLO_APERTURA"
   },
   "politica_en_cuenta_es_recomendacion": true,
   "politica_web_clara_es_requisito": true,
@@ -169,7 +169,7 @@
     "fuente_pais_idioma_procesamiento": "COMPROBADOS",
     "politicas_y_enlaces_borrador": "CONSERVAR_APROBADOS_SIN_PUBLICAR",
     "configuracion_de_devoluciones_en_google": "RECOMENDADA_OPCIONAL; NO CREAR DATOS NO CONFIRMADOS",
-    "datos_tecnicos_feed": "441 CONCILIADOS SIN DIFERENCIAS CON R7 PUBLICADO: 405 IN_STOCK Y36 OUT_OF_STOCK; NO ELEGIBILIDAD FINAL; TODOS LOS DESTINOS EXCLUIDOS",
+    "datos_tecnicos_feed": "443 CONCILIADOS CON CORTE30NOV: 406 DISPONIBLES,37 AGOTADOS; TODOS LOS DESTINOS EXCLUIDOS; NO LISTA FINAL ELEGIBLE",
     "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION"
   },
   "fichas_locales_gratuitas_ec": {
@@ -180,15 +180,15 @@
     "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
   },
   "estado_inventario_checkout": {
-    "cut_date": "2026-11-28",
-    "sequence": 7,
-    "sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
-    "generated_at": "2026-11-29T03:24:27Z",
-    "expires_at": "2026-11-30T03:24:27Z",
+    "cut_date": "2026-11-30",
+    "sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+    "generated_at": "2026-11-30T15:09:45.000Z",
+    "expires_at": "2026-12-01T15:09:45Z",
     "officially_published": true,
-    "current": false,
-    "publication_run": 46283661673,
-    "feed_validation_run": 46286560545,
+    "publication_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
+    "current_at_attempt": true,
+    "verified_by_run": 46487571615,
+    "freshness_recheck_before_future_write": true,
     "publication_not_pending": true
   },
   "aviso_datos_preparado": {
@@ -202,5 +202,65 @@
     "retencion_real": "mientras_abierto;30dias_tras_cierre;limpieza_en_siguiente_solicitud",
     "derechos_y_autoridad": true,
     "publicado": false
+  },
+  "comprobacion_privada_checkout": {
+    "run": 46487571615,
+    "execution_commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+    "receipt_path": "automatizacion/revision-checkout/resultado-46487571615.json",
+    "receipt_commit": "7ba20e83d9e0251ec3a2a49629e4adc94849edfa",
+    "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1,
+    "existing_test_http": 404,
+    "phase": "check_existing_synthetic_test",
+    "error": "EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION",
+    "restored_sha256": {
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+    },
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "private_route_after_reversion_http": 404,
+    "new_orders_created_by_attempt": 0,
+    "previous_test_absence_proven": false,
+    "automatic_repeat_permitted": false,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
+  },
+  "datos_repartidor_condicionan_ensayo_privado": false,
+  "feed_tecnico_preparado": {
+    "commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
+    "source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+    "xml_sha256": "3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac",
+    "registros": 443,
+    "disponibles_solo_por_stock": 406,
+    "agotados": 37,
+    "lista_final_elegible": false,
+    "publicacion_habilitada": false,
+    "Shopping_ads": "EXCLUIDO",
+    "Free_listings": "EXCLUIDO",
+    "regenerado": false
+  },
+  "paquete_apertura_preparado": {
+    "estado": "NO_AUTORIZAR_EJECUCION_HASTA_CIERRE_ENSAYO_Y_CONDICIONES_REALES",
+    "paginas": [
+      "/compra/",
+      "/garantias/",
+      "/cambios-devoluciones-garantias/",
+      "/compra/envios-pagos.html",
+      "/compra/privacidad.html"
+    ],
+    "intervencion": "PUBLICACION_SELECTIVA_REUTILIZANDO_HOOKS; NO_MERGE_COMPLETO",
+    "api_base_existente": "https://conectatech-comercial-piloto.conectatech-ecu.workers.dev",
+    "Worker": "CONFIGURACION_EXISTENTE_CON_ZONAS_Y_allowedSkus_CONFIRMADOS; NO_REINSTALAR_MODULOS",
+    "entregas_publicas_habilitadas": false,
+    "tarifa_5_aprobada": false,
+    "nacional_habilitado": false,
+    "merchant_servicio_nacional_actual": "RETIRAR_AL_ABRIR; NO_SUSTITUIR_POR_5USD_NACIONAL_O_PICHINCHA",
+    "precio_envio_total": "MOSTRAR_ANTES_DE_CONFIRMAR",
+    "reembolso_7_dias": "PLAZO_YA_APROBADO; CAPACIDAD_OPERATIVA_SOLO_PARA_APERTURA",
+    "activacion_google": "SOLO_Free_listings_PARA_LISTA_FINAL_VERIFICADA; Shopping_ads_EXCLUIDO",
+    "costo_adicional_usd": 0
   }
 }

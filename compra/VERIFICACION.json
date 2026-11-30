@@ -52,9 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Completar prueba remota privada ya autorizada con siguiente fuente oficial vigente y reversión",
-    "Configurar sectores/códigos, tarifa final, días, corte y plazo total confirmados; conectar cliente sólo al autorizar lanzamiento",
-    "Renovar lista de SKU candidatos con mismo corte y restricciones; autorización final de publicación selectiva"
+    "Corrección en PR396 de consulta privada previa: conservar recibo y contadores; no asumir404=ausencia",
+    "Cerrar ensayo completo y consulta independiente sin cambiar controles ni crear pedidos reales",
+    "Lista final de SKU por identificadores, fuente oficial y exclusiones; publicación selectiva sólo tras autorización de apertura"
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -690,5 +690,70 @@
     "nacional_retirado_de_oferta_piloto_borrador": true,
     "condiciones_nacionales_historicas_conservadas_en_politicas_merchant_center": true,
     "configuracion_publica_sigue_cerrada": true
-  }
+  },
+  "actualizacion_operativa_20261130": {
+    "source": {
+      "cut_date": "2026-11-30",
+      "sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+      "generated_at": "2026-11-30T15:09:45.000Z",
+      "expires_at": "2026-12-01T15:09:45Z",
+      "officially_published": true,
+      "publication_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
+      "current_at_attempt": true,
+      "verified_by_run": 46487571615,
+      "freshness_recheck_before_future_write": true,
+      "publication_not_pending": true
+    },
+    "private_attempt": {
+      "run": 46487571615,
+      "execution_commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+      "receipt_path": "automatizacion/revision-checkout/resultado-46487571615.json",
+      "receipt_commit": "7ba20e83d9e0251ec3a2a49629e4adc94849edfa",
+      "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+      "installation_puts": 1,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 1,
+      "existing_test_http": 404,
+      "phase": "check_existing_synthetic_test",
+      "error": "EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION",
+      "restored_sha256": {
+        "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+        "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+      },
+      "other_modules_and_settings_preserved": true,
+      "public_checkout_http": 503,
+      "admin_unauthorized_http": 401,
+      "private_route_after_reversion_http": 404,
+      "new_orders_created_by_attempt": 0,
+      "previous_test_absence_proven": false,
+      "automatic_repeat_permitted": false,
+      "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
+    },
+    "source_and_reader_already_verified": true,
+    "new_inventory_upload_required": false,
+    "old_publication_block_resolved": true,
+    "courier_required_for_private_test": false,
+    "technical_support_correction_owner": "MERCHANT CENTER - CODEX",
+    "free_listings_feed": {
+      "commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
+      "source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+      "xml_sha256": "3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac",
+      "registros": 443,
+      "disponibles_solo_por_stock": 406,
+      "agotados": 37,
+      "lista_final_elegible": false,
+      "publicacion_habilitada": false,
+      "Shopping_ads": "EXCLUIDO",
+      "Free_listings": "EXCLUIDO",
+      "regenerado": false
+    },
+    "policies_unchanged": true,
+    "public_checkout_closed": true,
+    "no_remote_retry_in_this_continuation": true
+  },
+  "pendientes_solo_apertura": [
+    "Cobertura y códigos completos, tarifa final, días, hora de corte y plazo total del repartidor",
+    "Capacidad operativa del reembolso aprobado",
+    "Autorizar paquete selectivo de web/compra/Free_listings"
+  ]
 }

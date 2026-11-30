@@ -1,3 +1,13 @@
+# Compra directa — continuidad del 30/11/2026
+
+El checkout inactivo y el lector ya están instalados. Prevalecen el recibo de [46487571615](https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46487571615) y el estado actual de [integración](servidor/INTEGRACION-DATAHUB.md). Inventario del 30/11 comprobado; intento detenido por 404 en consulta privada previa, instalación 1 / POST 0 / reversión 1, con restauración verificada. Conservar recibo, contadores y clave permanente; no repetir el intento a ciegas.
+
+MERCHANT CENTER — CODEX debe dejar la corrección técnica en PR #396; este chat ejecuta el ensayo. No falta otra carga de 593 ni una confirmación del repartidor para la prueba. La preparación comercial continúa con el feed ya emitido del 30/11: 443 referencias, 406 disponibles según stock y 37 agotadas, destinos excluidos. No es lista final de elegibles.
+
+Se conservan las políticas aprobadas, los siete días calendario de reembolso y el aviso de datos preparado. Tarifa final, sectores/códigos, calendario y capacidad del reembolso pertenecen a la apertura posterior. Producción, compra pública y Ads siguen cerrados. Costo adicional USD 0.
+
+## Historial conservado de preparación — no reinstalar ni repetir auditorías
+
 # Compra directa — preparación del 3 de noviembre de 2026
 
 Rama `merchant/compra-directa-20261103`, base `5131e09133336a996c810cb68fcdcfc9ebd08204`. No publicar ni habilitar destinos de Merchant desde esta entrega. Costo adicional autorizado $0.
