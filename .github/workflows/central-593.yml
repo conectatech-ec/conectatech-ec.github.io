@@ -434,29 +434,99 @@ jobs:
           python integration/scripts/observador-593/repair-auth.py
 
   comprobar_publicador_593:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[observer593-probe]')
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[observer593-probe]') && contains(github.event.head_commit.message, '[confirm-r9-final-20261130]')
     permissions:
       contents: read
       actions: write
+    environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: published
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /datos-593/estado-ultimo-corte.json
+            /datos-593/corte-comercial-publico-validado.json
+            /datos-593/original-validado-cifrado.json
+      - uses: actions/checkout@v4
+        with:
+          ref: 611203db1cd56888895e0cc7c67bc75a7af77e89
+          path: integration
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/observador-593/publisher-entry.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 1e9cd86b3954d6abf2ad01f26854c586d4d6f3bc
+          path: original-transport
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /automatizacion/central-http.mjs
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: execution
+          persist-credentials: false
+          sparse-checkout: .github/scripts
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Solicitar sonda de lectura al publicador original
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Probar cierre acotado sin datos comerciales ni secretos
+        run: |
+          cp integration/scripts/observador-593/publisher-entry.py execution/.github/scripts/publisher-entry-original.py
+          python execution/.github/scripts/test-confirm-r9-original.py
+      - id: confirmation
+        name: Conciliar solo recibo original R9 ya publicado
+        env:
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+          CT593_CONFIRM_AUTHORIZATION: DG30_R9_CONFIRM_ONLY_V1
+        run: >-
+          python execution/.github/scripts/confirm-r9-original.py
+          --repo "$GITHUB_WORKSPACE/published"
+          --work "$RUNNER_TEMP/ct593-r9-confirm"
+          --entry "$GITHUB_WORKSPACE/integration/scripts/observador-593/publisher-entry.py"
+          --transport "$GITHUB_WORKSPACE/original-transport/automatizacion/central-http.mjs"
+          --evidence "$RUNNER_TEMP/ct593-r9-confirmation.json"
+      - name: Relevar R9 al workflow Meta original sin duplicar ejecuciones
+        if: steps.confirmation.outputs.confirmation_ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           node --input-type=module <<'NODE'
-          const result=await fetch('https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io/actions/workflows/publicar-corte-comercial-593.yml/dispatches',{
-            method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
-            headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
-            body:JSON.stringify({ref:'automatizacion/piloto-cloud-3sku-20261015',inputs:{source_sha256:'9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6',verify_only:true}})
-          });
-          console.log(JSON.stringify({stage:'publisher_probe_dispatch',at:new Date().toISOString(),http_status:result.status,publication_requested:false}));
-          if(result.status!==204)process.exit(1);
+          const root='https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io';
+          const sha='ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc';
+          const headers={Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'};
+          async function get(path){const r=await fetch(root+path,{headers,redirect:'error',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('ORIGINAL_ACTIONS_READ_'+r.status);return r.json();}
+          const ref=await get('/git/ref/heads/main'),head=ref.object.sha;
+          const file=await get('/contents/datos-593/estado-ultimo-corte.json?ref='+head);
+          const state=JSON.parse(Buffer.from(file.content,'base64').toString('utf8'));
+          if(state.origen_sha256!==sha||state.fecha_corte!=='2026-11-30'||state.revision_fuente?.secuencia!==9)throw Error('CURRENT_R9_REQUIRED');
+          const listing=await get('/actions/workflows/exportar-canales.yml/runs?per_page=10');
+          const active=listing.workflow_runs.filter(x=>['queued','in_progress','pending','waiting','requested'].includes(x.status));
+          if(active.length){console.log(JSON.stringify({stage:'existing_meta_execution_active',run_ids:active.map(x=>x.id),dispatches:0}));process.exit(0);}
+          const done=listing.workflow_runs.find(x=>x.head_sha===head&&x.conclusion==='success');
+          if(done){console.log(JSON.stringify({stage:'existing_meta_execution_completed',run_id:done.id,dispatches:0}));process.exit(0);}
+          const r=await fetch(root+'/actions/workflows/exportar-canales.yml/dispatches',{method:'POST',headers,redirect:'error',signal:AbortSignal.timeout(20000),body:JSON.stringify({ref:'main'})});
+          console.log(JSON.stringify({stage:'original_meta_dispatch',at:new Date().toISOString(),source_sha256:sha,web_commit:head,http_status:r.status,dispatches:r.status===204?1:0,inventory_publications:0}));
+          if(r.status!==204)process.exit(1);
           NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct593-r9-confirmation-receipt
+          path: ${{ runner.temp }}/ct593-r9-confirmation.json
+          retention-days: 7
+          if-no-files-found: ignore
 
   configurar_despacho_observador_593:
     if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && (contains(github.event.head_commit.message, '[observer593-credential]') || contains(github.event.head_commit.message, '[observer593-ready]'))
