@@ -6,15 +6,15 @@
   "costo_autorizado": 0,
   "publicacion_habilitada": false,
   "estado": "SOLO_VALIDACION_COMERCIAL_PENDIENTE",
-  "source_commit": "922e7c2c038cb2c6e10bda87a560e2ec400a70cd",
+  "source_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
   "validacion": "local_y_http_publico",
   "inventario_corregido": {
-    "fecha_corte": "2026-11-29",
+    "fecha_corte": "2026-11-30",
     "archivo_origen": "Reporte-Inventario.xlsx",
-    "sha256_xlsx_privado": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+    "sha256_xlsx_privado": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
     "fuente_publica": "datos-593/corte-comercial-publico-validado.json",
-    "fuente_publica_sha256": "96225c6bbd4487e71f71d9595278a49c4708ebe29f7555e70c9121e0956e16f3",
-    "fuente_commit": "922e7c2c038cb2c6e10bda87a560e2ec400a70cd",
+    "fuente_publica_sha256": "418ff789615dc20b89efbf7105a86c5ae91b99d96ebadb34c577e974ad2cb648",
+    "fuente_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
     "alcance": "Solo SKU del catálogo web presentes en el corte comercial público validado; disponibilidad binaria y precios ya públicos. Sin cantidades.",
     "stock_tiempo_real": false,
     "referencias_exportadas": 1215,
@@ -31,15 +31,15 @@
       "costos",
       "márgenes"
     ],
-    "sha256_productos": "343e8db20fff06de6f06da75a4f68bcbd58492bbb4df6081d2ea77e116ae740b"
+    "sha256_productos": "3b947a9dcdbad0dd29738b165632bcf8f9738796bfe9de8729b76d1b27c6fa8e"
   },
   "productos_origen": 1215,
-  "incluidos": 442,
-  "excluidos": 773,
+  "incluidos": 443,
+  "excluidos": 772,
   "motivos": {
     "enlaces_ficha_no_coinciden": 1,
     "fotografia_no_aprobada": 4,
-    "http_publico: HTTP Error 503: Service Unavailable": 2,
+    "http_publico: HTTP Error 503: Service Unavailable": 1,
     "identidad_pendiente": 4,
     "imagen_no_coincide": 551,
     "producto_no_aprobado": 194,
@@ -48,7 +48,7 @@
     "sin_contrato": 1,
     "titulo_catalogo_no_coincide": 6
   },
-  "feed_sha256": "8b87ab588cb2a149fddb113c2ebd4c2a7632bdce3743089830cee271c2ace5af",
+  "feed_sha256": "3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac",
   "advertencias": [
     "Stock registrado: no implica inventario en tiempo real.",
     "Faltan verificar compra online, precio final, envíos y devoluciones; XML válido no garantiza aprobación de Google.",
