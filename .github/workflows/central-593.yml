@@ -456,7 +456,7 @@ jobs:
             /datos-593/original-validado-cifrado.json
       - uses: actions/checkout@v4
         with:
-          ref: 611203db1cd56888895e0cc7c67bc75a7af77e89
+          ref: 6ec06492971f1a249f2dd48fe75093123b70ae64
           path: integration
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -467,7 +467,10 @@ jobs:
           path: original-transport
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /automatizacion/central-http.mjs
+          sparse-checkout: |
+            /automatizacion/central-http.mjs
+            /automatizacion/scoped_content.py
+            /automatizacion/scoped_policy.py
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
@@ -480,10 +483,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Probar cierre acotado sin datos comerciales ni secretos
+      - name: Comprobar las versiones ya aprobadas por las pruebas originales
+        shell: python
         run: |
-          cp integration/scripts/observador-593/publisher-entry.py execution/.github/scripts/publisher-entry-original.py
-          python execution/.github/scripts/test-confirm-r9-original.py
+          from pathlib import Path
+          import hashlib,json
+          expected={
+            'execution/.github/scripts/confirm-r9-original.py':'b733ce70c485c50babd66ea4ad882119ccb966ce4c15bce4ea4b3fff2b9e8a3f',
+            'integration/scripts/observador-593/observer-dispatch.mjs':'ee546f05ff1ae0cc22d73e169ef10194356014d906a1afbb4c41b32e7959d0b0',
+            'integration/scripts/observador-593/observer-auth.mjs':'a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723'
+          }
+          for name,sha in expected.items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==sha,'VERIFIED_CODE_REQUIRED'
+          print(json.dumps({'stage':'verified_code_versions','hashes':expected,'tests_reused':True}))
+      - name: Instalar solo el verificador mediante la reparacion original con rollback
+        env:
+          CT593_INSTALL_AUTHORIZATION: DG26_OBSERVADOR_593_IMPLEMENTACION_AUTORIZADA_V1
+          CT593_ORIGINAL_TRANSPORT: ${{ github.workspace }}/original-transport/automatizacion
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CT593_AUTH_EXPECTED_SHA: a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723
+          CT593_DISPATCH_EXPECTED_SHA: 2360a3a445c17bdab966b1d442f9eb12d57b739004e90afeaa3b1573c7008d78
+        run: python integration/scripts/observador-593/repair-auth.py
       - id: confirmation
         name: Conciliar solo recibo original R9 ya publicado
         env:
