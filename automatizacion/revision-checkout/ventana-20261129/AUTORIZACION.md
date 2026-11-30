@@ -18,6 +18,8 @@ El siguiente original está disponible: 181.994 bytes, generación interna 29/11
 - Captura cifrada recuperable antes de escribir; comprobación exacta de los módulos originales, demás módulos, settings, revisión de rama y concurrencia. Se conserva el receptor reparado por#421 (`0b318288…`), el lector permanente y#416/#422.
 - La preparación del wrapper cambia sólo el ref del artefacto en el job existente y su ejecutor. No se cambia el workflow original en el piloto mientras falte publicación. No se fusiona esta rama completa.
 
+Finalizada la lectura, se retiró su auxiliar y se restauró exactamente el árbol original del piloto `f23a8e4763624990236ea3c8c065d25c20280e4c`, conservando #416/#421/#422. No queda otro job de diagnóstico. La revisión actual resultante es `611203db1cd56888895e0cc7c67bc75a7af77e89`: es el padre exigido por la preparación de ejecución. La revisión `c3dbc500…` del manifiesto/recibo corresponde a la lectura ya realizada, no a una autorización para sobrescribir una rama posterior. Si cambia el padre, volver a conciliarlo antes de escribir.
+
 Al terminar deben acreditarse un registro sintético cancelado, cotización/confirmación/consulta separada/deduplicación, SHA originales de ambos módulos, compra pública503, administración anónima401 y ruta temporal404. Conservar sólo el registro sintético y los recibos sin credenciales ni datos de clientes. El envío ficticio deUSD5 no aprueba la tarifa comercial.
 
 Validación nueva: cuatro comprobaciones del control previo de ejecución existente, sintaxis y parche/inversa exactos. Las suites históricas de fuente, checkout y políticas no se repitieron. Esta preparación no instala módulos ni crea pedidos.

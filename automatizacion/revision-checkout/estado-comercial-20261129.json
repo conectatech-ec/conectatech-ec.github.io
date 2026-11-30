@@ -86,7 +86,10 @@
     "comentario_issue91": 7267894816,
     "receptor_pr421_verificado_sha256": "0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92",
     "pr422_instalado": true,
-    "ejecutor_unico_prueba": "ESTE_CHAT_MERCHANT_CENTER"
+    "ejecutor_unico_prueba": "ESTE_CHAT_MERCHANT_CENTER",
+    "auxiliar_lectura_retirado": true,
+    "flujo_original_restaurado_arbol": "3e36b0cc7dd61808c1217b131ee507b9eed00bcb",
+    "revision_piloto_actual": "611203db1cd56888895e0cc7c67bc75a7af77e89"
   },
   "merchant_observado": {
     "fecha": "2026-11-29",
@@ -638,5 +641,16 @@
     "public_enabled": false,
     "precreation_control_new_targeted_checks": 4,
     "previous_suites_rerun": false
+  },
+  "ci_general_automatico": {
+    "run": 46348118083,
+    "estado": "FALLO_DOS_ASERCIONES_COMPATIBILIDAD_NO_MODIFICADAS_POR_RENOVACION",
+    "archivo": "automatizacion/tests/alex-presentation.test.mjs",
+    "lineas": [
+      137,
+      142
+    ],
+    "reintentos_realizados": 0,
+    "comentario_apoyo_tecnico_pr396": 7268075976
   }
 }
