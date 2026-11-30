@@ -1,12 +1,12 @@
 {
   "schema": "conectatech.checkout-private-test-proposal.v1",
-  "status": "PREPARED_BLOCKED_OFFICIAL_SOURCE_PUBLICATION",
-  "base_commit": "cddb5b074b9c6ddf893f9697a6b8202ce379c927",
+  "status": "AUTHORIZED_PREPARATION_BLOCKED_NEXT_OFFICIAL_PUBLICATION",
+  "base_commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49",
   "modules": [
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "df453241e63a0635060ae1595cc46c53a77e1b9939a4f51ed0fb8b3ada93c45d"
+      "candidate_sha256": "0cb19870c32348182e8dda7b655357994e4a2042054e399fc8d90ac0c37a868e"
     },
     {
       "module": "checkout-store.mjs",
@@ -14,8 +14,8 @@
       "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
     }
   ],
-  "patch_sha256": "aa39ea959f995ab059a43e4636a9cb12a525ebe11653066ef1d97ad570d7d21e",
-  "expiry_utc": "2026-11-30T03:19:27Z",
+  "patch_sha256": "d8889147557571748ba0ff0a0d7595057465173459e53040a2f207855f6135e4",
+  "expiry_utc": "2026-12-01T02:37:23Z",
   "public_checkout_enabled": false,
   "public_deliveries": [],
   "new_permissions": false,
@@ -32,10 +32,10 @@
   "remote_test_executed": false,
   "new_targeted_checks_passed": 4,
   "source_preflight": {
-    "candidate_original_sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
-    "cut_date_candidate": "2026-11-28",
-    "generated_at_verified_by_original_reader": "2026-11-29T03:24:27Z",
-    "expires_at_24h": "2026-11-30T03:24:27Z",
+    "candidate_original_sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+    "cut_date_candidate": "2026-11-29",
+    "generated_at_verified_by_original_reader": "2026-11-30T02:42:23Z",
+    "expires_at_24h": "2026-12-01T02:42:23Z",
     "officially_validated": false,
     "officially_published": false,
     "commercial_sequence": null,
@@ -50,13 +50,17 @@
   },
   "renewal_only_change": "testUntil; store unchanged; no new test idempotency key",
   "identity_read": {
-    "run": 46283571653,
-    "job": 141411000831,
-    "commit": "cddb5b074b9c6ddf893f9697a6b8202ce379c927"
+    "run": 46346203317,
+    "job": 141608949372,
+    "commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49"
   },
-  "authorization_granted": false,
+  "authorization_granted": true,
   "installation_blocked_until": [
-    "PUBLICACION_OFICIAL_VIGENTE_DEL_MISMO_SHA",
-    "AUTORIZACION_ESPECIFICA_DE_LA_NUEVA_PRUEBA"
-  ]
+    "MISMO_SHA_VALIDADO_Y_PUBLICADO_POR_FLUJO_ORIGINAL",
+    "FUENTE_EFECTIVA_VIGENTE_Y_COINCIDENTE_INMEDIATAMENTE_ANTES_DE_PUT",
+    "CONCURRENCIA_Y_RESPALDO_RECUPERABLE_VERIFICADOS"
+  ],
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "preexisting_completed_test_check_required": true,
+  "synthetic_shipping_is_commercial_approval": false
 }
