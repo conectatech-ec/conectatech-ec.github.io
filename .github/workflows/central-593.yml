@@ -261,7 +261,7 @@ jobs:
           sparse-checkout: .github/scripts
       - uses: actions/checkout@v4
         with:
-          ref: 01e1b03fb90d0feca007c76a298470cd9fffd803
+          ref: 7439ac8040d6fac4219f9bca145b3897015d4bb9
           path: approved
           persist-credentials: false
           sparse-checkout: automatizacion
