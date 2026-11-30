@@ -460,7 +460,11 @@ jobs:
           path: integration
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /scripts/observador-593/publisher-entry.py
+          sparse-checkout: |
+            /scripts/observador-593/publisher-entry.py
+            /scripts/observador-593/observer-dispatch.mjs
+            /scripts/observador-593/observer-auth.mjs
+            /scripts/observador-593/repair-auth.py
       - uses: actions/checkout@v4
         with:
           ref: 1e9cd86b3954d6abf2ad01f26854c586d4d6f3bc
