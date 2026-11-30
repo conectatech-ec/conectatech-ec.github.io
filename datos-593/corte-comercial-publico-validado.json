@@ -1,7 +1,7 @@
 {
-  "fecha_corte": "2026-11-29",
+  "fecha_corte": "2026-11-30",
   "fuente": "Reporte-Inventario.xlsx",
-  "sha256_original": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+  "sha256_original": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
   "cantidad_sku_original": 1601,
   "cantidad_sku_web": 1220,
   "productos": {
@@ -5797,8 +5797,8 @@
     },
     "TELF011": {
       "stock": 0,
-      "promo_centavos": 18590,
-      "pvp_centavos": 23238
+      "promo_centavos": 20590,
+      "pvp_centavos": 25738
     },
     "TELF012": {
       "stock": 2,
@@ -6107,27 +6107,27 @@
     }
   },
   "verificacion": {
-    "stock_cambiado": 4,
-    "disponibilidad_cambiada": 1,
-    "promo_cambiado": 0,
-    "pvp_cambiado": 0,
-    "precios_productos_cambiados": 0
+    "stock_cambiado": 0,
+    "disponibilidad_cambiada": 0,
+    "promo_cambiado": 1,
+    "pvp_cambiado": 1,
+    "precios_productos_cambiados": 1
   },
   "revision_fuente": {
     "version": 1,
-    "anterior_sha256": "9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6",
-    "secuencia": 8,
-    "generado_en": "2026-11-30T02:42:23.000Z",
-    "recibido_en": "2026-11-30T02:46:21.496Z",
+    "anterior_sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+    "secuencia": 9,
+    "generado_en": "2026-11-30T15:09:45.000Z",
+    "recibido_en": "2026-11-30T15:11:22.262Z",
     "evidencia": "XLSX_CORE_CREATED_EQUALS_MODIFIED"
   },
   "evidencia_checkout": {
     "schema": "conectatech.checkout-source-attestation.v1",
-    "source_sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
-    "cut_date": "2026-11-29",
-    "generated_at": "2026-11-30T02:42:23.000Z",
-    "expires_at": "2026-12-01T02:42:23.000Z",
-    "revision_sequence": 8,
+    "source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+    "cut_date": "2026-11-30",
+    "generated_at": "2026-11-30T15:09:45.000Z",
+    "expires_at": "2026-12-01T15:09:45.000Z",
+    "revision_sequence": 9,
     "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
     "validator_modules_sha256": {
       "report_identity.py": "d023d449cb7cec2bddfbfdbea89ad47881f9a765578e947bbfa191adcb3d955b",
@@ -6135,7 +6135,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "77d4d6ea4ef92cfa83975d82c01f736830ecec14f39609409889e8a8d1314105",
+    "projection_sha256": "c2eeaa1b45be22a75f579dff5a2cbe13f76108ea55eb6f22329dd2bac677e9cd",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -7358,7 +7358,7 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "02d54ffc327a7e2bec77773f1842eeff2f6b36b81529099c6d58def2a0aa5a39"
+    "attestation_sha256": "5691f25d67f97bbedf2651d3e2a7096dd37a4b59b5b761c50f7f358b640ae87b"
   },
   "altas_validadas": [
     {
