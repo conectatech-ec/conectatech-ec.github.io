@@ -47,7 +47,8 @@
   }
   const brandRow=document.querySelector('header .brandrow');
   if(brandRow)brandRow.insertAdjacentHTML('beforeend','<img class="pw-logo-season" src="/assets/presentacion-web/halloween-calabaza-corona.webp?v=7" alt="" aria-hidden="true" width="160" height="160" decoding="async">');
-  if(brandRow)brandRow.insertAdjacentHTML('beforeend','<span class="pw-brand-campaign" role="img" aria-label="Black Month: regalos por tus compras"><img src="/assets/presentacion-web/black-month-emblema-negro-dorado-rojo-20261103.webp" width="1254" height="1254" alt="" aria-hidden="true" decoding="async" fetchpriority="high"></span>');
+  if(brandRow)brandRow.insertAdjacentHTML('beforeend','<span class="pw-brand-campaign" role="img"></span>');
+  const brandCampaign=brandRow?.querySelector('.pw-brand-campaign');
   const presentationHeader=document.querySelector('header');
   const syncHeaderOffset=()=>{
     if(!presentationHeader)return;
@@ -86,14 +87,28 @@
     document.body.dataset.ctTemporada=theme.id;
     document.documentElement.style.setProperty('--pw-season',theme.acento);
     document.documentElement.style.setProperty('--pw-season-secondary',theme.secundario);
+    if(brandCampaign&&brandCampaign.dataset.tema!==theme.id){
+      const art=theme.id==='navidad'
+        ?{src:'/assets/presentacion-web/navidad-marca-detalle.svg',size:180,label:'Navidad en CONECTATECH: regalos por tus compras'}
+        :theme.id==='black-month'?{src:'/assets/presentacion-web/black-month-emblema-negro-dorado-rojo-20261103.webp',size:1254,label:'Black Month: regalos por tus compras'}:null;
+      brandCampaign.dataset.tema=theme.id;
+      brandCampaign.setAttribute('aria-label',art?.label||'');
+      brandCampaign.innerHTML=art?`<img src="${art.src}" width="${art.size}" height="${art.size}" alt="" aria-hidden="true" decoding="async">`:'';
+    }
     const copy=document.querySelector('.ct-hero-copy'),heading=copy?.querySelector('h1'),intro=copy?.querySelector(':scope > p');
     if(copy&&heading&&intro&&originalHeroCopy){
       const blackFriday=theme.id==='black-friday'||theme.id==='black-month';
+      const christmas=theme.id==='navidad';
       copy.querySelector('span.pw-season-label')?.remove();
       heading.classList.toggle('pw-bf-title',blackFriday);intro.classList.toggle('pw-bf-intro',blackFriday);
+      heading.classList.toggle('pw-christmas-title',christmas);intro.classList.toggle('pw-christmas-intro',christmas);
       if(blackFriday){
         heading.setAttribute('data-pw-season-name','');
         intro.innerHTML='<strong>Tu próximo favorito está aquí.</strong><span>Consulta su Promo Contado y compra con asesoría por WhatsApp.</span>';
+      }else if(christmas){
+        heading.removeAttribute('data-pw-season-name');
+        heading.innerHTML='Esta Navidad,<strong>regala conexión.</strong>';
+        intro.innerHTML='<strong>Tecnología para regalar y compartir.</strong><span>Encuentra tu próximo regalo y compra con asesoría por WhatsApp.</span>';
       }else{
         heading.removeAttribute('data-pw-season-name');heading.innerHTML=originalHeroCopy.heading;intro.innerHTML=originalHeroCopy.intro;
       }
