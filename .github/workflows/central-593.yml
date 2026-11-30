@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   ingresar:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && !contains(github.event.head_commit.message, '[checkout-install-388]') && !contains(github.event.head_commit.message, '[checkout-compare-388]') && !contains(github.event.head_commit.message, '[checkout-revision-read]') && !contains(github.event.head_commit.message, '[checkout-private-396]') && !contains(github.event.head_commit.message, '[observer593-read]') && !contains(github.event.head_commit.message, '[observer593-install]') && !contains(github.event.head_commit.message, '[observer593-probe]') && !contains(github.event.head_commit.message, '[observer593-prepare]') && !contains(github.event.head_commit.message, '[observer593-credential]') && !contains(github.event.head_commit.message, '[observer593-ready]') && !contains(github.event.head_commit.message, '[checkout-source-396]') && !contains(github.event.head_commit.message, '[observer593-retry-repair]') && !contains(github.event.head_commit.message, '[observer593-retire-superseded]') && !contains(github.event.head_commit.message, '[pr422-bootstrap-key]') && !contains(github.event.head_commit.message, '[pr422-bootstrap-import]')
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && !contains(github.event.head_commit.message, '[checkout-install-388]') && !contains(github.event.head_commit.message, '[checkout-compare-388]') && !contains(github.event.head_commit.message, '[checkout-revision-read]') && !contains(github.event.head_commit.message, '[checkout-private-396]') && !contains(github.event.head_commit.message, '[observer593-read]') && !contains(github.event.head_commit.message, '[observer593-install]') && !contains(github.event.head_commit.message, '[observer593-probe]') && !contains(github.event.head_commit.message, '[observer593-prepare]') && !contains(github.event.head_commit.message, '[observer593-credential]') && !contains(github.event.head_commit.message, '[observer593-ready]') && !contains(github.event.head_commit.message, '[checkout-source-396]') && !contains(github.event.head_commit.message, '[observer593-retry-repair]') && !contains(github.event.head_commit.message, '[observer593-retire-superseded]')
     environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -452,7 +452,7 @@ jobs:
           const result=await fetch('https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io/actions/workflows/publicar-corte-comercial-593.yml/dispatches',{
             method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
             headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
-            body:JSON.stringify({ref:'automatizacion/piloto-cloud-3sku-20261015',inputs:{source_sha256:'a2609eff408b43fbecaf75dc2b4e04624154a448f5c8cd30192cdf348d8875f4',verify_only:true}})
+            body:JSON.stringify({ref:'automatizacion/piloto-cloud-3sku-20261015',inputs:{source_sha256:'9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6',verify_only:true}})
           });
           console.log(JSON.stringify({stage:'publisher_probe_dispatch',at:new Date().toISOString(),http_status:result.status,publication_requested:false}));
           if(result.status!==204)process.exit(1);
@@ -712,63 +712,4 @@ jobs:
 # Merchant 29/11: releer identidades vigentes para propuesta privada, sin instalar ni probar pedidos.
 
 
-  pr422_respaldo_vigente:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && (contains(github.event.head_commit.message, '[pr422-bootstrap-key]') || contains(github.event.head_commit.message, '[pr422-bootstrap-import]'))
-    environment: conectatech-piloto-gratis
-    permissions:
-      contents: read
-      actions: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          path: execution
-          persist-credentials: false
-          sparse-checkout: .github
-      - uses: actions/checkout@v4
-        with:
-          ref: b3a03a4c3fdcd8dd48ee4aa4c8e5086bcf4978a1
-          path: integration
-          persist-credentials: false
-          sparse-checkout: scripts/observador-593
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Probar transferencia cifrada sin Excel comercial ni secretos
-        env:
-          CT593_TEST_CACHE_MODULE: ${{ github.workspace }}/integration/scripts/observador-593/source-cache.mjs
-        run: node execution/.github/scripts/test-bootstrap-original.mjs
-      - name: Publicar solamente clave publica ligada al original vigente
-        if: contains(github.event.head_commit.message, '[pr422-bootstrap-key]')
-        env:
-          CT593_INSTALL_AUTHORIZATION: DG29_PR422_BOOTSTRAP_AUTORIZADO_V1
-          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
-          GITHUB_TOKEN: ${{ github.token }}
-          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
-        run: >-
-          node execution/.github/scripts/bootstrap-original.mjs key
-          --out "$RUNNER_TEMP/ct593-bootstrap/public-key.json"
-      - name: Recuperar y recifrar el original autentico sin publicarlo ni normalizarlo
-        if: contains(github.event.head_commit.message, '[pr422-bootstrap-import]')
-        env:
-          CT593_INSTALL_AUTHORIZATION: DG29_PR422_BOOTSTRAP_AUTORIZADO_V1
-          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
-          GITHUB_TOKEN: ${{ github.token }}
-          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
-          CT593_CACHE_MODULE: ${{ github.workspace }}/integration/scripts/observador-593/source-cache.mjs
-          CT593_CACHE_MODULE_SHA256: 641cf05af64ca4353634408434e9b36b4bfcff70f2986adf45b8f4394967bc98
-        run: >-
-          node execution/.github/scripts/bootstrap-original.mjs import
-          --input execution/.github/pr422-bootstrap.sealed.json
-          --out "$RUNNER_TEMP/ct593-bootstrap/sealed.json"
-      - uses: actions/upload-artifact@v4
-        if: contains(github.event.head_commit.message, '[pr422-bootstrap-import]')
-        with:
-          name: pr422-original-vigente-cifrado
-          path: ${{ runner.temp }}/ct593-bootstrap/sealed.json
-          retention-days: 7
-          if-no-files-found: error
-
-# PR422: recuperar respaldo R7 cifrado autorizado; ninguna entrada comercial nueva.
+# PR422 instalado desde merge 4e7a085a: comprobar recuperacion vigente sin reingreso.
