@@ -1,0 +1,68 @@
+{
+  "schema": "conectatech.checkout-private-test-proposal.v1",
+  "status": "AUTHORIZED_PREPARATION_BLOCKED_NEXT_OFFICIAL_PUBLICATION",
+  "base_commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49",
+  "modules": [
+    {
+      "module": "checkout-entry.mjs",
+      "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "candidate_sha256": "4548751f51b13dae70c46168ee1afa0a77e9d66a9bc168626365542b74240b6e"
+    },
+    {
+      "module": "checkout-store.mjs",
+      "before_sha256": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    }
+  ],
+  "patch_sha256": "c27090d32f856fba1e78b889ba217850d7b1ba1a85b0baa2ffebf5aefed323c3",
+  "expiry_utc": "2026-12-01T02:37:23Z",
+  "public_checkout_enabled": false,
+  "public_deliveries": [],
+  "new_permissions": false,
+  "new_credentials": false,
+  "max_synthetic_orders": 1,
+  "sku": "ADAP004",
+  "synthetic_shipping_cents": 500,
+  "source": "existing_sourceProvider_without_bypass",
+  "required_puts_if_authorized": {
+    "installation": 1,
+    "specific_reversion": 1
+  },
+  "cost_additional_usd": 0,
+  "remote_test_executed": false,
+  "new_targeted_checks_passed": 4,
+  "source_preflight": {
+    "candidate_original_sha256": "3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657",
+    "cut_date_candidate": "2026-11-29",
+    "generated_at_verified_by_original_reader": "2026-11-30T02:42:23Z",
+    "expires_at_24h": "2026-12-01T02:42:23Z",
+    "officially_validated": false,
+    "officially_published": false,
+    "commercial_sequence": null,
+    "official_publication_commit": null,
+    "effective_worker_source_check_required_before_put": true,
+    "adap004_original_read": {
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    },
+    "source_reader_installed_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+  },
+  "renewal_only_change": "testUntil; store unchanged; no new test idempotency key",
+  "identity_read": {
+    "run": 46346203317,
+    "job": 141608949372,
+    "commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49"
+  },
+  "authorization_granted": true,
+  "installation_blocked_until": [
+    "MISMO_SHA_VALIDADO_Y_PUBLICADO_POR_FLUJO_ORIGINAL",
+    "FUENTE_EFECTIVA_VIGENTE_Y_COINCIDENTE_INMEDIATAMENTE_ANTES_DE_PUT",
+    "CONCURRENCIA_Y_RESPALDO_RECUPERABLE_VERIFICADOS"
+  ],
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "preexisting_completed_test_check_required": true,
+  "synthetic_shipping_is_commercial_approval": false,
+  "precreation_protocol": "CT_PR396_STATE_V1",
+  "get_route_support_receipt": "46487571615"
+}
