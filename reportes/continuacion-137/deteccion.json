@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "lote": "continuacion-137",
+  "orden": "DG26nov2026",
+  "fecha_operativa": "2026-12-04",
+  "estado": "DETECTADO_PREPARACION_PARCIAL",
+  "publicacion_web": {
+    "efectivas": 0,
+    "motivo": "Ninguna alta reúne todavía identidad593 proyectada y clasificación comercial vigente por SKU. No se reutilizaron precios anteriores."
+  },
+  "drive": {
+    "referencias": {
+      "carpeta": "1bKnkyfOUBM7HRzN9T3rDJUYjLicKns0z",
+      "paginas": 7,
+      "archivos_totales": 3198,
+      "archivos_delta": 23,
+      "sku_delta": 9,
+      "watermark_anterior": "2026-11-26T18:07:19.953Z",
+      "watermark_guardado": "2026-12-05T00:26:33.126Z"
+    },
+    "comercial": {
+      "carpeta": "1ENKiA8WCtc-kCHFJX7xBqR_Nsz-DQqlz",
+      "archivos_totales": 108,
+      "archivos_desde_watermark_anterior": 76,
+      "resultado": "Activos SIGNATURE existentes; no constituyen altas web y no se invocó su flujo.",
+      "watermark_guardado": "2026-12-02T21:18:22.882Z"
+    },
+    "inventario": {
+      "archivo_id": "1c_aAdbJFY81tk6vp2O59WY6wDou-NDyi",
+      "sha256": "6c4076c90d87a75a36857f8033ea81002fd39395d186a830737d5bbe2b688775",
+      "fecha_corte": "2026-12-02",
+      "secuencia": 12,
+      "bytes": 239689
+    }
+  },
+  "clasificacion": {
+    "alta_ausente_web": [
+      "AUDI133",
+      "AUDI134",
+      "AUDI135",
+      "DISC012",
+      "MOUS048",
+      "TECL035",
+      "TECL036"
+    ],
+    "mejora_fotografica_existente": [
+      "AUDI103",
+      "CARG070"
+    ],
+    "excluido_sin_reintento": [
+      "TECL034"
+    ]
+  },
+  "593": {
+    "fila_exacta_fuera_de_proyeccion_canonica": {
+      "sku": "AUDI133",
+      "fila_excel": 176,
+      "nombre": "AUDIFONOS DE DIADEMA UGREEN ANC 203",
+      "estado": "REVISAR",
+      "pendientes": [
+        "Emitir recibo altas_validadas con el adaptador original y regenerar evidencia mediante checkout_evidence() y original_validator().",
+        "Falta clasificación comercial vigente por SKU; no existe snapshot empresarial documentado para --registro en este ciclo."
+      ]
+    },
+    "sin_fila_exacta_en_r12": [
+      "AUDI134",
+      "AUDI135",
+      "DISC012",
+      "MOUS048",
+      "TECL035",
+      "TECL036"
+    ]
+  },
+  "medios_preparados": {
+    "AUDI133": {
+      "archivo": "importacion/lotes/continuacion-137/editorial-imagenes/AUDI133.png",
+      "sha256": "68492fe8621b71558762af8f35ff49237fd6154df22af2daab1ec68597879cd5",
+      "resolucion": [
+        1254,
+        1254
+      ],
+      "revision": "Representación078 cotejada con cuatro fotografías empresariales propias: UGREEN HiTune Max5c HP203 negro, producto completo, sin caja, accesorios ni seriales. Conserva diadema, copas ovaladas, almohadillas, acentos cobrizos y controles visibles del empaque.",
+      "estado": "PREPARADO_NO_APROBADO",
+      "motivo": "No se registra approved_media ni se generan WebP públicos hasta resolver clasificación comercial y alta593 selectiva."
+    }
+  },
+  "conservacion": {
+    "produccion_cerrada_repetida": false,
+    "pilotos_reiniciados": false,
+    "sistemas_paralelos_creados": false,
+    "destinos_externos_modificados": false,
+    "signature_invocado": false,
+    "merchant_o_feeds_modificados": false
+  }
+}
