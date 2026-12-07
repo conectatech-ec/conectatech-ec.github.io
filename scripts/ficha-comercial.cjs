@@ -9,6 +9,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'$'+Number(n).toFixed(2).replace('.',',');
 module.exports=function ficha(p,c,url){
  const policy=require('./politica-publicacion-web.cjs');
+ p=policy.publicValue(p);c=policy.publicValue(c);
  c={...c,relacionados:(c.relacionados||[]).filter(r=>!policy.deniedSku(r.sku)&&!policy.excluded(r))};
  const editorial=require('../assets/editorial-titulos.js').entry(p,editorialMap);
  const presentation=editorial?.mostrarTituloEnFicha?editorial:null;
