@@ -1,0 +1,43 @@
+{
+  "estado": "PARIDAD_RECOMPILADA_Y_EXPORTACION_ORIGINAL_PREPARADA",
+  "causaCI": "El asset editorial conservaba foto/SHA antiguos de CARG070 tras alinear sus metadatos a la portada ya publicada. Recompilado desde el registro real.",
+  "ciAnterior": 47743135369,
+  "exportadorExistente": "scripts/exportar-canales.cjs",
+  "pruebasFeeds": {
+    "meta-catalogo-piloto.csv": {
+      "anteriores": 1023,
+      "actuales": 1027,
+      "altas": [
+        "AUDI133",
+        "DISC012",
+        "MOUS048",
+        "TECL036"
+      ],
+      "camposAnterioresModificados": {
+        "CARG070": [
+          "description"
+        ]
+      }
+    },
+    "contenido-multicanal.csv": {
+      "anteriores": 1108,
+      "actuales": 1112,
+      "altas": [
+        "AUDI133",
+        "DISC012",
+        "MOUS048",
+        "TECL036"
+      ],
+      "camposAnterioresModificados": {
+        "CARG070": [
+          "description",
+          "facebook_copy"
+        ]
+      }
+    }
+  },
+  "sinCambiosEnMotores": true,
+  "sinCambiosEnBytesFotograficos": true,
+  "sinCambiosDePreciosStockURLAnteriores": true,
+  "costoAdicional": 0
+}
