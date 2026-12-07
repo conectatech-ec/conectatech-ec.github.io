@@ -1,0 +1,40 @@
+{
+  "estado": "PUBLICACION_PENDIENTE_DE_PAGES_NO_ACREDITADA",
+  "configuracionPublicador": {
+    "tipo": "legacy",
+    "rama": "main",
+    "ruta": "/",
+    "url": "https://conectatech-ec.github.io/"
+  },
+  "ejecuciones": [
+    {
+      "id": 47893627494,
+      "resultado": "failure",
+      "motivo": "Artefacto5017847297bytes; aviso1GB; timeout600000ms tras syncing_files"
+    },
+    {
+      "id": 47899466643,
+      "resultadoInicial": "startup_failure",
+      "trabajos": 0,
+      "motivo": "GitHub: An unexpected error has occurred and we have been automatically notified",
+      "requestId": "677c5bc8-f272-11f1-8da6-3b3a0b6e92d7",
+      "reintentoTrabajosFallidos": "403Thisworkflowruncannotberetried",
+      "reintentoCompleto": "Aceptado por Actions, permanecequeued sintrabajos"
+    }
+  ],
+  "solucionTamano": {
+    "pr": 435,
+    "merge": "f9a192598013cc01bd50adca24fb70968894fcba",
+    "ci": 47898503175,
+    "resultadoCI": "success",
+    "bytesEstimados": 481017807,
+    "originalesEliminados": 0,
+    "catalogoYCoordinacionConservados": true
+  },
+  "peticionPagesDirecta": "403 Resource not accessible by integration; no se solicitan ni amplían permisos",
+  "siguiente": "Guardar este incidente mediante PR normal para que Pages original genere una ejecución nueva; no se alteran workflows, motores ni datos del catálogo. Verificar HTTP/SHA y entrada inicial antes de activar REL023 por PR434.",
+  "prFotoPreparada": 434,
+  "ciFoto": 47894458989,
+  "ciFotoResultado": "success",
+  "costoAdicional": 0
+}
