@@ -1,6 +1,6 @@
 ## Cierre público confirmado de novedades 138
 
-Pages47749350004 SUCCESS sobre f6b6a570cc6e200ecf5701d736832f286365427d. HTTP final23/23 exactos y catálogo público5SKU en390/1280 con0errores. DISC012, MOUS048, AUDI133, TECL036 primero enNuevos yactualizados, CARG070 quinto; doscolumnas móviles. Evidencia recuperable en archivo/altas-138-cierre-verificado-20261206, reportes/continuacion-138/CIERRE.md y cierre.json. Pruebas primarias yPDP intactos. No volver a registrar fechas ni regenerar maestros. Pendientes concretos AUDI134/AUDI135 condición comercial yTECL035 foto directa; cola histórica conservada.
+Pages47749350004 SUCCESS sobre f6b6a570cc6e200ecf5701d736832f286365427d. HTTP final23/23 exactos y catálogo público5SKU en390/1280 con0errores. DISC012, MOUS048, AUDI133, TECL036 primero enNuevos yactualizados, CARG070 quinto; doscolumnas móviles. Evidencia recuperable en archivo/altas-138-cierre-verificado-20261206, reportes/continuacion-138/CIERRE.md y cierre.json. Pruebas primarias yPDP intactos. Handoff original issue91 comentario7471990699 registrado yreadback coincidente; Fábrica pendiente de suspropios recibos. No volver a registrar fechas ni regenerar maestros. Pendientes concretos AUDI134/AUDI135 condición comercial yTECL035 foto directa; cola histórica conservada.
 
 ## Novedades empresariales138 — 6dic2026, Guayaquil
 

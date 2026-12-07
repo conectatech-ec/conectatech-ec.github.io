@@ -30,3 +30,5 @@ Pruebas:
 - [Pages SUCCESS](https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/47749350004).
 
 Las fechas proceden del primer HTTP real. Los PDP enlazados a esa prueba no se regeneraron para registrar prioridad. La entrega a Fábrica se registra por el mecanismo original CT_SIGNATURE_HANDOFF_V1; sus publicaciones y recibos corresponden a sus propios consumidores.
+
+[Entrega a Fábrica registrada y leída de vuelta](https://github.com/conectatech-ec/conectatech-ec.github.io/issues/91#issuecomment-7471990699). Acuse y resultados de Fábrica pendientes de sus propios recibos.
