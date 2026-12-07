@@ -1,5 +1,5 @@
 {
-  "estado": "PUBLICADO_VERIFICADO_PENDIENTE_DESPLIEGUE_PRIORIDAD",
+  "estado": "PUBLICADO_VERIFICADO_PRIORIDAD_PUBLICA_VERIFICADA",
   "altasNuevasPublicadas": 4,
   "correccionesFotograficas": 0,
   "correccionesDescripcion": 1,
@@ -47,7 +47,7 @@
     "AUDI103",
     "CARG070"
   ],
-  "prioridadPublicaVerificada": false,
+  "prioridadPublicaVerificada": true,
   "publicacionVerificada": {
     "fecha": "2026-12-07T04:07:07.773484+00:00",
     "reporteHTTP": "reportes/continuacion-138/http-publicacion.json",
@@ -55,5 +55,15 @@
     "reporteChromium": "reportes/continuacion-138/qa-publica/movil.json",
     "sha256InformeChromium": "9f6c5153a173c9c0839fb39f52aa144c0c9ed686dec09286400add6fb99eb6ea"
   },
-  "costoAdicional": 0
+  "costoAdicional": 0,
+  "ordenPrimeros": [
+    "DISC012",
+    "MOUS048",
+    "AUDI133",
+    "TECL036",
+    "CARG070"
+  ],
+  "pagesFinal": "https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/47749350004",
+  "evidenciaPrioridad": "reportes/continuacion-138/qa-publica/primeros.json",
+  "ramaEvidencia": "archivo/altas-138-cierre-verificado-20261206"
 }
