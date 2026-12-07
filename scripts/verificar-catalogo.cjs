@@ -191,7 +191,7 @@ async function main() {
           }
           return sorted;
         };
-        const defaultMode = commercialOrder ? 'recomendados' : payload.ordenPredeterminado || 'recientes';
+        const defaultMode = commercialOrder ? (presentation.prioridadComercial.ordenInicial==='recientes'?'recientes':'recomendados') : payload.ordenPredeterminado || 'recientes';
         row.modo_inicial_esperado=defaultMode;
         check('orden_inicial', await page.locator('#catalogSort').inputValue() === defaultMode && equals(await ids(), order(defaultMode).slice(0, pageSize).map(p => p.sku)), 'Orden inicial distinto del modo configurado: '+defaultMode);
         row.ordenes = {};
