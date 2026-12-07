@@ -39,9 +39,11 @@
   "fuentes_tecnicas": [
     "https://drive.google.com/file/d/1Gr_f11veRA8NafQYC9dHUTCtSNdqKhJI/view?usp=drivesdk",
     "https://drive.google.com/file/d/1zJdM78wqx9SHcPXQIv-UuPcy2hfZuFvz/view?usp=drivesdk",
-    "datos-593/inventario-publico.csv"
+    "datos-593/inventario-publico.csv",
+    "reportes/continuacion-138/carg070-potencia.json",
+    "https://klip-xtreme-frontend.s3.amazonaws.com/media/docs/KCC-140_DS_SPA.pdf"
   ],
-  "imagen_principal": "/imagenes/carg070/CARG070-01.webp",
+  "imagen_principal": "/imagenes/carg070/CARG070-r2026103137-01.webp",
   "imagenes_secundarias": [],
   "derechos_imagen": {
     "estado": "AUTORIZADO",
@@ -69,12 +71,12 @@
     },
     {
       "nombre": "Potencia nominal",
-      "valor": "Hasta 140 W combinados",
+      "valor": "Hasta 140W por USB-C PD principal cuando se utiliza ese puerto solo.",
       "estado": "VERIFICADO",
       "publicar": true,
       "fuentes": [
-        "https://drive.google.com/file/d/1Gr_f11veRA8NafQYC9dHUTCtSNdqKhJI/view?usp=drivesdk",
-        "https://drive.google.com/file/d/1zJdM78wqx9SHcPXQIv-UuPcy2hfZuFvz/view?usp=drivesdk"
+        "reportes/continuacion-138/carg070-potencia.json",
+        "https://klip-xtreme-frontend.s3.amazonaws.com/media/docs/KCC-140_DS_SPA.pdf"
       ]
     },
     {
@@ -96,17 +98,27 @@
       ],
       "estado": "VERIFICADO",
       "publicar": true
+    },
+    {
+      "nombre": "Potencia compartida",
+      "valor": "Hasta 130W combinados, según fabricante; el reparto depende de los puertos y equipos conectados.",
+      "estado": "VERIFICADO",
+      "publicar": true,
+      "fuentes": [
+        "reportes/continuacion-138/carg070-potencia.json",
+        "https://klip-xtreme-frontend.s3.amazonaws.com/media/docs/KCC-140_DS_SPA.pdf"
+      ]
     }
   ],
   "estado_calidad": "APROBADO",
   "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/carg070-cargador-para-vehiculo-powercar-140-klipxtreme/",
   "fecha_verificacion": "2026-10-14T04:27:27.476918+00:00",
-  "descripcion": "Cargador para vehículo Klipxtreme PowerCar 140 con 2 USB-C y 1 USB-A. Potencia nominal de hasta 140 w combinados según empaque; depende del protocolo y conexiones utilizadas. Presentación compacta para equipos compatibles.",
+  "descripcion": "Recarga tus equipos durante el viaje con el KlipXtreme PowerCar 140. Sus dos puertos USB-C y un USB-A permiten conectar hasta tres dispositivos compatibles. Ofrece hasta 140W por el USB-C principal en uso individual y hasta 130W compartidos al utilizar varios puertos. La potencia efectiva depende del dispositivo, el cable y el protocolo de carga.",
   "contenido_venta": "1 cargador. No incluye cables ni dispositivos.",
   "compatibilidad": "Verifica la toma del vehículo, el protocolo del dispositivo y el cable requerido. No se garantiza la potencia máxima por puerto ni compatibilidad universal.",
   "presentacion": "sin caja",
-  "stock_fecha_corte": "2026-10-10",
+  "stock_fecha_corte": "2026-12-06",
   "stock_tiempo_real": false,
   "revision_regla": 3,
   "evidencia_clasificacion": "Instrucción comercial explícita del propietario (2026-10-11): original por defecto; excepción AAA sólo JBL, SAMSUNG, APPLE, BOSE y LENOVO. Marca de referencia: fuera de las cinco excepciones; https://docs.google.com/spreadsheets/d/1ojxVboQxWpmm8m4nyp7TDoWRSvhzymYjjTCUY_3iG4I/edit — Registro, filas 441,442; Tipo: Caja original. No acredita derechos de fotografías externas ni especificaciones técnicas.",
@@ -125,15 +137,16 @@
       "estado": "VERIFICADO"
     },
     {
-      "valor": "Hasta 140 W combinados",
+      "valor": "USB-C PD hasta 140W",
       "titulo": "Potencia nominal",
-      "descripcion": "La potencia efectiva depende del equipo, protocolo, cable y conexiones utilizadas.",
+      "descripcion": "Alcanza hasta 140W con el puerto USB-C principal utilizado solo; al compartir puertos, el máximo combinado es de 130W.",
       "especificaciones": [
-        "Potencia nominal"
+        "Potencia nominal",
+        "Potencia compartida"
       ],
       "fuentes": [
-        "https://drive.google.com/file/d/1Gr_f11veRA8NafQYC9dHUTCtSNdqKhJI/view?usp=drivesdk",
-        "https://drive.google.com/file/d/1zJdM78wqx9SHcPXQIv-UuPcy2hfZuFvz/view?usp=drivesdk"
+        "reportes/continuacion-138/carg070-potencia.json",
+        "https://klip-xtreme-frontend.s3.amazonaws.com/media/docs/KCC-140_DS_SPA.pdf"
       ],
       "estado": "VERIFICADO"
     },
@@ -154,7 +167,7 @@
   "validaciones": {
     "base_593": {
       "archivo": "datos-593/inventario-publico.csv",
-      "sha256": "5e25247541819e69b61656e1be3ed4f8b04dab591fa515d7e07b00682d82e0ac",
+      "sha256": "dd8da19fbd518325bf69ee7d0d40265a6362e81bf462451265c8ab39e4fc9dd9",
       "fila": {
         "sku": "CARG070",
         "nombre": "CARGADOR PARA VEHICULO POWERCAR 140 KLIPXTREME",
@@ -182,14 +195,14 @@
     },
     "ficha": {
       "verificada": true,
-      "fuente": "https://drive.google.com/file/d/1zJdM78wqx9SHcPXQIv-UuPcy2hfZuFvz/view?usp=drivesdk",
-      "evidencia": "Revisión del título, descripción, unidad y beneficios contra todas las fuentes del SKU; no se trasladan afirmaciones del empaque no comprobadas."
+      "fuente": "reportes/continuacion-138/carg070-potencia.json",
+      "evidencia": "Dos fotografías propias nuevas y ficha técnica oficial KCC-140. Corrección de potencia individual frente a compartida; foto aprobada conservada."
     },
     "revision_visual": {
       "estado": "VERIFICADO",
-      "fecha": "2026-10-14T04:17:13.306366+00:00",
+      "fecha": "2026-12-07T03:25:44.374943+00:00",
       "sha256_maestro": "1f306bcfe86771c6259389276797d9dc312439840698c4884f28e2857ef45c80",
-      "evidencia": "Edición/representación comercial asistida de referencias proporcionadas por propietario; fondo blanco y acabado nuevo; modelo/componentes cotejados. Referencia propia física o de empaque/modelo identificado: representación comercial asistida autorizada, no se declara fotografía física directa si procede de ilustración. Geometría, modelo, color, conectores y número de piezas contrastados. Producto completo, fondo blanco y acabado nuevo; sin caja, datos privados ni accesorios inventados."
+      "evidencia": "Portada aprobada conservada. Identidad y tres puertos cotejados con las dos nuevas fotografías propias; no se regenera ni modifica la imagen."
     },
     "publicacion_http": {
       "estado": "VERIFICADO",
@@ -203,7 +216,7 @@
       "solicitado": "CARG070",
       "sku": "CARG070",
       "estado": "VERIFICADO",
-      "fecha": "2026-10-14T04:27:28.821Z",
+      "fecha": "2026-12-07T03:28:45.319Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -228,55 +241,72 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/carg070-cargador-para-vehiculo-powercar-140-klipxtreme/",
-      "url_comprobada": "https://conectatech-ec.github.io/productos/carg070-cargador-para-vehiculo-powercar-140-klipxtreme/",
+      "url_comprobada": "http://127.0.0.1:13865/productos/carg070-cargador-para-vehiculo-powercar-140-klipxtreme/",
       "archivo_html": "productos/carg070-cargador-para-vehiculo-powercar-140-klipxtreme/index.html",
       "http": 200,
-      "sha256_html": "589535cfa647e9855396487d61513e8ee35dc67e8d8fa68d201debe4850446cd",
-      "sha256_html_local": "589535cfa647e9855396487d61513e8ee35dc67e8d8fa68d201debe4850446cd",
+      "sha256_html": "979da709dd4b006f4a2e7fc82d71cf0d350c7cd80a9bfcb5b6b3b61d7ba8085c",
+      "sha256_html_local": "979da709dd4b006f4a2e7fc82d71cf0d350c7cd80a9bfcb5b6b3b61d7ba8085c",
       "ancho_viewport": 390,
       "ancho_documento": 390,
       "alto_viewport": 844,
       "imagen": {
-        "src": "https://conectatech-ec.github.io/imagenes/carg070/CARG070-01.webp",
-        "url_cargada": "https://conectatech-ec.github.io/imagenes/carg070/CARG070-01-600.webp?v=9bef52d3d08eac5c",
+        "src": "https://conectatech-ec.github.io/imagenes/carg070/CARG070-r2026103137-01.webp",
+        "url_cargada": "http://127.0.0.1:13865/imagenes/carg070/CARG070-r2026103137-01-600.webp?v=7bd1e77a7da8dfcb",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
         "visible": true
       },
+      "precio_archivado_por_stock_cero": false,
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "https://conectatech-ec.github.io/productos/carg070-cargador-para-vehiculo-powercar-140-klipxtreme/",
+          "url": "http://127.0.0.1:13865/productos/carg070-cargador-para-vehiculo-powercar-140-klipxtreme/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "url": "http://127.0.0.1:13865/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "https://conectatech-ec.github.io/",
+          "url": "http://127.0.0.1:13865/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "https://conectatech-ec.github.io/imagenes/carg070/CARG070-01.webp",
+          "url": "http://127.0.0.1:13865/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13865/imagenes/carg070/CARG070-r2026103137-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-081/qa-publica/fichas/CARG070-390.png",
-      "sha256": "92c00bae4f5b2aac70e9ad5faece98c3e042770a2efd88acbc034fb15e54aa7f",
+      "archivo": "reportes/continuacion-138/qa-local/capturas/CARG070-390.png",
+      "sha256": "41d0b59ff933cd557a935598d8fe62a0bb89ec5d5a389e6d4593da33b141b689",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-081/qa-publica/fichas/CARG070-1280.png",
-        "sha256": "a2c0a86a5e2e0ca36cb922b543d3db875115c7f8bff6f37cd4a587c3b8730193",
+        "archivo": "reportes/continuacion-138/qa-local/capturas/CARG070-1280.png",
+        "sha256": "33a666835b8682d61f251979dab7facdb6f830569430105bb88d8db495047cb4",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "corte_comercial": {
+      "archivo": "datos-593/corte-comercial-publico-validado.json",
+      "sha256": "6686f2fb6c85e3fcc65edd7ebd8d63ac3a156ebf2f4e5b880a9b15ea1d47062a",
+      "fecha": "2026-12-06",
+      "fila": {
+        "stock": 1,
+        "promo_centavos": 3690,
+        "pvp_centavos": 4244
+      }
     }
-  }
+  },
+  "descripcion_seo": "Recarga tus equipos durante el viaje con el KlipXtreme PowerCar 140. Sus dos puertos USB-C y un USB-A permiten conectar hasta tres dispositivos compatibles"
 }
