@@ -226,7 +226,7 @@
         if(query){selector.value='recientes';try{return originalOrder(list)}finally{selector.value='recomendados'}}
         return commercial.ordenar(originalOrder(list.slice()),eligible,config.prioridadComercial.paginasIniciales);
       };
-      selector.value='recomendados';currentPage=1;render();
+      selector.value=config.prioridadComercial.ordenInicial==='recientes'?'recientes':'recomendados';currentPage=1;render();
     }
   }
   // Agrupa los nodos existentes sin recrear fichas, controles ni sus listeners.

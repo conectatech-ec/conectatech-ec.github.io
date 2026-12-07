@@ -1,3 +1,9 @@
+## Corrección expresa del propietario — 7dic2026
+
+El propietario exige que las últimas altas se vean primero al entrar, sin seleccionar un orden. Esta orden posterior sustituye la entrada inicial Recomendados: configurar prioridadComercial.ordenInicial=recientes, manteniendo Recomendados manual, la búsqueda y las rotaciones Vitrina/Destacados. No renovar fechas antiguas para lograrlo. DISC012,MOUS048,AUDI133,TECL036 deben abrir el listado antes de CARG070.
+
+Corrección fotográfica puntual REL023: el propietario rechaza la esfera torcida/asimétrica del maestro38. Maestro frontal139 revisado:12-6 vertical,3-9 nivelados y bisel concéntrico; conservar identidad plateado/negro, marcas naranjas y tres controles. Primero publicar recursos y verificarHTTP/SHA, luego activar sóloREL023, sin tocar títulos, precios,stock,URL ni otras fotos. Conservar los maestros históricos y pruebas138 inmutables.
+
 ## Novedades empresariales138 — 6dic2026, Guayaquil
 
 Cuatro altas reales DISC012,MOUS048,AUDI133,TECL036 y una corrección de descripción CARG070 ya verificadas porHTTP yChromium públicos390/1280. Fuente593R13 del6dic, SHA99012762d97fe27ee6a2fac3f5152e3853023c661cd5a607a5bb5819a3994f05; cobertura canónica1224 yweb1219,1027portadas. Los1215objetos anteriores conservan precios, stock, nombres, URLs yfotografías;1023portadas previas intactas. Usar sóloDriveCONECTATECH yconservar los cuatro maestros aprobados138: no regenerarlos. Los23originales de identificación están privados en /workspace/work/altas-138/referencias.

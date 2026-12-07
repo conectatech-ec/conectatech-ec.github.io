@@ -19,6 +19,7 @@ window.CONECTATECH_PRESENTACION = {
   // Presentación comercial: prioridad del propietario; no son estadísticas de ventas.
   prioridadComercial: {
     activa: true,
+    ordenInicial: 'recientes',
     paginasIniciales: 3,
     rotacion: {
       puestosVitrina: [['celulares'], ['tablets', 'pantallas'], ['pantallas', 'almacenamiento', 'tablets'], ['smartwatch'], ['audio']],
