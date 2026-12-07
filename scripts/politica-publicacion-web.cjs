@@ -5,6 +5,25 @@ const fs=require('fs'),path=require('path');
 const root=path.resolve(__dirname,'..');
 const SKUS=new Set(['ENCH003','FLAS013','FLAS014','FLAS017','FLAS033','FOCO004']);
 const BRAND=/\bSTEREN\b/i;
+// Orden permanente DG 07/12/2026: la identidad real se conserva en maestros
+// privados, pero esta denominación no forma parte de ninguna salida comercial.
+// Las URLs son identidades estables y se preservan expresamente.
+const PRIVATE_PUBLIC_BRAND=/\b(?:YANTECH|YAN[\s-]+TECH)\b/gi;
+const PRIVATE_PUBLIC_BRAND_KEY=/\b(?:YANTECH|YAN[\s-]+TECH)\b/i;
+function publicText(value){
+ const source=String(value);
+ if(!PRIVATE_PUBLIC_BRAND_KEY.test(source))return source;
+ return source.replace(PRIVATE_PUBLIC_BRAND,'').replace(/\s+([,.;:])/g,'$1').replace(/([(/])\s+/g,'$1').replace(/\s{2,}/g,' ').trim();
+}
+function stableLocation(value,key=''){
+ return typeof value==='string'&&(/^(?:https?:)?\/\//i.test(value)||value.startsWith('/')||/(?:url|ruta|pagina|archivo|informe)$/i.test(key));
+}
+function publicValue(value,key=''){
+ if(typeof value==='string')return stableLocation(value,key)?value:publicText(value);
+ if(Array.isArray(value))return value.map(v=>publicValue(v,key));
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).filter(([k])=>!PRIVATE_PUBLIC_BRAND_KEY.test(k)).map(([k,v])=>[k,publicValue(v,k)]));
+ return value;
+}
 function excluded(p,meta={}){
  if(typeof p==='string')p={sku:p};
  return SKUS.has(p?.sku)||[p?.brand,p?.marca,p?.name,p?.nombre,p?.specs?.Marca,meta?.brand,meta?.marca,meta?.caracteristicas?.Marca,meta?.nombre].some(v=>typeof v==='string'&&BRAND.test(v));
@@ -22,7 +41,7 @@ function sourceMetadata(){
  return metadata;
 }
 function deniedSku(sku){return excluded({sku},sourceMetadata()[sku]);}
-function visible(products){return products.filter(p=>!excluded(p,sourceMetadata()[p.sku]));}
+function visible(products){return products.filter(p=>!excluded(p,sourceMetadata()[p.sku])).map(p=>publicValue(p));}
 function previousCut(prior,current){
  if(!prior?.origen_sha256)return null;
  if((current?.sha256_original||current?.sha256)===prior.origen_sha256)return current;
@@ -65,7 +84,8 @@ function apply(){
  }
  if(html!==fs.readFileSync(web,'utf8'))fs.writeFileSync(web,html);
  const encoded=JSON.stringify(pages,null,2)+'\n';if(encoded!==fs.readFileSync(pagesFile,'utf8'))fs.writeFileSync(pagesFile,encoded);
- return {removed:all.filter(p=>!keep.includes(p)).map(p=>p.sku),publicCount:keep.length};
+ const keptSkus=new Set(keep.map(p=>p.sku));
+ return {removed:all.filter(p=>!keptSkus.has(p.sku)).map(p=>p.sku),publicCount:keep.length};
 }
-module.exports={excluded,deniedSku,visible,previousCut,completeForValidation,apply,retired};
+module.exports={excluded,deniedSku,visible,publicText,publicValue,previousCut,completeForValidation,apply,retired};
 if(require.main===module)console.log(JSON.stringify(apply()));

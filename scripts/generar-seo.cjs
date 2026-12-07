@@ -84,6 +84,7 @@ for(const p of products){
  }
 
  photoDirection.overlay(p,custom,photoSelection);
+ Object.assign(custom,publicPolicy.publicValue(custom));
  require('./copy-comercial.cjs').exigir(p,custom);
  const displayName=custom.nombre||p.name;
  const productImage=custom.imagen||p.imageUrl||'';
