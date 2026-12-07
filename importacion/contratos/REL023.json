@@ -106,32 +106,38 @@
     "https://drive.google.com/file/d/1lUT0gLSHTmbjokj5SOaBhYrnffGzbDtq/view?usp=drivesdk",
     "https://drive.google.com/file/d/1tQbqvg88B1P8KY79roYsCoLZCkkr_JTB/view?usp=drivesdk",
     "datos-593/inventario-publico.csv",
-    "reportes/beneficios-128/fuentes/REL023.json"
+    "reportes/beneficios-128/fuentes/REL023.json",
+    "reportes/correccion-rel023-139/revision-visual.json"
   ],
-  "imagen_principal": "/imagenes/rel023/REL023-01.webp",
+  "imagen_principal": "/imagenes/rel023/REL023-r139-01.webp",
   "imagenes_secundarias": [],
   "derechos_imagen": {
     "estado": "AUTORIZADO",
     "tipo": "propia",
     "titular": "CONECTATECH",
-    "fuente": "https://drive.google.com/file/d/1XuPFIgfp9BOt-MMl6aeQ_DL_av134Jxf/view?usp=drivesdk",
+    "fuente": "reportes/correccion-rel023-139/revision-visual.json#REL023",
     "evidencia": "Fotografías propias autorizadas por el propietario para edición asistida por IA y publicación. No se utilizaron fotografías externas.",
-    "fecha_verificacion": "2026-10-12T01:41:40.037156+00:00",
+    "fecha_verificacion": "2026-12-07T18:40:43.411141+00:00",
     "archivos": [
       {
         "sha256": "31fa31fa02f46c3e82dbd96844272fe8e784c665896b2cd27e44f1f50b073ccb",
         "fuente": "https://drive.google.com/file/d/1XuPFIgfp9BOt-MMl6aeQ_DL_av134Jxf/view?usp=drivesdk"
+      },
+      {
+        "sha256": "dc6409dc95025cce3881a065e10056d11a0a6e6dbff1a158cdaf05be6ca064e0",
+        "fuente": "reportes/correccion-rel023-139/revision-visual.json#REL023"
       }
     ],
     "material_externo_utilizado": false,
     "derivacion": {
-      "archivo_maestro": "/imagenes/rel023/original-4894d051cc31b6c0.png",
-      "sha256_maestro": "4894d051cc31b6c000cfa50aae46968cb011279b1ece82dbd1aec7edad5781e2",
-      "fuente_fotografia_propia": "https://drive.google.com/file/d/1XuPFIgfp9BOt-MMl6aeQ_DL_av134Jxf/view?usp=drivesdk",
-      "metodo": "Edición/representación comercial asistida por IA desde todas las fotografías propias del SKU. Acabado de producto nuevo: superficies limpias sin rayas, polvo o desgaste, luz de estudio, fondo blanco y sombra natural. Geometría, colores y hardware cotejados contra vistas propias; no se publican cajas ni se inventan caras ocultas.",
+      "archivo_maestro": "/imagenes/rel023/original-dc6409dc95025cce.png",
+      "sha256_maestro": "dc6409dc95025cce3881a065e10056d11a0a6e6dbff1a158cdaf05be6ca064e0",
+      "fuente_fotografia_propia": "imagenes/rel023/REL023-r2026103138-maestro.png",
+      "metodo": "Revisión visual real: esfera frontal regular y centrada,12-6 vertical y3-9 horizontal; anillo plateado uniforme con marcas naranjas. Correa negra perforada y tres controles laterales conservados. Producto entero, luz de estudio, fondo blanco; sin marcas ni funciones añadidas. Corrige la esfera oblicua defectuosa del maestro38 conservado.",
       "edicion_asistida_ia": true,
       "originales_intactos_en_drive": true
-    }
+    },
+    "edicion_asistida_ia": true
   },
   "especificaciones": [
     {
@@ -173,16 +179,16 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "PUBLICADO_VERIFICADO",
+  "estado_publicacion": "APROBADO_LOCAL",
   "url_publica": "https://conectatech-ec.github.io/productos/rel023-reloj-smartwatch-galaxy-watch-ultra/",
-  "fecha_verificacion": "2026-10-12T01:41:40.037156+00:00",
+  "fecha_verificacion": "2026-12-07T18:40:43.411141+00:00",
   "descripcion": "Dale un toque definido a tu estilo con un smartwatch de caja plateada, bisel circular y correa negra. Una combinación de acabados fácil de incorporar a tu día a día.",
   "presentacion": "sin caja",
   "stock_fecha_corte": "2026-10-10",
   "stock_tiempo_real": false,
   "pendientes": [],
   "evidencia_clasificacion": "Instrucción comercial explícita del propietario (2026-10-11): original por defecto; excepción AAA sólo JBL, SAMSUNG, APPLE, BOSE y LENOVO. Marca de referencia: SAMSUNG; https://docs.google.com/spreadsheets/d/1ojxVboQxWpmm8m4nyp7TDoWRSvhzymYjjTCUY_3iG4I/edit — Registro, filas 1345,1346,1347,1348; Tipo: AAA (genérico). No acredita derechos de fotografías externas ni especificaciones técnicas.",
-  "revision_regla": 3,
+  "revision_regla": 4,
   "maestro": {
     "archivo_maestro": "/imagenes/rel023/original-4894d051cc31b6c0.png",
     "sha256_maestro": "4894d051cc31b6c000cfa50aae46968cb011279b1ece82dbd1aec7edad5781e2",
@@ -225,7 +231,7 @@
   "validaciones": {
     "base_593": {
       "archivo": "datos-593/inventario-publico.csv",
-      "sha256": "5e25247541819e69b61656e1be3ed4f8b04dab591fa515d7e07b00682d82e0ac",
+      "sha256": "dd8da19fbd518325bf69ee7d0d40265a6362e81bf462451265c8ab39e4fc9dd9",
       "fila": {
         "sku": "REL023",
         "nombre": "RELOJ SMARTWATCH GALAXY WATCH ULTRA",
@@ -261,13 +267,119 @@
     },
     "revision_visual": {
       "estado": "VERIFICADO",
-      "fecha": "2026-10-12T01:41:40.037156+00:00",
-      "sha256_maestro": "31fa31fa02f46c3e82dbd96844272fe8e784c665896b2cd27e44f1f50b073ccb",
-      "evidencia": "Edición de fotografía propia: limpieza, iluminación y fondo blanco. Forma, color y controles cotejados contra fotos reales; pantalla apagada; sin hardware añadido."
+      "fecha": "2026-12-07T18:40:43.411141+00:00",
+      "sha256_maestro": "dc6409dc95025cce3881a065e10056d11a0a6e6dbff1a158cdaf05be6ca064e0",
+      "evidencia": "Revisión visual real: esfera frontal regular y centrada,12-6 vertical y3-9 horizontal; anillo plateado uniforme con marcas naranjas. Correa negra perforada y tres controles laterales conservados. Producto entero, luz de estudio, fondo blanco; sin marcas ni funciones añadidas. Corrige la esfera oblicua defectuosa del maestro38 conservado."
     },
-    "publicacion_http": {
-      "archivo": "reportes/lote-066/http-publicacion.json",
-      "sha256": "3861647e307201d5c1ac2fef69e98b1e74f4a3b754afb8e1389e7d922e5e0c4f"
+    "corte_comercial": {
+      "archivo": "datos-593/corte-comercial-publico-validado.json",
+      "sha256": "6686f2fb6c85e3fcc65edd7ebd8d63ac3a156ebf2f4e5b880a9b15ea1d47062a",
+      "fecha": "2026-12-06",
+      "fila": {
+        "stock": 1,
+        "promo_centavos": 5900,
+        "pvp_centavos": 6785
+      }
+    },
+    "movil": {
+      "solicitado": "REL023",
+      "sku": "REL023",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-07T18:43:24.786Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/rel023-reloj-smartwatch-galaxy-watch-ultra/",
+      "url_comprobada": "http://127.0.0.1:13907/productos/rel023-reloj-smartwatch-galaxy-watch-ultra/",
+      "archivo_html": "productos/rel023-reloj-smartwatch-galaxy-watch-ultra/index.html",
+      "http": 200,
+      "sha256_html": "177e3050db9d070f87285bee072acbc6b126ac70313647574acba39c1e9fdb05",
+      "sha256_html_local": "177e3050db9d070f87285bee072acbc6b126ac70313647574acba39c1e9fdb05",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/rel023/REL023-r139-01.webp",
+        "url_cargada": "http://127.0.0.1:13907/imagenes/rel023/REL023-r139-01-600.webp?v=e455439823277ee0",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "http://127.0.0.1:13907/productos/rel023-reloj-smartwatch-galaxy-watch-ultra/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13907/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13907/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13907/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13907/imagenes/rel023/REL023-r139-01.webp",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13907/productos/rel011-reloj-smartwatch-caja-flashlight/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13907/productos/rel001-reloj-despertador-modelo-dcx-670/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:13907/productos/rel006-reloj-smartwatch-big-ultra-7-en-1/",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/correccion-rel023-139/qa-local/capturas/REL023-390.png",
+      "sha256": "e8543ccbcc1b0fc4b30dbda4806a6472f6970174429b59d89292c3b650bad9e9",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/correccion-rel023-139/qa-local/capturas/REL023-1280.png",
+        "sha256": "40b4add7446633bbe1bded5de2c1a8c9e5eb842782be507f008b04f65b4475ea",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
     }
   },
   "descripcion_seo": "Dale un toque definido a tu estilo con un smartwatch de caja plateada, bisel circular y correa negra. Una combinación de acabados fácil de incorporar a tu.",
@@ -374,5 +486,62 @@
     "fuente": "reportes/beneficios-128/fuentes/REL023.json",
     "nuevasCaracteristicas": false,
     "clasificacionConservada": true
-  }
+  },
+  "historialPublicacion": [
+    {
+      "estado": "PUBLICADO_VERIFICADO",
+      "revision_regla": 3,
+      "fecha_verificacion": "2026-10-12T01:41:40.037156+00:00",
+      "imagen_principal": "/imagenes/rel023/REL023-01.webp",
+      "validaciones": {
+        "base_593": {
+          "archivo": "datos-593/inventario-publico.csv",
+          "sha256": "5e25247541819e69b61656e1be3ed4f8b04dab591fa515d7e07b00682d82e0ac",
+          "fila": {
+            "sku": "REL023",
+            "nombre": "RELOJ SMARTWATCH GALAXY WATCH ULTRA",
+            "stock": "1",
+            "precio_general": "51.3",
+            "iva": "15",
+            "tipo": "PRODUCTO",
+            "categoria": "RELOJES",
+            "clasificacion": "DISPOSITIVOS PORTATILES",
+            "promo_contado": "59.00",
+            "pvp_final": "67.85"
+          }
+        },
+        "identidad": {
+          "sku_verificado": true,
+          "marca_no_declarada": false,
+          "modelo_no_declarado": false,
+          "marca_verificado": true,
+          "modelo_verificado": true,
+          "variante_verificado": true,
+          "fuentes": [
+            "https://drive.google.com/file/d/1XuPFIgfp9BOt-MMl6aeQ_DL_av134Jxf/view?usp=drivesdk",
+            "https://drive.google.com/file/d/1Z7anbgzQOHnbMLaXBlOLWA4XC1OfVlz9/view?usp=drivesdk",
+            "https://drive.google.com/file/d/1lUT0gLSHTmbjokj5SOaBhYrnffGzbDtq/view?usp=drivesdk",
+            "https://drive.google.com/file/d/1tQbqvg88B1P8KY79roYsCoLZCkkr_JTB/view?usp=drivesdk"
+          ],
+          "discrepancias_pendientes": []
+        },
+        "ficha": {
+          "verificada": true,
+          "fuente": "reportes/beneficios-128/fuentes/REL023.json",
+          "evidencia": "Limpieza comercial autorizada por Dirección General: beneficios y descripción basados sólo en atributos ya verificados; clasificación visible junto al SKU conservada."
+        },
+        "revision_visual": {
+          "estado": "VERIFICADO",
+          "fecha": "2026-10-12T01:41:40.037156+00:00",
+          "sha256_maestro": "31fa31fa02f46c3e82dbd96844272fe8e784c665896b2cd27e44f1f50b073ccb",
+          "evidencia": "Edición de fotografía propia: limpieza, iluminación y fondo blanco. Forma, color y controles cotejados contra fotos reales; pantalla apagada; sin hardware añadido."
+        },
+        "publicacion_http": {
+          "archivo": "reportes/lote-066/http-publicacion.json",
+          "sha256": "3861647e307201d5c1ac2fef69e98b1e74f4a3b754afb8e1389e7d922e5e0c4f"
+        }
+      },
+      "evidencia": "Estado anterior conservado en reportes/correccion-rel023-139/contrato-anterior.json"
+    }
+  ]
 }
