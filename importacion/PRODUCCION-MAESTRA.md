@@ -1,3 +1,7 @@
+# Publicación ligera en Pages — 7dic2026
+
+Conservar `_config.yml`: las copias originales de edición y capturas históricas quedan archivadas en Git/Drive y se excluyen del paquete servido. Mantener todas las fotografías comerciales WebP, fichas, assets y JSON/CSV de coordinación. Los maestros originales nunca se eliminan ni se comprimen para resolver tamaño. El despliegue anterior de5GB agotó10min; esta configuración prepara aproximadamente481MB sin tocar el catálogo ni automatizaciones. Las revisiones históricas completas se consultan en GitHub.
+
 # Producción por SKU — instrucciones vigentes y archivo operativo
 
 ## Altas por fotos empresariales — 26nov2026, Guayaquil

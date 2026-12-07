@@ -1,3 +1,7 @@
+## Pages: paquete público dentro del límite, 7dic2026
+
+Pages47893627494 falló tras10min: artefacto5017847297bytes, superior al aviso1GB. _config.yml excluye del paquete sólo maestros y capturas históricas PNG/JPG/WebP; originales permanecen enGit/Drive. Mantener todos los WebP comerciales,1027portadas vigentes, fichas, assets de ejecución yJSON/CSV de coordinación. No eliminar ni comprimir maestros aprobados ni mover los feeds. Paquete estimado481MB; dependencias de catálogo/fichas/feeds comprobadas antes deldespliegue. Las revisiones ycapturas históricas completas se recuperan desdeGitHub, no se cuentan como recursos comerciales. No volver a desplegar5GB ni aumentartimeouts para esconder elproblema. Sin cambios de workflows ni motores.
+
 ## Corrección expresa del propietario — 7dic2026
 
 El propietario exige que las últimas altas se vean primero al entrar, sin seleccionar un orden. Esta orden posterior sustituye la entrada inicial Recomendados: configurar prioridadComercial.ordenInicial=recientes, manteniendo Recomendados manual, la búsqueda y las rotaciones Vitrina/Destacados. No renovar fechas antiguas para lograrlo. DISC012,MOUS048,AUDI133,TECL036 deben abrir el listado antes de CARG070.
