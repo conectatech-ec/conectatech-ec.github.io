@@ -1,0 +1,38 @@
+{
+  "estado": "PAQUETE_ESTIMADO_MENOR_1GB_DEPENDENCIAS_CONSERVADAS",
+  "origenFallo": {
+    "pagesRun": 47893627494,
+    "artefactoBytes": 5017847297,
+    "limiteAvisadoBytes": 1000000000,
+    "causaFinal": "Timeout reached, aborting; syncing_files no concluyó"
+  },
+  "archivosGit": 20573,
+  "bytesAntes": 5679746965,
+  "bytesEstimadosDespues": 481017807,
+  "MBEstimadosDespues": 481.0,
+  "archivosImagenOmitidosDelPaquete": 8226,
+  "originalesEliminadosDeGit": 0,
+  "patrones": [
+    "imagenes/**/original-*",
+    "imagenes/**/*maestro*",
+    "importacion/**/*.png",
+    "importacion/**/*.jpg",
+    "importacion/**/*.jpeg",
+    "importacion/**/*.webp",
+    "reportes/**/*.png",
+    "reportes/**/*.jpg",
+    "reportes/**/*.jpeg",
+    "reportes/**/*.webp"
+  ],
+  "excepcionesPublicasPorNombre": [],
+  "referenciasPublicasVerificadas": 3808,
+  "portadasActualesConservadas": 1027,
+  "approvedMediaConservados": 1016,
+  "todosWebPImagenesConservados": false,
+  "jsonCsvHtmlConservados": true,
+  "costoAdicional": 0,
+  "todosWebPComercialesConservados": true,
+  "originalesWebPHistoricosTambienPuedenOmitirseDelPaquete": true,
+  "alcanceReferencias": "Catálogo raíz, todas las fichas, assets de ejecución, ventas, integraciones y exportaciones comerciales. Capturas/maestros de revisiones históricas conservados en Git.",
+  "semanticaJekyllVerificada": "https://github.com/jekyll/jekyll/blob/v3.10.0/lib/jekyll/entry_filter.rb"
+}

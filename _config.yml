@@ -1,0 +1,13 @@
+# Paquete de Pages: originales y pruebas siguen en Git; sólo se omiten copias pesadas sin uso público.
+# Se mantienen todos los WebP comerciales, archivos JSON/CSV, páginas y dependencias de galerías.
+exclude:
+  - "imagenes/**/original-*"
+  - "imagenes/**/*maestro*"
+  - "importacion/**/*.png"
+  - "importacion/**/*.jpg"
+  - "importacion/**/*.jpeg"
+  - "importacion/**/*.webp"
+  - "reportes/**/*.png"
+  - "reportes/**/*.jpg"
+  - "reportes/**/*.jpeg"
+  - "reportes/**/*.webp"
