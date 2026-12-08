@@ -1,3 +1,9 @@
+## Cierre fotográfico REL023 — 8dic2026
+
+La corrección139 de REL023 está publicada y verificada porHTTP yChromium públicos390/1280. Esfera frontal centrada y nivelada; conservar maestro139 y originales históricos, sin regenerarlos. Pruebas primarias inmutables: reportes/correccion-rel023-139/http-publicacion.json y qa-publica/movil.json; fecha efectiva sólo desdeHTTP real2026-12-08T06:30:27.687777+00:00. Precio59, PVP67.85,stock1, URL y demás1218SKU conservados. Fuente comercial vigenteR16 del7dic2026; no reingestar593.
+
+El cierre actualiza exclusivamente la fecha fotográfica deREL023 mediante el registrador original. Al abrir enrecientes debe verse REL023,DISC012,MOUS048,AUDI133,TECL036 yCARG070; mantenerRecomendados manual yrotaciones. Comprobar elorden trasPages antes dedarlo porcerrado. No renovar fechas porauditorías ni sobrescribir pruebas138 o139. Las altas138 ya están publicadas yentregadas: no duplicarlas.
+
 ## Pages: paquete público dentro del límite, 7dic2026
 
 Pages47893627494 falló tras10min: artefacto5017847297bytes, superior al aviso1GB. _config.yml excluye del paquete sólo maestros y capturas históricas PNG/JPG/WebP; originales permanecen enGit/Drive. Mantener todos los WebP comerciales,1027portadas vigentes, fichas, assets de ejecución yJSON/CSV de coordinación. No eliminar ni comprimir maestros aprobados ni mover los feeds. Paquete estimado481MB; dependencias de catálogo/fichas/feeds comprobadas antes deldespliegue. Las revisiones ycapturas históricas completas se recuperan desdeGitHub, no se cuentan como recursos comerciales. No volver a desplegar5GB ni aumentartimeouts para esconder elproblema. Sin cambios de workflows ni motores.
