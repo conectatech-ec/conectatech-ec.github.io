@@ -1,3 +1,5 @@
+> **Resultado 08/12/2026 — permiso de instalación y reversión consumido.** Ejecución47995792869: GET privado503 identificado sólo en Entry, sin identificación Store en las seis lecturas. Cero POST sintéticos y cero pedidos creados por este intento. Acumulados2 instalaciones /0 POST /2 reversiones. Recuperación final verificada: módulos originales, otros módulos/configuración preservados, compra503, administración anónima401 y ruta temporal404. No repetir instalación. Ver `resultado-47995792869.json` y `cierre-47995792869.json`. La preparación siguiente queda como historial; no es un permiso pendiente ni renovable automáticamente.
+
 # Renovación técnica puntual — continuación privada PR #396
 
 **Estado: preparado, pendiente de autorización específica. No instalado.**

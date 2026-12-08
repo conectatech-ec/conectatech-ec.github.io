@@ -1,6 +1,6 @@
 {
   "schema": "conectatech.checkout-private-test-proposal.v1",
-  "status": "AUTHORIZED_SPECIFIC_CONTINUATION",
+  "status": "INSTALL_AND_ROLLBACK_CONSUMED_BLOCKED_BEFORE_SYNTHETIC_POST",
   "base_commit": "780a2f80a7e5fcb20bca0b15b98975b6fab9b650",
   "modules": [
     {
@@ -80,5 +80,15 @@
     "reversion_puts": 1
   },
   "authorization_scope": "DG_EXPRESS_CONTINUATION_ONE_ADDITIONAL_INSTALL_AND_SPECIFIC_ROLLBACK_POST_TOTAL_ONE",
-  "previously_verified_source_receipt_preserved": true
+  "previously_verified_source_receipt_preserved": true,
+  "attempted": true,
+  "remote_test_completed": false,
+  "attempt_run": 47995792869,
+  "consumed_counters": {
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2
+  },
+  "restoration_verified": true,
+  "automatic_repeat_authorized": false
 }

@@ -1,9 +1,9 @@
 {
   "schema": "conectatech.checkout-private-execution-authorization.v1",
-  "status": "PENDING_SPECIFIC_TECHNICAL_CONTINUATION_RENEWAL",
-  "authorization_granted": false,
-  "artifact_commit": "bd1071acefc91c0932c39567d6416446fdc86aed",
-  "execution_parent": "d8d07697b179c4bba10bac84cf54e9eaf2aba526",
+  "status": "INSTALL_AND_ROLLBACK_CONSUMED_BLOCKED_BEFORE_SYNTHETIC_POST",
+  "authorization_granted": true,
+  "artifact_commit": "0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e",
+  "execution_parent": "75a57a783ec4860c4a9d462e74e2e8b0754cc5ca",
   "expiry_utc": "2026-12-09T03:26:11Z",
   "expiry_quito": "2026-12-08T22:26:11-05:00",
   "source": {
@@ -32,7 +32,7 @@
     }
   ],
   "patch_sha256": "481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0",
-  "executor_sha256": "3a937f259676fc2b5be2ffc1e74b5f479abf488145b009836a3db5cfa964b860",
+  "executor_sha256": null,
   "execution_patch_sha256": "c1a87f1ad0cb3d5a4a0ffb60e4b3dc95c5daed7007c827a1705ab082dabad356",
   "sku": "ADAP004",
   "public_checkout_enabled": false,
@@ -73,9 +73,9 @@
   "remote_test_completed": false,
   "execution_revision": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
   "consumed_counters": {
-    "installation_puts": 1,
+    "installation_puts": 2,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 1
+    "reversion_puts": 2
   },
   "attempt_receipt": {
     "run": 46487571615,
@@ -146,7 +146,7 @@
     },
     "authorization_granted": true
   },
-  "new_owner_approval_required_for_this_additional_scope": true,
+  "new_owner_approval_required_for_this_additional_scope": false,
   "latest_start_quito": "2026-12-08T22:23:11-05:00",
   "source_expiry_quito": "2026-12-08T22:31:11-05:00",
   "additional_scope_requested": {
@@ -203,7 +203,7 @@
     "alex-signature-release.mjs": "9f1ca049db16c29dab9678fd1af939a67641767e65562025b5f6cfa92f359e5d",
     "alex-ui.mjs": "da82910cdd5b6d873a0463c2505fe8d25aece1a32c907be8efa31a665542ec48"
   },
-  "last_read_only_run": 47986811441,
+  "last_read_only_run": 47995161547,
   "read_only_puts": 0,
   "read_only_posts": 0,
   "previous_attempt_receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
@@ -277,9 +277,30 @@
     "IDENTIDADES_CONCURRENCIA_VIGENCIA_Y_RECUPERACION_ANTES_DE_CUALQUIER_ESCRITURA"
   ],
   "blocked_until": [
-    "SPECIFIC_ADDITIONAL_INSTALLATION_AND_REVERSION_AUTHORIZATION",
-    "LIVE_IDENTITY_CONCURRENCY_AND_FRESHNESS_REVALIDATION"
+    "STORAGE_ROUTE_FAILURE_EVIDENCED_AND_MINIMUM_FIX_PREPARED",
+    "NEW_SPECIFIC_INSTALLATION_AND_ROLLBACK_PERMISSION_IF_NEEDED"
   ],
   "historical_base_commit": "611203db1cd56888895e0cc7c67bc75a7af77e89",
-  "base_commit": "d8d07697b179c4bba10bac84cf54e9eaf2aba526"
+  "base_commit": "d8d07697b179c4bba10bac84cf54e9eaf2aba526",
+  "preceding_prepared_metadata_preserved": {
+    "artifact_commit": "bd1071acefc91c0932c39567d6416446fdc86aed",
+    "execution_parent": "d8d07697b179c4bba10bac84cf54e9eaf2aba526",
+    "executor_sha256": "3a937f259676fc2b5be2ffc1e74b5f479abf488145b009836a3db5cfa964b860",
+    "status": "PENDING_SPECIFIC_TECHNICAL_CONTINUATION_RENEWAL"
+  },
+  "authorization_consumed_for_installation_and_rollback": true,
+  "execution_commit": "87c2650768805f077278242958f052a971bd41de",
+  "executor_sha256_recorded_in_git": true,
+  "attempt_receipt_current": {
+    "run": 47995792869,
+    "path": "automatizacion/revision-checkout/resultado-47995792869.json",
+    "restoration_verified": true
+  },
+  "synthetic_test_post_executed": false,
+  "new_owner_approval_required_for_future_installation": true,
+  "remaining_synthetic_post_budget": 1,
+  "remaining_installation_puts": 0,
+  "remaining_specific_reversion_puts": 0,
+  "current_blocker": "PRIVATE_GET_ENTRY_IDENTIFIED_STORAGE_NOT_IDENTIFIED_6X503",
+  "future_installation_requires_corrected_reviewed_delta": true
 }
