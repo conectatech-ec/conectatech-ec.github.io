@@ -9,7 +9,7 @@ import {validFactoryManifest} from '../../automatizacion/alex-signature-library.
 
 const ROOT=new URL('../../',import.meta.url),BASE='https://conectatech-comercial-piloto.conectatech-ecu.workers.dev';
 const BRANCH='automatizacion/piloto-cloud-3sku-20261015',REF='refs/heads/'+BRANCH;
-const HANDOFF='https://raw.githubusercontent.com/conectatech-ec/conectatech-ec.github.io/'+BRANCH+'/.github/alex-signature-sealed.json';
+const HANDOFF='https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io/contents/.github/alex-signature-sealed.json?ref='+encodeURIComponent(BRANCH);
 const INFO='conectatech.alex.private.signature.v1',SEALED_SCHEMA='conectatech.alex.signature.sealed.v1';
 const PUBLIC_SCHEMA='conectatech.alex.signature.public-key.v1',REPORT_PATH=new URL('automatizacion/generated/fase2/alex-signature-ingest.json',ROOT);
 const IDS=['TELF011','TELF012','REL046'],SHA=/^[a-f0-9]{64}$/,MAX_PNG=2_000_000,MAX_ENVELOPE=100_000;
@@ -56,13 +56,13 @@ async function keygen(){
  console.log(JSON.stringify({schema:PUBLIC_SCHEMA,run_id:id,public_artifact:artifact_name,private_key_recorded:false}));
 }
 async function waitForEnvelope(id,ownPublic){
- const until=Date.now()+5*60_000;
+ requireValue(typeof process.env.GITHUB_TOKEN==='string'&&process.env.GITHUB_TOKEN.length>10,'INGEST_EXISTING_ACTIONS_READ_TOKEN_REQUIRED');const until=Date.now()+5*60_000;
  while(Date.now()<until){
   // Public run identity only: avoid a previously cached 404 while the owner
   // commits this run's sealed envelope. No capability is put in this URL.
-  let r;try{r=await fetch(HANDOFF+'?run='+id+'&fresh='+Date.now(),{headers:{Accept:'application/json','Cache-Control':'no-cache'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15_000)});}catch{fail('INGEST_HANDOFF_NETWORK_FAILED');}
+  let r;try{r=await fetch(HANDOFF+'&run='+id+'&fresh='+Date.now(),{headers:{Accept:'application/vnd.github+json','Cache-Control':'no-cache',Authorization:'Bearer '+process.env.GITHUB_TOKEN},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15_000)});}catch{fail('INGEST_HANDOFF_NETWORK_FAILED');}
   if(r.status!==404){
-   requireValue(r.ok,'INGEST_HANDOFF_READ_FAILED');const text=await r.text();requireValue(text.length<=MAX_ENVELOPE,'INGEST_ENVELOPE_SIZE');let e;try{e=JSON.parse(text);}catch{fail('INGEST_ENVELOPE_FORMAT');}
+   requireValue(r.ok,'INGEST_HANDOFF_READ_FAILED');const file=await r.json();requireValue(file.encoding==='base64'&&typeof file.content==='string'&&file.content.length<=MAX_ENVELOPE*2,'INGEST_ENVELOPE_SIZE');const text=Buffer.from(file.content,'base64').toString('utf8');requireValue(text.length<=MAX_ENVELOPE,'INGEST_ENVELOPE_SIZE');let e;try{e=JSON.parse(text);}catch{fail('INGEST_ENVELOPE_FORMAT');}
    if(e.run_id===id&&(!e.recipient_public_key||e.recipient_public_key===ownPublic))return e;
   }
   await sleep(15_000);
@@ -100,7 +100,7 @@ async function ingest(){
   await control();requireValue(process.env.CF_FREE_ONLY_CONFIRMED==='true','INGEST_FREE_ONLY_REQUIRED');const token=process.env.PILOT_TOKEN;requireValue(typeof token==='string'&&token.length>=32,'INGEST_PILOT_SECRET_REQUIRED');
   stage='approval';const release=await approvedRelease();key=createPrivateKey(await readFile(p.privateKey));const ownPublic=rawPublic(createPublicKey(key)).toString('base64url');
   stage='health';const before=await privateGet('/health',token);requireValue(before.ok===true&&before.meta_ingress_enabled===false,'INGEST_EXTERNAL_MESSAGES_MUST_REMAIN_CLOSED');
-  stage='sealed_handoff';const envelope=await waitForEnvelope(id,ownPublic),payload=decryptEnvelope(envelope,key,id);const factory=payload.schema==='conectatech.alex.factory-transfer.v1';if(factory){requireValue(validFactoryManifest(payload.manifest)&&payload.files?.length>0&&payload.files.length<=100,'INGEST_FACTORY_APPROVAL_INVALID');for(const f of payload.files){const p=payload.manifest.products.find(p=>p.sku===f.sku);requireValue(p?.claims_status==='verified'&&p.sha256===f.sha256&&p.bytes_count===f.bytes_count&&privateDownloadURL(f.url),'INGEST_FACTORY_EXACT_SOURCE_REQUIRED');}const registered=await fetch(BASE+'/alex/signature/library/manifest',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload.manifest),redirect:'error'});requireValue(registered.status===200,'INGEST_FACTORY_REGISTRY_REJECTED');}else validatePayload(payload,release);
+  stage='sealed_handoff';const envelope=await waitForEnvelope(id,ownPublic),payload=decryptEnvelope(envelope,key,id);const factory=payload.schema==='conectatech.alex.factory-transfer.v1';if(factory){requireValue(validFactoryManifest(payload.manifest)&&payload.files?.length>0&&payload.files.length<=100,'INGEST_FACTORY_APPROVAL_INVALID');for(const f of payload.files){const p=payload.manifest.products.find(p=>p.sku===f.sku);requireValue(p?.claims_status==='verified'&&p.sha256===f.sha256&&p.bytes_count===f.bytes_count&&privateDownloadURL(f.url),'INGEST_FACTORY_EXACT_SOURCE_REQUIRED');}const registered=await fetch(BASE+'/alex/signature/library/manifest',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload.manifest),redirect:'error',signal:AbortSignal.timeout(30000)});requireValue(registered.status===200,'INGEST_FACTORY_REGISTRY_REJECTED');}else validatePayload(payload,release);
   for(const f of payload.files){
    stage='upload_'+f.sku;let bytes;
    try{
@@ -108,7 +108,7 @@ async function ingest(){
     const r=await fetch(BASE+(factory?'/alex/signature/library/upload/':'/alex/signature/upload/')+f.sku,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'image/png'},body:bytes,redirect:'error',signal:AbortSignal.timeout(60_000)});
     requireValue(r.status===200,'INGEST_WORKER_UPLOAD_HTTP');const text=await r.text();requireValue(text.length<=10_000,'INGEST_UPLOAD_RESPONSE_SIZE');const d=JSON.parse(text);
     requireValue(d.ok===true&&d.sku===f.sku&&(factory?d.exact_bytes_verified===true&&d.private===true:d.upload_verified===true&&d.scope==='private_simulator'&&d.sha256===f.sha256),'INGEST_UPLOAD_NOT_VERIFIED');
-    const readback=await fetch(BASE+(factory?'/alex/signature/library/asset/':'/alex/signature/')+f.sku+'/'+f.sha256+'.png',{headers:{Authorization:'Bearer '+token},redirect:'error'});requireValue(readback.status===200,'INGEST_EXACT_READBACK_FAILED');const got=Buffer.from(await readback.arrayBuffer());requireValue(createHash('sha256').update(got).digest('hex')===f.sha256,'INGEST_EXACT_READBACK_HASH');got.fill(0);report.files.push({sku:f.sku,HTTP:200,upload_verified:true,readback_verified:true,private_storage:true,commercial_manual_share:factory});
+    const readback=await fetch(BASE+(factory?'/alex/signature/library/asset/':'/alex/signature/')+f.sku+'/'+f.sha256+'.png',{headers:{Authorization:'Bearer '+token},redirect:'error',signal:AbortSignal.timeout(30000)});requireValue(readback.status===200,'INGEST_EXACT_READBACK_FAILED');const got=Buffer.from(await readback.arrayBuffer());requireValue(createHash('sha256').update(got).digest('hex')===f.sha256,'INGEST_EXACT_READBACK_HASH');got.fill(0);report.files.push({sku:f.sku,HTTP:200,upload_verified:true,readback_verified:true,private_storage:true,commercial_manual_share:factory});
    }finally{bytes?.fill(0);f.url='';}
   }
   stage='closure';const after=await privateGet('/health',token);requireValue(after.release===before.release&&after.meta_ingress_enabled===false&&after.messenger_outbound===before.messenger_outbound,'INGEST_PILOT_CONTROLS_CHANGED');report.passed=true;

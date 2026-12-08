@@ -49,6 +49,7 @@ jobs:
         if: steps.control.outputs.ingest == 'true'
         run: node .github/scripts/alex-signature-ingest.mjs ingest
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
           CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
       - name: Eliminar la clave privada efímera

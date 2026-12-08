@@ -58,8 +58,8 @@ function alexFactorySync(){
     alexFactoryRequest_(c,'manifest','post',JSON.stringify(data.manifest));
     var installed=JSON.parse(alexFactoryRequest_(c,'manifest','get').getContentText());
     var hubResponse=UrlFetchApp.fetch('https://conectatech-ec.github.io/datos-593/corte-comercial-publico-validado.json',{followRedirects:false,muteHttpExceptions:true});if(hubResponse.getResponseCode()!==200)throw Error('HUB_UNAVAILABLE');
-    var hub=JSON.parse(hubResponse.getContentText()),uploaded=0,pending=0;
-    data.files.forEach(function(f){
+    var hub=JSON.parse(hubResponse.getContentText()),uploaded=0,pending=0,failed=0;
+    data.files.forEach(function(f){try{
       var p=data.manifest.products.filter(function(p){return p.sku===f.sku;})[0],old=installed.products.filter(function(p){return p.sku===f.sku;})[0],price=hub.productos[f.sku];
       if(p.claims_status!=='verified'||!price||price.stock<=0||price.promo_centavos!==p.promo_cash_cents||price.pvp_centavos!==p.pvp_card_cents||old&&old.ready)return;
       if(uploaded>=4){pending++;return;}
@@ -68,8 +68,9 @@ function alexFactorySync(){
       alexFactoryRequest_(c,'upload/'+f.sku,'post',b,'image/png');
       var readback=alexFactoryRequest_(c,'asset/'+f.sku+'/'+f.sha256+'.png','get').getContent();
       var got=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,readback).map(function(n){return ('0'+((n+256)%256).toString(16)).slice(-2);}).join('');if(got!==f.sha256)throw Error('ALEX_EXACT_READBACK_MISMATCH');uploaded++;
+    }catch(error){failed++;}
     });
-    var receipt={at:new Date().toISOString(),registered:data.manifest.products.length,uploaded:uploaded,pending:pending,automatic_customer_sends:0};PropertiesService.getScriptProperties().setProperty('ALEX_SIGNATURE_LAST_RESULT',JSON.stringify(receipt));console.log(JSON.stringify(receipt));
+    var receipt={at:new Date().toISOString(),registered:data.manifest.products.length,uploaded:uploaded,pending:pending,failed:failed,automatic_customer_sends:0};PropertiesService.getScriptProperties().setProperty('ALEX_SIGNATURE_LAST_RESULT',JSON.stringify(receipt));console.log(JSON.stringify(receipt));
   }catch(e){PropertiesService.getScriptProperties().setProperty('ALEX_SIGNATURE_LAST_RESULT',JSON.stringify({at:new Date().toISOString(),error:'SIGNATURE_SYNC_FAILED',automatic_customer_sends:0}));throw Error('SIGNATURE_SYNC_FAILED');}finally{lock.releaseLock();}
 }
 function alexFactoryInstall(){
