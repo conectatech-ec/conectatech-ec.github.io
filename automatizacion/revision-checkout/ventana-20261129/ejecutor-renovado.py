@@ -44,7 +44,7 @@ def permission(fresh=True):
         'APPROVED_COMMIT_MISMATCH')
     executor=Path(os.environ['CHECKOUT_EXECUTOR_REPO'])
     git=lambda *args: subprocess.check_output(['git',*args],cwd=executor,text=True).strip()
-    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='bb22970c11d19a6b648af1d70beb8aa2893c3687',
+    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='d8d07697b179c4bba10bac84cf54e9eaf2aba526',
         'EXECUTION_COMMIT_OR_PARENT_CHANGED')
     require(set(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())=={
         '.github/workflows/central-593.yml','.github/scripts/checkout-pr396-run.py'},'EXECUTION_WRAPPER_SCOPE_CHANGED')

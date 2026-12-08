@@ -3,7 +3,7 @@
   "status": "PENDING_SPECIFIC_TECHNICAL_CONTINUATION_RENEWAL",
   "authorization_granted": false,
   "artifact_commit": "bd1071acefc91c0932c39567d6416446fdc86aed",
-  "execution_parent": "bb22970c11d19a6b648af1d70beb8aa2893c3687",
+  "execution_parent": "d8d07697b179c4bba10bac84cf54e9eaf2aba526",
   "expiry_utc": "2026-12-09T03:26:11Z",
   "expiry_quito": "2026-12-08T22:26:11-05:00",
   "source": {
@@ -32,36 +32,12 @@
     }
   ],
   "patch_sha256": "481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0",
-  "executor_sha256": "0775c4c89e6ea2bc1d3f356a3f5e4a57056700d8a05ed235fe306227e9a420eb",
-  "execution_patch_sha256": "3cbe676a23d9f0a2af3c7ec67f4adacd95ab4145b6394fdc8ff2be7b47545ae3",
+  "executor_sha256": "3a937f259676fc2b5be2ffc1e74b5f479abf488145b009836a3db5cfa964b860",
+  "execution_patch_sha256": "c1a87f1ad0cb3d5a4a0ffb60e4b3dc95c5daed7007c827a1705ab082dabad356",
   "sku": "ADAP004",
   "public_checkout_enabled": false,
   "cost_additional_usd": 0,
   "remote_test_executed": false,
-  "live_identity_read": {
-    "run": 46346203317,
-    "job": 141608949372,
-    "commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49"
-  },
-  "expected_selected_live_sha256": {
-    "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
-    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
-    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
-    "checkout-config.mjs": "291531ae313419e9f897fe639df956590d1c04490eafc17cbc4ec0f8965241c6",
-    "commercial-reception.mjs": "0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92",
-    "observer-auth.mjs": "a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723",
-    "observer-dispatch.mjs": "2360a3a445c17bdab966b1d442f9eb12d57b739004e90afeaa3b1573c7008d78",
-    "source-attestations.mjs": "a8686008f2386c8839af0b90d3c408dffa932faf1e6803cec940404959148ece",
-    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047"
-  },
-  "blocked_until": [
-    "CORRECCION_PUBLICADA_EN_PR396",
-    "DISPONIBILIDAD_REAL_RUTA_DISTINTA_DE_AUSENCIA_DE_REGISTRO",
-    "REVISION_DEL_DELTA_Y_PRESUPUESTOS_CONSUMIDOS_SIN_REINICIARLOS",
-    "IDENTIDADES_CONCURRENCIA_VIGENCIA_Y_RECUPERACION_ANTES_DE_CUALQUIER_ESCRITURA"
-  ],
-  "base_commit": "611203db1cd56888895e0cc7c67bc75a7af77e89",
   "precreation_control_test_passed": 4,
   "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
   "authorization_scope": "DG_CONTINUA_ESTADO_REAL_UNA_PRUEBA_PRIVADA",
@@ -248,6 +224,62 @@
   "max_authenticated_synthetic_post": 1,
   "protected_runtime_modules_count": 17,
   "all_non_target_live_parts_preserved_by_capture": true,
-  "unrelated_alex_commit_preserved": "bb22970c11d19a6b648af1d70beb8aa2893c3687",
-  "shared_concurrency_group": "comercial-cloud-piloto"
+  "unrelated_alex_commit_preserved": "d8d07697b179c4bba10bac84cf54e9eaf2aba526",
+  "shared_concurrency_group": "comercial-cloud-piloto",
+  "historical_live_identity_read": {
+    "run": 46346203317,
+    "job": 141608949372,
+    "commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49"
+  },
+  "live_identity_read": {
+    "run": 47986811441,
+    "receipt_path": "automatizacion/revision-checkout/resultado-compatibilidad-47986811441.json",
+    "worker_puts": 0,
+    "synthetic_posts": 0
+  },
+  "historical_expected_selected_live_sha256": {
+    "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "checkout-config.mjs": "291531ae313419e9f897fe639df956590d1c04490eafc17cbc4ec0f8965241c6",
+    "commercial-reception.mjs": "0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92",
+    "observer-auth.mjs": "a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723",
+    "observer-dispatch.mjs": "2360a3a445c17bdab966b1d442f9eb12d57b739004e90afeaa3b1573c7008d78",
+    "source-attestations.mjs": "a8686008f2386c8839af0b90d3c408dffa932faf1e6803cec940404959148ece",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047"
+  },
+  "expected_selected_live_sha256": {
+    "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+    "messenger-control.mjs": "835d73a7b25821adb67573d65c815f4b2048f7ac8d954a235e5fe1dfeb3f71f9",
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "checkout-config.mjs": "291531ae313419e9f897fe639df956590d1c04490eafc17cbc4ec0f8965241c6",
+    "checkout-core.mjs": "79294c3015090dea5bf5d8592e06476878e562e4cd23124daaa78fbabe963def",
+    "checkout-edge.mjs": "587ea5b9e1c0f13d7962d6ee6a11521c7a4761e63229f85aca8fbd5c5a2d8af0",
+    "checkout-shared-source.mjs": "f6d547e6fcce84747dcd70f5e72d9c69c10226791892e5ab724d8c3076f86d6f",
+    "central-source.mjs": "70f808ec82d8d5999dfc67373bc038632421de046f62193fc9a56c5cd82ca8f4",
+    "central-data.mjs": "88477914670a94c84ae5dc6bb887841086cd0030c002b75e865c45d91ab7b86d",
+    "central-enrichment.mjs": "36dd3b2d93172250310ec6370430b5e97bb6213c8ef64c90ace1927886759bb2",
+    "source-attestations.mjs": "a8686008f2386c8839af0b90d3c408dffa932faf1e6803cec940404959148ece",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+    "commercial-reception.mjs": "0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92",
+    "observer-auth.mjs": "a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723",
+    "observer-dispatch.mjs": "ee546f05ff1ae0cc22d73e169ef10194356014d906a1afbb4c41b32e7959d0b0"
+  },
+  "expected_full_runtime_sha256_is_historical_capture": true,
+  "live_capture_preserves_unrelated_alex_deployment_run": 47988118963,
+  "historical_blocked_until": [
+    "CORRECCION_PUBLICADA_EN_PR396",
+    "DISPONIBILIDAD_REAL_RUTA_DISTINTA_DE_AUSENCIA_DE_REGISTRO",
+    "REVISION_DEL_DELTA_Y_PRESUPUESTOS_CONSUMIDOS_SIN_REINICIARLOS",
+    "IDENTIDADES_CONCURRENCIA_VIGENCIA_Y_RECUPERACION_ANTES_DE_CUALQUIER_ESCRITURA"
+  ],
+  "blocked_until": [
+    "SPECIFIC_ADDITIONAL_INSTALLATION_AND_REVERSION_AUTHORIZATION",
+    "LIVE_IDENTITY_CONCURRENCY_AND_FRESHNESS_REVALIDATION"
+  ],
+  "historical_base_commit": "611203db1cd56888895e0cc7c67bc75a7af77e89",
+  "base_commit": "d8d07697b179c4bba10bac84cf54e9eaf2aba526"
 }
