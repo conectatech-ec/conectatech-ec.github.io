@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "fecha": "2026-12-08T06:31:43.912Z",
+  "base": "https://conectatech-ec.github.io",
+  "alcance": "Validación técnica de navegador y captura. No certifica fidelidad fotográfica, derechos ni publicación.",
+  "resultados": [
+    {
+      "solicitado": "REL023",
+      "sku": "REL023",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-08T06:31:44.274Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/rel023-reloj-smartwatch-galaxy-watch-ultra/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/rel023-reloj-smartwatch-galaxy-watch-ultra/",
+      "archivo_html": "productos/rel023-reloj-smartwatch-galaxy-watch-ultra/index.html",
+      "http": 200,
+      "sha256_html": "c8635f9b7827a22f1de2a88bf943c3b13a723c146fc8b90fcdeab01167aa0d9a",
+      "sha256_html_local": "c8635f9b7827a22f1de2a88bf943c3b13a723c146fc8b90fcdeab01167aa0d9a",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/rel023/REL023-r139-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/rel023/REL023-r139-01-600.webp?v=e455439823277ee0",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/rel023-reloj-smartwatch-galaxy-watch-ultra/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/rel023/REL023-r139-01.webp",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/productos/rel011-reloj-smartwatch-caja-flashlight/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/productos/rel001-reloj-despertador-modelo-dcx-670/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/productos/rel006-reloj-smartwatch-big-ultra-7-en-1/",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/correccion-rel023-139/qa-publica/capturas/REL023-390.png",
+      "sha256": "1233a58dc2a374818f1f7897b5d1bcd74178ca4fa9d6c8f003d3a2e425478076",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/correccion-rel023-139/qa-publica/capturas/REL023-1280.png",
+        "sha256": "8d98bc0e1b0d088c85ca9709460d4d8d33f0e704f496341a1d1f5adc77020c03",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    }
+  ],
+  "errores_herramienta": [],
+  "motor": {
+    "nombre": "Chromium",
+    "playwright": "playwright",
+    "ejecutable_instalado": true,
+    "version": "154.0.8037.57"
+  },
+  "resumen": {
+    "solicitados": 1,
+    "comprobados": 1,
+    "sin_comprobar": 0,
+    "verificados": 1,
+    "revisar": 0,
+    "errores_herramienta": 0
+  }
+}
