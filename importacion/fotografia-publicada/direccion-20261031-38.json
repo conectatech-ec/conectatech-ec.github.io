@@ -955,9 +955,31 @@
           "sha256": "61658cfc94dd488bcf02f412d3809d9f2f71893f5599154976cf311d784e3409",
           "ancho": 300,
           "alto": 300
+        },
+        {
+          "url": "/imagenes/rel023/REL023-r2026103138-maestro.png",
+          "sha256": "4f23b90b675779c7b111c2ddc31f915cc1ef0db63d27d29d96522a177ee7d159"
+        },
+        {
+          "url": "/imagenes/rel023/REL023-r2026103138-01.webp",
+          "sha256": "312026b7ed3dfc0d6d4926ce64275aee6b4a42f97769ad5f2852000f77e84607",
+          "ancho": 1200,
+          "alto": 1200
+        },
+        {
+          "url": "/imagenes/rel023/REL023-r2026103138-01-600.webp",
+          "sha256": "fbb5b6d093a81bad3bdaebf03f9b00f98d0cec9e0264afcefa56f3d126939fea",
+          "ancho": 600,
+          "alto": 600
+        },
+        {
+          "url": "/imagenes/rel023/REL023-r2026103138-01-300.webp",
+          "sha256": "4038714c87f3b3701561188a4843fc098104ec8ecda38c4767f480c507be6a4a",
+          "ancho": 300,
+          "alto": 300
         }
       ],
-      "beneficio": "Pantalla encendida con presentación comercial fiel al producto.",
+      "beneficio": "Esfera frontal centrada y simétrica, presentación nítida del mismo modelo.",
       "evidencia_pantalla": "Esfera reproducida de la referencia impresa del modelo exacto; representación comercial asistida, no captura del reloj encendido.",
       "referencia_oficial": null,
       "mantener_vistas": [],
@@ -965,41 +987,63 @@
       "imagenProfesional": {
         "posicion": 1,
         "contiene_caja": false,
-        "fuente": "Esfera reproducida de la referencia impresa del modelo exacto; representación comercial asistida, no captura del reloj encendido.",
-        "descripcion": "Presentación con pantalla encendida.",
-        "original": "/imagenes/rel023/REL023-r2026103138-maestro.png",
-        "sha256_original": "4f23b90b675779c7b111c2ddc31f915cc1ef0db63d27d29d96522a177ee7d159",
-        "resolucion_util": {
-          "ancho": 1254,
-          "alto": 1254
-        },
-        "revision_visual": true,
+        "referencia_fabricante": false,
+        "referencia_distribuidor": false,
+        "fuente": "reportes/correccion-rel023-139/revision-visual.json#REL023",
+        "original": "/imagenes/rel023/original-dc6409dc95025cce.png",
+        "sha256_original": "dc6409dc95025cce3881a065e10056d11a0a6e6dbff1a158cdaf05be6ca064e0",
+        "resolucion_original": [
+          1254,
+          1254
+        ],
+        "resolucion_util": [
+          1008,
+          1008
+        ],
         "versiones": {
           "1200": {
-            "url": "/imagenes/rel023/REL023-r2026103138-01.webp",
-            "sha256": "312026b7ed3dfc0d6d4926ce64275aee6b4a42f97769ad5f2852000f77e84607",
+            "url": "/imagenes/rel023/REL023-r139-01.webp",
+            "sha256": "7a2080037e870573762637d1e3388509fbb3923e53e4060e5d500bd4414e877b",
+            "bytes": 87340,
             "ancho": 1200,
             "alto": 1200
           },
           "600": {
-            "url": "/imagenes/rel023/REL023-r2026103138-01-600.webp",
-            "sha256": "fbb5b6d093a81bad3bdaebf03f9b00f98d0cec9e0264afcefa56f3d126939fea",
+            "url": "/imagenes/rel023/REL023-r139-01-600.webp",
+            "sha256": "e455439823277ee0d4859de3161ce40f6b3759dc30b79486f9c8fd02e9232e4b",
+            "bytes": 27786,
             "ancho": 600,
             "alto": 600
           },
           "300": {
-            "url": "/imagenes/rel023/REL023-r2026103138-01-300.webp",
-            "sha256": "4038714c87f3b3701561188a4843fc098104ec8ecda38c4767f480c507be6a4a",
+            "url": "/imagenes/rel023/REL023-r139-01-300.webp",
+            "sha256": "c075a4f79aa2b2e31242103286e2d5b6758ef0fe114774f470906ea7f3e2a48b",
+            "bytes": 10266,
             "ancho": 300,
             "alto": 300
           }
-        }
+        },
+        "revision_regla": 4,
+        "revision_visual": "Revisión visual real: esfera frontal regular y centrada,12-6 vertical y3-9 horizontal; anillo plateado uniforme con marcas naranjas. Correa negra perforada y tres controles laterales conservados. Producto entero, luz de estudio, fondo blanco; sin marcas ni funciones añadidas. Corrige la esfera oblicua defectuosa del maestro38 conservado.",
+        "recorte": null,
+        "silueta_revisada": null,
+        "ajustes": {},
+        "dhash": "0c4d0e0e160e4d0c",
+        "huella_proceso": "89c1bac80af750b48a82dfff0097c7f9747f692b409770720fbe716d3ddfddd6",
+        "version_proceso": 2,
+        "revision_publicacion": 139
       },
       "portadas_previas_autorizadas": [
         {
           "url": "/imagenes/rel023/REL023-01.webp",
           "sha256": "e3e549606610ed5cc869ad6316fb21d8288caed2c08779c0de28878f2926cb78",
           "bytes": 49872,
+          "ancho": 1200,
+          "alto": 1200
+        },
+        {
+          "url": "/imagenes/rel023/REL023-r2026103138-01.webp",
+          "sha256": "312026b7ed3dfc0d6d4926ce64275aee6b4a42f97769ad5f2852000f77e84607",
           "ancho": 1200,
           "alto": 1200
         }
@@ -1016,7 +1060,19 @@
           "sha256": "12e2fedfd53bd4b0e6d7e6886a0df17244a5c42d32c12e2bca0a75254d54eba8"
         }
       ],
-      "edicion_asistida": true
+      "edicion_asistida": true,
+      "historialCorrecciones": [
+        {
+          "fecha": "2026-12-08T05:37:32.332456+00:00",
+          "registroAnterior": "reportes/correccion-rel023-139/direccion-anterior.json",
+          "sha256PortadaAnterior": "312026b7ed3dfc0d6d4926ce64275aee6b4a42f97769ad5f2852000f77e84607"
+        }
+      ],
+      "revision139": {
+        "estado": "APROBADO_LOCAL_PENDIENTE_PUBLICACION",
+        "fuente": "reportes/correccion-rel023-139/revision-visual.json#REL023",
+        "fecha": "2026-12-08T05:37:32.332456+00:00"
+      }
     },
     "TELE001": {
       "sku": "TELE001",

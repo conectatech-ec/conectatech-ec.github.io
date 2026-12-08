@@ -34,7 +34,9 @@ const products=JSON.parse(read('index.html').match(/const products=(\[[\s\S]*?\]
 const seo=JSON.parse(read('seo-contenido.json')),editorial=JSON.parse(read('importacion/editorial/publicados.json'));
 const browser=read('assets/editorial-titulos-datos.js').match(/^\s*window\.CONECTATECH_TITULOS_PRO_DATOS=(\{[\s\S]*\});\s*$/);
 assert(browser,'Formato de títulos de la Web no reconocido');
-assert.deepEqual(JSON.parse(browser[1]),editorial,'Las aprobaciones consumidas deben coincidir con los títulos publicados en Web');
+// Comparar la misma proyección pública que emite el compilador; el registro privado conserva su trazabilidad.
+const publicEditorial=require('./politica-publicacion-web.cjs').publicValue(editorial);
+assert.deepEqual(JSON.parse(browser[1]),publicEditorial,'Las aprobaciones consumidas deben coincidir con su proyección pública aprobada en Web');
 const browserSourceMatches=true;
 const titleEntry=require('../assets/editorial-titulos.js').entry,photos=require('./editorial-fotografia-efectiva.cjs')(products,seo);
 const expected=new Map(products.map(p=>[p.sku,{title:titleEntry(p,editorial)?.titulo||seo[p.sku]?.nombre||p.name,image_link:(photos[p.sku]?.imagen||seo[p.sku]?.imagen||p.imageUrl)?new URL(photos[p.sku]?.imagen||seo[p.sku]?.imagen||p.imageUrl,'https://conectatech-ec.github.io').href:''}]));
