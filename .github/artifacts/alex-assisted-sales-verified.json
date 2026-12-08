@@ -1,0 +1,242 @@
+{
+  "schema": "conectatech.alex.assisted-sales-verified.v1",
+  "verified_at": "2026-12-08T04:39:57.429Z",
+  "simulator_url": "https://conectatech-comercial-piloto.conectatech-ecu.workers.dev/alex",
+  "scope": "owner_authenticated_semiautomatic_assistance",
+  "deployment": {
+    "schema": "conectatech.alex.assistance-deploy.v1",
+    "mode": "deploy",
+    "passed": true,
+    "revision": "48bdc6b2f9877077d83e8bcc07b25ccd6ac7e180",
+    "baseline_matches": {
+      "alex.mjs": true,
+      "alex-ui.mjs": true
+    },
+    "runtime_flags": {
+      "FREE_TIER_VERIFIED": "true",
+      "META_INGRESS_ENABLED": "false",
+      "META_MODE": "development-only",
+      "PILOT_RELEASE": "acfc00763dfbc7ac34c2c62f9ccecea4f613c870"
+    },
+    "worker_puts": 1,
+    "source_and_unowned_modules_preserved": true,
+    "settings_secrets_quotas_preserved": true,
+    "external_customers_enabled": false,
+    "private_bodies_recorded": false,
+    "extra_cost_usd": 0,
+    "run": 47988118963
+  },
+  "browser": {
+    "schema": "conectatech.alex.assistance-browser.v1",
+    "at": "2026-12-08T04:39:57.429Z",
+    "passed": true,
+    "scope": "private_simulator_actual_Chromium",
+    "revision": "6145c335906e2909167f6a45def1b15194f10290",
+    "profiles": [
+      {
+        "id": "COL001",
+        "turns": [
+          {
+            "message": "Busco un Samsung A17",
+            "text": "Samsung A17 · 💵 contado / 💳 tarjeta (PVP)\n• 128 GB · 4 GB RAM física · 4G: $205.90 / $257.38\n• 256 GB · 8 GB RAM física: $269.91 / $337.38\n128 GB para uso diario; 256 GB si quieres más espacio.\nDisponibilidad según la última actualización; confirmamos al comprar.",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": true,
+            "response_mode": "generative",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 0,
+            "shareable_files": 0,
+            "private_banner_exported": false
+          },
+          {
+            "message": "En otra tienda me lo ofrecen más barato, ¿me mejoras el precio?",
+            "text": "💵 Samsung Galaxy A17 128 GB: $205.90 en PROMO CONTADO.\n💵 Telefono Samsung A17 8GB+256GB: $269.91 en PROMO CONTADO.\nComparemos con calma la misma versión y las condiciones, así eliges con confianza.",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": true,
+            "response_mode": "generative",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 0,
+            "shareable_files": 0,
+            "private_banner_exported": false
+          },
+          {
+            "message": "¿Qué garantía tengo?",
+            "text": "🛡️ Un vendedor te confirma la cobertura y condiciones de garantía de este producto.",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": true,
+            "response_mode": "generative",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 0,
+            "shareable_files": 0,
+            "private_banner_exported": false
+          },
+          {
+            "message": "Muéstrame una imagen del Samsung A17 de 128 GB",
+            "text": "Samsung Galaxy A17 128 GB",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": false,
+            "response_mode": "verified_catalog",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 1,
+            "shareable_files": 1,
+            "private_banner_exported": false,
+            "download_verified": true,
+            "media_status": "verified_photo_signature_not_released",
+            "native_share_payload_prepared": true,
+            "customer_send_executed": false
+          },
+          {
+            "message": "No voy a comprar todavía",
+            "text": "Claro, vamos con calma. Podemos seguir cuando te venga bien.",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": true,
+            "response_mode": "generative",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 0,
+            "shareable_files": 0,
+            "private_banner_exported": false
+          }
+        ]
+      },
+      {
+        "id": "COL002",
+        "turns": [
+          {
+            "message": "Busco un Tecno Spark 50 de 256 GB",
+            "text": "TECNO SPARK 50 · 💵 contado / 💳 tarjeta (PVP)\n• 256 GB · 4 GB RAM física · +8 GB virtual: $249.90 / $312.38\nDisponibilidad según la última actualización; confirmamos al comprar.",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": true,
+            "response_mode": "generative",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 0,
+            "shareable_files": 0,
+            "private_banner_exported": false
+          },
+          {
+            "message": "¿Y con tarjeta cuánto cuesta?",
+            "text": "💳 Tecno Spark 50 256 GB: $312.38 con tarjeta, más intereses cuando correspondan.",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": false,
+            "response_mode": "verified_catalog",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 0,
+            "shareable_files": 0,
+            "private_banner_exported": false
+          },
+          {
+            "message": "Quiero contraentrega en Quito",
+            "text": "🛵 Contraentrega en Quito: confirmamos cobertura, costo y fecha antes de comprar.\n¿En qué sector necesitas la entrega?",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": false,
+            "response_mode": "verified_catalog",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 0,
+            "shareable_files": 0,
+            "private_banner_exported": false
+          },
+          {
+            "message": "Muéstrame una imagen",
+            "text": "Tecno Spark 50 256 GB",
+            "HTTP": 200,
+            "cut_date": "2026-12-07",
+            "source_fresh": true,
+            "generative": false,
+            "response_mode": "verified_catalog",
+            "error_code": null,
+            "clipboard_verified": true,
+            "loaded_images": 1,
+            "shareable_files": 1,
+            "private_banner_exported": false,
+            "download_verified": true,
+            "media_status": "verified_photo_signature_not_released",
+            "native_share_payload_prepared": true,
+            "customer_send_executed": false
+          }
+        ]
+      }
+    ],
+    "messages": 9,
+    "privacy_resets": 0,
+    "maximum_messages": 10,
+    "checks": {
+      "real_cloud_responses": true,
+      "verified_593_prices": true,
+      "clipboard_copy": true,
+      "isolated_personas": true,
+      "phone_and_desktop": true,
+      "private_assets_not_exported": true,
+      "external_customers_disabled": true
+    },
+    "Graph_sends": 0,
+    "customer_events": 0,
+    "external_customers_enabled": false,
+    "new_cost_usd": 0,
+    "private_images_recorded": false,
+    "source": {
+      "cut_date": "2026-12-07",
+      "sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced"
+    },
+    "quota": {
+      "preventive_remaining_calls": 100,
+      "limit_unchanged": true
+    },
+    "viewports": [
+      {
+        "width": 390,
+        "no_horizontal_overflow": true
+      },
+      {
+        "width": 1280,
+        "no_horizontal_overflow": true
+      }
+    ],
+    "run": 47988250754
+  },
+  "signature_status": {
+    "commercial_signature_delivery_enabled": false,
+    "approved_photo_downloads_verified": true,
+    "current_external_signature_release_not_proven": true,
+    "old_private_or_price_mismatched_banners_not_exported": true,
+    "factory_not_modified": true
+  },
+  "meta_support": {
+    "request_prepared": true,
+    "submitted": false,
+    "case_id": null,
+    "reason": "No authenticated Meta support connector or controllable authenticated browser is available in this chat. Targeted searches of the connected mailbox found no official support thread to continue; no unverified recipient was used.",
+    "support_entry": "https://business.facebook.com/business-support-home/",
+    "owner_action": "Open the existing business/app support with your own account and submit the prepared capability question. No password, cookie or API token is needed in chat.",
+    "request_es": "¿Dispone Meta de una API o convenio autorizado para que nuestro asistente externo ALEX reciba consultas y envíe texto e imágenes aprobadas dentro de los mismos chats de Marketplace de perfiles personales autorizados en Ecuador? Necesitamos el producto, documentación, webhook, endpoints, permisos, tipo de token, consentimiento por perfil, elegibilidad de Ecuador y condiciones gratuitas. No solicitamos mensajería de Páginas, sindicación de anuncios ni derivación a otro canal.",
+    "official_denial_obtained": false
+  },
+  "constraints": {
+    "main_modified": false,
+    "other_projects_changed": false,
+    "general_customer_automation_enabled": false,
+    "new_paid_services": 0,
+    "new_cost_usd": 0
+  }
+}
