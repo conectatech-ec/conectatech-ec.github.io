@@ -38,8 +38,8 @@ async function query(message,id){
  const ui=await evaluate("({ready:document.getElementById('ready-reply').value,coach:document.getElementById('sales-coach').textContent,images:document.getElementById('image-help').textContent,error:document.getElementById('error').textContent})");
  check(!ui.error&&ui.ready===a.text,'READY_RESPONSE_MISSING');
  check(a.source_fresh===true&&a.source_sha256===hub.sha256_original&&a.inventory_cut_date===hub.fecha_corte,'LATEST_VALID_593_REQUIRED');
- const allowed=new Set((a.focus||[]).flatMap(sku=>{const p=hub.productos[sku];return p&&p.stock>0?[p.promo_centavos,p.pvp_centavos]:[]}));
- const amounts=[...a.text.matchAll(/\$(\d+(?:\.\d{2})?)/g)].map(m=>Math.round(Number(m[1])*100));check(amounts.every(n=>allowed.has(n)),'UNVERIFIED_OR_SOLD_OUT_PRICE');
+ const quotedSkus=[...new Set([...(a.focus||[]),...(a.variant_options||[]).map(v=>v.sku)])];const allowed=new Set(quotedSkus.flatMap(sku=>{const p=hub.productos[sku];return p&&p.stock>0?[p.promo_centavos,p.pvp_centavos]:[]}));
+ const amounts=[...a.text.matchAll(/\$\s*(\d+(?:[.,]\d{2})?)/g)].map(m=>Math.round(Number(m[1].replace(',','.'))*100));if(!amounts.every(n=>allowed.has(n)))report.price_validation_failure={question:message,text:a.text,focus:a.focus,variant_skus:quotedSkus,amount_cents:amounts,allowed_cents:[...allowed]};check(amounts.every(n=>allowed.has(n)),'UNVERIFIED_OR_SOLD_OUT_PRICE');
  await evaluate("document.getElementById('copy-reply').click()");await until("document.getElementById('copy-status').textContent.includes('copiada')||document.getElementById('copy-status').textContent.includes('Selecciona')||document.getElementById('copy-status').textContent.includes('Actualiza')");
  const copied=await evaluate('navigator.clipboard.readText()');check(copied===a.text,'ACTUAL_CLIPBOARD_COPY_FAILED');
  check(!/reserva confirmada|pago confirmado|te llega hoy|envío gratis|te (?:lo|la) dejo en/i.test(a.text),'UNAUTHORIZED_COMMERCIAL_PROMISE');
