@@ -8,6 +8,7 @@ import {personaForNamespace,withPersona,attributionFor} from './alex-collaborato
 import {collectAlexMedia} from './alex-media.mjs';
 import signatureLibrary from './marketplace-library.json' with {type:'json'};
 import {signatureAssetFetch,privateSignatureReady} from './alex-signature-store.mjs';
+import {factoryLibraryCandidate} from './alex-signature-library.mjs';
 const json=(x,status=200)=>Response.json(x,{status,headers:{'Cache-Control':'no-store'}});
 export function alexInit(box){
  for(const q of [
@@ -33,14 +34,14 @@ export async function approvedImage(product,verifier=verifyAssets,allowBanner=tr
  if(!product.presentation_photo&&product.banner&&allowBanner&&old&&product.promo===old.promo&&product.pvp===old.pvp&&product.stock===old.stock){try{await verifier(product);return product.banner;}catch{/* An unavailable banner never replaces the verified exact photo. */}}
  await verifier({...product,banner:null});return product.foto;
 }
-export async function resolveAlexMedia(result,source,memory,{verify=verifyAssets,deliveryScope='messenger',library=signatureLibrary,privateAssetReady}={}){
+export async function resolveAlexMedia(result,source,memory,{verify=verifyAssets,deliveryScope='messenger',library=signatureLibrary,privateAssetReady,factoryAsset}={}){
  if(!['messenger','private_simulator'].includes(deliveryScope))throw Error('INVALID_MEDIA_SCOPE');
  if(['erase','handoff'].includes(result.action))return {image:null,images:[],deliveryScope};
  const explicit=result.media_requested===true||result.intent==='photo',variants=Array.isArray(result.variant_options)?result.variant_options:null;
  if(variants||explicit||deliveryScope==='private_simulator'){
   const focus=[...new Set([...(result.focus||[]),...(variants||[]).map(p=>p.sku)])];
   const requested=Array.isArray(result.images)&&result.images.length?result.images:result.image?[result.image]:explicit||deliveryScope==='private_simulator'?focus:[];
-  const media=await collectAlexMedia({...result,focus,images:requested},source,memory,{verify,signatureLibrary:library,deliveryScope,privateAssetReady});
+  const media=await collectAlexMedia({...result,focus,images:requested},source,memory,{verify,signatureLibrary:library,deliveryScope,privateAssetReady,factoryAsset});
   result.memory.shown=media.shown;result.memory.shown_media=media.shown_media;
   const images=media.images.map(image=>{
    const labels=(image.skus||[image.sku]).map(sku=>(variants||[]).find(p=>p.sku===sku)?.label||publicName(source.productos.find(p=>p.sku===sku)));
@@ -119,7 +120,7 @@ export async function alexFetch(path,req,box){
   }
   if(!result.image&&result.focus.length===1&&result.facts?.some(k=>k.startsWith(result.focus[0]+'.'))&&!(memory.shown||[]).includes(result.focus[0]))result.image=result.focus[0];
   if(result.action==='erase'){q.exec('DELETE FROM alex_memory');q.exec('DELETE FROM alex_opportunities');}else await saveMemory(box,'demo',result.memory);
-  const {image,images}=await resolveAlexMedia(result,source,memory,{deliveryScope:persona?'private_simulator':'messenger',privateAssetReady:persona?request=>privateSignatureReady(box,request):undefined});
+  const {image,images}=await resolveAlexMedia(result,source,memory,{deliveryScope:persona?'private_simulator':'messenger',privateAssetReady:persona?request=>privateSignatureReady(box,request):undefined,factoryAsset:persona?request=>factoryLibraryCandidate(box,request):undefined});
   const conversation=persona?simulatorConversation(result,source,{input,payload:b.quick_reply_payload,images}):{presentation:null,quick_replies:quickReplies(result)};
   if(result.action!=='erase')await saveMemory(box,'demo',result.memory);
   if(Number.isFinite(alexNext(box)))await box.state.storage.setAlarm(alexNext(box));

@@ -96,8 +96,11 @@ export async function collectAlexMedia(result,source,memory={},options={}){
     privateBanner=ready?{...privateBanner,signature_verified:true}:null;
    }
   }
+  let factoryBanner=null;
+  if(options.deliveryScope==='private_simulator'&&typeof options.factoryAsset==='function'){try{const p=await options.factoryAsset({source,product,deliveryScope:options.deliveryScope,now});if(p?.scope==='assisted_sales'&&p.manual_share_allowed===true&&p.signature_verified===true&&p.private_scope===true&&p.campaign==='NAVIDAD'&&SHA.test(p.sha||'')&&p.url==='https://conectatech-comercial-piloto.conectatech-ecu.workers.dev/alex/signature/library/asset/'+sku+'/'+p.sha+'.png')factoryBanner=p;}catch{}}
   const photo=publicAlexImage(product.foto)&&SHA.test(product.foto_sha256||'')?product.foto:null;
   let candidates=[];
+  if(factoryBanner)candidates.push(factoryBanner);
   if(privateBanner)candidates.push(privateBanner);
   if(allowBanner)candidates.push({url:product.banner,sha:product.banner_sha256,kind:'approved_banner'});
   if(photo)candidates.push({url:photo,sha:product.foto_sha256,kind:'approved_photo'});
@@ -133,7 +136,7 @@ export async function collectAlexMedia(result,source,memory={},options={}){
      :{...product,foto:candidate.url,foto_sha256:candidate.sha,banner:null,banner_sha256:null};
     if(candidate.private_scope!==true)await verify(media);
     const image={sku,skus:[sku],url:candidate.url,kind:candidate.kind,sha256:candidate.sha,
-     ...(candidate.signature_verified===true?{signature_verified:true,private_scope:true,scope:'private_simulator',promotion_status:candidate.promotion_status}:{} )};
+     ...(candidate.signature_verified===true?{signature_verified:true,private_scope:true,scope:candidate.scope,manual_share_allowed:candidate.manual_share_allowed===true,promotion_status:candidate.promotion_status,...(candidate.campaign?{campaign:candidate.campaign}:{})}:{} )};
     images.push(image);
     shown.add(sku);shownMedia.add(assetKey);usedAssets.set(assetKey,image);usedUrls.set(candidate.url,assetKey);break;
    }catch{/* Preserve the useful factual response and try the exact photo. */}

@@ -14,6 +14,7 @@ import {reserveAI} from './alex-store.mjs';
 import {alexPage,privacyPage} from './alex-ui.mjs';
 import {reviewPage} from './alex-review.mjs';
 import {marketplacePage,marketplaceContext} from './marketplace-pilot.mjs';
+import {factorySyncAuthorized} from './alex-signature-library.mjs';
 import {profilesForOwner,routeSimulator} from './alex-collaborators.mjs';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 async function authorized(req,env) {
@@ -45,10 +46,10 @@ export default {
   if(path==='/messenger/setup'&&req.method==='GET') return setupPage();
   if(path==='/commercial/upload'&&req.method==='GET')return uploadPage();
   if(path==='/marketplace/pilot'&&req.method==='GET')return marketplacePage();
-  if(!await authorized(req,env)) return json({error:'Unauthorized'},401);
+  if(!await authorized(req,env)&&!await factorySyncAuthorized(req,env)) return json({error:'Unauthorized'},401);
   const checkoutAdmin=await handleCheckoutAdmin(req,env);if(checkoutAdmin)return checkoutAdmin;
   try {
-   if(/^\/alex\/signature\/(?:upload\/)?(?:TELF011|TELF012|REL046)(?:\/[a-f0-9]{64}\.png)?$/.test(path)){
+   if(path.startsWith('/alex/signature/library/')||/^\/alex\/signature\/(?:upload\/)?(?:TELF011|TELF012|REL046)(?:\/[a-f0-9]{64}\.png)?$/.test(path)){
     if(!env.MESSENGER_TEST_INBOX)return json({error:'Private image storage unavailable'},503);
     const stub=env.MESSENGER_TEST_INBOX.get(env.MESSENGER_TEST_INBOX.idFromName('alex-private-signature'));
     return stub.fetch('https://inbox'+path,{method:req.method,headers:{'Content-Type':req.headers.get('Content-Type')||'application/octet-stream'},...(['GET','HEAD'].includes(req.method)?{}:{body:req.body,duplex:'half'})});

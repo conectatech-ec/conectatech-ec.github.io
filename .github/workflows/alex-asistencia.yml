@@ -2,7 +2,7 @@ name: Asistencia comercial privada del Alex existente
 on:
   push:
     branches: ['automatizacion/piloto-cloud-3sku-20261015']
-    paths: ['.github/alex-assistance.json', '.github/workflows/alex-asistencia.yml', '.github/scripts/alex_assistance_deploy.py', '.github/scripts/alex-assistance-cloud.mjs']
+    paths: ['.github/alex-assistance.json', '.github/workflows/alex-asistencia.yml', '.github/scripts/alex_assistance_deploy.py', '.github/scripts/alex-assistance-cloud.mjs', '.github/scripts/alex_signature_deploy.py']
 permissions:
   contents: read
 concurrency:
@@ -28,6 +28,7 @@ jobs:
           python-version: '3.12'
       - run: node --test automatizacion/tests/alex-simulator.test.mjs automatizacion/tests/alex-contextual-suggestions.test.mjs automatizacion/tests/alex-commercial.test.mjs automatizacion/tests/alex-variant-sales.test.mjs automatizacion/tests/alex-signature-private.test.mjs
       - run: python .github/scripts/test_alex_assistance_deploy.py
+      - run: node --test automatizacion/tests/alex-factory-library.test.mjs
       - id: control
         run: |
           python - <<'PY'
@@ -39,7 +40,12 @@ jobs:
           PY
       - name: Inspección o actualización acotada de ALEX; preservar 593 y otros proyectos
         if: steps.control.outputs.mode == 'inspect' || steps.control.outputs.mode == 'deploy'
-        run: python .github/scripts/alex_assistance_deploy.py
+        run: |
+          if python -c "import json;raise SystemExit(0 if json.load(open('.github/alex-assistance.json')).get('task')=='signature' else 1)"; then
+            python .github/scripts/alex_signature_deploy.py
+          else
+            python .github/scripts/alex_assistance_deploy.py
+          fi
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

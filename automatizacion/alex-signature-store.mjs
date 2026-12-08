@@ -1,6 +1,7 @@
 // Exact approved PNGs live only in the existing private Durable Object, encrypted at rest.
 // Public repository content contains approval metadata, never the PNG bytes or upload credentials.
 import release from './alex-signature-release.json' with {type:'json'};
+import {factoryLibraryFetch} from './alex-signature-library.mjs';
 const NS='alex-private-signature',MAX=2000000;
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 const sha=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -12,6 +13,7 @@ async function readBounded(req){const reader=req.body?.getReader();if(!reader)th
 function png(bytes){return bytes.length>24&&[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n);}
 
 export async function signatureAssetFetch(path,req,box,{manifest=release}={}){
+ const factory=await factoryLibraryFetch(path,req,box);if(factory)return factory;
  if(!path.startsWith('/alex/signature/'))return null;
  if(box.name!==NS)return json({error:'Private asset scope required'},403);
  init(box);

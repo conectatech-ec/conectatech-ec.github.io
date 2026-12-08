@@ -5,6 +5,7 @@ import {generateKeyPairSync,createPrivateKey,createPublicKey,diffieHellman,hkdfS
 import {readFile,writeFile,mkdir,appendFile,unlink,chmod} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
+import {validFactoryManifest} from '../../automatizacion/alex-signature-library.mjs';
 
 const ROOT=new URL('../../',import.meta.url),BASE='https://conectatech-comercial-piloto.conectatech-ecu.workers.dev';
 const BRANCH='automatizacion/piloto-cloud-3sku-20261015',REF='refs/heads/'+BRANCH;
@@ -99,15 +100,15 @@ async function ingest(){
   await control();requireValue(process.env.CF_FREE_ONLY_CONFIRMED==='true','INGEST_FREE_ONLY_REQUIRED');const token=process.env.PILOT_TOKEN;requireValue(typeof token==='string'&&token.length>=32,'INGEST_PILOT_SECRET_REQUIRED');
   stage='approval';const release=await approvedRelease();key=createPrivateKey(await readFile(p.privateKey));const ownPublic=rawPublic(createPublicKey(key)).toString('base64url');
   stage='health';const before=await privateGet('/health',token);requireValue(before.ok===true&&before.meta_ingress_enabled===false,'INGEST_EXTERNAL_MESSAGES_MUST_REMAIN_CLOSED');
-  stage='sealed_handoff';const envelope=await waitForEnvelope(id,ownPublic),payload=decryptEnvelope(envelope,key,id);validatePayload(payload,release);
+  stage='sealed_handoff';const envelope=await waitForEnvelope(id,ownPublic),payload=decryptEnvelope(envelope,key,id);const factory=payload.schema==='conectatech.alex.factory-transfer.v1';if(factory){requireValue(validFactoryManifest(payload.manifest)&&payload.files?.length>0&&payload.files.length<=100,'INGEST_FACTORY_APPROVAL_INVALID');for(const f of payload.files){const p=payload.manifest.products.find(p=>p.sku===f.sku);requireValue(p?.claims_status==='verified'&&p.sha256===f.sha256&&p.bytes_count===f.bytes_count&&privateDownloadURL(f.url),'INGEST_FACTORY_EXACT_SOURCE_REQUIRED');}const registered=await fetch(BASE+'/alex/signature/library/manifest',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload.manifest),redirect:'error'});requireValue(registered.status===200,'INGEST_FACTORY_REGISTRY_REJECTED');}else validatePayload(payload,release);
   for(const f of payload.files){
    stage='upload_'+f.sku;let bytes;
    try{
     bytes=await download(f);
-    const r=await fetch(BASE+'/alex/signature/upload/'+f.sku,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'image/png'},body:bytes,redirect:'error',signal:AbortSignal.timeout(60_000)});
+    const r=await fetch(BASE+(factory?'/alex/signature/library/upload/':'/alex/signature/upload/')+f.sku,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'image/png'},body:bytes,redirect:'error',signal:AbortSignal.timeout(60_000)});
     requireValue(r.status===200,'INGEST_WORKER_UPLOAD_HTTP');const text=await r.text();requireValue(text.length<=10_000,'INGEST_UPLOAD_RESPONSE_SIZE');const d=JSON.parse(text);
     requireValue(d.ok===true&&d.upload_verified===true&&d.scope==='private_simulator'&&d.sha256===f.sha256&&d.sku===f.sku,'INGEST_UPLOAD_NOT_VERIFIED');
-    report.files.push({sku:f.sku,sha256:f.sha256,bytes_count:f.bytes_count,HTTP:200,upload_verified:true,private_storage:true});
+    const readback=await fetch(BASE+(factory?'/alex/signature/library/asset/':'/alex/signature/')+f.sku+'/'+f.sha256+'.png',{headers:{Authorization:'Bearer '+token},redirect:'error'});requireValue(readback.status===200,'INGEST_EXACT_READBACK_FAILED');const got=Buffer.from(await readback.arrayBuffer());requireValue(createHash('sha256').update(got).digest('hex')===f.sha256,'INGEST_EXACT_READBACK_HASH');got.fill(0);report.files.push({sku:f.sku,HTTP:200,upload_verified:true,readback_verified:true,private_storage:true,commercial_manual_share:factory});
    }finally{bytes?.fill(0);f.url='';}
   }
   stage='closure';const after=await privateGet('/health',token);requireValue(after.release===before.release&&after.meta_ingress_enabled===false&&after.messenger_outbound===before.messenger_outbound,'INGEST_PILOT_CONTROLS_CHANGED');report.passed=true;
