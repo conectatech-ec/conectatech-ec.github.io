@@ -4,9 +4,9 @@ from dataclasses import replace
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'automatizacion'))
 from scoped_content import CFClient,Bundle,Part,same_bundle,same_json,NoRedirect,read_latest_revision
-WORKER='conectatech-comercial-piloto';OWNED={'alex-ui.mjs','alex-store.mjs','alex-media.mjs','alex-signature-store.mjs'}
-ADDED={'alex-signature-library.mjs'}
-BASELINE='f114d6b8e'
+WORKER='conectatech-comercial-piloto';OWNED={'alex-ui.mjs','alex-store.mjs','alex-media.mjs','alex-signature-store.mjs','alex-signature-library.mjs'}
+ADDED=set()
+BASELINE='4de9e843b86adc0067ce760761de4719f90f5898'
 CONTROL='https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io/contents/.github/alex-assistance.json?ref=automatizacion%2Fpiloto-cloud-3sku-20261015'
 stage='control'
 def require(v,c):
@@ -31,12 +31,11 @@ def prepare(bundle,replacements,baselines):
  marker=b'export function privacyPage';old=parts['alex-ui.mjs'].body;new=replacements['alex-ui.mjs']
  require(old.count(marker)==new.count(marker)==1 and old.split(marker)[1]==new.split(marker)[1],'ASSIST_PRIVACY_CHANGED')
  host=parts['worker.mjs'].body
- anchor=b"   if(/^\\/alex\\/signature\\/(?:upload\\/)?(?:TELF011|TELF012|REL046)(?:\\/[a-f0-9]{64}\\.png)?$/.test(path)){"
- auth=b"if(!await authorized(req,env)) return json({error:'Unauthorized'},401);"
- require(host.count(anchor)==host.count(auth)==1 and host.index(auth)<host.index(anchor),'ASSIST_WORKER_ANCHOR_CHANGED')
- patched=host.replace(anchor,b"   if(path.startsWith('/alex/signature/library/')||"+anchor.split(b'if(',1)[1],1)
- patched=patched.replace(auth,b"if(!await authorized(req,env)&&!await factorySyncAuthorized(req,env)) return json({error:'Unauthorized'},401);",1)
- patched=b"import {factorySyncAuthorized} from './alex-signature-library.mjs';\n"+patched
+ route=b"path.startsWith('/alex/signature/library/')"
+ auth=b"if(!await authorized(req,env)&&!await factorySyncAuthorized(req,env)) return json({error:'Unauthorized'},401);"
+ imported=b"import {factorySyncAuthorized} from './alex-signature-library.mjs';"
+ require(host.count(route)==host.count(auth)==host.count(imported)==1 and host.index(auth)<host.index(route),'ASSIST_WORKER_ANCHOR_CHANGED')
+ patched=host
  result=[]
  for p in bundle.parts:
   body=patched if p.name=='worker.mjs' else replacements.get(p.name,p.body)

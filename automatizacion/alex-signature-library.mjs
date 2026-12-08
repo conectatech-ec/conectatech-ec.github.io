@@ -14,7 +14,7 @@ export async function factorySyncAuthorized(req,env){
  const got=req.headers.get('Authorization')||'',expected='Bearer '+await factorySyncKey(env);if(got.length!==expected.length)return false;let delta=0;for(let i=0;i<got.length;i++)delta|=got.charCodeAt(i)^expected.charCodeAt(i);return delta===0;
 }
 export function validFactoryManifest(m,now=Date.now()){
- if(m?.schema!=='conectatech.alex.factory-consumer.v1'||m.campaign!=='navidad'||m.original_registry_only!==true||m.approval_preserved!==true||m.automatic_customer_delivery!==false||!SHA.test(m.version||'')||!Array.isArray(m.products)||m.products.length>100||m.products.length===0)return false;
+ if(m?.schema!=='conectatech.alex.factory-consumer.v1'||m.campaign!=='navidad'||m.original_registry_only!==true||m.approval_preserved!==true||m.automatic_customer_delivery!==false||!SHA.test(m.version||'')||!Array.isArray(m.products)||m.products.length>100)return false;
  const seen=Date.parse(m.observed_at),upstream=Date.parse(m.index_updated_at);
  if(!Number.isFinite(seen)||!Number.isFinite(upstream)||seen>now+60000||seen<now-86400000||upstream>seen+60000)return false;
  const ids=new Set();
@@ -36,7 +36,7 @@ export async function factoryLibraryFetch(path,req,box){
  if(!path.startsWith(PREFIX+'/'))return null;
  if(box.name!==NS)return json({error:'Private library scope required'},403);
  init(box);
- if(path===PREFIX+'/connection'&&req.method==='GET')return json({consumer_key:await factorySyncKey(box.env),scope:'Original SIGNATURE library consumer only',paid_services:false});
+ if(path===PREFIX+'/connection'&&req.method==='GET'){const m=await manifest(box);if(!m?.upstream?.index_id||!m?.upstream?.control_id)return json({error:'Original connection pending'},409);return json({schema:'conectatech.alex.factory-connection.v1',worker:'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev',consumer_key:await factorySyncKey(box.env),index_id:m.upstream.index_id,control_id:m.upstream.control_id,scope:'Original SIGNATURE consumer only',paid_services:false});}
  if(path===PREFIX+'/manifest'&&req.method==='POST'){
   let m;try{m=JSON.parse(new TextDecoder().decode(await bounded(req,160000)));}catch{return json({error:'Invalid registry'},400);}
   if(!validFactoryManifest(m))return json({error:'Unverified or expired original registry'},409);
