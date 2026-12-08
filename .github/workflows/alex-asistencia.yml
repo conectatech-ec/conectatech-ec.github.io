@@ -28,7 +28,7 @@ jobs:
           python-version: '3.12'
       - run: node --test automatizacion/tests/alex-simulator.test.mjs automatizacion/tests/alex-contextual-suggestions.test.mjs automatizacion/tests/alex-commercial.test.mjs automatizacion/tests/alex-variant-sales.test.mjs automatizacion/tests/alex-signature-private.test.mjs
       - run: python .github/scripts/test_alex_assistance_deploy.py
-      - run: node --test automatizacion/tests/alex-factory-library.test.mjs
+      - run: node --test automatizacion/tests/alex-factory-library.test.mjs automatizacion/tests/alex-factory-adapter.test.mjs
       - id: control
         run: |
           python - <<'PY'
