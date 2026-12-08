@@ -1,15 +1,69 @@
 {
-  "fecha": "2026-11-30",
-  "estado": "INTENTO_PRIVADO_RESTAURADO_PENDIENTE_CORRECCION_GET",
+  "fecha": "2026-12-07",
+  "estado": "CORRECCION_GET_CONCILIADA_RENOVACION_TECNICA_PENDIENTE",
   "cuenta_merchant": "5874003439",
   "instalacion_pr396": "CONSERVADA; NO REPETIDA",
   "worker_read": {
-    "run": 46487571615,
-    "commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+    "operation": "pr396-current-compatibility-read-only",
+    "run_id": "47986811441",
+    "worker_puts": 0,
+    "synthetic_posts": 0,
+    "previous_attempt": "46487571615",
+    "preserved_counters": {
+      "installation_puts": 1,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 1
+    },
+    "public_checkout_enabled": false,
+    "cost_additional_usd": 0,
+    "active_modules_sha256": {
+      "central-source.mjs": "70f808ec82d8d5999dfc67373bc038632421de046f62193fc9a56c5cd82ca8f4",
+      "commerce.mjs": "a38aedefa2935ee1c355848a9394514561c71d8e5653232b6d9203a4f2b6d876",
+      "phone-variants.mjs": "0f546e58a96494e6d2b8ce9524f5908cd5a4d8b9bac579d8dd4db4c6e5d94ed0",
+      "alex-collaborators.mjs": "07b196d67bb013124d074d98cde9b6ba94a7d71e8114b618d8b8e0f0c1c3a11d",
+      "alex-review.mjs": "60dbf5c8854839def17722b6d0d6790504ec298a55ea8a9535c37acaccf37d2c",
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+      "observer-auth.mjs": "a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723",
+      "alex-media.mjs": "c1f924da025e7fc47a4cb75bc71b99327bbda4b54b08ec71c5212f2626e76d69",
+      "alex-policy.mjs": "bcaa91c5f4a61db90e44f28fa1466b86e476942fb9501f5e402e852d4ffc7c2f",
+      "central-data.mjs": "88477914670a94c84ae5dc6bb887841086cd0030c002b75e865c45d91ab7b86d",
+      "central-enrichment.mjs": "36dd3b2d93172250310ec6370430b5e97bb6213c8ef64c90ace1927886759bb2",
+      "messenger-graph.mjs": "7a4b282c3436fa3e837a5e94b978b897a07719534e763547560eccbd36623f20",
+      "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
+      "banner.mjs": "4618c9617ebb968c69dbac88f09af488c4513e96a02514f70e2c6435b1ba9bcb",
+      "marketplace-library.mjs": "02c918700e65cc7af121d583f9a9b900208cccc170fb85ee4994f0dd5e7b0aa9",
+      "marketplace-pilot.mjs": "8d6744a4e1999d108abf9c8e2817b663af1ae155dde780251c711d06d9ab212c",
+      "alex-catalog.mjs": "eb856a9b8711d9aa6a3ca63c43b9212f4501c54c948a96e39a676f08cb1eb3aa",
+      "alex-extra.mjs": "c630a44e86c4fcca4c22a97d5ff2853e59726286cb57e561b74a3e2c1dcf7733",
+      "alex-store.mjs": "faf143113d344de097789b8605b0da5ef2a3bbf2323cb48154469eada5f9024a",
+      "catalog.mjs": "a45b88e735dd673cc817fdd229ece2fbb4494cff1340573b678d90b69a0307d4",
+      "checkout-shared-source.mjs": "f6d547e6fcce84747dcd70f5e72d9c69c10226791892e5ab724d8c3076f86d6f",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "commercial-reception.mjs": "0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92",
+      "live.mjs": "a7b10af47a909066323fcebcfc3ede446619fbfc7e2e2da8d306a5fb9a426575",
+      "alex-signature-store.mjs": "c24a069809423a6174f06490771206f27e29c99cfd098b725dd4ce974baaa00c",
+      "checkout-edge.mjs": "587ea5b9e1c0f13d7962d6ee6a11521c7a4761e63229f85aca8fbd5c5a2d8af0",
+      "messenger-control.mjs": "835d73a7b25821adb67573d65c815f4b2048f7ac8d954a235e5fe1dfeb3f71f9",
+      "messenger-setup.mjs": "406cb10d79576421df60174865da6d7a687aa49cc24e5a17da2e076f2b151ade",
+      "messenger.mjs": "fe79487f6a445810c0127a3d2f2d3e902699b988830a769e4d1842151305a32c",
+      "source-attestations.mjs": "a8686008f2386c8839af0b90d3c408dffa932faf1e6803cec940404959148ece",
+      "messenger-seller.mjs": "c702b782564bafef7bb38268ce527a2e5b23d40891d85f2ee01ab2d2f8849a7e",
+      "observer-dispatch.mjs": "ee546f05ff1ae0cc22d73e169ef10194356014d906a1afbb4c41b32e7959d0b0",
+      "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+      "alex-context.mjs": "571d75aa0032442c3388d7db3c292eb8ea824437561d4732e74dfe34e24f2416",
+      "alex-variant-sales.mjs": "9347e7fc53e84000f36467fbbf279014f2538161c49768ba6201f54accda3bba",
+      "alex.mjs": "35404867378689a743669c04e97d76e1d301e0bdf90adddaa5cdc825f58f35a9",
+      "channels.mjs": "05f55a95a0bba012230593f9eedae0c1aa8ac84a68d885f72a7edd1c5b7b00ee",
+      "checkout-config.mjs": "291531ae313419e9f897fe639df956590d1c04490eafc17cbc4ec0f8965241c6",
+      "checkout-core.mjs": "79294c3015090dea5bf5d8592e06476878e562e4cd23124daaa78fbabe963def",
+      "alex-signature-release.mjs": "9f1ca049db16c29dab9678fd1af939a67641767e65562025b5f6cfa92f359e5d",
+      "alex-ui.mjs": "da82910cdd5b6d873a0463c2505fe8d25aece1a32c907be8efa31a665542ec48"
+    },
     "effective_source": {
-      "cutDate": "2026-11-30",
-      "sourceHash": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
-      "sourceGeneratedAt": "2026-11-30T15:09:45.000Z",
+      "cutDate": "2026-12-07",
+      "sourceHash": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+      "sourceGeneratedAt": "2026-12-08T03:31:11.000Z",
       "sourceTimestampBasis": "original_workbook_core",
       "product": {
         "sku": "ADAP004",
@@ -18,8 +72,26 @@
         "pvpCents": 402
       }
     },
-    "result": "FUENTE_VERIFICADA_Y_MODULOS_ORIGINALES_RESTAURADOS",
-    "no_new_read_performed_for_this_record": true
+    "closure": [
+      {
+        "path": "/api/compra/catalogo",
+        "http": 503,
+        "error": "COMPRA_NO_HABILITADA"
+      },
+      {
+        "path": "/api/compra/admin/pedidos",
+        "http": 401,
+        "error": "Unauthorized"
+      },
+      {
+        "path": "/api/compra/admin/prueba",
+        "http": 404,
+        "error": null
+      }
+    ],
+    "status": "CURRENT_COMPATIBILITY_READ_VERIFIED",
+    "stable_during_read": true,
+    "source_current_at_read": true
   },
   "runtime_modules_sha256": {
     "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
@@ -34,16 +106,14 @@
     "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047"
   },
   "fuente_publicada_actual": {
-    "cut_date": "2026-11-30",
-    "sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
-    "generated_at": "2026-11-30T15:09:45.000Z",
-    "expires_at": "2026-12-01T15:09:45Z",
+    "cut_date": "2026-12-07",
+    "sequence": 16,
+    "sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+    "generated_at": "2026-12-08T03:31:11.000Z",
+    "expires_at": "2026-12-09T03:31:11.000Z",
     "officially_published": true,
-    "publication_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
-    "current_at_attempt": true,
-    "verified_by_run": 46487571615,
-    "freshness_recheck_before_future_write": true,
-    "publication_not_pending": true
+    "worker_verified_by_run": 47986811441,
+    "current_at_read": true
   },
   "nuevo_original_preparado": {
     "cut_date": "2026-11-30",
@@ -70,7 +140,7 @@
     "frecuencia_modificada": false,
     "comentario_pr416": 7258824252,
     "bloqueos": [
-      "CORRECCION_TECNICA_DE_GET_PRIVADO_404_EN_PR396"
+      "RENOVAR_AUTORIZACION_DE_UNA_INSTALACION_Y_REVERSIÓN_ADICIONALES_PARA_EL_DELTA_CORREGIDO"
     ],
     "nuevo_proceso": false,
     "comentario_issue91": 7267894816,
@@ -78,12 +148,18 @@
     "pr422_instalado": true,
     "ejecutor_unico_prueba": "ESTE_CHAT_MERCHANT_CENTER",
     "auxiliar_lectura_retirado": true,
-    "flujo_original_restaurado_arbol": "3e36b0cc7dd61808c1217b131ee507b9eed00bcb",
-    "revision_piloto_actual": "611203db1cd56888895e0cc7c67bc75a7af77e89",
+    "flujo_original_restaurado_arbol": "c5a4dd5c70f33f26a2fc4751225dc4b9a9b005ed",
+    "revision_piloto_actual": "bb22970c11d19a6b648af1d70beb8aa2893c3687",
     "revision_piloto_ultima_observada": "72e62c03ff98c6fc3e9d400ec9ccf271dd7c80ea",
     "responsable_correccion_codigo": "MERCHANT CENTER - CODEX",
     "responsable_ensayo": "ESTE_CHAT",
-    "repartidor_es_condicion_del_ensayo": false
+    "repartidor_es_condicion_del_ensayo": false,
+    "actualizacion_ajena_preservada": {
+      "commit": "bb22970c11d19a6b648af1d70beb8aa2893c3687",
+      "scope": "ALEX asistencia; no cambia módulos de checkout/lector/rutas de su flujo",
+      "runtime_protected_modules_pinned": 17,
+      "all_other_modules_captured_and_preserved_live": true
+    }
   },
   "merchant_observado": {
     "fecha": "2026-11-29",
@@ -106,15 +182,15 @@
     "url_evidencia": "https://merchants.google.com/mc/products/sources/detail?a=5874003439&afmDataSourceId=10791678121&tab=processing"
   },
   "feed": {
-    "file_commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
-    "items": 443,
-    "unique_ids": 443,
-    "in_stock": 406,
-    "out_of_stock": 37,
-    "free_listings_excluded": 443,
-    "shopping_ads_excluded": 443,
-    "feed_sha256": "3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac",
-    "source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+    "file_commit": "3e0b82cf908833da81f644d9c7513c3482623d6e",
+    "items": 449,
+    "unique_ids": 449,
+    "in_stock": 404,
+    "out_of_stock": 45,
+    "free_listings_excluded": 449,
+    "shopping_ads_excluded": 449,
+    "feed_sha256": "39590d2a365e10148dfb8c3d81daf657e9e79fab19674a9b7c2603ce0e1bf510",
+    "source_sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
     "conciliacion_sin_diferencias": true,
     "candidatos_solo_por_stock": [
       "ADAP004",
@@ -130,7 +206,6 @@
       "ADAP043",
       "ADAP046",
       "ADAP047",
-      "ADAP051",
       "ADAP052",
       "ADAP057",
       "ADAP060",
@@ -157,7 +232,6 @@
       "ADAP102",
       "ADAP103",
       "ADAP104",
-      "ANTE001",
       "AROD001",
       "AUDI002",
       "AUDI006",
@@ -178,6 +252,7 @@
       "AUDI093",
       "AUDI097",
       "AUDI100",
+      "AUDI103",
       "AUDI107",
       "AUDI109",
       "AUDI110",
@@ -190,6 +265,7 @@
       "AUDI129",
       "AUDI130",
       "AUDI132",
+      "AUDI133",
       "BARR002",
       "BASE002",
       "BASE006",
@@ -256,8 +332,8 @@
       "CABL178",
       "CABL179",
       "CABL180",
-      "CAMA002",
       "CAMA007",
+      "CAMA008",
       "CAMA009",
       "CAND001",
       "CAPT002",
@@ -271,6 +347,7 @@
       "CARG055",
       "CARG058",
       "CARG068",
+      "CARG070",
       "CARG071",
       "CARG072",
       "CASE004",
@@ -283,6 +360,7 @@
       "CUBO028",
       "DISC004",
       "DISC005",
+      "DISC012",
       "ESTAB002",
       "ESTAB006",
       "ESTAB007",
@@ -323,7 +401,6 @@
       "JUGU043",
       "JUGU048",
       "JUGU051",
-      "JUGU058",
       "JUGU061",
       "JUGU069",
       "JUGU072",
@@ -331,6 +408,7 @@
       "JUGU076",
       "JUGU079",
       "JUGU080",
+      "JUGU081",
       "JUGU082",
       "JUGU087",
       "JUGU088",
@@ -404,10 +482,10 @@
       "MICR28",
       "MICR33",
       "MICR34",
-      "MONI004",
       "MOUS013",
       "MOUS014",
       "MOUS047",
+      "MOUS048",
       "MOUSE046",
       "PALA001",
       "PARL001",
@@ -417,7 +495,6 @@
       "PARL013",
       "PARL017",
       "PARL025",
-      "PARL028",
       "PARL031",
       "PARL032",
       "PARL033",
@@ -458,14 +535,12 @@
       "SOPO036",
       "SOPO039",
       "SOPO042",
-      "SOPO043",
       "SOPO046",
       "SOPO047",
       "SOPO048",
       "SOPO051",
       "SOPO052",
       "SOPO053",
-      "SOPO056",
       "SOPO059",
       "SOPO060",
       "SOPO061",
@@ -479,7 +554,6 @@
       "TABL006",
       "TABL007",
       "TARJ007",
-      "TECL002",
       "TECL005",
       "TECL011",
       "TECL012",
@@ -497,20 +571,19 @@
       "TECL030",
       "TECL031",
       "TECL032",
-      "TELF003",
-      "TELF008",
+      "TECL036",
+      "TELF002",
+      "TELF005",
+      "TELF011",
       "TELF014",
-      "TELF017",
       "TELF018",
       "TELF019",
       "TELF020",
       "TELF022",
-      "TELF024",
       "TELF025",
       "TELF026",
       "TELF027",
       "TELF034",
-      "TELF038",
       "TOMA001",
       "TRIP021",
       "TRIP022",
@@ -522,14 +595,16 @@
       "VENT001",
       "VENT003",
       "VENT006",
-      "VENT009"
+      "VENT009",
+      "WEBC002"
     ],
     "agotados": [
       "ADAP016",
+      "ADAP051",
+      "ANTE001",
       "AUDI009",
       "AUDI056",
-      "AUDI103",
-      "CAMA008",
+      "CAMA002",
       "CAMA010",
       "CARG062",
       "CASE003",
@@ -537,57 +612,45 @@
       "ESTAB005",
       "EXTE003",
       "FLAS021",
+      "JUGU058",
       "JUGU084",
       "JUGU089",
       "JUGU116",
       "JUGU154",
       "LED003",
+      "MONI004",
       "MOUS011",
       "MOUS021",
+      "PARL028",
       "PARL039",
+      "SOPO043",
+      "SOPO056",
       "TABL002",
       "TABL004",
+      "TECL002",
       "TECL010",
       "TECL015",
       "TECL033",
-      "TELF002",
+      "TELF003",
       "TELF004",
-      "TELF005",
+      "TELF008",
       "TELF010",
-      "TELF011",
       "TELF013",
       "TELF016",
+      "TELF017",
       "TELF021",
       "TELF023",
+      "TELF024",
       "TELF028",
       "TELF035",
-      "WEBC002"
+      "TELF038"
     ],
     "lista_final_autorizable": false,
-    "nota": "406 disponibles sólo según stock del feed preparado. No equivalen automáticamente a elegibles; falta cruce final con los 36 aislados y aceptación de Google. Los 37 agotados son otro conjunto. Todos los destinos permanecen excluidos; STEREN no figura en el XML.",
+    "nota": "404 por stock no equivalen a elegibles. Mantener36aislados,45agotados y restricciones fuera de habilitación; no confundir conjuntos ni descontar dos veces.",
     "recibo_validacion": "ca8490dbcde4e7a0c456a6924b74fd79712198f2/google-merchant/validacion.json",
     "regenerado_en_esta_continuacion": false,
     "importacion_google_de_esta_version_confirmada": false,
-    "delta_xml_por_identificadores": {
-      "previous_feed_commit": "3338ed07534cb5aa7174bdb9cf232f5f9c217cc2",
-      "previous_feed_at_utc": "2026-11-30T05:13:54Z",
-      "previous_feed_count": 442,
-      "prepared_feed_commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
-      "prepared_feed_count": 443,
-      "added_ids": [
-        "SOPO048",
-        "SWIT002"
-      ],
-      "removed_ids": [
-        "JUGU081"
-      ],
-      "google_imported_ids_export_not_obtained": true,
-      "note": "Delta entre archivos publicados. La pantalla de Google muestra442 a10h, pero sin exportación por ID no certifica identidad byte a byte del archivo descargado.",
-      "removed_reason_existing_generator": {
-        "JUGU081": "http_publico: HTTP Error 503: Service Unavailable"
-      },
-      "no_manual_reinclusion": true
-    }
+    "version_mantenida": "feeds/google-merchant-ec según validación del corteR16; sin modificar XML"
   },
   "politicas": {
     "texto_aprobado_conservado": true,
@@ -627,7 +690,7 @@
     "envios_y_devoluciones_en_cuenta": "BLOQUEOS_OPERATIVOS_IDENTIFICADOS_SIN_CAMBIAR_CONFIGURACION"
   },
   "etapas_dependientes": {
-    "prueba_checkout": "CORRECCION_DE_CONSULTA_PRIVADA_Y_CONCILIACION_DEL_ALCANCE; NO_REPETIR_INSTALACION_NI_REINICIAR_CONTADORES",
+    "prueba_checkout": "PAQUETE_CORREGIDO_Y_COMPATIBLE; RENOVACIÓN_ESPECIFICA_PENDIENTE; NO_REINICIAR_CONTADORES",
     "lista_final_candidatos": "406 POR STOCK DEL FEED30NOV; MANTENER AISLADOS/RESTRINGIDOS Y CONCILIAR IDENTIFICADORES ANTES DE AUTORIZAR",
     "activacion_fichas": "COMPRA_PUBLICA_AUTORIZADA_FUNCIONAL; POLITICAS_PUBLICAS_Y_ENTREGAS_REALES"
   },
@@ -640,7 +703,7 @@
   "pedidos_reales": 0,
   "prueba_remota_ejecutada": false,
   "costo_adicional_usd": 0,
-  "actualizado_en_utc": "2026-11-30T19:16:03.611303Z",
+  "actualizado_en_utc": "2026-12-08T04:34:09.593260Z",
   "prueba_privada_autorizada": {
     "authorization": "DG_CONTINUA_ESTADO_REAL_UNA_PRUEBA_PRIVADA",
     "modules": [
@@ -653,7 +716,7 @@
     "max_reversion_puts": 1,
     "reuse_completed_record": true,
     "do_not_ask_again_same_scope": true,
-    "current_status": "INTENTO_DETENIDO_GET_404_RESTAURADO; CORRECCION_TECNICA_PENDIENTE",
+    "current_status": "RENOVACION_ESPECIFICA_PENDIENTE",
     "original_publication_missing": false,
     "public_enabled": false,
     "precreation_control_new_targeted_checks": 4,
@@ -666,7 +729,19 @@
     },
     "receipt_run": 46487571615,
     "automatic_repeat_permitted": false,
-    "preserved_budget_not_reset": true
+    "preserved_budget_not_reset": true,
+    "source_and_window_renewal_prepared": true,
+    "new_scope_granted": false,
+    "additional_scope_requested": {
+      "installation_puts": 1,
+      "synthetic_post_attempts_up_to_remaining_total_budget": 1,
+      "reversion_puts": 1
+    },
+    "cumulative_maximums_after_approval": {
+      "installation_puts": 2,
+      "synthetic_post_attempts": 1,
+      "reversion_puts": 2
+    }
   },
   "ci_general_automatico": {
     "run": 46348118083,
@@ -763,5 +838,115 @@
     "prepared_xml_import_confirmed": false,
     "individual_google_eligibility_not_newly_verified": true,
     "observed_at_utc": "2026-11-30T19:20:00Z"
+  },
+  "historico_continuidad_30nov": {
+    "fuente": {
+      "cut_date": "2026-11-30",
+      "sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+      "generated_at": "2026-11-30T15:09:45.000Z",
+      "expires_at": "2026-12-01T15:09:45Z",
+      "officially_published": true,
+      "publication_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
+      "current_at_attempt": true,
+      "verified_by_run": 46487571615,
+      "freshness_recheck_before_future_write": true,
+      "publication_not_pending": true
+    },
+    "feed": {
+      "file_commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
+      "items": 443,
+      "unique_ids": 443,
+      "in_stock": 406,
+      "out_of_stock": 37,
+      "free_listings_excluded": 443,
+      "shopping_ads_excluded": 443,
+      "feed_sha256": "3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac",
+      "source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
+      "conciliacion_sin_diferencias": true,
+      "lista_final_autorizable": false,
+      "nota": "406 disponibles sólo según stock del feed preparado. No equivalen automáticamente a elegibles; falta cruce final con los 36 aislados y aceptación de Google. Los 37 agotados son otro conjunto. Todos los destinos permanecen excluidos; STEREN no figura en el XML.",
+      "recibo_validacion": "ca8490dbcde4e7a0c456a6924b74fd79712198f2/google-merchant/validacion.json",
+      "regenerado_en_esta_continuacion": false,
+      "importacion_google_de_esta_version_confirmada": false,
+      "delta_xml_por_identificadores": {
+        "previous_feed_commit": "3338ed07534cb5aa7174bdb9cf232f5f9c217cc2",
+        "previous_feed_at_utc": "2026-11-30T05:13:54Z",
+        "previous_feed_count": 442,
+        "prepared_feed_commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
+        "prepared_feed_count": 443,
+        "added_ids": [
+          "SOPO048",
+          "SWIT002"
+        ],
+        "removed_ids": [
+          "JUGU081"
+        ],
+        "google_imported_ids_export_not_obtained": true,
+        "note": "Delta entre archivos publicados. La pantalla de Google muestra442 a10h, pero sin exportación por ID no certifica identidad byte a byte del archivo descargado.",
+        "removed_reason_existing_generator": {
+          "JUGU081": "http_publico: HTTP Error 503: Service Unavailable"
+        },
+        "no_manual_reinclusion": true
+      }
+    },
+    "prueba_privada_autorizada": {
+      "authorization": "DG_CONTINUA_ESTADO_REAL_UNA_PRUEBA_PRIVADA",
+      "modules": [
+        "checkout-entry.mjs",
+        "checkout-store.mjs"
+      ],
+      "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+      "max_install_puts": 1,
+      "max_synthetic_posts": 1,
+      "max_reversion_puts": 1,
+      "reuse_completed_record": true,
+      "do_not_ask_again_same_scope": true,
+      "current_status": "RENOVACION_ESPECIFICA_PENDIENTE",
+      "original_publication_missing": false,
+      "public_enabled": false,
+      "precreation_control_new_targeted_checks": 4,
+      "previous_suites_rerun": false,
+      "attempt_started": true,
+      "consumed_counters": {
+        "installation_puts": 1,
+        "synthetic_post_attempts": 0,
+        "reversion_puts": 1
+      },
+      "receipt_run": 46487571615,
+      "automatic_repeat_permitted": false,
+      "preserved_budget_not_reset": true,
+      "source_and_window_renewal_prepared": true,
+      "new_scope_granted": false,
+      "additional_scope_requested": {
+        "installation_puts": 1,
+        "synthetic_post_attempts_up_to_remaining_total_budget": 1,
+        "reversion_puts": 1
+      },
+      "cumulative_maximums_after_approval": {
+        "installation_puts": 2,
+        "synthetic_post_attempts": 1,
+        "reversion_puts": 2
+      }
+    }
+  },
+  "correccion_get": {
+    "received_comment": 7289374642,
+    "support_commit": "4b3f8306ea524970f5e6a65b83666a02c98d3d08",
+    "checks_already_passed": 20,
+    "not_repeated": true,
+    "new_cumulative_budget_checks_passed": 6,
+    "instalable_modules": [
+      "checkout-entry.mjs",
+      "checkout-store.mjs"
+    ],
+    "new_entry_sha256": "28d3b388c332e0b4df04b1014bc4661b5c179bf90a618c1033083db6351948db",
+    "store_unchanged": true,
+    "published_code_not_installed": true
+  },
+  "restricciones_exposicion_comercial": {
+    "STEREN": "RETIRADA_COMERCIAL_VIGENTE",
+    "YANTECH": "NO_EXPONER_MARCA; PRODUCTOS_PUEDEN_VENDERSE_CON_IDENTIDAD_REAL_Y_REQUISITOS_OBLIGATORIOS; NO_FALSEAR",
+    "nuevas_menciones_detectadas_en_texto_xml": [],
+    "revision_visual_total_no_repetida": true
   }
 }

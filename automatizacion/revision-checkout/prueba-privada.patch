@@ -20,7 +20,7 @@ diff --git a/automatizacion/checkout-entry.mjs b/automatizacion/checkout-entry.m
 +  headers.set('X-CT-PR396-' + layer, privateStateProtocol);
 +  return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
 +};
-+const testUntil = Date.parse('2026-12-01T02:37:23Z');
++const testUntil = Date.parse('2026-12-09T03:26:11Z');
 +const json = (value, status = 200) => Response.json(value, {status, headers: {'Cache-Control': 'no-store'}});
 +const contact = Object.freeze({name: 'Cliente sintético prueba privada', phone: '0000000000', email: '',
 +  city: 'Quito', address: 'Dirección sintética sin entrega', postalCode: '000000'});
@@ -135,10 +135,9 @@ diff --git a/automatizacion/checkout-entry.mjs b/automatizacion/checkout-entry.m
 +  }
 +}
 diff --git a/automatizacion/checkout-store.mjs b/automatizacion/checkout-store.mjs
-index e1a94c35..60b2734f 100644
 --- a/automatizacion/checkout-store.mjs
 +++ b/automatizacion/checkout-store.mjs
-@@ -154,7 +154,9 @@ export async function checkoutFetch(path, req, box, {config, sourceProvider, sea
+@@ -154,7 +154,9 @@
          if (subtotal !== q.subtotalCents || shipping.costCents !== q.shippingCents || shipping.earliest !== q.delivery.earliest || shipping.latest !== q.delivery.latest) fail('CONDICIONES_CAMBIARON_COTIZAR_NUEVAMENTE', 409);
          if (row(box, 'SELECT COUNT(*) AS n FROM checkout_orders WHERE created>=?', Math.floor(commitNow / 86400000) * 86400000).n >= config.maxOrdersPerDay || row(box, "SELECT COUNT(*) AS n FROM checkout_orders WHERE allocation='pending_web'").n >= config.maxOpenOrders) fail('LIMITE_TEMPORAL_ALCANZADO', 429);
          const r = {...q, id: 'CT-' + crypto.randomUUID(), createdAt: new Date(commitNow).toISOString(), status: 'pedido_recibido_contraentrega',

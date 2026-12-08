@@ -1,0 +1,90 @@
+{
+  "operation": "pr396-current-compatibility-read-only",
+  "run_id": "47986811441",
+  "worker_puts": 0,
+  "synthetic_posts": 0,
+  "previous_attempt": "46487571615",
+  "preserved_counters": {
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1
+  },
+  "public_checkout_enabled": false,
+  "cost_additional_usd": 0,
+  "active_modules_sha256": {
+    "central-source.mjs": "70f808ec82d8d5999dfc67373bc038632421de046f62193fc9a56c5cd82ca8f4",
+    "commerce.mjs": "a38aedefa2935ee1c355848a9394514561c71d8e5653232b6d9203a4f2b6d876",
+    "phone-variants.mjs": "0f546e58a96494e6d2b8ce9524f5908cd5a4d8b9bac579d8dd4db4c6e5d94ed0",
+    "alex-collaborators.mjs": "07b196d67bb013124d074d98cde9b6ba94a7d71e8114b618d8b8e0f0c1c3a11d",
+    "alex-review.mjs": "60dbf5c8854839def17722b6d0d6790504ec298a55ea8a9535c37acaccf37d2c",
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+    "observer-auth.mjs": "a8a947ca7d6168d93b7738d949a7d4b143765475f16de2c6c3d2c5d4a8958723",
+    "alex-media.mjs": "c1f924da025e7fc47a4cb75bc71b99327bbda4b54b08ec71c5212f2626e76d69",
+    "alex-policy.mjs": "bcaa91c5f4a61db90e44f28fa1466b86e476942fb9501f5e402e852d4ffc7c2f",
+    "central-data.mjs": "88477914670a94c84ae5dc6bb887841086cd0030c002b75e865c45d91ab7b86d",
+    "central-enrichment.mjs": "36dd3b2d93172250310ec6370430b5e97bb6213c8ef64c90ace1927886759bb2",
+    "messenger-graph.mjs": "7a4b282c3436fa3e837a5e94b978b897a07719534e763547560eccbd36623f20",
+    "worker.mjs": "e0dc4f7303447e45d57fb94933030597dbfda2dabfb0f2bb94ac85229f8393ec",
+    "banner.mjs": "4618c9617ebb968c69dbac88f09af488c4513e96a02514f70e2c6435b1ba9bcb",
+    "marketplace-library.mjs": "02c918700e65cc7af121d583f9a9b900208cccc170fb85ee4994f0dd5e7b0aa9",
+    "marketplace-pilot.mjs": "8d6744a4e1999d108abf9c8e2817b663af1ae155dde780251c711d06d9ab212c",
+    "alex-catalog.mjs": "eb856a9b8711d9aa6a3ca63c43b9212f4501c54c948a96e39a676f08cb1eb3aa",
+    "alex-extra.mjs": "c630a44e86c4fcca4c22a97d5ff2853e59726286cb57e561b74a3e2c1dcf7733",
+    "alex-store.mjs": "faf143113d344de097789b8605b0da5ef2a3bbf2323cb48154469eada5f9024a",
+    "catalog.mjs": "a45b88e735dd673cc817fdd229ece2fbb4494cff1340573b678d90b69a0307d4",
+    "checkout-shared-source.mjs": "f6d547e6fcce84747dcd70f5e72d9c69c10226791892e5ab724d8c3076f86d6f",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "commercial-reception.mjs": "0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92",
+    "live.mjs": "a7b10af47a909066323fcebcfc3ede446619fbfc7e2e2da8d306a5fb9a426575",
+    "alex-signature-store.mjs": "c24a069809423a6174f06490771206f27e29c99cfd098b725dd4ce974baaa00c",
+    "checkout-edge.mjs": "587ea5b9e1c0f13d7962d6ee6a11521c7a4761e63229f85aca8fbd5c5a2d8af0",
+    "messenger-control.mjs": "835d73a7b25821adb67573d65c815f4b2048f7ac8d954a235e5fe1dfeb3f71f9",
+    "messenger-setup.mjs": "406cb10d79576421df60174865da6d7a687aa49cc24e5a17da2e076f2b151ade",
+    "messenger.mjs": "fe79487f6a445810c0127a3d2f2d3e902699b988830a769e4d1842151305a32c",
+    "source-attestations.mjs": "a8686008f2386c8839af0b90d3c408dffa932faf1e6803cec940404959148ece",
+    "messenger-seller.mjs": "c702b782564bafef7bb38268ce527a2e5b23d40891d85f2ee01ab2d2f8849a7e",
+    "observer-dispatch.mjs": "ee546f05ff1ae0cc22d73e169ef10194356014d906a1afbb4c41b32e7959d0b0",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+    "alex-context.mjs": "571d75aa0032442c3388d7db3c292eb8ea824437561d4732e74dfe34e24f2416",
+    "alex-variant-sales.mjs": "9347e7fc53e84000f36467fbbf279014f2538161c49768ba6201f54accda3bba",
+    "alex.mjs": "35404867378689a743669c04e97d76e1d301e0bdf90adddaa5cdc825f58f35a9",
+    "channels.mjs": "05f55a95a0bba012230593f9eedae0c1aa8ac84a68d885f72a7edd1c5b7b00ee",
+    "checkout-config.mjs": "291531ae313419e9f897fe639df956590d1c04490eafc17cbc4ec0f8965241c6",
+    "checkout-core.mjs": "79294c3015090dea5bf5d8592e06476878e562e4cd23124daaa78fbabe963def",
+    "alex-signature-release.mjs": "9f1ca049db16c29dab9678fd1af939a67641767e65562025b5f6cfa92f359e5d",
+    "alex-ui.mjs": "da82910cdd5b6d873a0463c2505fe8d25aece1a32c907be8efa31a665542ec48"
+  },
+  "effective_source": {
+    "cutDate": "2026-12-07",
+    "sourceHash": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+    "sourceGeneratedAt": "2026-12-08T03:31:11.000Z",
+    "sourceTimestampBasis": "original_workbook_core",
+    "product": {
+      "sku": "ADAP004",
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    }
+  },
+  "closure": [
+    {
+      "path": "/api/compra/catalogo",
+      "http": 503,
+      "error": "COMPRA_NO_HABILITADA"
+    },
+    {
+      "path": "/api/compra/admin/pedidos",
+      "http": 401,
+      "error": "Unauthorized"
+    },
+    {
+      "path": "/api/compra/admin/prueba",
+      "http": 404,
+      "error": null
+    }
+  ],
+  "status": "CURRENT_COMPATIBILITY_READ_VERIFIED",
+  "stable_during_read": true,
+  "source_current_at_read": true
+}
