@@ -187,7 +187,7 @@
     "generated_at": "2026-12-08T03:31:11.000Z",
     "expires_at": "2026-12-09T03:31:11.000Z",
     "officially_published": true,
-    "worker_verified_by_run": 47986811441,
+    "worker_verified_by_run": 47995792869,
     "current_at_read": true
   },
   "aviso_datos_preparado": {
@@ -203,29 +203,21 @@
     "publicado": false
   },
   "comprobacion_privada_checkout": {
-    "run": 46487571615,
-    "execution_commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
-    "receipt_path": "automatizacion/revision-checkout/resultado-46487571615.json",
-    "receipt_commit": "7ba20e83d9e0251ec3a2a49629e4adc94849edfa",
-    "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
-    "installation_puts": 1,
+    "run": 47995792869,
+    "status": "BLOCKED_BEFORE_POST_RESTORATION_VERIFIED",
+    "receipt_path": "automatizacion/revision-checkout/resultado-47995792869.json",
+    "installation_puts": 2,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 1,
-    "existing_test_http": 404,
-    "phase": "check_existing_synthetic_test",
-    "error": "EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION",
-    "restored_sha256": {
-      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
-    },
+    "reversion_puts": 2,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "restored_original_modules": true,
     "other_modules_and_settings_preserved": true,
     "public_checkout_http": 503,
     "admin_unauthorized_http": 401,
     "private_route_after_reversion_http": 404,
+    "blocker": "GET503_IDENTIFICA_ENTRY_PERO_NO_STORE",
     "new_orders_created_by_attempt": 0,
-    "previous_test_absence_proven": false,
-    "automatic_repeat_permitted": false,
-    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
+    "automatic_repeat_permitted": false
   },
   "datos_repartidor_condicionan_ensayo_privado": false,
   "feed_tecnico_preparado": {
@@ -242,7 +234,7 @@
     "regenerado": false
   },
   "paquete_apertura_preparado": {
-    "estado": "NO_AUTORIZAR_EJECUCION_HASTA_CIERRE_ENSAYO_Y_CONDICIONES_REALES",
+    "estado": "PREPARADO_CERRADO_POR_ENSAYO_REMOTO_NO_SUPERADO_Y_CONDICIONES_REALES_DE_APERTURA",
     "paginas": [
       "/compra/",
       "/garantias/",
@@ -302,7 +294,7 @@
     "no_manual_reinclusion": true
   },
   "comprobacion_privada_checkout_compatibilidad": {
-    "run": 47986811441,
+    "run": 47995161547,
     "only_get": true,
     "new_worker_puts": 0,
     "new_synthetic_posts": 0,
@@ -313,12 +305,54 @@
     },
     "correction_available": true,
     "support_checks_preserved": 20,
-    "additional_scope_pending_approval": true
+    "additional_scope_pending_approval": false,
+    "owner_authorization_received": true,
+    "additional_installation_and_reversion_consumed": true,
+    "remote_test_passed": false
   },
   "restricciones_exposicion_marca": {
     "STEREN": "RETIRADA_VIGENTE",
     "YANTECH": "NO_EXPONER_MARCA; CONSERVAR_PRODUCTOS_E_IDENTIDAD_REAL; RESPETAR_DATOS_OBLIGATORIOS_GOOGLE",
     "menciones_de_texto_en_xml_detectadas": [],
     "sin_repetir_revision_visual_completa": true
+  },
+  "comprobacion_privada_checkout_historial_original": {
+    "run": 46487571615,
+    "execution_commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+    "receipt_path": "automatizacion/revision-checkout/resultado-46487571615.json",
+    "receipt_commit": "7ba20e83d9e0251ec3a2a49629e4adc94849edfa",
+    "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1,
+    "existing_test_http": 404,
+    "phase": "check_existing_synthetic_test",
+    "error": "EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION",
+    "restored_sha256": {
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+    },
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "private_route_after_reversion_http": 404,
+    "new_orders_created_by_attempt": 0,
+    "previous_test_absence_proven": false,
+    "automatic_repeat_permitted": false,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
+  },
+  "bloqueos_tecnicos_actuales": [
+    "Corregir en PR396 la ruta privada entre entrada y almacenamiento:6GET503 sin marcaStore; no inferir ausencia de pedido ni repetir instalación",
+    "Completar ensayo con delta corregido y nueva autorización de instalación/reversión si es indispensable; conservar POST máximo1 total"
+  ],
+  "actualizacion_20261208": {
+    "checkout_publico": false,
+    "escrituras_comerciales": false,
+    "politicas_aprobadas_sin_cambios": true,
+    "plazo_reembolso_7_dias_ya_aprobado": true,
+    "capacidad_acreditacion_solo_apertura": true,
+    "fuente_y_feed_mismo_sha": true,
+    "feed_stock_no_equivale_elegibilidad_google": true,
+    "costo_adicional_usd": 0
   }
 }

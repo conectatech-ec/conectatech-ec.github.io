@@ -52,9 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Autorizar renovación técnica puntual del paquete corregido de PR396; conservar presupuestos acumulados",
-    "Completar único ensayo privado y reversión con consulta previa identificada de dos capas",
-    "Lista final de SKU por identidad, fuente vigente y restricciones antes de apertura"
+    "Resolver el bloqueo de GET privado Entry/Store documentado en PR396 y conservar acumulados2/0/2",
+    "Completar ensayo remoto únicamente tras delta revisado y permiso específico si exige nueva instalación/reversión",
+    "Cerrar lista final de SKU por identidad, fuente vigente, imágenes y restricciones antes de apertura"
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -836,5 +836,46 @@
     "public_checkout_closed": true,
     "policies_and_notice_unchanged": true,
     "courier_is_opening_gate_only": true
+  },
+  "actualizacion_operativa_20261208": {
+    "estado": "PRUEBA_PRIVADA_BLOQUEADA_ANTES_POST_RESTAURACION_VERIFICADA",
+    "run": 47995792869,
+    "source": {
+      "cutDate": "2026-12-07",
+      "sourceHash": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+      "sourceGeneratedAt": "2026-12-08T03:31:11.000Z",
+      "sourceTimestampBasis": "original_workbook_core",
+      "product": {
+        "sku": "ADAP004",
+        "stock": 11,
+        "priceCents": 350,
+        "pvpCents": 402
+      }
+    },
+    "contadores_acumulados": {
+      "installation_puts": 2,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 2
+    },
+    "ensayo_completo": false,
+    "publico_cerrado": true,
+    "modulos_y_configuracion_preservados": true,
+    "reversion_verificada": true,
+    "politica_publica_modificada": false,
+    "condiciones_comerciales_modificadas": false,
+    "tarifa_5_y_repartidor_solo_apertura": true,
+    "feed": {
+      "referencias": 449,
+      "disponibles_por_stock": 404,
+      "agotadas": 45,
+      "sha256": "39590d2a365e10148dfb8c3d81daf657e9e79fab19674a9b7c2603ce0e1bf510",
+      "elegibilidad_google_no_confirmada": true,
+      "destinos_excluidos": [
+        "Free_listings",
+        "Shopping_ads"
+      ]
+    },
+    "siguiente_accion": "Soporte técnico puntual en PR396 para identificar y resolver el GET sin marcaStore; no más instalaciones con permiso consumido",
+    "costo_adicional": 0
   }
 }
