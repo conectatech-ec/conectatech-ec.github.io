@@ -1,7 +1,7 @@
 // Actual private simulator browser conversations. No screenshots, asset paths,
 // private hashes, personal messages or credentials are exported in the receipt.
 import {spawn} from 'node:child_process';
-import {access,mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
+import {access,mkdtemp,mkdir,writeFile,rm,readdir,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import policy from '../../automatizacion/alex-policy.json' with {type:'json'};
@@ -56,14 +56,14 @@ async function verifyFiles(r){
  await until("Array.from(document.querySelectorAll('#chat .media-actions button')).some(b=>b.textContent==='Compartir imagen'&&!b.disabled)",30000);
  const before=await evaluate('window.__sharePayloads.length');await evaluate("Array.from(document.querySelectorAll('#chat .media-actions button')).filter(b=>b.textContent==='Compartir imagen'&&!b.disabled).at(-1).click()");await until(`window.__sharePayloads.length>${before}`);
  const shared=await evaluate('window.__sharePayloads.at(-1)');check(shared.files===1&&shared.bytes>0&&shared.typedImage===true,'VERIFIED_IMAGE_SHARE_NOT_PREPARED');
- r.row.shareable_files=1;r.row.media_status=publicEntries.some(e=>e.kind==='approved_banner')?'approved_signature_available':'verified_photo_signature_not_released';r.row.native_share_payload_prepared=true;r.row.customer_send_executed=false;
+ const existing=new Set(await readdir(downloadDir));await evaluate("Array.from(document.querySelectorAll('#chat .media-actions button')).filter(b=>b.textContent==='Descargar imagen'&&!b.disabled).at(-1).click()");let downloaded;for(let i=0;i<40;i++){const names=await readdir(downloadDir);downloaded=names.find(n=>!existing.has(n)&&!n.endsWith('.crdownload'));if(downloaded)break;await sleep(150);}check(downloaded,'ACTUAL_IMAGE_DOWNLOAD_MISSING');const bytes=await readFile(join(downloadDir,downloaded)),digest=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex');check(publicEntries.some(e=>e.sha256===digest),'DOWNLOADED_IMAGE_HASH_MISMATCH');r.row.download_verified=true;r.row.shareable_files=1;r.row.media_status=publicEntries.some(e=>e.kind==='approved_banner')?'approved_signature_available':'verified_photo_signature_not_released';r.row.native_share_payload_prepared=true;r.row.customer_send_executed=false;
 }
 try{
  check(typeof token==='string'&&token.length>=32,'PILOT_SECRET_REQUIRED');await mkdir(DIR,{recursive:true});
  hub=await (await fetch('https://conectatech-ec.github.io/datos-593/corte-comercial-publico-validado.json',{redirect:'error',cache:'no-store'})).json();
  const health=await json('/health'),quota=await json('/alex/quota');check(health.meta_ingress_enabled===false&&quota.paid_fallback===false&&quota.reserved_limit===policy.daily_neurons_reserved,'FREE_CLOSED_PILOT_REQUIRED');
  report.source={cut_date:hub.fecha_corte,sha256:hub.sha256_original};report.quota={preventive_remaining_calls:quota.remaining_calls,limit_unchanged:true};
- stage='launch';await launch();await command('Browser.grantPermissions',{origin:BASE,permissions:['clipboardReadWrite','clipboardSanitizedWrite']},false);
+ stage='launch';await launch();downloadDir=join(profileDir,'downloads');await mkdir(downloadDir,{recursive:true});await command('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloadDir},false);await command('Browser.grantPermissions',{origin:BASE,permissions:['clipboardReadWrite','clipboardSanitizedWrite']},false);
  await evaluate("(()=>{window.__sharePayloads=[];Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.__sharePayloads.push({files:data.files?.length||0,bytes:data.files?.[0]?.size||0,typedImage:/^image\\//.test(data.files?.[0]?.type||'')});}});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});return true;})()");
  for(const id of ['COL001','COL002']){
   stage=id;await evaluate(`(()=>{document.getElementById('collaborator').value=${JSON.stringify(id)};document.getElementById('collaborator').dispatchEvent(new Event('change'));return true;})()`);await until("!document.getElementById('message').disabled");
