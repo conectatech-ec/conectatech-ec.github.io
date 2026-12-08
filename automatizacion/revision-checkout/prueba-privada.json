@@ -1,7 +1,7 @@
 {
   "schema": "conectatech.checkout-private-test-proposal.v1",
-  "status": "PREPARED_PENDING_SPECIFIC_CONTINUATION_AUTHORIZATION",
-  "base_commit": "bb22970c11d19a6b648af1d70beb8aa2893c3687",
+  "status": "AUTHORIZED_SPECIFIC_CONTINUATION",
+  "base_commit": "780a2f80a7e5fcb20bca0b15b98975b6fab9b650",
   "modules": [
     {
       "module": "checkout-entry.mjs",
@@ -30,7 +30,7 @@
   },
   "cost_additional_usd": 0,
   "remote_test_executed": false,
-  "new_targeted_checks_passed": 4,
+  "new_targeted_checks_passed": 9,
   "source_preflight": {
     "approved_public_cut": "2026-12-07",
     "candidate_original_sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
@@ -46,11 +46,12 @@
   },
   "renewal_only_change": "testUntil; store unchanged; no new test idempotency key",
   "identity_read": {
-    "run": 46346203317,
-    "job": 141608949372,
-    "commit": "c3dbc5000a93eb3b99df2c2c4fb5dbc5c0a61b49"
+    "run": 47995161547,
+    "source_current_at_read": true,
+    "worker_puts": 0,
+    "synthetic_posts": 0
   },
-  "authorization_granted": false,
+  "authorization_granted": true,
   "installation_blocked_until": [
     "MISMO_SHA_VALIDADO_Y_PUBLICADO_POR_FLUJO_ORIGINAL",
     "FUENTE_EFECTIVA_VIGENTE_Y_COINCIDENTE_INMEDIATAMENTE_ANTES_DE_PUT",
@@ -77,5 +78,7 @@
     "installation_puts": 1,
     "synthetic_post_attempts_up_to_remaining_total_budget": 1,
     "reversion_puts": 1
-  }
+  },
+  "authorization_scope": "DG_EXPRESS_CONTINUATION_ONE_ADDITIONAL_INSTALL_AND_SPECIFIC_ROLLBACK_POST_TOTAL_ONE",
+  "previously_verified_source_receipt_preserved": true
 }
