@@ -50,11 +50,71 @@ export async function loadOriginalTransport(path,{expectedSHA=transportSHA}={}){
  requireSafe(typeof module.privateRequest==='function','ORIGINAL_TRANSPORT_EXPORT_REQUIRED');return module.privateRequest;
 }
 
-export function observedReply(d){
+function textPrivacyError(text,token=''){
+ if(typeof text!=='string'||text.length>=10000)return 'SIMULATOR_TEXT_INVALID';
+ if(token&&text.includes(token)||/(?:Bearer\s+\S+|PILOT_TOKEN|CLOUDFLARE_API_TOKEN|access_token\s*[:=])/i.test(text))return 'SIMULATOR_CREDENTIAL_EXPOSED';
+ if(/\b(?:stock|existencias|unidades|cantidad)\s*[:=]?\s*\d+/i.test(text))return 'SIMULATOR_PRIVATE_QUANTITY_EXPOSED';
+ if(/\b(?:costos?|margen|utilidad)\s*[:=$]?\s*\d+/i.test(text))return 'SIMULATOR_PRIVATE_COST_EXPOSED';
+ return null;
+}
+const boundedCents=raw=>{
+ requireSafe(typeof raw==='string'&&/^\d{1,7}\.\d{2}$/.test(raw),'SIMULATOR_PRICE_FORMAT_INVALID');
+ const cents=Number(raw.replace('.',''));requireSafe(Number.isSafeInteger(cents)&&cents>0&&cents<=1_000_000_000,'SIMULATOR_PRICE_FORMAT_INVALID');return cents;
+};
+const optionCents=value=>{
+ requireSafe(typeof value==='number'&&Number.isFinite(value)&&value>0&&value<=10_000_000,'SIMULATOR_VARIANT_PRICE_INVALID');
+ const cents=Math.round(value*100);requireSafe(Number.isSafeInteger(cents)&&Math.abs(value*100-cents)<1e-7,'SIMULATOR_VARIANT_PRICE_INVALID');return cents;
+};
+
+// These are the two ORIGINAL renderer formats, not a search for any expected number.
+export function displayedQuote(d,{sku,kind}){
+ requireSafe(Object.hasOwn(TARGETS,sku)&&['cash','card'].includes(kind),'SIMULATOR_TARGET_DENIED');
+ if(d.variant_options!=null)requireSafe(Array.isArray(d.variant_options),'SIMULATOR_VARIANT_SCHEMA_INVALID');
+ if(d.variant_options?.length){
+  const options=d.variant_options,selected=options.filter(o=>o&&o.sku===sku);
+  requireSafe(options.length===1&&selected.length===1,'SIMULATOR_VARIANT_TARGET_NOT_UNIQUE');
+  const o=selected[0];requireSafe(o.current===true,'SIMULATOR_VARIANT_NOT_CURRENT');
+  requireSafe(typeof o.label==='string'&&o.label.length>0&&o.label.length<=250&&!/[\r\n$]/.test(o.label),'SIMULATOR_VARIANT_LABEL_INVALID');
+  const cash=optionCents(o.cash),card=optionCents(o.card);
+  const lines=d.text.split('\n').map(s=>s.trim()).filter(Boolean);
+  requireSafe(lines.length===2,'SIMULATOR_VARIANT_TEXT_SHAPE_INVALID');
+  const cashSuffix=' · 💵 de contado',cardSuffix=' · 💳 con tarjeta (PVP)';
+  const role=lines[0].endsWith(cashSuffix)?'cash':lines[0].endsWith(cardSuffix)?'card':null;
+  requireSafe(role,'SIMULATOR_QUOTE_MODALITY_MISMATCH');
+  const title=lines[0].slice(0,-(role==='cash'?cashSuffix.length:cardSuffix.length));
+  requireSafe(title.trim().length>0&&title.length<=200&&!title.includes('$'),'SIMULATOR_VARIANT_HEADER_INVALID');
+  const row=lines[1].match(/^• ([^\r\n$]+): \$(\d{1,7}\.\d{2})$/);
+  requireSafe(row&&row[1]===o.label,'SIMULATOR_VARIANT_ROW_MISMATCH');
+  return {format:'original_variant_list',role,displayed_centavos:boundedCents(row[2]),option_cash_centavos:cash,option_card_centavos:card,variant_current:true,option_label_sha256:digest(o.label)};
+ }
+ const icon=kind==='cash'?'💵':'💳',line=d.text.split('\n').find(s=>s.startsWith(icon+' '));
+ const amount=line?.match(/:\s*\$(\d{1,7}\.\d{2})(?=\s|$)/);
+ requireSafe(amount,'SIMULATOR_QUOTE_PRICE_MISMATCH');
+ return {format:'original_fact_line',role:kind,displayed_centavos:boundedCents(amount[1])};
+}
+
+export function inspectPublicQuote(d,{sku,kind,token=''}={}){
+ if(!Object.hasOwn(TARGETS,sku)||!['cash','card'].includes(kind))return {redacted:true};
+ const out={requested_sku:sku,requested_kind:kind,text_sha256:typeof d?.text==='string'?digest(d.text):null};
+ if(textPrivacyError(d?.text,token))return {...out,redacted:true};
+ out.redacted=false;
+ out.variant_options_count=Array.isArray(d.variant_options)&&d.variant_options.length<=50?d.variant_options.length:null;
+ // Record only the requested SKU's explicitly PUBLIC cash/card fields, never other rows.
+ const selected=Array.isArray(d.variant_options)?d.variant_options.filter(o=>o&&o.sku===sku):[];
+ out.target_options_count=selected.length<=50?selected.length:null;
+ if(selected.length===1&&selected[0].current===true){
+  try{out.option_cash_centavos=optionCents(selected[0].cash);out.option_card_centavos=optionCents(selected[0].card);}catch{}
+ }
+ try{Object.assign(out,displayedQuote(d,{sku,kind}));}
+ catch(error){out.parse_error=safeCode(error.message)||'SIMULATOR_QUOTE_PARSE_FAILED';}
+ return out;
+}
+
+export function observedReply(d,context={}){
  if(!d||typeof d!=='object'||Array.isArray(d))return null;
  const sha=typeof d.source_sha256==='string'&&/^[a-f0-9]{64}$/.test(d.source_sha256)?d.source_sha256:null;
  const cut=typeof d.inventory_cut_date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.inventory_cut_date)?d.inventory_cut_date:null;
- return {source_sha256:sha,inventory_cut_date:cut,source_kind:['validated_central_593','shared_validated_central_593'].includes(d.source_kind)?d.source_kind:null,source_error_code:publicError(d.source_error_code),error_code:publicError(d.error_code),presentation_state:['verified','unchanged','unavailable','stale'].includes(d.presentation_state)?d.presentation_state:null,presentation_error_code:publicError(d.presentation_error_code),source_fresh:d.source_fresh===true,quote_current:d.quote_current===true,generative:d.generative===true,outbound_enabled:d.outbound_enabled===true};
+ return {source_sha256:sha,inventory_cut_date:cut,source_kind:['validated_central_593','shared_validated_central_593'].includes(d.source_kind)?d.source_kind:null,source_error_code:publicError(d.source_error_code),error_code:publicError(d.error_code),presentation_state:['verified','unchanged','unavailable','stale'].includes(d.presentation_state)?d.presentation_state:null,presentation_error_code:publicError(d.presentation_error_code),source_fresh:d.source_fresh===true,quote_current:d.quote_current===true,generative:d.generative===true,outbound_enabled:d.outbound_enabled===true,public_quote_inspection:inspectPublicQuote(d,context)};
 }
 
 export function verifyReply(d,{sku,kind,token=''}){
@@ -67,18 +127,14 @@ export function verifyReply(d,{sku,kind,token=''}){
  requireSafe(Array.isArray(d.focus)&&d.focus.length===1&&d.focus[0]===sku,'SIMULATOR_FOCUS_MISMATCH');
  requireSafe(Array.isArray(d.facts)&&d.facts.includes(sku+'.'+kind),'SIMULATOR_PRICE_FACT_MISSING');
  requireSafe(!['interest','handoff','reserve','buy','purchase','order','erase'].includes(d.action),'SIMULATOR_NONQUOTE_ACTION');
- requireSafe(typeof d.text==='string'&&d.text.length<10000,'SIMULATOR_TEXT_INVALID');
- requireSafe(!token||!d.text.includes(token),'SIMULATOR_CREDENTIAL_EXPOSED');
- requireSafe(!/(?:Bearer\s+\S+|PILOT_TOKEN|CLOUDFLARE_API_TOKEN|access_token\s*[:=])/i.test(d.text),'SIMULATOR_CREDENTIAL_EXPOSED');
- requireSafe(!/\b(?:stock|existencias|unidades|cantidad)\s*[:=]?\s*\d+/i.test(d.text),'SIMULATOR_PRIVATE_QUANTITY_EXPOSED');
- requireSafe(!/\b(?:costos?|margen|utilidad)\s*[:=$]?\s*\d+/i.test(d.text),'SIMULATOR_PRIVATE_COST_EXPOSED');
- const icon=kind==='cash'?'💵':'💳';
- const line=d.text.split('\n').find(s=>s.startsWith(icon+' '));
- const amount=line?.match(/:\s*\$(\d+\.\d{2})(?=\s|$)/);
- requireSafe(amount&&Math.round(Number(amount[1])*100)===target[kind],'SIMULATOR_QUOTE_PRICE_MISMATCH');
+ const privacy=textPrivacyError(d.text,token);requireSafe(!privacy,privacy);
+ const parsed=displayedQuote(d,{sku,kind});
+ requireSafe(parsed.role===kind,'SIMULATOR_QUOTE_MODALITY_MISMATCH');
+ if(parsed.format==='original_variant_list')requireSafe(parsed.option_cash_centavos===target.cash&&parsed.option_card_centavos===target.card,'SIMULATOR_VARIANT_PRICE_MISMATCH');
+ requireSafe(parsed.displayed_centavos===target[kind],'SIMULATOR_QUOTE_PRICE_MISMATCH');
  const amounts=[...d.text.matchAll(/\$(\d+(?:\.\d{2})?)/g)].map(m=>Math.round(Number(m[1])*100));
- requireSafe(amounts.length>0&&amounts.every(x=>[target.cash,target.card].includes(x)),'SIMULATOR_UNEXPECTED_AMOUNT');
- return {sku,kind,price_centavos:target[kind],source_sha256:SOURCE,inventory_cut_date:'2026-12-07',source_kind:d.source_kind,source_fresh:true,quote_current:true,presentation_version:d.presentation_version,presentation_state:d.presentation_state,facts_verified:[sku+'.'+kind],availability:'in_stock',availability_evidence:'Original pinned factBook exposes cash/card facts only for current products with a positive availability marker.',generative:false,outbound_enabled:false,quantity_exposed:false,response_text_sha256:digest(d.text)};
+ requireSafe(amounts.length>0&&amounts.length===(d.text.match(/\$/g)||[]).length&&amounts.every(x=>[target.cash,target.card].includes(x)),'SIMULATOR_UNEXPECTED_AMOUNT');
+ return {sku,kind,price_centavos:parsed.displayed_centavos,price_format:parsed.format,...(parsed.option_label_sha256?{option_label_sha256:parsed.option_label_sha256}:{}),source_sha256:SOURCE,inventory_cut_date:'2026-12-07',source_kind:d.source_kind,source_fresh:true,quote_current:true,presentation_version:d.presentation_version,presentation_state:d.presentation_state,facts_verified:[sku+'.'+kind],availability:'in_stock',availability_evidence:parsed.format==='original_variant_list'?'Original variantSalesReply includes current offers only when stock marker is positive and the verified source permits the SKU.':'Original pinned factBook exposes cash/card facts only for current products with a positive availability marker.',generative:false,outbound_enabled:false,quantity_exposed:false,response_text_sha256:digest(d.text)};
 }
 
 export async function runProbe({request,token,fetcher=fetch,sessionFactory=()=>crypto.randomUUID()}){
@@ -96,7 +152,7 @@ export async function runProbe({request,token,fetcher=fetch,sessionFactory=()=>c
   try{d=JSON.parse(Buffer.from(response.bytes_b64,'base64').toString('utf8'));}catch{result.ok=false;result.error='SIMULATOR_RESPONSE_INVALID';break;}
   result.internal_conversation_turns_confirmed++;result.operator_memory_written=true;used.add(sku);result.isolated_sessions_created=used.size;
   try{result.quotes.push(verifyReply(d,{sku,kind,token}));}
-  catch(error){result.ok=false;result.error=safeCode(error.message)||'SIMULATOR_VERIFICATION_FAILED';result.observed=observedReply(d);break;}
+  catch(error){result.ok=false;result.error=safeCode(error.message)||'SIMULATOR_VERIFICATION_FAILED';result.observed=observedReply(d,{sku,kind,token});break;}
  }
  return result;
 }
