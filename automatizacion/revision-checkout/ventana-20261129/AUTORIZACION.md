@@ -1,39 +1,53 @@
-# Estado vigente — intento privado detenido y restaurado, 30/11/2026
+# Renovación técnica puntual — continuación privada PR #396
 
-Prevalece el recibo íntegro `resultado-46487571615.json`, fijado en `7ba20e83d9e0251ec3a2a49629e4adc94849edfa`. Se conserva sin modificar. El intento consumió **una instalación temporal y una reversión específica, con cero POST sintéticos**. El presupuesto no se reinicia por modificar el preparador ni por cambiar de rama.
+**Estado: preparado, pendiente de autorización específica. No instalado.**
 
-El inventario del 30/11 ya está publicado: SHA `ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc`, generación original 30/11 10:09:45 Quito, vencimiento real 01/12 10:09:45 Quito. El procedimiento original verificó que el lector instalado lo consume y ADAP004 conserva 11 unidades y USD 3,50 contado / USD 4,02 PVP. No repetir la comprobación histórica, publicación o ingestión. Revalidar vigencia sólo antes de una intervención futura legítima.
+La instalación permanente del checkout y del lector se conserva. La corrección entregada en el comentario 7289374642 de PR #396 tiene 20 comprobaciones aprobadas y no se vuelve a desarrollar ni instalar como un paquete completo.
 
-La consulta autenticada previa de existencia respondió **HTTP 404**, antes de cualquier POST. No demuestra que falte el pedido ni identifica el código que respondió. No debe reinterpretarse como `PEDIDO_PRUEBA_NO_ENCONTRADO`, suprimirse la consulta o repetir a ciegas el intento. MERCHANT CENTER — CODEX debe dejar en PR #396 la corrección técnica y su evidencia; este chat conserva el único ensayo. A esta actualización no consta una corrección posterior a `7ba20e83…`.
+## Antecedente y presupuesto conservados
 
-La restauración de los dos módulos originales, del resto del bundle y de los settings quedó verificada. La segunda comprobación no consumió otro PUT. Compra pública 503, administración anónima 401 y ruta temporal retirada 404. Los contadores acumulados son instalación 1 / POST 0 / reversión 1; la clave `CT_PRIVATE_TEST_20261119_V1` se conserva.
+El recibo original 46487571615 permanece intacto: SHA-256 `e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86`, **instalación 1 / POST 0 / reversión 1**, restauración verificada. No se reinician estos contadores ni la clave durable `CT_PRIVATE_TEST_20261119_V1`.
 
-La preparación técnica puede continuar. Los sectores, tarifa, calendario del repartidor y capacidad operativa del reembolso corresponden a la apertura posterior, no al ensayo sintético. No hay autorización nueva para ventas, Ads ni cambios de inventario. Costo adicional USD 0.
+Se solicita únicamente **una instalación temporal adicional**, hasta **un POST sintético dentro del presupuesto restante** y **una reversión específica adicional**. Los máximos acumulados, después de aprobar, serán **instalación 2 / POST 1 / reversión 2**. Si ya existe un recibo sintético completo, único y cancelado, se reutiliza sin POST. No se borra ni rearma el permiso durable; si está consumido sin pedido, se detiene.
 
-## Preparación anterior conservada como historial — no ejecutar de nuevo
+## Compatibilidad actual comprobada
 
-Dirección General autorizó este mismo ensayo y los ajustes de ventana, inventario auténtico, rama y huellas. **No falta otra aprobación para ese alcance.** Este chat es el único ejecutor; el apoyo técnico no debe iniciar otra prueba ni intervención concurrente.
+La lectura autenticada original 47986811441 terminó SUCCESS con **cero PUT y cero POST**. Su recibo `resultado-compatibilidad-47986811441.json` conserva el inventario efectivo y las huellas del bundle activo, sin cuerpos privados ni credenciales. Compra pública 503, administración anónima 401 y ruta temporal ausente 404; ese 404 no demuestra ausencia de un pedido anterior.
 
-## Inventario y dependencia real
+- Fuente 593 publicada: corte **07/12/2026**, secuencia 16.
+- SHA original: `d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced`.
+- Generación original: **07/12 a las 22:31:11 Quito**; vencimiento auténtico **08/12 a las 22:31:11 Quito**.
+- ADAP004: 11 unidades; USD 3,50 contado y USD 4,02 PVP. El ensayo usa una unidad y entrega ficticia de USD 5, que no aprueba una tarifa comercial.
+- El flujo original se restauró exactamente después de esa lectura. La actualización independiente de ALEX en `bb22970c11d19a6b648af1d70beb8aa2893c3687` queda preservada. Ambos flujos comparten `comercial-cloud-piloto`, sin cancelación de ejecuciones, y el cambio de checkout no activa las rutas de despliegue de ALEX.
 
-El corte del 28/11, secuencia 7, SHA `9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6`, ya fue publicado y sus 441 referencias Merchant conciliadas sin diferencias. La lectura autenticada 46346203317 confirmó que el lector instalado consume ese mismo corte. La ventana y su vigencia ya vencieron: no se reingiere ni se prolonga.
+## Paquete preciso solicitado
 
-El siguiente original está disponible: 181.994 bytes, generación interna 29/11/2026 21:42:23 Quito, SHA `3c2a267642015a25a3105632752a2bd2167cb75a4fbb4686cceae69d7710f657`, vencimiento real 30/11/2026 21:42:23 Quito. ZIP íntegro y estructura aceptada por el lector original; ADAP004 conserva stock11 y contado350/PVP402 centavos. La ejecución original 46347073341 se detuvo en `scripts/test-venta-cruzada.cjs:31` con «Falta módulo en ficha», antes de publicar. Main conserva R7. No falta otro Excel; falta que el flujo original corrija ese impedimento y publique el nuevo SHA. Coordinación: issue91 comentario7267894816.
+Artefactos: `bd1071acefc91c0932c39567d6416446fdc86aed`. Sólo se reemplazan temporalmente estos dos módulos:
 
-## Paquete conservado
+| Módulo | SHA-256 temporal |
+| --- | --- |
+| checkout-entry.mjs | `28d3b388c332e0b4df04b1014bc4661b5c179bf90a618c1033083db6351948db` |
+| checkout-store.mjs | `ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d` |
 
-- Artefactos fijados en `7439ac8040d6fac4219f9bca145b3897015d4bb9`.
-- Únicos módulos temporales: `checkout-entry.mjs` y `checkout-store.mjs`. Cambia sólo la fecha de cierre del entry respecto de la propuesta anterior; store y comportamiento no cambian.
-- Ventana preparada hasta30/11/2026 21:37:23 Quito (`2026-12-01T02:37:23Z`); comenzar con al menos180segundos de margen adicional. No amplía las24horas del original. Antes de PUT se exige el mismo SHA oficialmente publicado, generación auténtica y condiciones de ADAP004.
-- Misma clave `CT_PRIVATE_TEST_20261119_V1`: primero consultar la ejecución almacenada. Si ya existe una prueba íntegra y cancelada, verificar y reutilizarla sin crear otra. Cualquier estado ambiguo detiene la creación.
-- Máximo un PUT temporal, un POST autenticado sintético y un PUT de reversión específica. La recuperación se ejecuta también si la prueba falla; no hay reintentos automáticos ni otra clave para evadir un ensayo consumido.
-- Captura cifrada recuperable antes de escribir; comprobación exacta de los módulos originales, demás módulos, settings, revisión de rama y concurrencia. Se conserva el receptor reparado por#421 (`0b318288…`), el lector permanente y#416/#422.
-- La preparación del wrapper cambia sólo el ref del artefacto en el job existente y su ejecutor. No se cambia el workflow original en el piloto mientras falte publicación. No se fusiona esta rama completa.
+Parche de módulos: `481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0`.
+Las huellas del ejecutor y del parche de ejecución están en `autorizacion-prueba-renovada.json`.
 
-Finalizada la lectura, se retiró su auxiliar y se restauró exactamente el árbol original del piloto `f23a8e4763624990236ea3c8c065d25c20280e4c`, conservando #416/#421/#422. No queda otro job de diagnóstico. La revisión actual resultante es `611203db1cd56888895e0cc7c67bc75a7af77e89`: es el padre exigido por la preparación de ejecución. La revisión `c3dbc500…` del manifiesto/recibo corresponde a la lectura ya realizada, no a una autorización para sobrescribir una rama posterior. Si cambia el padre, volver a conciliarlo antes de escribir.
+Se conserva la corrección de disponibilidad: cabeceras autenticadas `X-CT-PR396-Entry` y `X-CT-PR396-Store`, protocolo `CT_PR396_STATE_V1`, hasta 6 GET y presupuesto 60 s. Sólo ambas capas identificadas y ausencia explícita permiten llegar al control de un POST. Un 404 o una respuesta ambigua nunca habilitan creación.
 
-Al terminar deben acreditarse un registro sintético cancelado, cotización/confirmación/consulta separada/deduplicación, SHA originales de ambos módulos, compra pública 503, administración anónima 401 y ruta temporal404. Conservar sólo el registro sintético y los recibos sin credenciales ni datos de clientes. El envío ficticio deUSD 5 no aprueba la tarifa comercial.
+Respecto de la corrección validada, el módulo entry sólo renueva `testUntil`; store permanece idéntico. El ejecutor acumula los presupuestos1/0/1 y fija fuente/ventana/base vigentes. Se verifican los 17 módulos relevantes del checkout, lector, cifrado, receptor y #416; el resto se conserva desde la captura viva, sin reemplazarlo por una copia histórica. Bundle completo y settings se revalidan antes y después de las operaciones, con respaldo cifrado y recuperación específica también ante fallo.
 
-Validación nueva: cuatro comprobaciones del control previo de ejecución existente, sintaxis y parche/inversa exactos. Las suites históricas de fuente, checkout y políticas no se repitieron. Esta preparación no instala módulos ni crea pedidos.
+La aplicación propuesta cambia exclusivamente el ejecutor original y el ref de artefactos del mismo job en `.github/workflows/central-593.yml`, sobre padre `bb22970c11d19a6b648af1d70beb8aa2893c3687`. No modifica otros jobs, permisos, módulos o infraestructura y no fusiona la rama completa.
 
-El lanzamiento comercial requiere una decisión posterior y separada: publicación selectiva de web/políticas/compra, cobertura y calendario confirmados, tarifa real, lista final de SKU del mismo inventario vigente y retiro de exclusión Free_listings sólo para esa lista. Shopping_ads, nacional y transferencia permanecen deshabilitados. Costo adicionalUSD 0.
+## Ventana y resultado exigido
+
+La ventana termina el **08/12/2026 a las 22:26:11 Quito**, cinco minutos antes del vencimiento auténtico. El inicio requiere al menos 180 s de margen adicional: último inicio **08/12 a las 22:23:11 Quito**. Inmediatamente antes de escribir se verifica el mismo inventario vigente, las identidades y la ausencia de deriva concurrente. Si alguna condición falla, detener sin ampliar fechas ni encadenar reintentos.
+
+Objetivo: cotización, confirmación sintética, persistencia, consulta independiente, deduplicación y cancelación; conservar un único registro sintético cancelado. Al cierre deben recuperarse exactamente:
+
+- entry original `218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5`.
+- store original `23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea`.
+- compra pública 503, administración anónima 401 y ruta temporal retirada 404; otros módulos y configuración intactos.
+
+Validaciones nuevas: 6 comprobaciones de presupuestos acumulados, 1 del cierre exacto de ventana y 2 de preservación de módulos ajenos; sintaxis y parches/inversas exactos. Las 20 comprobaciones del soporte y las baterías generales concluidas no se repitieron.
+
+No se autorizan ventas reales, cobros, despachos, avisos a clientes, activación de fichas ni Ads. Repartidor, tarifa real y calendario corresponden a la apertura posterior y no bloquean este ensayo. Fábrica, SIGNATURE, inventario593 y automatizaciones originales se conservan. **Costo adicional USD 0.**
