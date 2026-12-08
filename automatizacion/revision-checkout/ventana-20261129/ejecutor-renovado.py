@@ -3,7 +3,7 @@
 The only deployable bytes come from APPROVED_COMMIT. Captures remain encrypted;
 source evaluation uses the live modules in RAM and never substitutes data.
 """
-import base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
+import base64, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from dataclasses import replace
 from pathlib import Path
 
@@ -109,6 +109,7 @@ STATE_GET_ATTEMPTS = 6
 STATE_GET_DELAY_SECONDS = 2
 STATE_GET_BUDGET_SECONDS = 60
 STATE_ERROR_CODES = frozenset({'Not found','RUTA_NO_DISPONIBLE','Unauthorized','PRUEBA_PRIVADA_CERRADA',
+    'COMPRA_NO_HABILITADA',
     'PEDIDO_PRUEBA_NO_ENCONTRADO','PRUEBA_PRIVADA_YA_CONSUMIDA','CIERRE_PRUEBA_PENDIENTE',
     'IDENTIDAD_PRUEBA_INVALIDA','CONSULTA_PRUEBA_FALLIDA','DEDUPLICACION_PRUEBA_FALLIDA',
     'FUENTE_PRUEBA_NO_VIGENTE','METODO_NO_DISPONIBLE'})
@@ -161,6 +162,7 @@ def settled(api,bundle,settings):
         if attempt<5: time.sleep(2)
     raise Blocked('BUNDLE_PROPAGATION_NOT_VERIFIED')
 def recover(api,capture,after,report):
+    report['recovery_phase']='compare_runtime';save(report)
     actual=api.get_bundle();settings=api.get_settings()
     require(same_json(settings,capture['settings']),'REVERSION_SETTINGS_DRIFT')
     if same_bundle(actual,capture['bundle']):
@@ -169,14 +171,98 @@ def recover(api,capture,after,report):
         require(same_bundle(actual,after),'REVERSION_RUNTIME_DRIFT')
         exact(api,after,capture['settings'])
         claim_continuation_put(report,'reversion_puts')
+        report['recovery_phase']='restore_original_modules';save(report)
         api.put_bundle(capture['bundle']);settled(api,capture['bundle'],capture['settings'])
         report['reversion']='original_two_modules_verified'
+    report['recovery_phase']='public_closure';save(report)
     closure()
+    report['recovery_phase']='private_route_closure';save(report)
     status,_=http('/api/compra/admin/prueba');require(status==404,'PRIVATE_ROUTE_CLOSURE_NOT_VERIFIED')
     report['public_checkout_http']=503;report['admin_unauthorized_http']=401
     report['private_route_after_reversion_http']=status
     m,_=artifacts();report['restored_sha256']={x['module']:x['before_sha256'] for x in m['modules']}
-    report['other_modules_and_settings_preserved']=True;save(report)
+    report['other_modules_and_settings_preserved']=True
+    report['recovery_phase']='restoration_verified';save(report)
+
+def failure_code(error):
+    # Only local Blocked codes may reach the receipt. Provider exceptions, bodies,
+    # tokens, URLs and arbitrary exception text are never serialized.
+    value=str(error) if type(error) is Blocked else ''
+    return value if re.fullmatch(r'[A-Z][A-Z0-9_]{0,99}',value) else 'REMOTE_EXECUTION_FAILED_DETAILS_WITHHELD'
+
+def recorded_recovery(report,recovery):
+    try:
+        recovery()
+    except BaseException as error:
+        report.setdefault('recovery_checks',[]).append({
+            'phase':report.get('recovery_phase','recovery'), 'code':failure_code(error), 'verified':False})
+        report['status']='BLOCKED'
+        report.setdefault('error',failure_code(error));save(report)
+        raise
+    else:
+        report.setdefault('recovery_checks',[]).append({'phase':'restoration_verified','verified':True})
+        save(report)
+
+def finish_with_recovery(report,operation,recovery):
+    primary=None
+    try:
+        return operation()
+    except BaseException as error:
+        primary=error
+        report.setdefault('initial_failure',{'phase':report.get('phase','execution'),'code':failure_code(error)})
+        report['status']='BLOCKED'
+        report.setdefault('error',report['initial_failure']['code']);save(report)
+        raise
+    finally:
+        save(report)
+        try:
+            recorded_recovery(report,recovery)
+        except BaseException:
+            # Preserve the original failure while retaining the independent
+            # recovery failure. This does not retry or grant another PUT.
+            if primary is None:raise
+
+def store_target_evidence(settings):
+    bindings=settings.get('bindings',[])
+    matches=[b for b in bindings if isinstance(b,dict) and b.get('name')=='MESSENGER_TEST_INBOX'] if isinstance(bindings,list) else []
+    binding=matches[0] if len(matches)==1 else {}
+    result=dict(binding_unique=len(matches)==1,
+        durable_namespace=binding.get('type')=='durable_object_namespace',
+        expected_class=binding.get('class_name')=='MessengerTestInbox',
+        self_script=binding.get('script_name') in (None,'','conectatech-comercial-piloto'),
+        no_other_environment=binding.get('environment') in (None,''))
+    result['target_verified']=all(result.values())
+    # No namespace ID, configuration value, secret binding or module body leaves RAM.
+    return result
+
+def verify_store_target(capture,report):
+    report['store_binding_check']=store_target_evidence(capture['settings']);save(report)
+    require(report['store_binding_check']['target_verified'],'PRIVATE_STORE_BINDING_TARGET_UNVERIFIED')
+
+def inspect_existing_backup():
+    # Offline only: inspect the already encrypted capture from the failed attempt.
+    # This mode never constructs CFClient, calls permission(), evaluates a source,
+    # mutates receipt.json, or makes an HTTP/DO request.
+    raw=(ROOT/'automatizacion/revision-checkout/resultado-47995792869.json').read_bytes()
+    require(digest(raw)=='581d18d5420df277ee3ff957372a29d32d1b1bde60d555ea2aa0e7fde398846c',
+        'DIAGNOSTIC_HISTORICAL_RECEIPT_CHANGED')
+    receipt=json.loads(raw)
+    require(str(receipt.get('run_id'))=='47995792869' and
+        tuple(receipt.get(k) for k in ('installation_puts','synthetic_post_attempts','reversion_puts'))==(2,0,2),
+        'DIAGNOSTIC_RECEIPT_SCOPE_CHANGED')
+    sealed=(OUT/'backup.sealed.json').read_text()
+    require(digest(sealed.encode())==receipt.get('backup_sealed_sha256'),'SEALED_BACKUP_CHANGED')
+    capture=json.loads(cipher(sealed,opening=True))
+    require(isinstance(capture,dict) and isinstance(capture.get('settings'),dict),'DIAGNOSTIC_CAPTURE_INVALID')
+    result=dict(schema='conectatech.pr396.store-diagnostic.v1',run_id='47995792869',
+        source_receipt_sha256=digest(raw),backup_sealed_sha256=digest(sealed.encode()),
+        store_binding_check=store_target_evidence(capture['settings']),
+        store_runtime_identified=False,
+        worker_puts=0,worker_gets=0,synthetic_post_attempts=0,
+        historical_counters={'installation_puts':2,'synthetic_post_attempts':0,'reversion_puts':2},
+        execution_owner='Merchant Center ACTIVACION - WORK')
+    (OUT/'store-diagnostic.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result,separators=(',',':')))
 PROTECTED_MODULES=frozenset({'worker.mjs','messenger-store.mjs','messenger-control.mjs',
     'checkout-entry.mjs','checkout-store.mjs','checkout-config.mjs','checkout-core.mjs','checkout-edge.mjs',
     'checkout-shared-source.mjs','central-source.mjs','central-data.mjs','central-enrichment.mjs',
@@ -204,7 +290,7 @@ def claim_continuation_put(report,kind):
 def prepare():
     permission();verify_prior_receipt();m,_=artifacts();api=client();guard=ScopedDeployer(api)
     report=initial();save(report)
-    capture=guard.capture();candidate(capture['bundle'])
+    capture=guard.capture();verify_store_target(capture,report);candidate(capture['bundle'])
     installed=load(ROOT/'automatizacion/revision-checkout/resultado-44160098418.json')['delta_sha256']
     source_install=load(ROOT/'automatizacion/revision-checkout/resultado-fuente-45915507220.json')
     require(source_install.get('status')=='INSTALLED_VERIFIED_BY_INDEPENDENT_READ' and source_install.get('installed_sha256')=='10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9','SOURCE_INSTALLATION_NOT_VERIFIED')
@@ -243,12 +329,18 @@ def conclusive_existing_state(report,runtime_check):
         require(time.monotonic()<deadline,'EXISTING_SYNTHETIC_ROUTE_GET_BUDGET_EXHAUSTED')
         identified=(diagnostic.get('entry_protocol')==STATE_PROTOCOL and diagnostic.get('store_protocol')==STATE_PROTOCOL
             and diagnostic.get('json') is True)
+        if (status==503 and diagnostic.get('entry_protocol')==STATE_PROTOCOL
+            and diagnostic.get('store_protocol') is None and diagnostic.get('json') is True
+            and existing.get('error')=='COMPRA_NO_HABILITADA'):
+            diagnostic['store_state']='PUBLIC_CHECKOUT_GATE_ACTIVE';save(report)
         if identified and status in {200,503}:
             report['private_state_runtime_identified']=True;save(report)
             return status,existing
         require(status in {200,404,503} and existing.get('error')!='PRUEBA_PRIVADA_CERRADA',
             'EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION')
         if attempt<STATE_GET_ATTEMPTS:time.sleep(STATE_GET_DELAY_SECONDS)
+    if all(d.get('store_state')=='PUBLIC_CHECKOUT_GATE_ACTIVE' for d in report['precreation_get_checks'][-STATE_GET_ATTEMPTS:]):
+        raise Blocked('PRIVATE_STORE_PUBLIC_GATE_ACTIVE')
     raise Blocked('EXISTING_SYNTHETIC_ROUTE_NOT_READY')
 
 def run_once_or_verify(report,runtime_check):
@@ -281,11 +373,11 @@ def execute(recovery_only=False):
     require(digest(sealed.encode())==report['backup_sealed_sha256'],'SEALED_BACKUP_CHANGED')
     capture=unpack_capture(json.loads(cipher(sealed,opening=True)));after=candidate(capture['bundle'])
     if recovery_only:
-        if report.get('continuation_installation_puts'): recover(api,capture,after,report)
+        if report.get('continuation_installation_puts'): recorded_recovery(report,lambda:recover(api,capture,after,report))
         return
     require(report.get('status')=='PREPARED_AUTHENTICATED' and report['installation_puts']==1 and report.get('continuation_installation_puts')==0,'EXECUTION_ALREADY_CONSUMED')
     guard=ScopedDeployer(api);guard.check_before_put(capture);source_preflight(capture,report)
-    try:
+    def operation():
         permission();report.update(phase='installation');claim_continuation_put(report,'installation_puts')
         api.put_bundle(after);settled(api,after,capture['settings']);closure()
         exact(api,after,capture['settings']);permission()
@@ -296,10 +388,16 @@ def execute(recovery_only=False):
             and verified.get('orderCount')==1,'PERSISTENCE_OR_CANCELLATION_NOT_VERIFIED')
         report['synthetic_result']={k:result.get(k) for k in ('id','quote','confirm','admin','duplicatePrevented','orderCount','allocation','sourceHash','totalCents')}
         report['separate_admin_verification']=True;report['status']='REMOTE_TEST_PASSED'
-    finally:
-        save(report);recover(api,capture,after,report)
+    finish_with_recovery(report,operation,lambda:recover(api,capture,after,report))
 
 if __name__=='__main__':
+    if sys.argv[1]=='--inspect-existing-backup':
+        try:inspect_existing_backup()
+        except BaseException as error:
+            # This read-only mode must not fall into the operational receipt
+            # writer, even on a failure. Never overwrite the historical receipt.
+            print(json.dumps({'status':'DIAGNOSTIC_BLOCKED','error':failure_code(error)}));sys.exit(1)
+        sys.exit(0)
     try:
         if sys.argv[1]=='--prepare': prepare()
         elif sys.argv[1]=='--run': execute()
@@ -309,6 +407,6 @@ if __name__=='__main__':
     except BaseException as error:
         report=load(OUT/'receipt.json') if (OUT/'receipt.json').exists() else initial()
         report['status']='BLOCKED'
-        report['error']=str(error) if type(error) is Blocked else 'REMOTE_EXECUTION_FAILED_DETAILS_WITHHELD'
+        report.setdefault('error',failure_code(error))
         save(report);print(json.dumps(report,separators=(',',':')));sys.exit(1)
     if (OUT/'receipt.json').exists(): print((OUT/'receipt.json').read_text())

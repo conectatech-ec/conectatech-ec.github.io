@@ -1,4 +1,13 @@
-# Comprobación remota privada pendiente de autorización de instalación
+# Continuidad de soporte — 08/12/2026
+
+La instalación permanente del checkout inactivo está terminada. La continuación
+`47995792869` restauró su base y quedó bloqueada antes del POST; acumulado **2/0/2**
+(instalaciones/POST/restauraciones). Permisos de escritura consumidos. La prueba
+privada sigue pendiente. **Merchant Center ACTIVACION - WORK es el único ejecutor.**
+Véase el [diagnóstico y parche del GET503](soporte-store-47995792869/DIAGNOSTICO.md).
+Este soporte no ejecuta consultas remotas, despliegues ni otra instalación.
+
+# Propuesta histórica de comprobación remota privada
 
 El checkout instalado en la ejecución 44160098418 está cerrado tanto al público como a administración. Esta propuesta permite comprobar el motor y SQLite ya instalados mediante la autenticación existente del propietario.
 
