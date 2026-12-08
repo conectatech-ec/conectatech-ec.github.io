@@ -434,29 +434,58 @@ jobs:
           python integration/scripts/observador-593/repair-auth.py
 
   comprobar_publicador_593:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[observer593-probe]')
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[observer593-probe]') && contains(github.event.head_commit.message, '[alex-r17-operator-20261208]')
     permissions:
       contents: read
-      actions: write
+    environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: execution
+          persist-credentials: false
+          sparse-checkout: .github/scripts/diagnostico-r17
+      - uses: actions/checkout@v4
+        with:
+          ref: 1e9cd86b3954d6abf2ad01f26854c586d4d6f3bc
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /automatizacion/scoped_content.py
+            /automatizacion/scoped_policy.py
+            /automatizacion/central-http.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Solicitar sonda de lectura al publicador original
+      - name: Verificar los limites de dos consultas privadas del operador
         env:
-          GH_TOKEN: ${{ github.token }}
+          CT_ALEX_ORIGINAL_DIR: ${{ github.workspace }}/original/automatizacion
         run: |
-          node --input-type=module <<'NODE'
-          const result=await fetch('https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io/actions/workflows/publicar-corte-comercial-593.yml/dispatches',{
-            method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
-            headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'},
-            body:JSON.stringify({ref:'automatizacion/piloto-cloud-3sku-20261015',inputs:{source_sha256:'9f1b7d967fd37bec5a95d0b177fd6f5085e7fc41c0002f97efa7a4f8b244e4c6',verify_only:true}})
-          });
-          console.log(JSON.stringify({stage:'publisher_probe_dispatch',at:new Date().toISOString(),http_status:result.status,publication_requested:false}));
-          if(result.status!==204)process.exit(1);
-          NODE
+          python execution/.github/scripts/diagnostico-r17/test-read-alex-operator.py
+          node execution/.github/scripts/diagnostico-r17/test-probe-alex-operator.mjs
+      - name: Consultar TELF001 en el simulador original sin envios ni pedidos
+        env:
+          ALEX_SIMULATOR_AUTHORIZATION: DG_R17_ALEX_SIMULATOR_TWO_QUOTES
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+        run: |
+          python execution/.github/scripts/diagnostico-r17/read-alex-operator.py --sdk "$GITHUB_WORKSPACE/original/automatizacion" --transport "$GITHUB_WORKSPACE/original/automatizacion/central-http.mjs" --output "$RUNNER_TEMP/alex-r17-operator/receipt.json"
+      - name: Conservar unicamente el recibo sanitizado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: alex-r17-operator
+          path: ${{ runner.temp }}/alex-r17-operator/receipt.json
+          retention-days: 7
+          if-no-files-found: warn
 
   configurar_despacho_observador_593:
     if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && (contains(github.event.head_commit.message, '[observer593-credential]') || contains(github.event.head_commit.message, '[observer593-ready]'))
