@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'automatizac
 from scoped_content import CFClient,Bundle,Part,same_bundle,same_json,NoRedirect,read_latest_revision
 WORKER='conectatech-comercial-piloto';OWNED={'alex-ui.mjs','alex-store.mjs','alex-media.mjs','alex-signature-store.mjs','alex-signature-library.mjs'}
 ADDED=set()
-BASELINE='4de9e843b86adc0067ce760761de4719f90f5898'
+BASELINE='3a588909c3ac1129d652cb195a9dd2ec94425f13'
 CONTROL='https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io/contents/.github/alex-assistance.json?ref=automatizacion%2Fpiloto-cloud-3sku-20261015'
 stage='control'
 def require(v,c):

@@ -64,10 +64,11 @@ export async function factoryLibraryFetch(path,req,box){
   box.sql.exec('INSERT INTO alex_factory_assets VALUES (?,?,?,?,?) ON CONFLICT(sku) DO UPDATE SET sha=excluded.sha,sealed=excluded.sealed,iv=excluded.iv,bytes=excluded.bytes',sku,p.sha256,cipher,iv.buffer,b.length);
   return json({ok:true,sku,private:true,exact_bytes_verified:true});
  }
- if(get&&req.method==='GET'&&get[2]===p.sha256){
+ if(get&&['GET','HEAD'].includes(req.method)&&get[2]===p.sha256){
   let source;try{source=await refreshAlexCatalog(alexBaseline,fetch,Date.now(),{input:sku,focus:[sku],sharedHub:box.env.LIVE_DATA==='true'});}catch{return json({error:'Commercial data temporarily unavailable'},503);}
   const product=source.productos?.find(v=>v.sku===sku);if(!factoryBannerAllowed(m,p,source,product))return json({error:'Banner requires commercial revalidation'},409);
   const r=box.sql.exec('SELECT sha,sealed,iv,bytes FROM alex_factory_assets WHERE sku=?',sku).toArray()[0];if(!r||r.sha!==p.sha256||r.bytes!==p.bytes_count)return json({error:'Banner pending transfer'},404);
+  if(req.method==='HEAD')return new Response(null,{headers:{'Content-Type':'image/png','Content-Length':String(r.bytes),'Cache-Control':'private, no-store','X-Alex-Asset-Scope':'assisted_sales'}});
   let b;try{b=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(r.iv),additionalData:aad(sku,r.sha)},await key(box),new Uint8Array(r.sealed));}catch{return json({error:'Banner temporarily unavailable'},503);}
   if(b.byteLength!==p.bytes_count||await digest(b)!==p.sha256)return json({error:'Banner temporarily unavailable'},503);
   return new Response(b,{headers:{'Content-Type':'image/png','Content-Length':String(b.byteLength),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Alex-Asset-Scope':'assisted_sales','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"}});
