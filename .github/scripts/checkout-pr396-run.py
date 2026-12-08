@@ -7,11 +7,11 @@ import base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.re
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = '7439ac8040d6fac4219f9bca145b3897015d4bb9'
-PATCH_SHA = 'd8889147557571748ba0ff0a0d7595057465173459e53040a2f207855f6135e4'
-SOURCE_SHA = 'ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc'
-EXPIRY = 1796092643  # 2026-12-01T02:37:23Z
-SOURCE_GENERATED = '2026-11-30T15:09:45Z'
+APPROVED_COMMIT = '0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e'
+PATCH_SHA = '481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0'
+SOURCE_SHA = 'd2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced'
+EXPIRY = 1796786771  # 2026-12-09T03:26:11Z
+SOURCE_GENERATED = '2026-12-08T03:31:11Z'
 BASE = 'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'
 ROOT = Path(os.environ.get('CHECKOUT_APPROVED_REPO', '.')).resolve()
 OUT = Path(os.environ.get('CHECKOUT_EXECUTION_OUTPUT', 'checkout-pr396-evidence')).resolve()
@@ -30,8 +30,12 @@ def save(report):
 def initial():
     return dict(schema='conectatech.pr396.remote.v1', approved_commit=APPROVED_COMMIT,
         patch_sha256=PATCH_SHA, run_id=os.environ.get('GITHUB_RUN_ID'),
-        worker='conectatech-comercial-piloto', installation_puts=0, reversion_puts=0,
-        synthetic_post_attempts=0, public_checkout_enabled=False, cost_additional_usd=0)
+        worker='conectatech-comercial-piloto', installation_puts=1, reversion_puts=1,
+        synthetic_post_attempts=0, continuation_installation_puts=0, continuation_reversion_puts=0,
+        continuation_synthetic_post_attempts=0, previous_attempt_run='46487571615',
+        previous_receipt_sha256='e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86',
+        cumulative_maximums={'installation_puts':2,'reversion_puts':2,'synthetic_post_attempts':1},
+        public_checkout_enabled=False, cost_additional_usd=0)
 def permission(fresh=True):
     require(os.environ.get('GITHUB_REF')=='refs/heads/automatizacion/piloto-cloud-3sku-20261015'
         and os.environ.get('GITHUB_EVENT_NAME')=='push' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1'
@@ -40,7 +44,7 @@ def permission(fresh=True):
         'APPROVED_COMMIT_MISMATCH')
     executor=Path(os.environ['CHECKOUT_EXECUTOR_REPO'])
     git=lambda *args: subprocess.check_output(['git',*args],cwd=executor,text=True).strip()
-    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='611203db1cd56888895e0cc7c67bc75a7af77e89',
+    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='780a2f80a7e5fcb20bca0b15b98975b6fab9b650',
         'EXECUTION_COMMIT_OR_PARENT_CHANGED')
     require(set(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())=={
         '.github/workflows/central-593.yml','.github/scripts/checkout-pr396-run.py'},'EXECUTION_WRAPPER_SCOPE_CHANGED')
@@ -92,7 +96,7 @@ def source_preflight(capture,report):
     except Exception: raise Blocked('LIVE_SOURCE_EVALUATION_FAILED') from None
     report['effective_source_preflight']=observed;save(report)
     require(result.returncode==0,observed.get('error','LIVE_SOURCE_EVALUATION_FAILED'))
-    require(observed.get('cutDate')=='2026-11-30' and observed.get('sourceHash')==SOURCE_SHA,
+    require(observed.get('cutDate')=='2026-12-07' and observed.get('sourceHash')==SOURCE_SHA,
         'EFFECTIVE_SOURCE_IDENTITY_MISMATCH')
     from scoped_policy import source_time
     require(source_time(observed.get('sourceGeneratedAt'))==source_time(SOURCE_GENERATED),
@@ -100,7 +104,15 @@ def source_preflight(capture,report):
     require(observed.get('product')==dict(sku='ADAP004',stock=11,priceCents=350,pvpCents=402),
         'ADAP004_AUTHORIZED_CONDITIONS_CHANGED')
     permission()
-def http(path,method='GET',anonymous=False):
+STATE_PROTOCOL = 'CT_PR396_STATE_V1'
+STATE_GET_ATTEMPTS = 6
+STATE_GET_DELAY_SECONDS = 2
+STATE_GET_BUDGET_SECONDS = 60
+STATE_ERROR_CODES = frozenset({'Not found','RUTA_NO_DISPONIBLE','Unauthorized','PRUEBA_PRIVADA_CERRADA',
+    'PEDIDO_PRUEBA_NO_ENCONTRADO','PRUEBA_PRIVADA_YA_CONSUMIDA','CIERRE_PRUEBA_PENDIENTE',
+    'IDENTIDAD_PRUEBA_INVALIDA','CONSULTA_PRUEBA_FALLIDA','DEDUPLICACION_PRUEBA_FALLIDA',
+    'FUENTE_PRUEBA_NO_VIGENTE','METODO_NO_DISPONIBLE'})
+def http(path,method='GET',anonymous=False,diagnostic=None):
     require(path in {'/api/compra/admin/prueba','/api/compra/catalogo','/api/compra/admin/pedidos'},'HTTP_SCOPE_CHANGED')
     require(method=='GET' or path=='/api/compra/admin/prueba' and method=='POST','HTTP_METHOD_SCOPE_CHANGED')
     # The existing GET transport uses Node fetch; retain the same authenticated HTTPS semantics.
@@ -109,12 +121,22 @@ def http(path,method='GET',anonymous=False):
 let text='';for await(const c of process.stdin)text+=c;const {path,method,anonymous}=JSON.parse(text);
 const paths=new Set(['/api/compra/admin/prueba','/api/compra/catalogo','/api/compra/admin/pedidos']);
 if(!paths.has(path)||!(method==='GET'||path==='/api/compra/admin/prueba'&&method==='POST')||anonymous&&path!=='/api/compra/admin/pedidos'||!process.env.PILOT_TOKEN)process.exit(2);
-try{const response=await fetch('https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'+path,{method,redirect:'error',headers:{Accept:'application/json','Cache-Control':'no-cache',...(!anonymous?{Authorization:'Bearer '+process.env.PILOT_TOKEN}:{}),...(path==='/api/compra/catalogo'?{Origin:'https://conectatech-ec.github.io'}:{})},...(method==='POST'?{body:'{}'}:{}),signal:AbortSignal.timeout(75000)});
-const chunks=[];let n=0;for await(const part of response.body){n+=part.byteLength;if(n>50000)throw Error();chunks.push(part);}process.stdout.write(JSON.stringify({status:response.status,body:JSON.parse(Buffer.concat(chunks).toString('utf8'))}));}catch{process.exitCode=1;}
+try{const response=await fetch('https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'+path,{method,redirect:'error',cache:'no-store',headers:{Accept:'application/json','Cache-Control':'no-cache, no-store',Pragma:'no-cache',...(!anonymous?{Authorization:'Bearer '+process.env.PILOT_TOKEN}:{}),...(path==='/api/compra/catalogo'?{Origin:'https://conectatech-ec.github.io'}:{})},...(method==='POST'?{body:'{}'}:{}),signal:AbortSignal.timeout(75000)});
+const chunks=[];let n=0;for await(const part of response.body){n+=part.byteLength;if(n>50000)throw Error();chunks.push(part);}let body={},json=true;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json=false;}process.stdout.write(JSON.stringify({status:response.status,body,json,entry_protocol:response.headers.get('X-CT-PR396-Entry'),store_protocol:response.headers.get('X-CT-PR396-Store')}));}catch{process.exitCode=1;}
 """
     child=subprocess.run(['node','--input-type=module','-e',code],input=json.dumps({'path':path,'method':method,'anonymous':anonymous}),capture_output=True,text=True,timeout=85)
     require(child.returncode==0,'PRIVATE_HTTPS_TRANSPORT_FAILED')
-    try:result=json.loads(child.stdout);return result['status'],result['body']
+    try:
+        result=json.loads(child.stdout);body=result['body']
+        require(isinstance(result['status'],int) and isinstance(body,dict),'PRIVATE_HTTPS_RESPONSE_INVALID')
+        if diagnostic is not None:
+            marker=lambda key: STATE_PROTOCOL if result.get(key)==STATE_PROTOCOL else 'UNRECOGNIZED' if result.get(key) else None
+            error=body.get('error')
+            diagnostic.update(path=path,method=method,http_status=result['status'],json=result.get('json') is True,
+                entry_protocol=marker('entry_protocol'),store_protocol=marker('store_protocol'),
+                synthetic_test=body.get('syntheticTest') is True,
+                error_code=error if isinstance(error,str) and error in STATE_ERROR_CODES else 'UNRECOGNIZED' if error is not None else None)
+        return result['status'],body
     except Exception:raise Blocked('PRIVATE_HTTPS_RESPONSE_INVALID') from None
 
 def closure():
@@ -145,9 +167,8 @@ def recover(api,capture,after,report):
         report['reversion']='original_bundle_verified_no_put_needed'
     else:
         require(same_bundle(actual,after),'REVERSION_RUNTIME_DRIFT')
-        require(report['reversion_puts']==0,'REVERSION_PUT_BUDGET_EXHAUSTED')
         exact(api,after,capture['settings'])
-        report['reversion_puts']=1;save(report)
+        claim_continuation_put(report,'reversion_puts')
         api.put_bundle(capture['bundle']);settled(api,capture['bundle'],capture['settings'])
         report['reversion']='original_two_modules_verified'
     closure()
@@ -156,24 +177,51 @@ def recover(api,capture,after,report):
     report['private_route_after_reversion_http']=status
     m,_=artifacts();report['restored_sha256']={x['module']:x['before_sha256'] for x in m['modules']}
     report['other_modules_and_settings_preserved']=True;save(report)
+PROTECTED_MODULES=frozenset({'worker.mjs','messenger-store.mjs','messenger-control.mjs',
+    'checkout-entry.mjs','checkout-store.mjs','checkout-config.mjs','checkout-core.mjs','checkout-edge.mjs',
+    'checkout-shared-source.mjs','central-source.mjs','central-data.mjs','central-enrichment.mjs',
+    'source-attestations.mjs','shared-hub.mjs','commercial-reception.mjs','observer-auth.mjs','observer-dispatch.mjs'})
+def verify_protected_modules(parts,current):
+    expected=current['active_modules_sha256']
+    require(all(n in parts and n in expected and digest(parts[n].body)==expected[n] for n in PROTECTED_MODULES),
+        'CURRENT_PROTECTED_RUNTIME_IDENTITY_CHANGED')
+
+def verify_prior_receipt():
+    raw=(ROOT/'automatizacion/revision-checkout/resultado-46487571615.json').read_bytes()
+    require(digest(raw)=='e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86','PRIOR_RECEIPT_CHANGED')
+    p=json.loads(raw)
+    require((p.get('installation_puts'),p.get('synthetic_post_attempts'),p.get('reversion_puts'))==(1,0,1)
+        and p.get('other_modules_and_settings_preserved') is True,'PRIOR_COUNTERS_OR_RESTORATION_CHANGED')
+
+def claim_continuation_put(report,kind):
+    require(kind in {'installation_puts','reversion_puts'},'CONTINUATION_PUT_KIND_INVALID')
+    phase='continuation_'+kind
+    require(report.get(kind)==1 and report.get(phase)==0,'CONTINUATION_PUT_BUDGET_EXHAUSTED_OR_RESET')
+    if kind=='reversion_puts':
+        require(report.get('continuation_installation_puts')==1,'NO_CONTINUATION_INSTALLATION_TO_RECOVER')
+    report[kind]=2;report[phase]=1;save(report)
+
 def prepare():
-    permission();m,_=artifacts();api=client();guard=ScopedDeployer(api)
+    permission();verify_prior_receipt();m,_=artifacts();api=client();guard=ScopedDeployer(api)
     report=initial();save(report)
     capture=guard.capture();candidate(capture['bundle'])
     installed=load(ROOT/'automatizacion/revision-checkout/resultado-44160098418.json')['delta_sha256']
     source_install=load(ROOT/'automatizacion/revision-checkout/resultado-fuente-45915507220.json')
     require(source_install.get('status')=='INSTALLED_VERIFIED_BY_INDEPENDENT_READ' and source_install.get('installed_sha256')=='10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9','SOURCE_INSTALLATION_NOT_VERIFIED')
-    installed.update(source_install['selected_before_sha256'])
     installed['shared-hub.mjs']=source_install['installed_sha256']
-    verified_read=load(ROOT/'automatizacion/revision-checkout/resultado-lectura-46346203317.json')
-    require(verified_read.get('effective_source_read_ok') is True and verified_read.get('stable_during_read') is True
-        and verified_read.get('worker_puts')==0 and verified_read.get('order_created') is False
-        and verified_read['selected_sha256'].get('commercial-reception.mjs')=='0b318288599869b3d6030c1dbca1930a2cbe8ed3fda0358426015bdce3503a92','LATEST_READ_BASELINE_NOT_VERIFIED')
-    # PR421 repaired only the receiver retry budget; preserve the installed exact module.
-    installed.update(verified_read['selected_sha256'])
+    current=load(ROOT/'automatizacion/revision-checkout/resultado-compatibilidad-47995161547.json')
+    # The historical installation dispatcher changed in authorized ALEX updates.
+    # Pin its current independently authenticated identity; all 17 current pins are checked below.
+    installed['worker.mjs']=current['active_modules_sha256']['worker.mjs']
     parts={p.name:p for p in capture['bundle'].parts}
     require(all(name in parts and digest(parts[name].body)==value for name,value in installed.items()),
         'INSTALLED_CHECKOUT_BASELINE_CHANGED')
+    require(current.get('status')=='CURRENT_COMPATIBILITY_READ_VERIFIED' and current.get('stable_during_read') is True
+        and current.get('worker_puts')==0 and current.get('synthetic_posts')==0
+        and current.get('preserved_counters')=={'installation_puts':1,'synthetic_post_attempts':0,'reversion_puts':1},'CURRENT_COMPATIBILITY_RECEIPT_INVALID')
+    verify_protected_modules(parts,current)
+    # All other live modules/settings are captured and preserved by candidate(),
+    # guard.check_before_put(), exact() and the specific rollback; never replace them from Git.
     report['original_module_sha256']={x['module']:digest(parts[x['module']].body) for x in m['modules']}
     report['live_baseline_verified']=True;save(report)
     closure();report.update(load(OUT/'receipt.json'));source_preflight(capture,report);guard.check_before_put(capture)
@@ -181,12 +229,33 @@ def prepare():
     (OUT/'backup.sealed.json').write_text(sealed)
     report.update(status='PREPARED_AUTHENTICATED',backup_sealed_sha256=digest(sealed.encode()))
     save(report)
-def run_once_or_verify(report):
+def conclusive_existing_state(report,runtime_check):
+    require(callable(runtime_check),'READINESS_RUNTIME_VERIFIER_REQUIRED')
+    deadline=time.monotonic()+STATE_GET_BUDGET_SECONDS
+    for attempt in range(1,STATE_GET_ATTEMPTS+1):
+        permission();runtime_check()
+        require(time.monotonic()<deadline,'EXISTING_SYNTHETIC_ROUTE_GET_BUDGET_EXHAUSTED')
+        diagnostic={'attempt':attempt}
+        status,existing=http('/api/compra/admin/prueba',diagnostic=diagnostic)
+        report.setdefault('precreation_get_checks',[]).append(diagnostic)
+        report['existing_test_http']=status;save(report)
+        runtime_check()
+        require(time.monotonic()<deadline,'EXISTING_SYNTHETIC_ROUTE_GET_BUDGET_EXHAUSTED')
+        identified=(diagnostic.get('entry_protocol')==STATE_PROTOCOL and diagnostic.get('store_protocol')==STATE_PROTOCOL
+            and diagnostic.get('json') is True)
+        if identified and status in {200,503}:
+            report['private_state_runtime_identified']=True;save(report)
+            return status,existing
+        require(status in {200,404,503} and existing.get('error')!='PRUEBA_PRIVADA_CERRADA',
+            'EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION')
+        if attempt<STATE_GET_ATTEMPTS:time.sleep(STATE_GET_DELAY_SECONDS)
+    raise Blocked('EXISTING_SYNTHETIC_ROUTE_NOT_READY')
+
+def run_once_or_verify(report,runtime_check):
     # Same installed authenticated verifier and permanent idempotency key.
     # A completed existing receipt is reused; any ambiguous response blocks creation.
     report.update(phase='check_existing_synthetic_test');save(report)
-    status,existing=http('/api/compra/admin/prueba')
-    report['existing_test_http']=status;save(report)
+    status,existing=conclusive_existing_state(report,runtime_check)
     if status==200:
         require(existing.get('syntheticTest') is True and existing.get('verifiedInSeparateRequest') is True
             and existing.get('allocation')=='cancelled' and existing.get('duplicatePrevented') is True
@@ -196,7 +265,9 @@ def run_once_or_verify(report):
     require(status==503 and existing.get('syntheticTest') is True
         and existing.get('error')=='PEDIDO_PRUEBA_NO_ENCONTRADO','EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION')
     require(report.get('synthetic_post_attempts')==0,'SYNTHETIC_POST_ALREADY_CONSUMED')
-    report.update(phase='synthetic_test',synthetic_post_attempts=1);save(report)
+    runtime_check();permission()
+    require(report.get('continuation_synthetic_post_attempts',0)==0,'CONTINUATION_SYNTHETIC_POST_ALREADY_CONSUMED')
+    report.update(phase='synthetic_test',synthetic_post_attempts=1,continuation_synthetic_post_attempts=1);save(report)
     status,result=http('/api/compra/admin/prueba','POST')
     report['test_http']=status;save(report)
     require(status==200 and result.get('syntheticTest') is True,'SYNTHETIC_TEST_FAILED')
@@ -210,15 +281,15 @@ def execute(recovery_only=False):
     require(digest(sealed.encode())==report['backup_sealed_sha256'],'SEALED_BACKUP_CHANGED')
     capture=unpack_capture(json.loads(cipher(sealed,opening=True)));after=candidate(capture['bundle'])
     if recovery_only:
-        if report.get('installation_puts'): recover(api,capture,after,report)
+        if report.get('continuation_installation_puts'): recover(api,capture,after,report)
         return
-    require(report.get('status')=='PREPARED_AUTHENTICATED' and report['installation_puts']==0,'EXECUTION_ALREADY_CONSUMED')
+    require(report.get('status')=='PREPARED_AUTHENTICATED' and report['installation_puts']==1 and report.get('continuation_installation_puts')==0,'EXECUTION_ALREADY_CONSUMED')
     guard=ScopedDeployer(api);guard.check_before_put(capture);source_preflight(capture,report)
     try:
-        permission();report.update(phase='installation',installation_puts=1);save(report)
+        permission();report.update(phase='installation');claim_continuation_put(report,'installation_puts')
         api.put_bundle(after);settled(api,after,capture['settings']);closure()
         exact(api,after,capture['settings']);permission()
-        result=run_once_or_verify(report)
+        result=run_once_or_verify(report,lambda:exact(api,after,capture['settings']))
         status,verified=http('/api/compra/admin/prueba')
         require(status==200 and verified.get('verifiedInSeparateRequest') is True and verified.get('id')==result.get('id')
             and verified.get('allocation')=='cancelled' and verified.get('duplicatePrevented') is True
