@@ -35,9 +35,9 @@
     "no_defectuoso": "A cargo del comprador cuando la devolución sea por su decisión y legalmente proceda."
   },
   "bloqueos": [
-    "Corrección técnica de consulta privada GET404 en PR396; recibo46487571615 conserva instalación1/POST0/reversión1",
-    "Preparar lista final por SKU del mismo inventario oficial, manteniendo aislados/restringidos y agotados fuera de habilitación",
-    "Apertura posterior: confirmar cobertura/tarifa/calendario reales, capacidad del reembolso aprobado y autorización comercial final"
+    "Renovación técnica puntual para una instalación temporal y reversión adicionales del GET corregido, sin reiniciar1/0/1",
+    "Cierre de prueba sintética y consulta independiente con control durable de duplicados",
+    "Apertura posterior: condiciones reales del repartidor, capacidad del reembolso aprobado, lista final por SKU y autorización comercial"
   ],
   "configuracion_cuenta_modificada": false,
   "feed_modificado": false,
@@ -169,7 +169,7 @@
     "fuente_pais_idioma_procesamiento": "COMPROBADOS",
     "politicas_y_enlaces_borrador": "CONSERVAR_APROBADOS_SIN_PUBLICAR",
     "configuracion_de_devoluciones_en_google": "RECOMENDADA_OPCIONAL; NO CREAR DATOS NO CONFIRMADOS",
-    "datos_tecnicos_feed": "443 CONCILIADOS CON CORTE30NOV: 406 DISPONIBLES,37 AGOTADOS; TODOS LOS DESTINOS EXCLUIDOS; NO LISTA FINAL ELEGIBLE",
+    "datos_tecnicos_feed": "449_PREPARADOS_R16;404_CON_STOCK;45_AGOTADOS; DESTINOS_EXCLUIDOS; NO_LISTA_FINAL_ELEGIBLE",
     "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION",
     "procesamiento_google": "OBSERVADO_30NOV_10H:442_SIN_ERRORES_BASICOS; IMPORTACION_XML_443_POSTERIOR_NO_ACREDITADA"
   },
@@ -181,16 +181,14 @@
     "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
   },
   "estado_inventario_checkout": {
-    "cut_date": "2026-11-30",
-    "sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
-    "generated_at": "2026-11-30T15:09:45.000Z",
-    "expires_at": "2026-12-01T15:09:45Z",
+    "cut_date": "2026-12-07",
+    "sequence": 16,
+    "sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+    "generated_at": "2026-12-08T03:31:11.000Z",
+    "expires_at": "2026-12-09T03:31:11.000Z",
     "officially_published": true,
-    "publication_commit": "3827389a60560b09bf6434cdac834360c2a836dc",
-    "current_at_attempt": true,
-    "verified_by_run": 46487571615,
-    "freshness_recheck_before_future_write": true,
-    "publication_not_pending": true
+    "worker_verified_by_run": 47986811441,
+    "current_at_read": true
   },
   "aviso_datos_preparado": {
     "ruta": "/compra/privacidad.html",
@@ -231,12 +229,12 @@
   },
   "datos_repartidor_condicionan_ensayo_privado": false,
   "feed_tecnico_preparado": {
-    "commit": "ca8490dbcde4e7a0c456a6924b74fd79712198f2",
-    "source_sha256": "ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc",
-    "xml_sha256": "3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac",
-    "registros": 443,
-    "disponibles_solo_por_stock": 406,
-    "agotados": 37,
+    "commit": "3e0b82cf908833da81f644d9c7513c3482623d6e",
+    "source_sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+    "xml_sha256": "39590d2a365e10148dfb8c3d81daf657e9e79fab19674a9b7c2603ce0e1bf510",
+    "registros": 449,
+    "disponibles_solo_por_stock": 404,
+    "agotados": 45,
     "lista_final_elegible": false,
     "publicacion_habilitada": false,
     "Shopping_ads": "EXCLUIDO",
@@ -302,5 +300,25 @@
       "JUGU081": "http_publico: HTTP Error 503: Service Unavailable"
     },
     "no_manual_reinclusion": true
+  },
+  "comprobacion_privada_checkout_compatibilidad": {
+    "run": 47986811441,
+    "only_get": true,
+    "new_worker_puts": 0,
+    "new_synthetic_posts": 0,
+    "previous_counters_preserved": {
+      "installation_puts": 1,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 1
+    },
+    "correction_available": true,
+    "support_checks_preserved": 20,
+    "additional_scope_pending_approval": true
+  },
+  "restricciones_exposicion_marca": {
+    "STEREN": "RETIRADA_VIGENTE",
+    "YANTECH": "NO_EXPONER_MARCA; CONSERVAR_PRODUCTOS_E_IDENTIDAD_REAL; RESPETAR_DATOS_OBLIGATORIOS_GOOGLE",
+    "menciones_de_texto_en_xml_detectadas": [],
+    "sin_repetir_revision_visual_completa": true
   }
 }

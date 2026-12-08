@@ -1,22 +1,18 @@
 # Conexión al Data Hub: instalada, compra pública cerrada
 
-## Estado vigente — 30/11/2026
+## Estado vigente — 07/12/2026
 
-La instalación del checkout inactivo y del lector está concluida. Esta sección sustituye los pendientes históricos que aparecen más abajo; no autoriza reinstalaciones ni repetir sus pruebas.
+El checkout y el lector permanente están instalados. La lectura protegida [47986811441](https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/47986811441) verificó la fuente efectiva R16 del 07/12, SHA `d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced`, generada a las 22:31:11 Quito. ADAP004 conserva 11 unidades, USD 3,50 contado y USD 4,02 PVP. Cero PUT y cero POST nuevos; compra 503, administración anónima 401 y ruta temporal 404. El flujo original se restauró y se conservó la actualización independiente de ALEX.
 
-El procedimiento original [46487571615](https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46487571615) verificó el inventario efectivo del 30/11, SHA `ce46d692cc80b7aa1790d997fe5de7c4df8aa9b2c51f20fe0c0e064c522545fc`, generado el 30/11 a las 10:09:45 de Quito y con vencimiento real el 01/12 a las 10:09:45 de Quito. ADAP004 conserva 11 unidades, USD 3,50 contado y USD 4,02 PVP. No falta otro Excel, publicación, ingestión ni instalación del lector.
+La corrección del GET privado ya está entregada y validada por soporte. La renovación preparada en PR #396 (`43dd9651af28a604849ad604804ad0078a56bf64`) añade identificación de ambas capas y espera acotada mediante GET, sin permitir creación ante 404. El store temporal sigue idéntico; entry sólo renueva la ventana respecto de la corrección validada. Se fija el presupuesto acumulado y la consulta del permiso durable antes de cualquier POST.
 
-El intento se detuvo en la consulta autenticada previa de existencia: HTTP 404. Sus contadores se conservan: **una instalación temporal, cero POST sintéticos y una reversión específica**. Los módulos originales, demás módulos y settings quedaron restaurados y verificados; compra pública 503, administración anónima 401 y ruta temporal retirada 404. El recibo original se conserva en PR #396; no prueba la ausencia de otro ensayo anterior.
+El recibo 46487571615 y sus contadores 1/0/1 no cambian. La instalación/reversión adicionales requieren autorización técnica puntual antes de aplicar el paquete; máximos acumulados propuestos 2/1/2. Se preservan fuente, precios, stock, cifrado, receptor y #416; todos los demás módulos se capturan y conservan desde el runtime vigente. No se fusiona la rama completa ni se reinstala el lector.
 
-El único pendiente técnico del ensayo es la corrección de la disponibilidad verificable de GET privado. MERCHANT CENTER — CODEX deja la corrección en PR #396; este chat mantiene la ejecución. No omitir la consulta, considerar404 como ausencia, reiniciar presupuestos ni cambiar `CT_PRIVATE_TEST_20261119_V1`. Revisar la corrección y su alcance antes de cualquier intervención; no repetir automáticamente el intento.
+El feed ya preparado de R16 contiene 449 referencias,404 con stock y 45 agotadas. Todas conservan Free_listings y Shopping_ads excluidos. No equivale a aprobación/importación de Google ni permite reactivar los 36 aislados. Se mantiene la retirada STEREN y la restricción de exposición YANTECH sin falsear identidad ni requisitos obligatorios.
 
-La preparación técnica del feed del 30/11 ya existe en `ca8490dbcde4e7a0c456a6924b74fd79712198f2`: 443 referencias, 406 disponibles según stock y 37 agotadas, SHA XML `3f3f37f6b3cfbddfb4bf83808fc2a987be80e67f027b16cb90685d9d632701ac`. Se reutiliza esa salida, sin regenerarla ni declararla aprobada por Google. Todas las filas mantienen Free_listings y Shopping_ads excluidos. Los 37 agotados no identifican los 36 aislados; conservar estos últimos y las restricciones comerciales al cerrar la lista final por SKU.
+Las páginas de políticas y el aviso de datos se conservan en este PR. Los siete días calendario de reembolso ya aprobados no se reabren. Repartidor, cobertura/códigos, tarifa final, días, corte, plazo total y capacidad operativa de acreditación son condiciones exclusivas para la apertura posterior, no para el ensayo privado.
 
-El aviso de datos describe el almacenamiento privado existente, cifrado, destinatarios, alojamiento del proveedor, finalidades, derechos y limpieza de contactos cerrados después de 30 días en la siguiente solicitud. Las páginas aprobadas de garantías y devoluciones se conservan y están enlazadas desde la compra. No se reescriben políticas ni se añaden servicios.
-
-Las confirmaciones del repartidor son exclusivamente para la **apertura posterior**: sectores/códigos completos, tarifa final, días de reparto, corte y plazo total. USD 5 sigue como propuesta comercial y dato ficticio del ensayo. Se mantiene el plazo aprobado de siete días calendario para reembolsos procedentes, con verificación de capacidad para la apertura y respeto a cualquier plazo obligatorio menor. Estos datos no condicionan la prueba privada ni los preparativos independientes.
-
-El paquete de lanzamiento ya identificado es selectivo: recursos de compra, páginas aprobadas y aviso; hooks sobre el main vigente; configuración de entrega real y SKU permitidos en el Worker existente; retirada del servicio nacional incompleto de Merchant; Free_listings sólo para la lista final verificada. No fusionar esta rama completa, reinstalar módulos, ampliar Quito a Pichincha/Ecuador, activar nacional o Ads. Costo adicional USD 0.
+El paquete de apertura sigue siendo selectivo: recursos de compra y páginas aprobadas, hooks sobre el main vigente, configuración real de Quito y SKU permitidos, retiro de la promesa nacional incompleta y Free_listings únicamente para la lista final verificada. No se activa nada todavía, ni Ads ni costos adicionales.
 
 ## Historial técnico conservado — no ejecutar de nuevo
 

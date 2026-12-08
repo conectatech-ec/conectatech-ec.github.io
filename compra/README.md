@@ -1,3 +1,15 @@
+# Compra directa — continuidad del 07/12/2026
+
+La corrección del GET está entregada en PR #396, con 20 comprobaciones del soporte conservadas. La revisión 43dd9651af28a604849ad604804ad0078a56bf64 prepara su continuación sobre el corte 593 del 07/12, secuencia 16, generado a las 22:31:11 Quito y verificado en lectura autenticada 47986811441. Compra pública cerrada; esta lectura no instaló módulos ni creó pedidos.
+
+El recibo 46487571615 permanece intacto: instalación 1 / POST 0 / reversión 1. Falta únicamente renovar el permiso técnico de una instalación temporal y una reversión adicionales; el máximo acumulado propuesto será 2/1/2, con la misma clave durable. La nueva ventana propuesta termina el 08/12 a las 22:26:11 Quito, sin ampliar la vigencia auténtica del inventario. No se repiten instalaciones concluidas, ingestiones, ni baterías generales.
+
+El feed actual existente tiene 449 referencias: 404 con stock y 45 agotadas, SHA 39590d2a365e10148dfb8c3d81daf657e9e79fab19674a9b7c2603ce0e1bf510. Todos los destinos siguen excluidos. No es una lista final de elegibles; conservar los 36 aislados y las restricciones comerciales. No se regeneró el XML.
+
+Políticas y aviso de datos aprobados se conservan. Cobertura, tarifa final, calendario real del repartidor y capacidad de cumplir los reembolsos aprobados corresponden a la apertura posterior. No condicionan el ensayo. Costo adicional USD 0, sin Ads.
+
+## Historial anterior conservado — prevalece el estado del 07/12
+
 # Compra directa — continuidad del 30/11/2026
 
 El checkout inactivo y el lector ya están instalados. Prevalecen el recibo de [46487571615](https://github.com/conectatech-ec/conectatech-ec.github.io/actions/runs/46487571615) y el estado actual de [integración](servidor/INTEGRACION-DATAHUB.md). Inventario del 30/11 comprobado; intento detenido por 404 en consulta privada previa, instalación 1 / POST 0 / reversión 1, con restauración verificada. Conservar recibo, contadores y clave permanente; no repetir el intento a ciegas.
@@ -53,7 +65,7 @@ La conexión DataHub está codificada y probada localmente. Aplicación del parc
 
 ## Merchant Center: puerta de activación
 
-Cuenta5874003439; fuente10791678121. El XML existente descargado el03/11 contiene370 productos, SHA256 `dd9e188add0555910ca703a9aa223019f3882bccacf4a61a71bf9fa9e9d1fb84`. Conserva exclusiones `Shopping_ads` y `Free_listings`. No se revalidó ni regeneró el feed.
+Cuenta5874003439; fuente10791678121. El XML existente descargado el03/11 contiene370 productos, SHA256 `dd9e188add0555910ca703a9aa las 223019f3882bccacf4a61a71bf9fa9e9d1fb84`. Conserva exclusiones `Shopping_ads` y `Free_listings`. No se revalidó ni regeneró el feed.
 
 **Recepción acreditada en Merchant el03/11:** última actualización03/11/2026 10:00AM,370 productos actualizados,5 nuevos, todos los atributos reconocidos y archivo sin errores. Se recuperó la sesión del navegador Work; no fue necesario forzar otra actualización ni crear otra fuente. Diagnósticos: ninguna incidencia de productos y «No issues for you to fix» en problemas de configuración/políticas de cuenta. Esto no constituye habilitación ni aprobación de fichas gratuitas.
 
