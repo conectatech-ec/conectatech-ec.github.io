@@ -73,6 +73,10 @@ function contextPlan(input,source,memory,model={}){
  const warm=fallback=>model.say&&freeProseSafe(model.say)&&!model.say.includes('?')&&! /pac[ií]fico|pichincha|diners|guayaquil|amex|intereses|compra|pago|tarjeta/i.test(model.say)?model.say:fallback;
  const social=String(input).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z\s]/g,'').trim();
  const persona=getProfile(source.advisor_persona?.id);
+ if(competitorQuestion(input)){
+  const book=factBook(source),kind=memory.payment==='tarjeta'?'card':'cash',facts=focus.slice(0,2).map(s=>book[s+'.'+kind]?s+'.'+kind:book[s+'.'+kind+'_pending']?s+'.'+kind+'_pending':s+'.name');
+  return {...base,focus:focus.slice(0,2),say:warm('Comparemos con calma la misma versión y las condiciones, así eliges con confianza.'),facts,intent:'price',ask:'¿La otra oferta incluye la misma memoria, garantía y entrega?'};
+ }
  if(/cuotas|meses|diferir|condiciones.{0,20}(?:pago|tarjeta)|intereses/i.test(input)&&!bank.named&&!memory.bank&&!bank.objection){const asked=(memory.history||[]).filter(t=>t.role==='assistant').slice(-2).some(t=>/de qu[eé] banco/i.test(t.text));return {...base,say:'',facts:['bank_terms_pending'],intent:'payment',ask:asked?'':'¿De qué banco es la tarjeta que quieres usar?'};}
  if(/c[aá]mara|fotograf[ií]a.*(?:calidad|resoluci[oó]n)/i.test(input)&&focus.length===2){const book=factBook(source),keys=focus.map(s=>book[s+'.camera']?s+'.camera':s+'.camera_pending');if(keys.every(k=>book[k]))return {...base,focus,facts:keys,image:null,action:'compare',intent:'compare',say:'',ask:''};}
  if(/regalo|tr[ií]pode|obsequio|promoci[oó]n.{0,25}banner/i.test(input))return {...base,say:'',facts:['promotion_pending'],ask:'',image:null};
@@ -280,9 +284,10 @@ function finishVariants(input,source,memory,reply,mode,plan=null){
  next.history=[...(memory.history||[]),{role:'user',text:input},{role:'assistant',text:reply.text}].slice(-policy.max_history_turns*2);
  return {...reply,...mode,memory:next};
 }
+function competitorQuestion(input){return /otra (?:tienda|p[aá]gina)|otro (?:local|vendedor|negocio)|competencia|mercado\s?libre|me (?:lo|la) ofrecen.{0,25}(?:menos|barat)/i.test(input);}
 export function commercialFallback(input,source,memory={},error_code='AI_UNAVAILABLE'){
  memory=mergePreferences(input,{},memory);
- const variants=variantSalesReply(input,source,memory);if(variants){
+ const variants=competitorQuestion(input)?null:variantSalesReply(input,source,memory);if(variants){
   const persona=getProfile(source.advisor_persona?.id),say=!memory.greeted&&!/precio|cu[aá]nto|cuesta|vale|contado|tarjeta|compar/i.test(input)?persona?.id==='COL002'?'¡Claro! Te cuento las opciones 😊.':'¡Vamos con ese equipo! 😎':'';
   return finishVariants(input,source,memory,variants,{generative:false,model:null,error_code,response_mode:error_code?'verified_catalog_fallback':'verified_catalog'},{say});
  }
@@ -366,7 +371,7 @@ export async function generateAlex(input,source,memory,env,reserve=async()=>true
   const next=memoryPatch(plan,input,memory);rememberTerms(next,payment);
   // An explicit purchase request advances only to an unconfirmed request, using known preferences.
   if(purchaseRequested(input)&&context.productos.length===1&&quoteCurrent(context,context.productos[0])&&context.productos[0].stock>0){plan.action='interest';plan.focus=[context.productos[0].sku];plan.facts=['request'];plan.image=null;plan.ask=!next.payment?'¿Prefieres contado o tarjeta?':!next.delivery?'¿Prefieres retiro o entrega?':'';}
-  const variants=variantSalesReply(input,source,next);if(variants)return finishVariants(input,source,next,variants,{generative:true,model:policy.model,error_code:null,response_mode:'generative'},plan);
+  const variants=competitorQuestion(input)?null:variantSalesReply(input,source,next);if(variants)return finishVariants(input,source,next,variants,{generative:true,model:policy.model,error_code:null,response_mode:'generative'},plan);
   const result=renderPlan(plan,context,next);next.focus=result.focus.length?result.focus:memory.focus||[];const changedFocus=JSON.stringify(next.focus)!==JSON.stringify(memory.focus||[]);next.stage=result.action==='interest'?'compra_pendiente':result.action==='handoff'?'derivado':exploring||changedFocus?'consulta':next.stage||'consulta';
   next.recent_products=[...(memory.recent_products||memory.focus||[]).filter(s=>!next.focus.includes(s)),...next.focus].filter(s=>source.productos.some(p=>p.sku===s)).slice(-3);next.greeted=true;next.turn_count=(memory.turn_count||0)+1;
   next.history=[...(memory.history||[]),{role:'user',text:input},{role:'assistant',text:result.text}].slice(-policy.max_history_turns*2);

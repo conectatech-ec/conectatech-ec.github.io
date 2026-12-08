@@ -83,3 +83,10 @@ test('a model recommendation cannot silently turn a family inquiry into a buyer-
  assert.deepEqual(b.memory.focus,['TELF012']);
  const c=await turn('¿Y con tarjeta?',source,b.memory);assert.deepEqual(c.memory.focus,['TELF012']);assert.match(c.text,/299\.88/);
 });
+test('a competitor objection preserves the selected product, quotes only verified own prices and never attacks or discounts',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:NOW});const source=fixture();
+ const a=await turn('Busco un Samsung A17',source);
+ const b=await turn('En otra tienda me lo dejan en $150, ¿me mejoras el precio?',source,a.memory);
+ assert.match(b.text,/185\.90/);assert.match(b.text,/239\.90/);assert.ok(!b.text.includes('$150'));
+ assert.match(b.text,/misma|versión|memoria/);assert.ok(!/estafa|mentira|falso|te lo dejo|rebaja aprobada/i.test(b.text));assert.deepEqual(b.memory.focus,['TELF011','TELF012']);
+});

@@ -34,20 +34,20 @@ const registryFixture=()=>({max_collaborators:10,scope:'owner_simulator_only',ex
 async function harness({chat=()=>Response.json(answer()),status=200,registry=registryFixture(),imageDelivery='loaded',asset=()=>new Response(PNG,{headers:{'Content-Type':'image/png'}})}={}){
  const response=alexPage(),html=await response.text(),script=html.match(/<script nonce="[^"]+">([\s\S]*?)<\/script>/)?.[1];assert.ok(script);
  const nodes=new Map();for(const match of html.matchAll(/<(\w+)[^>]*\bid="([^"]+)"[^>]*>/g)){const n=new Element(match[1]);n.id=match[2];n.disabled=/\bdisabled\b/.test(match[0]);nodes.set(n.id,n);}
- const calls=[],timers=new Map(),windowEvents={},objectUrls=new Map(),revoked=[];let uuid=0,timerId=0,blobId=0;
+ const copied=[],shared=[],created=[],calls=[],timers=new Map(),windowEvents={},objectUrls=new Map(),revoked=[];let uuid=0,timerId=0,blobId=0;
  class BrowserURL extends URL {static createObjectURL(blob){const url='blob:'+PRIVATE_ORIGIN+'/fixture-'+(++blobId);objectUrls.set(url,blob);return url;}static revokeObjectURL(url){revoked.push(url);objectUrls.delete(url);}}
  function deliverImage(image,delivery='loaded'){image.naturalWidth=delivery==='loaded'?800:0;image.naturalHeight=delivery==='loaded'?1000:0;if(delivery==='error')image.onerror?.();else image.onload?.();}
- const document={getElementById:id=>{assert.ok(nodes.has(id),'Unknown DOM id '+id);return nodes.get(id);},createElement:tag=>{const n=new Element(tag);if(tag.toLowerCase()==='img'){n.naturalWidth=0;n.naturalHeight=0;Object.defineProperty(n,'src',{get(){return this._src;},set(value){this._src=value;if(imageDelivery!=='manual')Promise.resolve().then(()=>deliverImage(this,imageDelivery));}});}return n;},createTextNode:text=>{const n=new Element();n.textContent=text;return n;},querySelectorAll:()=>[],addEventListener(){}};
+ const document={getElementById:id=>{assert.ok(nodes.has(id),'Unknown DOM id '+id);return nodes.get(id);},createElement:tag=>{const n=new Element(tag);created.push(n);if(tag.toLowerCase()==='img'){n.naturalWidth=0;n.naturalHeight=0;Object.defineProperty(n,'src',{get(){return this._src;},set(value){this._src=value;if(imageDelivery!=='manual')Promise.resolve().then(()=>deliverImage(this,imageDelivery));}});}return n;},createTextNode:text=>{const n=new Element();n.textContent=text;return n;},querySelectorAll:()=>[],addEventListener(){}};
  const fetch=async(url,options={})=>{
   const call={url,options,body:options.body?JSON.parse(options.body):null};calls.push(call);
-  if(url.startsWith('/alex/signature/'))return asset(call);
+  if(url.startsWith('/alex/signature/')||url.startsWith('https://conectatech-ec.github.io/'))return asset(call);
   if(url==='/alex/status')return Response.json({name:'Alex, tu asesor de CONECTATECH',generative:true,free_only:true,memory_hours:24},{status});
   if(url==='/alex/collaborators')return Response.json(registry);
   if(url==='/alex/quota')return Response.json({remaining_calls:20,reset_at:'2026-11-04T00:00:00Z'});
   if(url==='/alex/chat')return /olvida.*conversaci[oó]n/i.test(call.body.message)?Response.json(answer({action:'erase'})):chat(call);
   throw Error('Unapproved request in UI test');
  };
- const context=vm.createContext({document,fetch,Response,Request,Headers,URL:BrowserURL,Blob,Uint8Array,AbortController,DOMException,Date,Intl,Promise,console,
+ const context=vm.createContext({document,fetch,Response,Request,Headers,URL:BrowserURL,Blob,navigator:{clipboard:{writeText:async text=>copied.push(text)},share:async data=>shared.push(data),canShare:()=>true},Uint8Array,AbortController,DOMException,Date,Intl,Promise,console,
   crypto:{subtle:webcrypto.subtle,randomUUID:()=>`01234567-89ab-4cde-8000-${String(++uuid).padStart(12,'0')}`},
   setTimeout:(fn,ms)=>{const id=++timerId;timers.set(id,{fn,ms});return id;},clearTimeout:id=>timers.delete(id),
   requestAnimationFrame:fn=>fn(),window:{addEventListener:(name,fn)=>windowEvents[name]=fn},location:{origin:PRIVATE_ORIGIN}});
@@ -56,7 +56,7 @@ async function harness({chat=()=>Response.json(answer()),status=200,registry=reg
  async function connect(){nodes.get('key').value='synthetic-private-operator-key-for-browser-tests';await click('connect');}
  async function switchProfile(id){nodes.get('collaborator').value=id;await nodes.get('collaborator').onchange?.(event());await settle();}
  async function send(text){nodes.get('message').value=text;await nodes.get('form').onsubmit?.(event());await settle();}
- return {response,html,nodes,calls,timers,windowEvents,objectUrls,revoked,click,connect,send,switchProfile,deliverImage,text:()=>[...nodes.values()].map(n=>n.textContent).join('\n')};
+ return {response,html,nodes,calls,copied,shared,created,timers,windowEvents,objectUrls,revoked,click,connect,send,switchProfile,deliverImage,text:()=>[...nodes.values()].map(n=>n.textContent).join('\n')};
 }
 
 test('The HTML is a protected same-origin client, without credentials, local persistence or executable reply markup',async()=>{
@@ -231,7 +231,7 @@ test('A private signature is fetched only with same-origin header auth, verified
  const rendered=descendants(h.nodes.get('chat')),image=rendered.find(n=>n.tagName==='IMG'),caption=rendered.find(n=>n.tagName==='FIGCAPTION').textContent,request=h.calls.find(c=>c.url.startsWith('/alex/signature/'));
  assert.ok(image.src.startsWith('blob:'+PRIVATE_ORIGIN+'/'));assert.equal(image.dataset.sourceUrl,entry.url);assert.equal(image.referrerPolicy,'no-referrer');assert.equal(request.options.headers.Authorization,'Bearer synthetic-private-operator-key-for-browser-tests');assert.equal(request.options.cache,'no-store');assert.equal(request.options.redirect,'error');
  assert.ok(h.calls.every(c=>c.url.startsWith('/')&&!c.url.includes('?')));assert.match(caption,/SIGNATURE aprobado \(solo prueba\)/);assert.match(caption,/Promoción mostrada pendiente de confirmar; no se ofrece como beneficio/);
- const csp=h.response.headers.get('content-security-policy');assert.match(csp,/img-src 'self' blob: https:\/\/conectatech-ec\.github\.io;/);assert.match(csp,/connect-src 'self';/);assert.ok(!csp.includes('raw.githubusercontent.com'));
+ const csp=h.response.headers.get('content-security-policy');assert.match(csp,/img-src 'self' blob: https:\/\/conectatech-ec\.github\.io;/);assert.match(csp,/connect-src 'self' https:\/\/conectatech-ec\.github\.io;/);assert.ok(!csp.includes('raw.githubusercontent.com'));
  const loadedUrl=image.src;await h.click('leave');assert.ok(h.revoked.includes(loadedUrl));assert.equal(h.objectUrls.size,0);
 });
 test('Private banners reject raw/public repositories, foreign origins, wrong SKU/hash and missing scope before fetching',async()=>{
@@ -273,4 +273,30 @@ test('Failed or rejected required banners keep indispensable verified text inste
   await h.connect();await h.send('Busco Samsung A17');await waitFor(()=>h.objectUrls.size===(rejected?1:2));const imgs=descendants(h.nodes.get('chat')).filter(n=>n.tagName==='IMG');h.deliverImage(imgs[0]);if(!rejected)h.deliverImage(imgs[1],'error');await settle();
   assert.ok(h.nodes.get('chat').textContent.includes(full));assert.ok(!h.nodes.get('chat').textContent.includes(compact));
  }
+});
+
+test('Assistance copies the full verified answer, retains each seller and clears on logout',async()=>{
+ const text='Samsung Galaxy A17: 💵 $185.90 contado. ¿Prefieres retiro o entrega?';
+ const h=await harness({chat:c=>Response.json(answer({text:c.body.collaborator_id==='COL001'?text:'Respuesta propia de Jessy',quote_current:true,source_verified_at:new Date().toISOString(),focus:['TELF011'],images:[]}))});
+ await h.connect();await h.send('En otra tienda me ofrecen menos');await h.click('copy-reply');assert.deepEqual(h.copied,[text]);assert.equal(h.nodes.get('ready-reply').value,text);assert.match(h.nodes.get('sales-coach').textContent,/misma variante/);assert.match(h.nodes.get('sales-coach').textContent,/compatibilidad/);
+ await h.switchProfile('COL002');assert.equal(h.nodes.get('ready-reply').value,'');await h.send('Una consulta');await h.click('share-reply');assert.equal(h.shared[0].text,'Respuesta propia de Jessy');await h.switchProfile('COL001');assert.equal(h.nodes.get('ready-reply').value,text);
+ await h.click('leave');assert.equal(h.nodes.get('ready-reply').value,'');assert.equal(h.nodes.get('copy-reply').disabled,true);assert.ok(!h.copied.some(t=>t.includes('synthetic-private-operator')));
+});
+test('Assistance blocks copying expired prices while preserving useful non-price answers',async()=>{
+ for(const expired of [true,false]){
+  const h=await harness({chat:()=>Response.json(answer({text:expired?'Precio $185.90':'La cobertura y garantía deben confirmarse.',quote_current:!expired,source_fresh:!expired,source_verified_at:new Date(Date.now()-25*3600000).toISOString()}))});
+  await h.connect();await h.send('Consulta');await h.click('copy-reply');assert.equal(h.copied.length,expired?0:1);if(expired)assert.match(h.nodes.get('copy-status').textContent,/Actualiza/);
+ }
+});
+test('Verified public photos can be downloaded/shared without credentials; private SIGNATURE previews cannot',async()=>{
+ for(const privatePreview of [false,true]){
+  const entry=privatePreview?privateEntry('TELF011'):{sku:'TELF011',kind:'approved_photo',url:'https://conectatech-ec.github.io/imagenes/telf011/test.png',sha256:PNG_SHA};
+  const h=await harness({chat:()=>Response.json(answer({images:[entry],quote_current:true,source_verified_at:new Date().toISOString()}))});await h.connect();await h.send('Muéstrame la imagen');
+  if(privatePreview){await waitFor(()=>h.objectUrls.size===1);assert.ok(!h.created.some(n=>n.textContent==='Descargar imagen'));assert.match(h.nodes.get('image-help').textContent,/solo para prueba privada/);}
+  else{await waitFor(()=>h.created.some(n=>n.tagName==='BUTTON'&&n.textContent==='Compartir imagen'&&!n.disabled));const req=h.calls.find(c=>c.url===entry.url);assert.equal(req.options.credentials,'omit');assert.equal(req.options.headers,undefined);const share=h.created.find(n=>n.textContent==='Compartir imagen');await share.onclick();assert.equal(h.shared[0].files[0].type,'image/png');assert.ok(h.objectUrls.size>0);}
+  await h.click('leave');assert.equal(h.objectUrls.size,0);
+ }
+});
+test('Download remains blocked on an incorrect image hash',async()=>{
+ const h=await harness({chat:()=>Response.json(answer({images:[{sku:'TELF011',kind:'approved_photo',url:'https://conectatech-ec.github.io/imagenes/telf011/test.png',sha256:'0'.repeat(64)}]}))});await h.connect();await h.send('Una imagen');await waitFor(()=>h.created.some(n=>n.textContent.includes('No se pudo verificar la descarga')));assert.equal(h.created.find(n=>n.textContent==='Descargar imagen').disabled,true);assert.equal(h.objectUrls.size,0);
 });
