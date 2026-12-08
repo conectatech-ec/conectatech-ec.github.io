@@ -107,7 +107,7 @@ async function ingest(){
     bytes=await download(f);
     const r=await fetch(BASE+(factory?'/alex/signature/library/upload/':'/alex/signature/upload/')+f.sku,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'image/png'},body:bytes,redirect:'error',signal:AbortSignal.timeout(60_000)});
     requireValue(r.status===200,'INGEST_WORKER_UPLOAD_HTTP');const text=await r.text();requireValue(text.length<=10_000,'INGEST_UPLOAD_RESPONSE_SIZE');const d=JSON.parse(text);
-    requireValue(d.ok===true&&d.upload_verified===true&&d.scope==='private_simulator'&&d.sha256===f.sha256&&d.sku===f.sku,'INGEST_UPLOAD_NOT_VERIFIED');
+    requireValue(d.ok===true&&d.sku===f.sku&&(factory?d.exact_bytes_verified===true&&d.private===true:d.upload_verified===true&&d.scope==='private_simulator'&&d.sha256===f.sha256),'INGEST_UPLOAD_NOT_VERIFIED');
     const readback=await fetch(BASE+(factory?'/alex/signature/library/asset/':'/alex/signature/')+f.sku+'/'+f.sha256+'.png',{headers:{Authorization:'Bearer '+token},redirect:'error'});requireValue(readback.status===200,'INGEST_EXACT_READBACK_FAILED');const got=Buffer.from(await readback.arrayBuffer());requireValue(createHash('sha256').update(got).digest('hex')===f.sha256,'INGEST_EXACT_READBACK_HASH');got.fill(0);report.files.push({sku:f.sku,HTTP:200,upload_verified:true,readback_verified:true,private_storage:true,commercial_manual_share:factory});
    }finally{bytes?.fill(0);f.url='';}
   }
