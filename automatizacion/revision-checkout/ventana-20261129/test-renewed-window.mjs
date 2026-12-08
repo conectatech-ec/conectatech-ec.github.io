@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const source=fs.readFileSync(new URL('./checkout-entry.mjs',import.meta.url),'utf8');
+const localEntry=new URL('./checkout-entry.mjs',import.meta.url);
+const source=fs.readFileSync(fs.existsSync(localEntry)?localEntry:new URL('../../checkout-entry.mjs',import.meta.url),'utf8');
 const expiry=Date.parse(source.match(/const testUntil = Date.parse\('([^']+)'\)/)[1]);
 assert.equal(Date.parse('2026-12-09T03:31:11Z')-expiry,300000);
 const start=source.indexOf('export async function handleCheckoutAdmin');

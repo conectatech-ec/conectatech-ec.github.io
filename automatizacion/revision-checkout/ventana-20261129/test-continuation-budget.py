@@ -24,7 +24,9 @@ class ContinuationBudgets(unittest.TestCase):
   with self.assertRaises(RuntimeError):f(self.report,'reversion_puts')
   self.assertEqual(self.report['reversion_puts'],2)
  def test_05_original_receipt_hash_and_counters_are_required(self):
-  raw=Path(__file__).parents[1].joinpath('previous-receipt.json').read_bytes();p=self.ns['ROOT']/'automatizacion/revision-checkout/resultado-46487571615.json';p.parent.mkdir(parents=True);p.write_bytes(raw);self.ns['verify_prior_receipt']()
+  folder=Path(__file__).resolve().parents[1];source=folder/'resultado-46487571615.json'
+  if not source.exists():source=folder/'previous-receipt.json'
+  raw=source.read_bytes();p=self.ns['ROOT']/'automatizacion/revision-checkout/resultado-46487571615.json';p.parent.mkdir(parents=True);p.write_bytes(raw);self.ns['verify_prior_receipt']()
   bad=json.loads(raw);bad['installation_puts']=0;p.write_text(json.dumps(bad))
   with self.assertRaises(RuntimeError):self.ns['verify_prior_receipt']()
  def test_06_remaining_post_budget_stays_one_for_the_whole_history(self):
