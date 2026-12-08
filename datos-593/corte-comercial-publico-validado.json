@@ -1,7 +1,7 @@
 {
-  "fecha_corte": "2026-12-06",
+  "fecha_corte": "2026-12-07",
   "fuente": "Reporte-Inventario.xlsx",
-  "sha256_original": "99012762d97fe27ee6a2fac3f5152e3853023c661cd5a607a5bb5819a3994f05",
+  "sha256_original": "acb56501fa999067513ce41b66711cf5c27def26cca5b7e5f12b55b592b5dba6",
   "cantidad_sku_original": 1610,
   "cantidad_sku_web": 1224,
   "productos": {
@@ -974,6 +974,11 @@
       "stock": 1,
       "promo_centavos": 4415,
       "pvp_centavos": 5500
+    },
+    "AUDI133": {
+      "stock": 1,
+      "promo_centavos": 6985,
+      "pvp_centavos": 8731
     },
     "BAL001": {
       "stock": 4,
@@ -2404,6 +2409,11 @@
       "stock": 1,
       "promo_centavos": 13590,
       "pvp_centavos": 16988
+    },
+    "DISC012": {
+      "stock": 1,
+      "promo_centavos": 15591,
+      "pvp_centavos": 17929
     },
     "ESTA002": {
       "stock": 1,
@@ -4146,7 +4156,7 @@
       "pvp_centavos": 17411
     },
     "MONI005": {
-      "stock": 3,
+      "stock": 2,
       "promo_centavos": 9990,
       "pvp_centavos": 12488
     },
@@ -4304,6 +4314,11 @@
       "stock": 1,
       "promo_centavos": 1993,
       "pvp_centavos": 2491
+    },
+    "MOUS048": {
+      "stock": 2,
+      "promo_centavos": 2113,
+      "pvp_centavos": 2641
     },
     "MOUSE046": {
       "stock": 1,
@@ -4881,7 +4896,7 @@
       "pvp_centavos": 4416
     },
     "POWE019": {
-      "stock": 1,
+      "stock": 0,
       "promo_centavos": 13590,
       "pvp_centavos": 16988
     },
@@ -5745,6 +5760,11 @@
       "promo_centavos": 4920,
       "pvp_centavos": 5658
     },
+    "TECL036": {
+      "stock": 1,
+      "promo_centavos": 4413,
+      "pvp_centavos": 5516
+    },
     "TELE001": {
       "stock": 1,
       "promo_centavos": 13990,
@@ -6104,50 +6124,30 @@
       "stock": 1,
       "promo_centavos": 3631,
       "pvp_centavos": 4176
-    },
-    "DISC012": {
-      "stock": 1,
-      "promo_centavos": 15591,
-      "pvp_centavos": 17929
-    },
-    "MOUS048": {
-      "stock": 2,
-      "promo_centavos": 2113,
-      "pvp_centavos": 2641
-    },
-    "AUDI133": {
-      "stock": 1,
-      "promo_centavos": 6985,
-      "pvp_centavos": 8731
-    },
-    "TECL036": {
-      "stock": 1,
-      "promo_centavos": 4413,
-      "pvp_centavos": 5516
     }
   },
   "verificacion": {
-    "stock_cambiado": 46,
-    "disponibilidad_cambiada": 17,
+    "stock_cambiado": 2,
+    "disponibilidad_cambiada": 1,
     "promo_cambiado": 0,
     "pvp_cambiado": 0,
     "precios_productos_cambiados": 0
   },
   "revision_fuente": {
     "version": 1,
-    "anterior_sha256": "6c4076c90d87a75a36857f8033ea81002fd39395d186a830737d5bbe2b688775",
-    "secuencia": 13,
-    "generado_en": "2026-12-07T02:47:52.000Z",
-    "recibido_en": "2026-12-07T02:51:23.200Z",
+    "anterior_sha256": "99012762d97fe27ee6a2fac3f5152e3853023c661cd5a607a5bb5819a3994f05",
+    "secuencia": 14,
+    "generado_en": "2026-12-08T03:08:44.000Z",
+    "recibido_en": "2026-12-08T03:11:22.518Z",
     "evidencia": "XLSX_CORE_CREATED_EQUALS_MODIFIED"
   },
   "evidencia_checkout": {
     "schema": "conectatech.checkout-source-attestation.v1",
-    "source_sha256": "99012762d97fe27ee6a2fac3f5152e3853023c661cd5a607a5bb5819a3994f05",
-    "cut_date": "2026-12-06",
-    "generated_at": "2026-12-07T02:47:52.000Z",
-    "expires_at": "2026-12-08T02:47:52.000Z",
-    "revision_sequence": 13,
+    "source_sha256": "acb56501fa999067513ce41b66711cf5c27def26cca5b7e5f12b55b592b5dba6",
+    "cut_date": "2026-12-07",
+    "generated_at": "2026-12-08T03:08:44.000Z",
+    "expires_at": "2026-12-09T03:08:44.000Z",
+    "revision_sequence": 14,
     "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
     "validator_modules_sha256": {
       "report_identity.py": "d023d449cb7cec2bddfbfdbea89ad47881f9a765578e947bbfa191adcb3d955b",
@@ -6155,7 +6155,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "f14654e930dd0c14bdff2485abf59dfd381c1f927fb4092aa2b3c3acc0d09e6d",
+    "projection_sha256": "b11038b6c43823e2a8f658b0f46910bf184f1e89f08fb5496ebca03eb37613a6",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -7382,7 +7382,7 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "66aff3b258c5ef75d1fe4c5cc6c95a9e31ba8ad8cee1dcdfa10a0385c979cc75"
+    "attestation_sha256": "f3b159237511f40ae1508ef5dbebfca750fe11d1b8f04ce372481ed8c75491c9"
   },
   "altas_validadas": [
     {
