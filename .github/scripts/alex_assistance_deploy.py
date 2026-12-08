@@ -7,6 +7,7 @@ from scoped_content import CFClient,Bundle,same_bundle,same_json,NoRedirect,read
 WORKER='conectatech-comercial-piloto';OWNED={'alex-ui.mjs','alex.mjs'}
 BASELINE='fd177d1108850029576551b8a05fcb6ad1f9fc13'
 CONTROL='https://api.github.com/repos/conectatech-ec/conectatech-ec.github.io/contents/.github/alex-assistance.json?ref=automatizacion%2Fpiloto-cloud-3sku-20261015'
+stage='control'
 def require(v,c):
  if not v:raise ValueError(c)
 def public(url):
@@ -28,13 +29,14 @@ def prepare(bundle,replacements,baselines):
  require(old.count(marker)==new.count(marker)==1 and old.split(marker)[1]==new.split(marker)[1],'ASSIST_PRIVACY_CHANGED')
  return Bundle(bundle.entrypoint,tuple(replace(p,body=replacements[p.name],headers=tuple((k,str(len(replacements[p.name])) if k.lower()=='content-length' else v) for k,v in p.headers)) if p.name in OWNED else p for p in bundle.parts))
 def main():
+ global stage
  require(os.environ.get('GITHUB_REF')=='refs/heads/automatizacion/piloto-cloud-3sku-20261015' and os.environ.get('CF_FREE_ONLY_CONFIRMED')=='true','ASSIST_FREE_PILOT_ONLY')
  mode=control();require(mode in {'inspect','deploy'},'ASSIST_WRITE_MODE_DISABLED')
- api=CFClient(os.environ.get('CLOUDFLARE_ACCOUNT_ID'),os.environ.get('CLOUDFLARE_API_TOKEN'))
+ stage='cloudflare_read';api=CFClient(os.environ.get('CLOUDFLARE_ACCOUNT_ID'),os.environ.get('CLOUDFLARE_API_TOKEN'))
  settings=api.get_settings();before=api.get_bundle();parts={p.name:p for p in before.parts}
  flags={b['name']:b.get('text') for b in settings.get('bindings',[]) if b.get('type')=='plain_text' and b.get('name') in {'FREE_TIER_VERIFIED','META_INGRESS_ENABLED','META_MODE','PILOT_RELEASE'}}
  require(flags.get('FREE_TIER_VERIFIED')=='true' and flags.get('META_INGRESS_ENABLED')=='false','ASSIST_RUNTIME_NOT_FREE_OR_CLOSED')
- baselines={n:compiled(n,public('https://raw.githubusercontent.com/conectatech-ec/conectatech-ec.github.io/'+BASELINE+'/automatizacion/'+n)) for n in OWNED}
+ stage='public_baseline';baselines={n:compiled(n,public('https://raw.githubusercontent.com/conectatech-ec/conectatech-ec.github.io/'+BASELINE+'/automatizacion/'+n)) for n in OWNED}
  report={'schema':'conectatech.alex.assistance-deploy.v1','mode':mode,'passed':True,'revision':os.environ['GITHUB_SHA'],'baseline_matches':{n:parts[n].body==baselines[n] for n in OWNED},'runtime_flags':flags,'worker_puts':0,'source_and_unowned_modules_preserved':True,'settings_secrets_quotas_preserved':True,'external_customers_enabled':False,'private_bodies_recorded':False,'extra_cost_usd':0}
  if mode=='deploy':
   replacements={n:compiled(n,(ROOT/'automatizacion'/n).read_bytes()) for n in OWNED};updated=prepare(before,replacements,baselines)
@@ -47,4 +49,7 @@ def main():
  target=ROOT/'automatizacion/generated/fase2/alex-assistance-deploy.json';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 if __name__=='__main__':
  try:main()
- except Exception as e:sys.exit(str(e) if isinstance(e,ValueError) and str(e).startswith('ASSIST_') else 'ASSIST_INSPECTION_OR_DEPLOY_FAILED_PRIVATE_DETAILS_WITHHELD')
+ except Exception as e:
+  import re
+  code=str(e) if re.fullmatch(r'(?:ASSIST|CF|BUNDLE|GITHUB)_[A-Z0-9_]+',str(e)) else 'HTTP_'+str(e.code) if isinstance(e,urllib.error.HTTPError) else type(e).__name__
+  sys.exit('ASSIST_FAILED stage='+stage+' code='+code)
