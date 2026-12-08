@@ -1,0 +1,69 @@
+{
+  "schema": "conectatech.checkout-private-continuation-closure.v1",
+  "run": 47995792869,
+  "execution_commit": "87c2650768805f077278242958f052a971bd41de",
+  "artifact_commit": "0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e",
+  "status": "BLOCKED_BEFORE_SYNTHETIC_POST_RESTORATION_VERIFIED",
+  "source": {
+    "cutDate": "2026-12-07",
+    "sourceHash": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+    "sourceGeneratedAt": "2026-12-08T03:31:11.000Z",
+    "sourceTimestampBasis": "original_workbook_core",
+    "product": {
+      "sku": "ADAP004",
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    }
+  },
+  "cumulative_counters": {
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2
+  },
+  "additional_this_continuation": {
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1
+  },
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "readiness": {
+    "get_requests": 6,
+    "all_http": 503,
+    "entry_protocol": "CT_PR396_STATE_V1",
+    "store_protocol_missing_in_all": true,
+    "absence_of_existing_test_proven": false,
+    "raw_error_not_recognized_by_allowlist": true,
+    "root_cause_not_yet_proven": true
+  },
+  "result": {
+    "quotation_executed": false,
+    "synthetic_order_created": false,
+    "confirmation_executed": false,
+    "persistence_test_executed": false,
+    "duplicate_test_executed": false,
+    "cancellation_executed": false
+  },
+  "restoration": {
+    "verified": true,
+    "final_recovery_step": "success",
+    "additional_recovery_puts": 0,
+    "original_modules_sha256": {
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+    },
+    "full_bundle_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "anonymous_admin_http": 401,
+    "temporary_route_http": 404,
+    "transient_closure_error_cleared_by_final_independent_recovery_check": true
+  },
+  "workflow_runner_restored_commit": "4211fd654f42afedb35e1cc693a06b6e5a86ce21",
+  "first_zero_write_concurrency_stop": 47995379764,
+  "old_receipt_46487571615_preserved": true,
+  "automatic_retry_authorized": false,
+  "more_installations_or_rollback_puts_authorized": false,
+  "public_checkout_enabled": false,
+  "commercial_approval": false,
+  "cost_additional_usd": 0
+}

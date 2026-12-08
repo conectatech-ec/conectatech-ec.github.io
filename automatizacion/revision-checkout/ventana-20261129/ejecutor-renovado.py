@@ -7,7 +7,7 @@ import base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.re
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = 'bd1071acefc91c0932c39567d6416446fdc86aed'
+APPROVED_COMMIT = '0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e'
 PATCH_SHA = '481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0'
 SOURCE_SHA = 'd2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced'
 EXPIRY = 1796786771  # 2026-12-09T03:26:11Z
@@ -44,7 +44,7 @@ def permission(fresh=True):
         'APPROVED_COMMIT_MISMATCH')
     executor=Path(os.environ['CHECKOUT_EXECUTOR_REPO'])
     git=lambda *args: subprocess.check_output(['git',*args],cwd=executor,text=True).strip()
-    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='d8d07697b179c4bba10bac84cf54e9eaf2aba526',
+    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='75a57a783ec4860c4a9d462e74e2e8b0754cc5ca',
         'EXECUTION_COMMIT_OR_PARENT_CHANGED')
     require(set(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())=={
         '.github/workflows/central-593.yml','.github/scripts/checkout-pr396-run.py'},'EXECUTION_WRAPPER_SCOPE_CHANGED')
@@ -209,10 +209,13 @@ def prepare():
     source_install=load(ROOT/'automatizacion/revision-checkout/resultado-fuente-45915507220.json')
     require(source_install.get('status')=='INSTALLED_VERIFIED_BY_INDEPENDENT_READ' and source_install.get('installed_sha256')=='10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9','SOURCE_INSTALLATION_NOT_VERIFIED')
     installed['shared-hub.mjs']=source_install['installed_sha256']
+    current=load(ROOT/'automatizacion/revision-checkout/resultado-compatibilidad-47995161547.json')
+    # The historical installation dispatcher changed in authorized ALEX updates.
+    # Pin its current independently authenticated identity; all 17 current pins are checked below.
+    installed['worker.mjs']=current['active_modules_sha256']['worker.mjs']
     parts={p.name:p for p in capture['bundle'].parts}
     require(all(name in parts and digest(parts[name].body)==value for name,value in installed.items()),
         'INSTALLED_CHECKOUT_BASELINE_CHANGED')
-    current=load(ROOT/'automatizacion/revision-checkout/resultado-compatibilidad-47986811441.json')
     require(current.get('status')=='CURRENT_COMPATIBILITY_READ_VERIFIED' and current.get('stable_during_read') is True
         and current.get('worker_puts')==0 and current.get('synthetic_posts')==0
         and current.get('preserved_counters')=={'installation_puts':1,'synthetic_post_attempts':0,'reversion_puts':1},'CURRENT_COMPATIBILITY_RECEIPT_INVALID')
