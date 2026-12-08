@@ -1,0 +1,57 @@
+name: Asistencia comercial privada del Alex existente
+on:
+  push:
+    branches: ['automatizacion/piloto-cloud-3sku-20261015']
+    paths: ['.github/alex-assistance.json', '.github/workflows/alex-asistencia.yml', '.github/scripts/alex_assistance_deploy.py', '.github/scripts/alex-assistance-cloud.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: comercial-cloud-piloto
+  cancel-in-progress: false
+jobs:
+  asistencia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: conectatech-piloto-gratis
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            automatizacion
+            .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: control
+        run: |
+          python - <<'PY'
+          import json,os
+          c=json.load(open('.github/alex-assistance.json'))
+          assert c['worker']=='conectatech-comercial-piloto' and c['cost_max_usd']==0
+          assert c['mode'] in ('inspect','deploy','probe','off')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('mode='+c['mode']+'\n')
+          PY
+      - name: Inspección o actualización acotada de ALEX; preservar 593 y otros proyectos
+        if: steps.control.outputs.mode == 'inspect' || steps.control.outputs.mode == 'deploy'
+        run: python .github/scripts/alex_assistance_deploy.py
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+      - name: Prueba práctica del ALEX existente por HTTPS en navegador
+        if: steps.control.outputs.mode == 'probe'
+        run: node .github/scripts/alex-assistance-cloud.mjs
+        env:
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.control.outputs.mode != 'off'
+        with:
+          name: alex-asistencia-verificada
+          path: |
+            automatizacion/generated/fase2/alex-assistance-deploy.json
+            automatizacion/generated/fase2/alex-assistance-cloud.json
+          retention-days: 7
