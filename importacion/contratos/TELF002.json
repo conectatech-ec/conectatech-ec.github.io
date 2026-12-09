@@ -30,23 +30,37 @@
     "https://drive.google.com/file/d/1czjk-eb--thLQzAhFD_t0MOg69oH_b4Q/view",
     "https://drive.google.com/file/d/1_QmtQFXICik0qS-JMxeN6BON0CU2y-85/view?usp=drivesdk",
     "datos-593/inventario-publico.csv",
-    "importacion/reglas-sku.json"
+    "importacion/reglas-sku.json",
+    "reportes/correccion-telf002-143/revision-visual.json"
   ],
-  "imagen_principal": "/imagenes/telf002/TELF002-01.webp",
+  "imagen_principal": "/imagenes/telf002/TELF002-r143-01.webp",
   "imagenes_secundarias": [],
   "derechos_imagen": {
     "estado": "AUTORIZADO",
     "tipo": "permiso_distribuidor",
     "titular": "CONECTATECH",
-    "fuente": "https://drive.google.com/file/d/1_QmtQFXICik0qS-JMxeN6BON0CU2y-85/view?usp=drivesdk",
-    "evidencia": "El propietario suministró y eligió expresamente esta PRINCIPAL para edición y publicación del SKU en la web en esta conversación. No se deduce una licencia del fabricante.",
-    "fecha_verificacion": "2026-10-12T01:36:31.403670+00:00",
+    "fuente": "reportes/correccion-telf002-143/revision-visual.json#TELF002",
+    "evidencia": "El propietario suministró y autorizó esta referencia negra completa y su optimización comercial. No se afirma una licencia del fabricante ni una descarga oficial.",
+    "fecha_verificacion": "2026-12-09T17:05:37.030126+00:00",
     "archivos": [
       {
         "sha256": "450294c8fe39593e78b002ae23db5dc3288de629c2dc18e70a962b5609bd3ca4",
         "fuente": "https://drive.google.com/file/d/1_QmtQFXICik0qS-JMxeN6BON0CU2y-85/view?usp=drivesdk"
+      },
+      {
+        "sha256": "8404f18033ed9cf3741a1ff119cd970d431c781eea2ae8add79c8702b24cdd51",
+        "fuente": "reportes/correccion-telf002-143/revision-visual.json#TELF002"
       }
-    ]
+    ],
+    "edicion_asistida_ia": true,
+    "derivacion": {
+      "archivo_maestro": "/imagenes/telf002/original-8404f18033ed9cf3.png",
+      "sha256_maestro": "8404f18033ed9cf3741a1ff119cd970d431c781eea2ae8add79c8702b24cdd51",
+      "fuente_referencia_propietario": "Imagen completa del V80 Pro negro suministrada en el chat el9dic2026",
+      "metodo": "Imagen comercial negra completa suministrada y autorizada por el propietario el9dic2026; optimización asistida de presentación. Cotejo visual con referencia del chat y empaque propio Z2576: cuerpo negro, isla transversal oscura y tres lentes triangulares, logotipo nubia, tecla roja; frontal encendido con perforación central y fondo de burbujas. Sin caja, accesorios, seriales ni datos privados. No se afirma descarga oficial ni píxeles nativos. Maestro dorado anterior intacto.",
+      "edicion_asistida_ia": true,
+      "originales_intactos_en_drive": true
+    }
   },
   "especificaciones": [
     {
@@ -123,14 +137,14 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "PUBLICADO_VERIFICADO",
+  "estado_publicacion": "APROBADO_LOCAL",
   "url_publica": "https://conectatech-ec.github.io/productos/telf002-telefono-zte-nubia-v80-pro/",
-  "fecha_verificacion": "2026-10-12T01:36:31.403670+00:00",
+  "fecha_verificacion": "2026-12-09T17:05:37.030126+00:00",
   "descripcion": "ZTE Nubia V80 Pro con pantalla de 6,77 pulgadas fhd+, hasta 120 hz y batería de 5000 mAh. Cámara principal de 108 MP; admite carga de hasta 22,5 W.",
   "presentacion": "sin caja",
   "stock_fecha_corte": "2026-10-10",
   "stock_tiempo_real": false,
-  "revision_regla": 3,
+  "revision_regla": 4,
   "evidencia_clasificacion": "Instrucción comercial explícita del propietario (2026-10-11): original por defecto; excepción AAA sólo JBL, SAMSUNG, APPLE, BOSE y LENOVO. Marca de referencia: fuera de las cinco excepciones; https://docs.google.com/spreadsheets/d/1ojxVboQxWpmm8m4nyp7TDoWRSvhzymYjjTCUY_3iG4I/edit — Registro, filas 736,738,739; Tipo: Caja original. No acredita derechos de fotografías externas ni especificaciones técnicas.",
   "pendientes": [],
   "beneficios": [
@@ -192,7 +206,7 @@
   "validaciones": {
     "base_593": {
       "archivo": "datos-593/inventario-publico.csv",
-      "sha256": "5e25247541819e69b61656e1be3ed4f8b04dab591fa515d7e07b00682d82e0ac",
+      "sha256": "d80bd87418d7fd1df1dbc387896c7d410fccc803ba78cad72843712e1fbbbeb8",
       "fila": {
         "sku": "TELF002",
         "nombre": "TELEFONO ZTE NUBIA V80 PRO",
@@ -226,107 +240,19 @@
     },
     "revision_visual": {
       "estado": "VERIFICADO",
-      "sha256_maestro": "450294c8fe39593e78b002ae23db5dc3288de629c2dc18e70a962b5609bd3ca4",
-      "fecha": "2026-10-12T01:36:31.403670+00:00",
-      "evidencia": "PRINCIPAL seleccionada expresamente por el propietario; píxeles originales conservados sin reconstrucción IA, sin ampliar el producto. Normalización WebP y lienzo blanco; identidad visual cotejada con el catálogo verificado."
+      "fecha": "2026-12-09T17:05:37.030126+00:00",
+      "sha256_maestro": "8404f18033ed9cf3741a1ff119cd970d431c781eea2ae8add79c8702b24cdd51",
+      "evidencia": "Imagen comercial negra completa suministrada y autorizada por el propietario el9dic2026; optimización asistida de presentación. Cotejo visual con referencia del chat y empaque propio Z2576: cuerpo negro, isla transversal oscura y tres lentes triangulares, logotipo nubia, tecla roja; frontal encendido con perforación central y fondo de burbujas. Sin caja, accesorios, seriales ni datos privados. No se afirma descarga oficial ni píxeles nativos. Maestro dorado anterior intacto."
     },
-    "movil": {
-      "solicitado": "TELF002",
-      "sku": "TELF002",
-      "estado": "VERIFICADO",
-      "fecha": "2026-10-12T04:00:07.041Z",
-      "errores": [],
-      "verificaciones": {
-        "http": true,
-        "html_coincide_local": true,
-        "sin_desbordamiento_horizontal": true,
-        "titulo": true,
-        "sku": true,
-        "canonical": true,
-        "promo_contado": true,
-        "pvp": true,
-        "jerarquia_precio": true,
-        "disponibilidad": true,
-        "imagen_principal": true,
-        "imagenes_cargadas": true,
-        "galeria_del_contrato": true,
-        "javascript": true,
-        "beneficios_verificados": true,
-        "detalles_cerrados": true,
-        "detalles_accesibles": true,
-        "enlaces_internos": true,
-        "escritorio": true
-      },
-      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
-      "url": "https://conectatech-ec.github.io/productos/telf002-telefono-zte-nubia-v80-pro/",
-      "url_comprobada": "http://127.0.0.1:8765/productos/telf002-telefono-zte-nubia-v80-pro/",
-      "archivo_html": "productos/telf002-telefono-zte-nubia-v80-pro/index.html",
-      "http": 200,
-      "sha256_html": "04d1f97ed94dcada8b6328723ef90c168c0da8d128400e63e9e0cd143733ca43",
-      "sha256_html_local": "04d1f97ed94dcada8b6328723ef90c168c0da8d128400e63e9e0cd143733ca43",
-      "ancho_viewport": 390,
-      "ancho_documento": 390,
-      "alto_viewport": 844,
-      "imagen": {
-        "src": "https://conectatech-ec.github.io/imagenes/telf002/TELF002-01.webp",
-        "url_cargada": "http://127.0.0.1:8765/imagenes/telf002/TELF002-01-600.webp?v=b0f56d6266807090",
-        "naturalWidth": 370,
-        "naturalHeight": 370,
-        "completa": true,
-        "visible": true
-      },
-      "galeria": [],
-      "enlaces_internos": [
-        {
-          "url": "http://127.0.0.1:8765/productos/telf002-telefono-zte-nubia-v80-pro/",
-          "http": 200,
-          "ok": true
-        },
-        {
-          "url": "http://127.0.0.1:8765/logo-conectatech.png",
-          "http": 200,
-          "ok": true
-        },
-        {
-          "url": "http://127.0.0.1:8765/",
-          "http": 200,
-          "ok": true
-        },
-        {
-          "url": "http://127.0.0.1:8765/imagenes/telf002/TELF002-01.webp",
-          "http": 200,
-          "ok": true
-        },
-        {
-          "url": "http://127.0.0.1:8765/productos/telf021-telefono-redmi-note-15-pro-4g-256gb-8gb-gb/",
-          "http": 200,
-          "ok": true
-        },
-        {
-          "url": "http://127.0.0.1:8765/productos/telf028-telefono-honor-x8d-256gb-8gb-8gb/",
-          "http": 200,
-          "ok": true
-        },
-        {
-          "url": "http://127.0.0.1:8765/productos/telf035-honor-x7e-256gb-6gb-6gb/",
-          "http": 200,
-          "ok": true
-        }
-      ],
-      "archivo": "reportes/lote-066/qa-local/movil/TELF002-390.png",
-      "sha256": "536cb595caa4ae35989666fab14f4d86a7e3cad6d2bdde6563a3ee9d26c82a7d",
-      "escritorio": {
-        "ancho_viewport": 1280,
-        "ancho_documento": 1280,
-        "archivo": "reportes/lote-066/qa-local/movil/TELF002-1280.png",
-        "sha256": "eaf28a545ddca600421b33281281bd0e707c04ff4ee3ebd79f74a91caaaa4838",
-        "sin_desbordamiento_horizontal": true,
-        "imagen_cargada": true
+    "corte_comercial": {
+      "archivo": "datos-593/corte-comercial-publico-validado.json",
+      "sha256": "90bc6e3e3bb4ff7a99bda0034ff8ecf425c7fb9a25d2b9285ddab147bc6cb140",
+      "fecha": "2026-12-09",
+      "fila": {
+        "stock": 1,
+        "promo_centavos": 23590,
+        "pvp_centavos": 29488
       }
-    },
-    "publicacion_http": {
-      "archivo": "reportes/lote-066/http-publicacion.json",
-      "sha256": "3861647e307201d5c1ac2fef69e98b1e74f4a3b754afb8e1389e7d922e5e0c4f"
     }
   },
   "ram_comercial": {
@@ -361,6 +287,115 @@
         "https://drive.google.com/file/d/1czjk-eb--thLQzAhFD_t0MOg69oH_b4Q/view"
       ],
       "estado": "VERIFICADO"
+    }
+  ],
+  "historialPublicacion": [
+    {
+      "estado": "PUBLICADO_VERIFICADO",
+      "revision_regla": 3,
+      "fecha_verificacion": "2026-10-12T01:36:31.403670+00:00",
+      "imagen_principal": "/imagenes/telf002/TELF002-01.webp",
+      "validaciones": {
+        "movil": {
+          "solicitado": "TELF002",
+          "sku": "TELF002",
+          "estado": "VERIFICADO",
+          "fecha": "2026-10-12T04:00:07.041Z",
+          "errores": [],
+          "verificaciones": {
+            "http": true,
+            "html_coincide_local": true,
+            "sin_desbordamiento_horizontal": true,
+            "titulo": true,
+            "sku": true,
+            "canonical": true,
+            "promo_contado": true,
+            "pvp": true,
+            "jerarquia_precio": true,
+            "disponibilidad": true,
+            "imagen_principal": true,
+            "imagenes_cargadas": true,
+            "galeria_del_contrato": true,
+            "javascript": true,
+            "beneficios_verificados": true,
+            "detalles_cerrados": true,
+            "detalles_accesibles": true,
+            "enlaces_internos": true,
+            "escritorio": true
+          },
+          "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+          "url": "https://conectatech-ec.github.io/productos/telf002-telefono-zte-nubia-v80-pro/",
+          "url_comprobada": "http://127.0.0.1:8765/productos/telf002-telefono-zte-nubia-v80-pro/",
+          "archivo_html": "productos/telf002-telefono-zte-nubia-v80-pro/index.html",
+          "http": 200,
+          "sha256_html": "04d1f97ed94dcada8b6328723ef90c168c0da8d128400e63e9e0cd143733ca43",
+          "sha256_html_local": "04d1f97ed94dcada8b6328723ef90c168c0da8d128400e63e9e0cd143733ca43",
+          "ancho_viewport": 390,
+          "ancho_documento": 390,
+          "alto_viewport": 844,
+          "imagen": {
+            "src": "https://conectatech-ec.github.io/imagenes/telf002/TELF002-01.webp",
+            "url_cargada": "http://127.0.0.1:8765/imagenes/telf002/TELF002-01-600.webp?v=b0f56d6266807090",
+            "naturalWidth": 370,
+            "naturalHeight": 370,
+            "completa": true,
+            "visible": true
+          },
+          "galeria": [],
+          "enlaces_internos": [
+            {
+              "url": "http://127.0.0.1:8765/productos/telf002-telefono-zte-nubia-v80-pro/",
+              "http": 200,
+              "ok": true
+            },
+            {
+              "url": "http://127.0.0.1:8765/logo-conectatech.png",
+              "http": 200,
+              "ok": true
+            },
+            {
+              "url": "http://127.0.0.1:8765/",
+              "http": 200,
+              "ok": true
+            },
+            {
+              "url": "http://127.0.0.1:8765/imagenes/telf002/TELF002-01.webp",
+              "http": 200,
+              "ok": true
+            },
+            {
+              "url": "http://127.0.0.1:8765/productos/telf021-telefono-redmi-note-15-pro-4g-256gb-8gb-gb/",
+              "http": 200,
+              "ok": true
+            },
+            {
+              "url": "http://127.0.0.1:8765/productos/telf028-telefono-honor-x8d-256gb-8gb-8gb/",
+              "http": 200,
+              "ok": true
+            },
+            {
+              "url": "http://127.0.0.1:8765/productos/telf035-honor-x7e-256gb-6gb-6gb/",
+              "http": 200,
+              "ok": true
+            }
+          ],
+          "archivo": "reportes/lote-066/qa-local/movil/TELF002-390.png",
+          "sha256": "536cb595caa4ae35989666fab14f4d86a7e3cad6d2bdde6563a3ee9d26c82a7d",
+          "escritorio": {
+            "ancho_viewport": 1280,
+            "ancho_documento": 1280,
+            "archivo": "reportes/lote-066/qa-local/movil/TELF002-1280.png",
+            "sha256": "eaf28a545ddca600421b33281281bd0e707c04ff4ee3ebd79f74a91caaaa4838",
+            "sin_desbordamiento_horizontal": true,
+            "imagen_cargada": true
+          }
+        },
+        "publicacion_http": {
+          "archivo": "reportes/lote-066/http-publicacion.json",
+          "sha256": "3861647e307201d5c1ac2fef69e98b1e74f4a3b754afb8e1389e7d922e5e0c4f"
+        }
+      },
+      "evidencia": "Estado anterior conservado en reportes/correccion-telf002-143/contrato-anterior.json"
     }
   ]
 }
