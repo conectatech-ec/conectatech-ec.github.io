@@ -161,7 +161,21 @@ def baseline_for_normalizer(text,cut,prior_rows,normalizer):
     stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(by.values())
     return stream.getvalue()
 
-def checkout_evidence(cut,source,rows,normalizer):
+def approved_backorders(repo, rows):
+    """Consulta la misma excepción comercial de la web; nunca altera el stock original."""
+    if not repo:return set()
+    negative=[]
+    for row in rows:
+        value=Decimal(row['values']['B'])
+        if value.is_finite() and value==value.to_integral_value() and value<0:
+            negative.append({'sku':row['values']['D'],'stock':int(value)})
+    if not negative:return set()
+    script="const path=require('path'),fs=require('fs');const core=require(path.join(process.argv[1],'assets/disponibilidad-core.js'));process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).filter(core.approvedBackorder).map(p=>p.sku)));"
+    result=subprocess.run(['node','-e',script,str(Path(repo).resolve())],input=json.dumps(negative),text=True,capture_output=True,check=False)
+    if result.returncode:raise ValueError('COMMERCIAL_BACKORDER_POLICY_INVALID')
+    return set(json.loads(result.stdout))
+
+def checkout_evidence(cut,source,rows,normalizer,*,repo=None):
     """Evidence from the original validated rows, in the existing cut; no approval bypass."""
     receipt=cut.get('revision_fuente') or {}
     if (receipt.get('version')!=1 or receipt.get('evidencia')!='XLSX_CORE_CREATED_EQUALS_MODIFIED' or
@@ -176,6 +190,7 @@ def checkout_evidence(cut,source,rows,normalizer):
     if len(counts)!=cut['cantidad_sku_original'] or any(n!=1 for n in counts.values()):
         raise ValueError('CHECKOUT_ORIGINAL_COVERAGE_INVALID')
     by={r['values']['D']:r for r in rows};proofs={};projection=[]
+    backorders=approved_backorders(repo,rows)
     if not 1000<=len(cut['productos'])<=5000 or len(cut['productos'])!=cut['cantidad_sku_web']:
         raise ValueError('CHECKOUT_PUBLISHED_COVERAGE_INVALID')
     for sku,price in sorted(cut['productos'].items()):
@@ -183,7 +198,7 @@ def checkout_evidence(cut,source,rows,normalizer):
         if not row or row['formulas'] or row['values'].get('F')!='PRODUCTO' or not row['values'].get('C'):
             raise ValueError('CHECKOUT_ORIGINAL_IDENTITY_INVALID '+sku)
         v=row['values'];stock=Decimal(v['B'])
-        if not stock.is_finite() or stock<0 or stock!=stock.to_integral_value():
+        if not stock.is_finite() or stock!=stock.to_integral_value() or (stock<0 and sku not in backorders):
             raise ValueError('CHECKOUT_ORIGINAL_STOCK_INVALID '+sku)
         values=(int(stock),normalizer.cents(v['Q']),normalizer.cents(v['X'])+normalizer.cents(v['Y']))
         if values!=(price['stock'],price['promo_centavos'],price['pvp_centavos']):
@@ -218,7 +233,7 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
         if 'evidencia_checkout' not in result and result.get('revision_fuente'):
             with original_name(excel,name or Path(excel).name,normalizer) as named:
                 source,rows=normalizer.read_xlsx(named,now=now)
-            result['evidencia_checkout']=checkout_evidence(result,source,rows,normalizer)
+            result['evidencia_checkout']=checkout_evidence(result,source,rows,normalizer,repo=repo)
         return result
     previous_source=None;prior_rows={}
     if not previous_excel and any(r.get('fecha','')>previous['fecha_corte'] for r in previous.get('altas_validadas',[])):
@@ -241,11 +256,11 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
     if len(required)<1000 or validation['unique_sku']<1000:raise ValueError('REPORT_BELOW_EXISTING_MINIMUM_1000')
     normalized={p['sku']:p for p in canonical['products']}
     raw={r['values']['D']:r for r in rows}
-    projected={}
+    projected={};backorders=approved_backorders(repo,rows)
     for sku in sorted(required):
         p=normalized.get(sku);row=raw.get(sku)
         if not p or not row:raise ValueError('SOURCE_CANONICAL_SKU_MISSING '+sku)
-        if p['blocked_reasons']:raise ValueError('SOURCE_CANONICAL_BLOCKED '+sku+' '+','.join(p['blocked_reasons']))
+        if p['blocked_reasons'] and not (sku in backorders and p['blocked_reasons']==['NEGATIVE_STOCK']):raise ValueError('SOURCE_CANONICAL_BLOCKED '+sku+' '+','.join(p['blocked_reasons']))
         # Importes YA calculados/validados por normalizar_593; stock procede de
         # su misma fila validada, sin tratar ausencia como cero.
         stock=int(Decimal(row['values']['B']))
@@ -271,7 +286,7 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
     result={'fecha_corte':source['cut_date'],'fuente':name or Path(excel).name,'sha256_original':candidate_sha,
             'cantidad_sku_original':validation['unique_sku'],'cantidad_sku_web':len(projected),'productos':projected,
             'verificacion':counters,'revision_fuente':r}
-    result['evidencia_checkout']=checkout_evidence(result,source,rows,normalizer)
+    result['evidencia_checkout']=checkout_evidence(result,source,rows,normalizer,repo=repo)
     if previous.get('altas_validadas'):result['altas_validadas']=copy.deepcopy(previous['altas_validadas'])
     if repo:
         script="const fs=require('fs'),path=require('path');const repo=process.argv[1];const data=JSON.parse(fs.readFileSync(0,'utf8'));const result=require(path.join(repo,'scripts/aplicar-corte-comercial-593.cjs')).prepare(fs.readFileSync(path.join(repo,'index.html'),'utf8'),data.cut,data.state,data.previous);process.stdout.write(JSON.stringify(result.summary));"

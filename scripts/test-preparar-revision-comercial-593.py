@@ -13,7 +13,7 @@ h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 NOW=datetime(2026,11,16,22,30,tzinfo=timezone.utc)
 N=1000
 
-def workbook(folder,hour,*,cash=10,stock=1,duplicate=False,remove=0,formula=False,modified=True,extra=0):
+def workbook(folder,hour,*,cash=10,stock=1,duplicate=False,remove=0,formula=False,modified=True,extra=0,first_sku='TEST0000'):
     folder.mkdir(parents=True,exist_ok=True);path=folder/'Reporte-Inventario.xlsx'
     stamp=f'2026-11-16T{hour:02d}:00:00Z'
     core=f'<core xmlns:dcterms="http://purl.org/dc/terms/"><dcterms:created>{stamp}</dcterms:created>'+ (f'<dcterms:modified>{stamp}</dcterms:modified>' if modified else '')+'</core>'
@@ -26,7 +26,7 @@ def workbook(folder,hour,*,cash=10,stock=1,duplicate=False,remove=0,formula=Fals
     rows=[xmlrow(4,headers)]
     order=list(range(N-remove+extra))+([0] if duplicate else [])
     for number,index in enumerate(order,5):
-        sku=f'TEST{index:04d}';values={'B':stock if index==0 else 1,'C':'Producto '+sku,'D':sku,'F':'PRODUCTO','J':'TELEFONOS' if index<N else '', 'Q':cash if index==0 else 10,'X':'12.00','Y':'1.80'}
+        sku=first_sku if index==0 else f'TEST{index:04d}';values={'B':stock if index==0 else 1,'C':'Producto '+sku,'D':sku,'F':'PRODUCTO','J':'TELEFONOS' if index<N else '', 'Q':cash if index==0 else 10,'X':'12.00','Y':'1.80'}
         rows.append(xmlrow(number,values,formula and index==0))
     sheet='<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+''.join(rows)+'</sheetData></worksheet>'
     with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
@@ -64,6 +64,8 @@ class PrepareOriginal(unittest.TestCase):
         inputs.update(kwargs);return h.prepare(excel,**inputs)
     def fake_repo(self,catalog):
         root=self.root/'publisher';(root/'scripts').mkdir(parents=True,exist_ok=True)
+        (root/'assets').mkdir(exist_ok=True)
+        shutil.copyfile(HERE.parent/'assets/disponibilidad-core.js',root/'assets/disponibilidad-core.js')
         for name in ['aplicar-corte-comercial-593.cjs','revisiones-comerciales-593.cjs','proteger-inventario-593.cjs','politica-publicacion-web.cjs']:
             source=HERE/name
             if not source.is_file():source=HERE.parent.parent/'runtime'/'scripts'/name
@@ -88,6 +90,26 @@ class PrepareOriginal(unittest.TestCase):
         file=root/self.cut['altas_validadas'][0]['evidencia'];file.parent.mkdir(parents=True)
         file.write_text(json.dumps(evidence),encoding='utf-8')
         return candidate,root,sku,file,evidence
+    def test_authorized_backorder_keeps_negative_quantity_and_all_other_guards(self):
+        self.previous=workbook(self.root/'old-authorized',15,first_sku='TELF001')
+        self.cut=base_cut(self.previous)
+        self.cut['productos']['TELF001']=self.cut['productos'].pop('TEST0000')
+        self.state=state_of(self.cut);self.catalog=catalog_of(self.cut)
+        self.csv=self.csv.replace('TEST0000','TELF001')
+        root=self.fake_repo(self.catalog)
+        candidate=workbook(self.root/'authorized',16,stock=-8,first_sku='TELF001')
+        result=self.run_prepare(candidate,repo=root)
+        self.assertEqual(result['productos']['TELF001'],{'stock':-8,'promo_centavos':1000,'pvp_centavos':1380})
+        self.assertEqual(result['sha256_original'],h.digest(candidate))
+        self.assertEqual(len(result['evidencia_checkout']['identity_signatures']),N)
+        for kwargs in ({'stock':-8,'formula':True},{'stock':-8.5},{'stock':-10001}):
+            with self.subTest(kwargs=kwargs):
+                rejected=workbook(self.root/'rejected',16,first_sku='TELF001',**kwargs)
+                with self.assertRaisesRegex(ValueError,'SOURCE_CANONICAL_BLOCKED'):
+                    self.run_prepare(rejected,repo=root)
+        with self.assertRaisesRegex(ValueError,'SOURCE_CANONICAL_BLOCKED'):
+            self.run_prepare(candidate)
+
     def test_original_normalizer_then_real_publisher_accepts_two_same_day_revisions(self):
         first=workbook(self.root/'first',16,cash=11,stock=0);root=self.fake_repo(self.catalog)
         input_before={str(p):h.digest(p) for p in [self.previous,first,root/'index.html']}
