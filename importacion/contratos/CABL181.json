@@ -145,9 +145,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/cabl181-cable-hdmi-a-vga-de-2-m/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Conecta la salida HDMI de tu equipo a una pantalla o proyector VGA con este cable de 2 m. Su formato de cable completo permite organizar la conexión de video entre ambos equipos sin sumar otro cable VGA.",
   "descripcion_seo": "Conecta la salida HDMI de tu equipo a una pantalla o proyector VGA con este cable de 2 m. Su formato de cable completo permite organizar la conexión de vid",
   "contenido_venta": "Un cable HDMI a VGA de 2 m.",
@@ -242,6 +242,95 @@
         "promo_centavos": 1791,
         "pvp_centavos": 2238
       }
+    },
+    "movil": {
+      "solicitado": "CABL181",
+      "sku": "CABL181",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:00.575Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/cabl181-cable-hdmi-a-vga-de-2-m/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/cabl181-cable-hdmi-a-vga-de-2-m/",
+      "archivo_html": "productos/cabl181-cable-hdmi-a-vga-de-2-m/index.html",
+      "http": 200,
+      "sha256_html": "05f886085cd853b3234c852e69d1d8b3a5fcc91031636843895d425b3f82b831",
+      "sha256_html_local": "05f886085cd853b3234c852e69d1d8b3a5fcc91031636843895d425b3f82b831",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/cabl181/CABL181-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/cabl181/CABL181-r141-01-600.webp?v=65665d235d564bbc",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/cabl181-cable-hdmi-a-vga-de-2-m/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/cabl181/CABL181-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/CABL181-390.png",
+      "sha256": "62017ad4e511853e7330eaafad3e1cadf4065fecfd8db1d315854996eeb47822",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/CABL181-1280.png",
+        "sha256": "0c3f10eb434ddf6fbb4eb22e5c74bf8614cfa3eb328e0b598f1385ae19cf972b",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

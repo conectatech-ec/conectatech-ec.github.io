@@ -160,9 +160,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/tecl034-teclado-inalambrico-compacto-monster/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Aprovecha mejor tu espacio con el teclado inalámbrico compacto Monster. Su cuerpo ultradelgado combina teclas negras, borde gris y distribución con Ñ para escribir en español. El receptor USB permite mantener el escritorio libre del cable del teclado.",
   "descripcion_seo": "Aprovecha mejor tu espacio con el teclado inalámbrico compacto Monster. Su cuerpo ultradelgado combina teclas negras, borde gris y distribución con Ñ para ",
   "contenido_venta": "Un teclado Monster compacto con receptor USB inalámbrico.",
@@ -276,6 +276,95 @@
         "promo_centavos": 2119,
         "pvp_centavos": 2649
       }
+    },
+    "movil": {
+      "solicitado": "TECL034",
+      "sku": "TECL034",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:03.333Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/tecl034-teclado-inalambrico-compacto-monster/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/tecl034-teclado-inalambrico-compacto-monster/",
+      "archivo_html": "productos/tecl034-teclado-inalambrico-compacto-monster/index.html",
+      "http": 200,
+      "sha256_html": "18873f01fbdd0ef02ca8d37cf78ef7fbede4915c7597e9affa064d61880f2d3e",
+      "sha256_html_local": "18873f01fbdd0ef02ca8d37cf78ef7fbede4915c7597e9affa064d61880f2d3e",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/tecl034/TECL034-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/tecl034/TECL034-r141-01-600.webp?v=ea3f300859d44037",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/tecl034-teclado-inalambrico-compacto-monster/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/tecl034/TECL034-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/TECL034-390.png",
+      "sha256": "bb7789c7fa688385c30e684803b744c0b312b8721881687793410506ba179d01",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/TECL034-1280.png",
+        "sha256": "9404e9dda5c8680e2ac517a3c36b77edab17a8ce41590af24b5f0a67fe40b9d9",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

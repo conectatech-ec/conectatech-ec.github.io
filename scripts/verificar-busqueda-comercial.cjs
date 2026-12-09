@@ -2,13 +2,24 @@ const assert=require('node:assert/strict');
 module.exports=async function verificarBusquedaComercial(page,base){
  await page.goto(base+'/');
  const results=[];
- const cables=['CABL110','CABL128','CABL129','CABL146','CABL147'];
+ // Las altas amplían el catálogo: contrastar la marca con el registro editorial,
+ // sin fijar cinco resultados ni exigir que los nuevos queden detrás de ellos.
+ const registry=require('../importacion/editorial/reglas-marcas.json');
+ const policy=require('./politica-publicacion-web.cjs');
+ const cables=Object.entries(registry.valoresOriginales).filter(([sku,brand])=>sku.startsWith('CABL')&&brand.toUpperCase()==='ANDOWL'&&!policy.deniedSku(sku)).map(([sku])=>sku).sort();
+ const elegibles=await page.evaluate(skus=>products.filter(p=>skus.includes(p.sku)&&availabilityFor(p).main_catalog).map(p=>p.sku).sort(),cables);
  for(const query of ['cable Andowl','Andowl cable','CABLE ANDOWL','cables Andowl']){
   await page.locator('#q').fill(query);
-  const visible=await page.locator('#grid article').evaluateAll(cs=>cs.map(c=>c.dataset.sku));
-  assert.deepEqual(visible.slice(0,5).sort(),cables,query+' debe priorizar los cinco cables de esa marca');
+  const visible=[];
+  const pages=Math.max(1,await page.locator('#ct-pages select option').count());
+  for(let n=1;n<=pages;n++){
+   if(n>1)await page.locator('#ct-pages select').selectOption(String(n));
+   visible.push(...await page.locator('#grid article').evaluateAll(cs=>cs.map(c=>c.dataset.sku)));
+   if(visible.length>=elegibles.length)break;
+  }
+  assert.deepEqual(visible.slice(0,elegibles.length).sort(),elegibles,query+' debe priorizar todos los cables disponibles de esa marca');
   assert.equal(await page.locator('#catalogSort option[value="recientes"]').textContent(),'Relevancia y más recientes');
-  results.push({consulta:query,primeros:visible.slice(0,5),coincidencias:await page.evaluate(q=>products.filter(p=>matchesSearch(p,q)).length,query)});
+  results.push({consulta:query,primeros:visible.slice(0,elegibles.length),coincidencias:await page.evaluate(q=>products.filter(p=>matchesSearch(p,q)).length,query)});
  }
  for(const [query,sku] of [['linterna Yemao','LINT001'],['cargador Jiabao','CARG007'],['Q-HD613','CABL128'],['QHD613','CABL128'],['LINT001','LINT001'],['CARG007','CARG007']]){
   await page.locator('#q').fill(query);

@@ -160,9 +160,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/jugu175-vw-escarabajo-coca-cola/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Volkswagen Escarabajo de colección con diseño Coca-Cola. Dale un lugar en tu colección y disfruta los detalles de su carrocería. Su gráfica temática distingue este modelo de las otras versiones del catálogo.",
   "descripcion_seo": "Volkswagen Escarabajo de colección con diseño Coca-Cola. Dale un lugar en tu colección y disfruta los detalles de su carrocería. Su gráfica temática distin",
   "contenido_venta": "Un auto Volkswagen Escarabajo de colección con diseño Coca-Cola.",
@@ -264,6 +264,95 @@
         "promo_centavos": 1346,
         "pvp_centavos": 1681
       }
+    },
+    "movil": {
+      "solicitado": "JUGU175",
+      "sku": "JUGU175",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:23.564Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/jugu175-vw-escarabajo-coca-cola/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/jugu175-vw-escarabajo-coca-cola/",
+      "archivo_html": "productos/jugu175-vw-escarabajo-coca-cola/index.html",
+      "http": 200,
+      "sha256_html": "f4454b925470aa98c76c9b47dd31b3763369457855b01b36317ab10e201f51b7",
+      "sha256_html_local": "f4454b925470aa98c76c9b47dd31b3763369457855b01b36317ab10e201f51b7",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/jugu175/JUGU175-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/jugu175/JUGU175-r141-01-600.webp?v=bb6e761c58f21ce7",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/jugu175-vw-escarabajo-coca-cola/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/jugu175/JUGU175-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU175-390.png",
+      "sha256": "88690c46f2ae37f58ebf512e2a41188ec03e5c6aa7e5408d06a1ae24ecd46061",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU175-1280.png",
+        "sha256": "68e51146ac430e410c1eca3cdae5d94539f151bfbe2f6c95233b56c2013d6f4d",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

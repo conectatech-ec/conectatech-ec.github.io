@@ -158,9 +158,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/jugu169-figura-de-goku-ssj2/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Suma a Goku a tu colección con esta figura inspirada en Dragon Ball. El cabello dorado y el traje naranja representan su versión Super Saiyan 2. Una pieza para exhibir junto a tus personajes favoritos.",
   "descripcion_seo": "Suma a Goku a tu colección con esta figura inspirada en Dragon Ball. El cabello dorado y el traje naranja representan su versión Super Saiyan 2. Una pieza ",
   "contenido_venta": "Una figura de Goku con base redonda negra.",
@@ -256,6 +256,95 @@
         "promo_centavos": 1495,
         "pvp_centavos": 1869
       }
+    },
+    "movil": {
+      "solicitado": "JUGU169",
+      "sku": "JUGU169",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:10.598Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/jugu169-figura-de-goku-ssj2/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/jugu169-figura-de-goku-ssj2/",
+      "archivo_html": "productos/jugu169-figura-de-goku-ssj2/index.html",
+      "http": 200,
+      "sha256_html": "badd7981aff1c0ac4d56ea635673b707c9ae40354261d6c0550e847f2bcdee87",
+      "sha256_html_local": "badd7981aff1c0ac4d56ea635673b707c9ae40354261d6c0550e847f2bcdee87",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/jugu169/JUGU169-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/jugu169/JUGU169-r141-01-600.webp?v=f8fa500072a84111",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/jugu169-figura-de-goku-ssj2/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/jugu169/JUGU169-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU169-390.png",
+      "sha256": "b36cb0b1923055cc2f24bc2d31a53abb57c0277cc75dd225755a641c4b36005f",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU169-1280.png",
+        "sha256": "c3154568f5089b3c59f699f691f93346f61a05ae2b9415fd94371ebedf6946a4",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

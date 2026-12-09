@@ -220,9 +220,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/audi139-audifonos-saiva-con-estuche-transparente/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Disfruta tu música sin cables con los audífonos SAIVA YB10. Incorporan cancelación activa de ruido ANC y ENC para llamadas. El estuche con tapa translúcida y los detalles naranjas dan una presentación distinta al conjunto negro. Guarda ambos auriculares en su estuche de carga para llevarlos contigo.",
   "descripcion_seo": "Disfruta tu música sin cables con los audífonos SAIVA YB10. Incorporan cancelación activa de ruido ANC y ENC para llamadas. El estuche con tapa translúcida",
   "contenido_venta": "Un par de audífonos SAIVA YB10 con su estuche de carga.",
@@ -340,6 +340,95 @@
         "promo_centavos": 2573,
         "pvp_centavos": 3216
       }
+    },
+    "movil": {
+      "solicitado": "AUDI139",
+      "sku": "AUDI139",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:25:54.340Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/audi139-audifonos-saiva-con-estuche-transparente/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/audi139-audifonos-saiva-con-estuche-transparente/",
+      "archivo_html": "productos/audi139-audifonos-saiva-con-estuche-transparente/index.html",
+      "http": 200,
+      "sha256_html": "d01408d5f5e9759e44afc95bb44446ccd2d869e048ee30251fafb72d95b3ae87",
+      "sha256_html_local": "d01408d5f5e9759e44afc95bb44446ccd2d869e048ee30251fafb72d95b3ae87",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/audi139/AUDI139-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/audi139/AUDI139-r141-01-600.webp?v=629d0bc273b57dda",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/audi139-audifonos-saiva-con-estuche-transparente/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/audi139/AUDI139-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/AUDI139-390.png",
+      "sha256": "8c1b97c0927c12c5b40d2533fe123281f6e13b9d1cb1751ae23b8e8e13f6bd2c",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/AUDI139-1280.png",
+        "sha256": "0414d6ec30d25dac0bcca6b4da78d30d8cf999dc72803e109ab27e6b7000c2d9",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

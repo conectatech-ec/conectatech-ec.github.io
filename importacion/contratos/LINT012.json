@@ -160,9 +160,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/lint012-linterna-recargable-con-luz-lateral/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Ten luz a mano con esta linterna recargable por USB-C. Combina una luz frontal con un panel LED lateral para elegir la presentación de iluminación que necesites. Su correa y estuche de transporte facilitan llevarla y guardarla.",
   "descripcion_seo": "Ten luz a mano con esta linterna recargable por USB-C. Combina una luz frontal con un panel LED lateral para elegir la presentación de iluminación que nece",
   "contenido_venta": "Una linterna recargable con correa y estuche de transporte.",
@@ -277,6 +277,95 @@
         "promo_centavos": 1791,
         "pvp_centavos": 2238
       }
+    },
+    "movil": {
+      "solicitado": "LINT012",
+      "sku": "LINT012",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:05.376Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/lint012-linterna-recargable-con-luz-lateral/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/lint012-linterna-recargable-con-luz-lateral/",
+      "archivo_html": "productos/lint012-linterna-recargable-con-luz-lateral/index.html",
+      "http": 200,
+      "sha256_html": "eeada318b47f589d63880b3f0810530320da5aa2753313d4447c217b0059b75b",
+      "sha256_html_local": "eeada318b47f589d63880b3f0810530320da5aa2753313d4447c217b0059b75b",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/lint012/LINT012-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/lint012/LINT012-r141-01-600.webp?v=5d7424f3cf1b0939",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/lint012-linterna-recargable-con-luz-lateral/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/lint012/LINT012-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/LINT012-390.png",
+      "sha256": "07a12c170c8b08adebdd4d64d7acf3333a7629d539f92bad51de98f362a45af2",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/LINT012-1280.png",
+        "sha256": "aa18b7fbf8469f2c45a6050be1e4d7183e0a934a946a235a9cb24eb29c738136",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

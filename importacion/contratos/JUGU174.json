@@ -146,9 +146,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/jugu174-pickup-coca-cola-con-remolque/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Pickup de colección con remolque y diseño Coca-Cola. Dale un lugar en tu colección y disfruta los detalles de su carrocería. El remolque forma parte de la presentación de venta.",
   "descripcion_seo": "Pickup de colección con remolque y diseño Coca-Cola. Dale un lugar en tu colección y disfruta los detalles de su carrocería. El remolque forma parte de la ",
   "contenido_venta": "Una pickup con su remolque.",
@@ -247,6 +247,95 @@
         "promo_centavos": 1635,
         "pvp_centavos": 2044
       }
+    },
+    "movil": {
+      "solicitado": "JUGU174",
+      "sku": "JUGU174",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:21.205Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/jugu174-pickup-coca-cola-con-remolque/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/jugu174-pickup-coca-cola-con-remolque/",
+      "archivo_html": "productos/jugu174-pickup-coca-cola-con-remolque/index.html",
+      "http": 200,
+      "sha256_html": "787cfc0e788d2ca622b5f6779df1ef6473b72592ef23d4e1fb0481d57d375292",
+      "sha256_html_local": "787cfc0e788d2ca622b5f6779df1ef6473b72592ef23d4e1fb0481d57d375292",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/jugu174/JUGU174-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/jugu174/JUGU174-r141-01-600.webp?v=49e74411e63db095",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/jugu174-pickup-coca-cola-con-remolque/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/jugu174/JUGU174-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU174-390.png",
+      "sha256": "d9d416166cd3255567e3e6c73bb55a5ea84a56dcbbf00b52733134b1fcd3474e",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU174-1280.png",
+        "sha256": "99108e2421a46a58486a8500b214d5af2dd6603822c240550b688e69ac2609db",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

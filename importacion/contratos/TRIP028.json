@@ -222,9 +222,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/trip028-tripode-para-camara-y-celular/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Prepara tus fotos y videos con este trípode para cámara y celular. Sus patas extensibles y la columna con manivela permiten ajustar la posición del equipo. Incluye soporte para celular y una manija para orientar la cabeza del trípode.",
   "descripcion_seo": "Prepara tus fotos y videos con este trípode para cámara y celular. Sus patas extensibles y la columna con manivela permiten ajustar la posición del equipo.",
   "contenido_venta": "Un trípode con soporte para celular.",
@@ -345,6 +345,95 @@
         "promo_centavos": 2990,
         "pvp_centavos": 3738
       }
+    },
+    "movil": {
+      "solicitado": "TRIP028",
+      "sku": "TRIP028",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:07.850Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/trip028-tripode-para-camara-y-celular/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/trip028-tripode-para-camara-y-celular/",
+      "archivo_html": "productos/trip028-tripode-para-camara-y-celular/index.html",
+      "http": 200,
+      "sha256_html": "7c6ca0e2a1f668343337d10ce96f74937b025eb29fb3e389d719c0e060bf0caf",
+      "sha256_html_local": "7c6ca0e2a1f668343337d10ce96f74937b025eb29fb3e389d719c0e060bf0caf",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/trip028/TRIP028-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/trip028/TRIP028-r141-01-600.webp?v=a901e6676eca10ad",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/trip028-tripode-para-camara-y-celular/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/trip028/TRIP028-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/TRIP028-390.png",
+      "sha256": "fc7b2e8825ecdbefb7694b1ddff74f0a7d18c8b7f63a52e9ebfac050f05d7e76",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/TRIP028-1280.png",
+        "sha256": "060d59e8a40117065e6939e127bdc67e3a0236733a9fdd7090b0157ea0d03a30",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

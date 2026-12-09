@@ -1,3 +1,15 @@
+## Altas comerciales 141 — 08/12/2026, Guayaquil
+
+18 altas verificadas por HTTP y Chromium públicos: ADAP107, AUDI138, AUDI139, LINT012, AUDI135, AUDI134, TECL034, JUGU169, JUGU170, CABL181, TRIP028, JUGU171, JUGU172, JUGU173, JUGU174, JUGU175, JUGU176, JUGU177. Total: 1.237 productos web y 1.045 portadas; 1.219 productos y 1.027 portadas anteriores conservados respecto del corte R18 validado por el flujo original. AUDI134 y AUDI135 son originales por confirmación expresa del propietario. AUDI134 reutiliza su maestro anterior. Conservar los 18 maestros 141 y 54 WebP, sin regenerarlos. Estuches excluidos.
+
+Pruebas primarias inmutables: reportes/continuacion-141/http-publicacion.json y qa-publica/movil.json. Fechas de las 18 altas sólo desde HTTP real 2026-12-09T04:23:56.983342+00:00. El cierre registra sus fechas y prioridad: comprobar después de Pages que las 18 abren el catálogo por defecto en recientes, sin seleccionar el orden. Mantener Recomendados manual, precios, existencias, URLs y rotaciones anteriores. No regenerar los PDP enlazados a esa prueba.
+
+TELF001 conserva el stock 593 original y continúa visible como Disponible por pedido mientras su existencia sea negativa; reposición y confirmación de entrega en la ficha. Excepción comercial específica autorizada por el propietario: no extenderla a otros SKU ni modificar cantidades. El normalizador original y los motores de Fábrica, Sincronización, observador y Merchant permanecen intactos.
+
+Andowl permanece sólo en especificaciones y búsqueda de ADAP107, CABL181 y TRIP028. Conservar sus tres entradas nuevas en importacion/editorial/reglas-marcas.json. En futuras altas de marcas omitidas, mantener ese registro alineado sin eliminar la marca de las especificaciones o el buscador. Cola compartida existente, otros registros y watermark conservados; originales de identificación privados.
+
+Novedades sin fotos: MICR040 (lavalier T90), MICR041 (lavalier 4 en 1 QY66) y LAPT006 (Lenovo IdeaPad Slim 3). ESTU104 excluido. TECL035 sigue pendiente de fidelidad de la distribución del teclado; DISC010 de identificación del modelo Seagate de 1TB. Estas reservas son individuales. Entregar sólo referencias comerciales públicas de estas 18 altas por CT_SIGNATURE_HANDOFF_V1 en issue 91. Comprobar recibos propios de cada departamento sin duplicar el relevo. Costo adicional $0.
+
 ## Cierre fotográfico REL023 — 8dic2026
 
 La corrección139 de REL023 está publicada y verificada porHTTP yChromium públicos390/1280. Esfera frontal centrada y nivelada; conservar maestro139 y originales históricos, sin regenerarlos. Pruebas primarias inmutables: reportes/correccion-rel023-139/http-publicacion.json y qa-publica/movil.json; fecha efectiva sólo desdeHTTP real2026-12-08T06:30:27.687777+00:00. Precio59, PVP67.85,stock1, URL y demás1218SKU conservados. Fuente comercial vigenteR16 del7dic2026; no reingestar593.

@@ -146,9 +146,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/jugu170-figura-de-tifa/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Suma a Tifa a tu colección con esta figura inspirada en Final Fantasy. Su vestuario blanco y negro y el cabello largo distinguen al personaje. Una pieza para exhibir junto a tus personajes favoritos.",
   "descripcion_seo": "Suma a Tifa a tu colección con esta figura inspirada en Final Fantasy. Su vestuario blanco y negro y el cabello largo distinguen al personaje. Una pieza pa",
   "contenido_venta": "Una figura de Tifa.",
@@ -247,6 +247,95 @@
         "promo_centavos": 1869,
         "pvp_centavos": 2336
       }
+    },
+    "movil": {
+      "solicitado": "JUGU170",
+      "sku": "JUGU170",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:12.821Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/jugu170-figura-de-tifa/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/jugu170-figura-de-tifa/",
+      "archivo_html": "productos/jugu170-figura-de-tifa/index.html",
+      "http": 200,
+      "sha256_html": "c8e7b3abf6d4f8db77940a93c75d033abb729da7ac78194e75461b29ba2be6eb",
+      "sha256_html_local": "c8e7b3abf6d4f8db77940a93c75d033abb729da7ac78194e75461b29ba2be6eb",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/jugu170/JUGU170-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/jugu170/JUGU170-r141-01-600.webp?v=bad841ca16d66661",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/jugu170-figura-de-tifa/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/jugu170/JUGU170-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU170-390.png",
+      "sha256": "efc42abab2b99065b892c6a3ea29f05c3703ae3e6ac4e918151f0d464d109c87",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU170-1280.png",
+        "sha256": "41762e4b73119b95a9833b7af1872e9d3cc786cc80965faca808d066b4e9ac3e",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }

@@ -230,9 +230,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/jugu172-auto-lovelycar-coleccionable/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Auto coleccionable LovelyCar; los modelos y colores se entregan surtidos según disponibilidad. Dale un lugar en tu colección y disfruta los detalles de su carrocería. Las fotografías muestran variantes disponibles como referencia; cada venta corresponde a una unidad surtida.",
   "descripcion_seo": "Auto coleccionable LovelyCar; los modelos y colores se entregan surtidos según disponibilidad. Dale un lugar en tu colección y disfruta los detalles de su ",
   "contenido_venta": "Un auto coleccionable, modelo y color surtidos según disponibilidad.",
@@ -348,6 +348,95 @@
         "promo_centavos": 635,
         "pvp_centavos": 794
       }
+    },
+    "movil": {
+      "solicitado": "JUGU172",
+      "sku": "JUGU172",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:26:17.502Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/jugu172-auto-lovelycar-coleccionable/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/jugu172-auto-lovelycar-coleccionable/",
+      "archivo_html": "productos/jugu172-auto-lovelycar-coleccionable/index.html",
+      "http": 200,
+      "sha256_html": "97d8dadef3b6d0893fa62d9289842b0a6bfac7a78686bae0327ed0287f4b03bb",
+      "sha256_html_local": "97d8dadef3b6d0893fa62d9289842b0a6bfac7a78686bae0327ed0287f4b03bb",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/jugu172/JUGU172-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/jugu172/JUGU172-r141-01-600.webp?v=0a5b6be367be463c",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/jugu172-auto-lovelycar-coleccionable/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/jugu172/JUGU172-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU172-390.png",
+      "sha256": "03ad829fb331f56641db293dd9163a58f7628e42193d15a28b732d5b939c319d",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/JUGU172-1280.png",
+        "sha256": "e2fc53b6622435531ce700bff7c3c090f343049f37f1e885d61c4ce5c367a268",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }
