@@ -42493,10 +42493,19 @@
         }
       ],
       "actualizacionFotografica143": {
-        "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+        "estado": "PUBLICADO_VERIFICADO",
         "fuente": "reportes/correccion-telf002-143/revision-visual.json#TELF002",
         "motivo": "Imagen comercial negra completa suministrada y autorizada por el propietario el9dic2026; optimización asistida de presentación. Cotejo visual con referencia del chat y empaque propio Z2576: cuerpo negro, isla transversal oscura y tres lentes triangulares, logotipo nubia, tecla roja; frontal encendido con perforación central y fondo de burbujas. Sin caja, accesorios, seriales ni datos privados. No se afirma descarga oficial ni píxeles nativos. Maestro dorado anterior intacto.",
-        "esAltaNueva": false
+        "esAltaNueva": false,
+        "verificacion": {
+          "estado": "VERIFICADO_HTTP_CHROMIUM",
+          "fecha": "2026-12-09T18:41:02.322165+00:00",
+          "reporteHTTP": "reportes/correccion-telf002-143/http-publicacion.json",
+          "sha256InformeHTTP": "5edfa4eb3be7181e8902acdf6a53d9376b9c52962946a5537ab7bd56bc3fc8b4",
+          "reporteChromium": "reportes/correccion-telf002-143/qa-publica/movil.json",
+          "sha256InformeChromium": "9d480a4a00a32fcd4db0b6c3328b1d8bdaf3d5fb853b119dc6d2138c15479aff",
+          "esAltaNueva": false
+        }
       }
     },
     "TELF003": {
