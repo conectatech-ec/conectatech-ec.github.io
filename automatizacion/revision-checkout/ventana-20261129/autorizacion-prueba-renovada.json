@@ -303,5 +303,51 @@
   "remaining_specific_reversion_puts": 0,
   "current_blocker": "PRIVATE_GET_ENTRY_IDENTIFIED_STORAGE_NOT_IDENTIFIED_6X503",
   "future_installation_requires_corrected_reviewed_delta": true,
-  "actual_execution_sha256_final": true
+  "actual_execution_sha256_final": true,
+  "offline_diagnostic_completed": {
+    "run": 48215741990,
+    "binding_target_verified": true,
+    "store_runtime_identified": false,
+    "worker_gets": 0,
+    "worker_puts": 0,
+    "synthetic_post_attempts": 0
+  },
+  "next_continuation_preparation": {
+    "status": "PREPARED_SOURCE_AND_CONTROLS; STORAGE_RUNTIME_CORRECTION_PENDING",
+    "source_for_plan": {
+      "cut_date": "2026-12-08",
+      "sequence": 17,
+      "sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+      "generated_at": "2026-12-08T17:07:36.000Z",
+      "expires_at": "2026-12-09T17:07:36.000Z",
+      "official_publication_commit": "5fc379c18793d7eb1eae92f0bf252451086c4261",
+      "officially_published": true,
+      "effective_worker_read_performed": false,
+      "adap004": {
+        "stock": 11,
+        "promo_centavos": 350,
+        "pvp_centavos": 402
+      }
+    },
+    "historical_receipts_immutable": true,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "cumulative_consumed": {
+      "installation_puts": 2,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 2
+    },
+    "remaining_current_installation_authorizations": 0,
+    "remaining_current_reversion_authorizations": 0,
+    "remaining_total_synthetic_post_budget": 1,
+    "store_target_configuration_check": "PASSED_OFFLINE_HISTORICAL_CAPTURE",
+    "store_runtime_proof_required": true,
+    "both_entry_and_store_protocols_required": "CT_PR396_STATE_V1",
+    "explicit_absence_before_creation_required": true,
+    "completed_unique_cancelled_receipt_must_be_reused": true,
+    "current_unknown_or404_or_public_gate_never_authorizes_post": true,
+    "window_must_be_renewed_against_real_fresh_source_after_reviewed_delta": true,
+    "additional_installation_authorization_requested_now": false,
+    "additional_installation_authorization_granted": false,
+    "next_action": "CODEX to prepare demonstrated minimum storage-runtime correction or read-only proof in same PR; no new installation based only on verified binding."
+  }
 }

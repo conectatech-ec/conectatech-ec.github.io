@@ -24,7 +24,7 @@
   },
   "historical_infrastructure_cause_proven": false,
   "historical_503_body_available": false,
-  "binding_inspection_of_existing_backup_pending_with_work": true,
+  "binding_inspection_of_existing_backup_pending_with_work": false,
   "tests": {
     "real_do_routing_new": 2,
     "diagnostic_and_recovery_regressions_new": 10,
@@ -62,5 +62,25 @@
     "automatizacion/tests/checkout-store-routing.test.mjs": "9cbf5e7553f28538a763b83a1e56434b9fe88930b4a34c6f516429bf6affc621",
     "automatizacion/revision-checkout/soporte-store-47995792869/DIAGNOSTICO.md": "6fe5ff587a3dcc100733ffed38517c64384cda3b1943b69cf408f7bae6f71e57",
     "automatizacion/revision-checkout/PRUEBA-PRIVADA-PROPUESTA.md": "106132cb3b8dcd14ef4424043778f8b449b11bfb176c059a8e4b2d8c71666483"
-  }
+  },
+  "offline_execution": {
+    "run": 48215741990,
+    "job": 148002962387,
+    "status": "SUCCESS",
+    "source_artifact_id": 16139850120,
+    "store_binding_check": {
+      "binding_unique": true,
+      "durable_namespace": true,
+      "expected_class": true,
+      "self_script": true,
+      "no_other_environment": true,
+      "target_verified": true
+    },
+    "store_runtime_identified": false,
+    "worker_gets": 0,
+    "worker_puts": 0,
+    "synthetic_post_attempts": 0,
+    "cost_additional_usd": 0
+  },
+  "next_dependency": "ACTUAL_STORE_RUNTIME_VERSION_NOT_YET_PROVEN; CODEX_SUPPORT_COORDINATED_COMMENT7538574128"
 }
