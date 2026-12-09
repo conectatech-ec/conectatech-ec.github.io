@@ -2709,16 +2709,9 @@
     "TELF002": {
       "autenticidad": "original verificado",
       "presentacion": "sin caja",
-      "instrucciones": "",
+      "instrucciones": "Variante negra autorizada por el propietario desde imagen completa suministrada en el chat; edición asistida revisada, sin cambio de modelo ni accesorios. Conservar fuente dorada histórica.",
       "evidencia_autenticidad": "Instrucción comercial explícita del propietario (2026-10-11): original por defecto; excepción AAA sólo JBL, SAMSUNG, APPLE, BOSE y LENOVO. Marca de referencia: fuera de las cinco excepciones; https://docs.google.com/spreadsheets/d/1ojxVboQxWpmm8m4nyp7TDoWRSvhzymYjjTCUY_3iG4I/edit — Registro, filas 736,738,739; Tipo: Caja original. No acredita derechos de fotografías externas ni especificaciones técnicas.",
-      "revision": 3,
-      "principal_propietario": {
-        "drive_id": "1_QmtQFXICik0qS-JMxeN6BON0CU2y-85",
-        "url": "https://drive.google.com/file/d/1_QmtQFXICik0qS-JMxeN6BON0CU2y-85/view?usp=drivesdk",
-        "sha256": "450294c8fe39593e78b002ae23db5dc3288de629c2dc18e70a962b5609bd3ca4",
-        "usar_pixels_nativos": true,
-        "evidencia": "Instrucción del propietario: las imágenes PRINCIPAL recién subidas son las portadas del SKU; no cambiar modelo ni distorsionar realidad. Se conserva la fuente completa, sin ampliación ni reconstrucción de hardware."
-      }
+      "revision": 4
     },
     "TELF003": {
       "autenticidad": "original verificado",
@@ -57735,6 +57728,26 @@
             "evidencia_marca_referencia": "Referencias propias revisadas del SKU: Samsung/AKG o Galaxy Watch Ultra; clasificación comercial conserva fila AAA del Registro."
           },
           "evidencia": "reportes/correccion-rel023-139/revision-visual.json#REL023"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-09T17:05:37.030126+00:00",
+      "cambios": [
+        {
+          "sku": "TELF002",
+          "antes": {
+            "revision": 3,
+            "portada": "/imagenes/telf002/TELF002-01.webp"
+          },
+          "despues": {
+            "autenticidad": "original verificado",
+            "presentacion": "sin caja",
+            "instrucciones": "Variante negra autorizada por el propietario desde imagen completa suministrada en el chat; edición asistida revisada, sin cambio de modelo ni accesorios. Conservar fuente dorada histórica.",
+            "evidencia_autenticidad": "Instrucción comercial explícita del propietario (2026-10-11): original por defecto; excepción AAA sólo JBL, SAMSUNG, APPLE, BOSE y LENOVO. Marca de referencia: fuera de las cinco excepciones; https://docs.google.com/spreadsheets/d/1ojxVboQxWpmm8m4nyp7TDoWRSvhzymYjjTCUY_3iG4I/edit — Registro, filas 736,738,739; Tipo: Caja original. No acredita derechos de fotografías externas ni especificaciones técnicas.",
+            "revision": 4
+          },
+          "evidencia": "reportes/correccion-telf002-143/revision-visual.json#TELF002"
         }
       ]
     }

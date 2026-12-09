@@ -13,7 +13,7 @@
   "reglas": "importacion/reglas-sku.json",
   "publicacion": "Solo SKU con identidad, fuentes, calidad y derechos resueltos; contrato v3, QA y HTTP obligatorios",
   "limitaciones": "La programación no equivale a una ejecución completada. Identidad, calidad y permisos exigen evidencia por SKU.",
-  "presentacion_vigente": "Arquitectura actual del catálogo, dos columnas en móvil y Recomendados inicial; altas verificadas primero en Nuevos y actualizados.",
+  "presentacion_vigente": "Arquitectura actual, dos columnas en móvil; entrada inicial recientes con nuevos y actualizados verificados primero, Recomendados manual y rotaciones conservados.",
   "registro_actualizaciones": "importacion/actualizaciones-sku.json",
   "lote_premium": "importacion/premium-activo.json",
   "cola_premium": "importacion/cola-premium.json",
@@ -25,7 +25,12 @@
     "referencias_drive": "1bKnkyfOUBM7HRzN9T3rDJUYjLicKns0z",
     "comerciales_drive": "1ENKiA8WCtc-kCHFJX7xBqR_Nsz-DQqlz",
     "inventario_drive": "1lclGRDnMld4s_IyBBlH7kQH604NAi3GL",
-    "registro_personal_retirado": true
+    "registro_personal_retirado": true,
+    "imagenes_externas_autorizadas": {
+      "permitidas": true,
+      "evidencia": "importacion/PRODUCCION-MAESTRA.md#fuentes-comerciales-externas-autorizadas--9dic2026-guayaquil",
+      "condiciones": "Modelo y variante exactos, fuente y autorización documentadas, revisión visual, maestros conservados, mismo pipeline y relevo CT_SIGNATURE_HANDOFF_V1."
+    }
   },
   "programacion_verificada": {
     "habilitada": true,
