@@ -181,14 +181,21 @@
     "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
   },
   "estado_inventario_checkout": {
-    "cut_date": "2026-12-07",
-    "sequence": 16,
-    "sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
-    "generated_at": "2026-12-08T03:31:11.000Z",
-    "expires_at": "2026-12-09T03:31:11.000Z",
+    "cut_date": "2026-12-08",
+    "sequence": 17,
+    "sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+    "generated_at": "2026-12-08T17:07:36.000Z",
+    "expires_at": "2026-12-09T17:07:36.000Z",
+    "official_publication_commit": "5fc379c18793d7eb1eae92f0bf252451086c4261",
     "officially_published": true,
-    "worker_verified_by_run": 47995792869,
-    "current_at_read": true
+    "effective_worker_read_performed": false,
+    "adap004": {
+      "stock": 11,
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    },
+    "current_at_official_read": true,
+    "scope": "ULTIMO_CORTE_PUBLICADO_PARA_PLANIFICACION; NO_SE_CONSULTO_WORKER_EN_DIAGNOSTICO_OFFLINE"
   },
   "aviso_datos_preparado": {
     "ruta": "/compra/privacidad.html",
@@ -221,17 +228,20 @@
   },
   "datos_repartidor_condicionan_ensayo_privado": false,
   "feed_tecnico_preparado": {
-    "commit": "3e0b82cf908833da81f644d9c7513c3482623d6e",
-    "source_sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
-    "xml_sha256": "39590d2a365e10148dfb8c3d81daf657e9e79fab19674a9b7c2603ce0e1bf510",
-    "registros": 449,
-    "disponibles_solo_por_stock": 404,
-    "agotados": 45,
+    "commit": "cfe8f2e9b65c5db83909da82a016e6107c48bb5d",
+    "source_sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+    "xml_sha256": "2742b7297b2bc0b27829d35dc6056837bf5fa0beb9cac30d873d85143b4ed95d",
+    "registros": 450,
+    "disponibles_solo_por_stock": 403,
+    "agotados": 47,
     "lista_final_elegible": false,
     "publicacion_habilitada": false,
     "Shopping_ads": "EXCLUIDO",
     "Free_listings": "EXCLUIDO",
-    "regenerado": false
+    "regenerado": false,
+    "agotados_no_habilitables_para_compra": true,
+    "aislados_36_y_restricciones_comerciales_conservados": true,
+    "disponibilidad_no_implica_aprobacion_google": true
   },
   "paquete_apertura_preparado": {
     "estado": "PREPARADO_CERRADO_POR_ENSAYO_REMOTO_NO_SUPERADO_Y_CONDICIONES_REALES_DE_APERTURA",
@@ -342,8 +352,9 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "bloqueos_tecnicos_actuales": [
-    "Corregir en PR396 la ruta privada entre entrada y almacenamiento:6GET503 sin marcaStore; no inferir ausencia de pedido ni repetir instalación",
-    "Completar ensayo con delta corregido y nueva autorización de instalación/reversión si es indispensable; conservar POST máximo1 total"
+    "Acreditar el runtime Store privado coherente tras diagnóstico offline que verifica la configuración de binding histórica",
+    "Soporte concreto en PR396 sin reinstalar por hipótesis ni reutilizar permisos2/0/2 consumidos",
+    "Lista final de SKU elegibles tras controles comerciales y Merchant;403 con stock no equivale a elegibilidad"
   ],
   "actualizacion_20261208": {
     "checkout_publico": false,
@@ -354,5 +365,33 @@
     "fuente_y_feed_mismo_sha": true,
     "feed_stock_no_equivale_elegibilidad_google": true,
     "costo_adicional_usd": 0
+  },
+  "diagnostico_offline_almacenamiento": {
+    "run": 48215741990,
+    "source_run": 47995792869,
+    "support_commit": "706e54a6a67d78bef250ecc8b2c84ee4a70be98a",
+    "result": "BINDING_CONFIGURADO_COINCIDENTE; RUNTIME_STORE_NO_ACREDITADO",
+    "worker_gets": 0,
+    "worker_puts": 0,
+    "synthetic_posts": 0,
+    "cumulative_counters": {
+      "installation_puts": 2,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 2
+    },
+    "historical_receipts_unchanged": true,
+    "store_diagnostic_path": "automatizacion/revision-checkout/soporte-store-47995792869/store-diagnostic.json",
+    "code_support_coordinated_in_pr396": true,
+    "additional_installation_permission": false
+  },
+  "estado_inventario_checkout_anterior_verificado": {
+    "cut_date": "2026-12-07",
+    "sequence": 16,
+    "sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+    "generated_at": "2026-12-08T03:31:11.000Z",
+    "expires_at": "2026-12-09T03:31:11.000Z",
+    "officially_published": true,
+    "worker_verified_by_run": 47995792869,
+    "current_at_read": true
   }
 }

@@ -52,9 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Resolver el bloqueo de GET privado Entry/Store documentado en PR396 y conservar acumulados2/0/2",
-    "Completar ensayo remoto únicamente tras delta revisado y permiso específico si exige nueva instalación/reversión",
-    "Cerrar lista final de SKU por identidad, fuente vigente, imágenes y restricciones antes de apertura"
+    "Acreditar runtime Store coherente: diagnóstico offline completado, binding histórico correcto; causa de desfase no demostrada",
+    "Preparar delta mínimo de soporte en PR396 antes de cualquier autorización futura de instalación/reversión",
+    "Conciliar lista final de elegibilidad; conservar36 aislados y restricciones, excluir47 agotados"
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -877,5 +877,62 @@
     },
     "siguiente_accion": "Soporte técnico puntual en PR396 para identificar y resolver el GET sin marcaStore; no más instalaciones con permiso consumido",
     "costo_adicional": 0
+  },
+  "actualizacion_operativa_20261208_offline": {
+    "status": "OFFLINE_DIAGNOSTIC_COMPLETED; PRIVATE_CHECKOUT_TEST_STILL_BLOCKED",
+    "run": 48215741990,
+    "source_backup_run": 47995792869,
+    "store_binding_check": {
+      "binding_unique": true,
+      "durable_namespace": true,
+      "expected_class": true,
+      "self_script": true,
+      "no_other_environment": true,
+      "target_verified": true
+    },
+    "store_runtime_identified": false,
+    "worker_gets": 0,
+    "worker_puts": 0,
+    "synthetic_post_attempts": 0,
+    "cumulative_counters": {
+      "installation_puts": 2,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 2
+    },
+    "original_job_restored_commit": "daf0c77791f245f4a6fcf4bba603b30bcc799c6b",
+    "latest_official_source_for_plan": {
+      "cut_date": "2026-12-08",
+      "sequence": 17,
+      "sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+      "generated_at": "2026-12-08T17:07:36.000Z",
+      "expires_at": "2026-12-09T17:07:36.000Z",
+      "official_publication_commit": "5fc379c18793d7eb1eae92f0bf252451086c4261",
+      "officially_published": true,
+      "effective_worker_read_performed": false,
+      "adap004": {
+        "stock": 11,
+        "promo_centavos": 350,
+        "pvp_centavos": 402
+      }
+    },
+    "feed": {
+      "commit": "cfe8f2e9b65c5db83909da82a016e6107c48bb5d",
+      "source_sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+      "xml_sha256": "2742b7297b2bc0b27829d35dc6056837bf5fa0beb9cac30d873d85143b4ed95d",
+      "registros": 450,
+      "disponibles_solo_por_stock": 403,
+      "agotados": 47,
+      "lista_final_elegible": false,
+      "publicacion_habilitada": false,
+      "Shopping_ads": "EXCLUIDO",
+      "Free_listings": "EXCLUIDO",
+      "regenerado": false,
+      "agotados_no_habilitables_para_compra": true,
+      "aislados_36_y_restricciones_comerciales_conservados": true,
+      "disponibilidad_no_implica_aprobacion_google": true
+    },
+    "policies_unchanged": true,
+    "courier_conditions_only_for_opening": true,
+    "cost_additional_usd": 0
   }
 }
