@@ -1,5 +1,9 @@
 > **Resultado ejecutado por WORK — 08/12/2026, Quito.** Diagnóstico offline48215741990: SUCCESS con el respaldo original16139850120, hashes concordantes, los seis booleanos de configuración del binding verdaderos, Store runtime todavía no identificado. Cero GET/PUT al Worker y cero POST sintéticos. Contadores2/0/2 y clave permanente intactos; las24 comprobaciones no se repitieron. Job original restituidodaf0c77791f245f4a6fcf4bba603b30bcc799c6b. Evidencia: `store-diagnostic.json` y `ejecucion-offline-48215741990.json`. Se coordinó soporte específico en comentario7538574128 para acreditar el runtime Store, sin tocar el binding correcto ni instalar por hipótesis. La planificación usa R17 del08/12, vigente hasta09/12 a las12:07:36 Quito. No se ha creado ni solicitado otro permiso de instalación.
 
+> **Continuación preparada:** el [desafío del runtime Store](RUNTIME-PROPUESTA.md)
+> incorpora 18 comprobaciones nuevas aprobadas. No se repite el diagnóstico offline.
+> El candidato sigue sin permiso de instalación; WORK conserva la ejecución exclusiva.
+
 # PR #396 — Entry responde; Store privado no identificado
 
 Continuidad del 08/12/2026, Quito. Soporte preparado; **ninguna ejecución remota**.

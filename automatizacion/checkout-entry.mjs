@@ -13,6 +13,9 @@ const privatePath = '/api/compra/admin/prueba';
 const privateStorePath = '/web-checkout/private-test/';
 const testKey = 'CT_PRIVATE_TEST_20261119_V1';
 const privateStateProtocol = 'CT_PR396_STATE_V1';
+const runtimeProtocol = 'CT_PR396_RUNTIME_V1';
+const runtimePath = privateStorePath + 'runtime';
+const runtimeNonceHeader = 'X-CT-PR396-Nonce';
 const stamped = (response, layer) => {
   const headers = new Headers(response.headers);
   headers.set('X-CT-PR396-' + layer, privateStateProtocol);
@@ -37,6 +40,16 @@ export async function handleCheckoutAdmin(req, env) {
   if (new URL(req.url).protocol !== 'https:' || !env.PILOT_TOKEN ||
       req.headers.get('Authorization') !== 'Bearer ' + env.PILOT_TOKEN) return json({error: 'Unauthorized'}, 401);
   if (!['GET', 'POST'].includes(req.method)) return json({error: 'METODO_NO_DISPONIBLE'}, 405);
+  const nonce = req.headers.get(runtimeNonceHeader);
+  if (nonce !== null) {
+    if (req.method !== 'GET' || !/^[a-f0-9]{64}$/.test(nonce)) return json({error: 'PRUEBA_RUNTIME_SOLICITUD_INVALIDA'}, 400);
+    if (config.enabled || config.deliveries.length || config.objectName !== 'messenger-development' ||
+        env.FREE_TIER_VERIFIED !== 'true' || !env.MESSENGER_TEST_INBOX) return stamped(json({error: 'PRUEBA_PRIVADA_CERRADA'}, 503), 'Entry');
+    const stub = env.MESSENGER_TEST_INBOX.get(env.MESSENGER_TEST_INBOX.idFromName(config.objectName));
+    const proof = await checkoutDigest(JSON.stringify([runtimeProtocol, 'request', nonce]), env.PILOT_TOKEN);
+    return stamped(await stub.fetch('https://inbox' + runtimePath, {method: 'GET',
+      headers: {[runtimeNonceHeader]: nonce, 'X-CT-PR396-Request-Proof': proof}}), 'Entry');
+  }
   if (config.enabled || config.deliveries.length || Date.now() >= testUntil ||
       env.FREE_TIER_VERIFIED !== 'true' || !env.MESSENGER_TEST_INBOX) return stamped(json({error: 'PRUEBA_PRIVADA_CERRADA'}, 503), 'Entry');
   const action = req.method === 'POST' ? 'run' : 'verify';
@@ -45,8 +58,39 @@ export async function handleCheckoutAdmin(req, env) {
 }
 export const initCheckoutStore = box => checkoutInit(box, config);
 export function handleCheckoutStore(path, req, box) {
+  if (path === runtimePath) return privateRuntimeResponse(req, box);
   if (path.startsWith(privateStorePath)) return runPrivateCheckout(path, req, box, {sourceProvider, seal, unseal});
   return checkoutFetch(path, req, box, {config, sourceProvider, seal, unseal});
+}
+
+// Fingerprint the functions actually loaded by the DO, including its real class.
+// Full module byte hashes are separately pinned/checked by the original bundle guard.
+// Function source stays in RAM; no claim of reading this module's own source bytes.
+export async function privateRuntimeFingerprint(hostConstructor) {
+  const functions = [hostConstructor, handleCheckoutAdmin, handleCheckoutStore, runPrivateCheckout,
+    privateCheckoutResult, privateRuntimeResponse, privateRuntimeFingerprint, checkoutFetch, checkoutInit, checkoutDigest];
+  const text = JSON.stringify([runtimeProtocol, privateStateProtocol, config, privateConfig, testUntil, testKey,
+    functions.map(fn => Function.prototype.toString.call(fn))]);
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(n => n.toString(16).padStart(2, '0')).join('');
+}
+
+async function privateRuntimeResponse(req, box) {
+  const reply = (body, status = 200) => stamped(json(body, status), 'Store');
+  if (req.method !== 'GET') return reply({error: 'METODO_NO_DISPONIBLE'}, 405);
+  if (config.enabled || config.deliveries.length || box.name !== config.objectName ||
+      config.objectName !== 'messenger-development' || box.env.FREE_TIER_VERIFIED !== 'true' || !box.env.PILOT_TOKEN) {
+    return reply({error: 'PRUEBA_PRIVADA_CERRADA'}, 503);
+  }
+  const nonce = req.headers.get(runtimeNonceHeader);
+  if (!/^[a-f0-9]{64}$/.test(nonce || '') || req.headers.get('X-CT-PR396-Request-Proof') !==
+      await checkoutDigest(JSON.stringify([runtimeProtocol, 'request', nonce]), box.env.PILOT_TOKEN)) {
+    return reply({error: 'PRUEBA_RUNTIME_NO_AUTORIZADA'}, 401);
+  }
+  const runtimeSha256 = await privateRuntimeFingerprint(Object.getPrototypeOf(box).constructor);
+  const proof = await checkoutDigest(JSON.stringify([runtimeProtocol, 'response', nonce, runtimeSha256,
+    box.name, false, 0, true]), box.env.PILOT_TOKEN);
+  return reply({protocol: runtimeProtocol, nonce, runtimeSha256, objectName: box.name,
+    publicCheckoutEnabled: false, publicDeliveries: 0, readOnly: true, proof});
 }
 
 // Reuses checkoutFetch, the existing SQLite tables, encryption and cancellation.

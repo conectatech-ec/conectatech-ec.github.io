@@ -6,15 +6,20 @@
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "28d3b388c332e0b4df04b1014bc4661b5c179bf90a618c1033083db6351948db"
+      "candidate_sha256": "87f90d44a7dc052a26a21dcd5c3697e1c462356498b5d18a92763ae5d3d359f3"
     },
     {
       "module": "checkout-store.mjs",
       "before_sha256": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
       "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    },
+    {
+      "module": "messenger-store.mjs",
+      "before_sha256": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+      "candidate_sha256": "0c15e827437c8b4daaa273e842cc7d09d8fce388d1db6e7b4c7d12ee44b566c9"
     }
   ],
-  "patch_sha256": "481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0",
+  "patch_sha256": "3b2c61c91cf05bb63afcb581b01326bfe0d84608b3a574e24e4ccc5e38a65edd",
   "expiry_utc": "2026-12-09T03:26:11Z",
   "public_checkout_enabled": false,
   "public_deliveries": [],
@@ -30,7 +35,7 @@
   },
   "cost_additional_usd": 0,
   "remote_test_executed": false,
-  "new_targeted_checks_passed": 9,
+  "new_targeted_checks_passed": 18,
   "source_preflight": {
     "approved_public_cut": "2026-12-07",
     "candidate_original_sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
@@ -44,18 +49,19 @@
       "pvpCents": 402
     }
   },
-  "renewal_only_change": "testUntil; store unchanged; no new test idempotency key",
+  "renewal_only_change": "Runtime challenge and one pre-cleanup host hook; no renewal of the order-test window",
   "identity_read": {
     "run": 47995161547,
     "source_current_at_read": true,
     "worker_puts": 0,
     "synthetic_posts": 0
   },
-  "authorization_granted": true,
+  "authorization_granted": false,
   "installation_blocked_until": [
     "MISMO_SHA_VALIDADO_Y_PUBLICADO_POR_FLUJO_ORIGINAL",
     "FUENTE_EFECTIVA_VIGENTE_Y_COINCIDENTE_INMEDIATAMENTE_ANTES_DE_PUT",
-    "CONCURRENCIA_Y_RESPALDO_RECUPERABLE_VERIFICADOS"
+    "CONCURRENCIA_Y_RESPALDO_RECUPERABLE_VERIFICADOS",
+    "NUEVO_DELTA_TRES_MODULOS_REVISADO_Y_PERMISO_NUEVO_DEL_PROPIETARIO"
   ],
   "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
   "preexisting_completed_test_check_required": true,
@@ -90,5 +96,36 @@
     "reversion_puts": 2
   },
   "restoration_verified": true,
-  "automatic_repeat_authorized": false
+  "automatic_repeat_authorized": false,
+  "executed_candidate_preserved": {
+    "commit": "0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e",
+    "patch_sha256": "481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0",
+    "module_sha256": {
+      "checkout-entry.mjs": "28d3b388c332e0b4df04b1014bc4661b5c179bf90a618c1033083db6351948db",
+      "checkout-store.mjs": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    },
+    "receipt": "resultado-47995792869.json",
+    "authorization_consumed": true
+  },
+  "runtime_attestation": {
+    "protocol": "CT_PR396_RUNTIME_V1",
+    "expected_fingerprint_sha256": "7c02a23aefb53f7bbef687c81754cdcea6ea26835978a2b30aa15820c4165353",
+    "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
+    "full_module_bytes_verified_separately": true,
+    "challenge_bytes": 32,
+    "response_hmac": "HMAC_SHA256_EXISTING_PILOT_TOKEN_CHECKOUT_PREFIX",
+    "probe_sql_statements": 0,
+    "probe_source_reads": 0,
+    "bypasses_existing_host_cleanup_for_probe_only": true,
+    "order_window_renewed": false,
+    "new_owner_installation_approval_required": true,
+    "new_installation_permission_created": false,
+    "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+    "new_checks_passed": 18
+  },
+  "historical_authorization_granted": true,
+  "candidate_status": "STORE_RUNTIME_ATTESTATION_PREPARED_NOT_AUTHORIZED",
+  "historical_window_renewal_note": "testUntil; store unchanged; no new test idempotency key",
+  "remaining_installation_puts": 0,
+  "remaining_specific_reversion_puts": 0
 }

@@ -4,7 +4,10 @@ La instalación permanente del checkout inactivo está terminada. La continuaci�
 `47995792869` restauró su base y quedó bloqueada antes del POST; acumulado **2/0/2**
 (instalaciones/POST/restauraciones). Permisos de escritura consumidos. La prueba
 privada sigue pendiente. **Merchant Center ACTIVACION - WORK es el único ejecutor.**
-Véase el [diagnóstico y parche del GET503](soporte-store-47995792869/DIAGNOSTICO.md).
+WORK acreditó el binding en `48215741990`; ese diagnóstico queda cerrado.
+Véase la [propuesta de desafío del runtime Store](soporte-store-47995792869/RUNTIME-PROPUESTA.md):
+18 comprobaciones nuevas aprobadas, candidato sin autorización de instalación.
+El [diagnóstico anterior](soporte-store-47995792869/DIAGNOSTICO.md) se conserva como historial.
 Este soporte no ejecuta consultas remotas, despliegues ni otra instalación.
 
 # Propuesta histórica de comprobación remota privada

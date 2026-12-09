@@ -3,12 +3,12 @@
 The only deployable bytes come from APPROVED_COMMIT. Captures remain encrypted;
 source evaluation uses the live modules in RAM and never substitutes data.
 """
-import base64, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import base64, gzip, hashlib, hmac, json, os, re, secrets, subprocess, sys, time, urllib.error, urllib.request
 from dataclasses import replace
 from pathlib import Path
 
 APPROVED_COMMIT = '0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e'
-PATCH_SHA = '481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0'
+PATCH_SHA = '3b2c61c91cf05bb63afcb581b01326bfe0d84608b3a574e24e4ccc5e38a65edd'
 SOURCE_SHA = 'd2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced'
 EXPIRY = 1796786771  # 2026-12-09T03:26:11Z
 SOURCE_GENERATED = '2026-12-08T03:31:11Z'
@@ -16,7 +16,7 @@ BASE = 'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'
 ROOT = Path(os.environ.get('CHECKOUT_APPROVED_REPO', '.')).resolve()
 OUT = Path(os.environ.get('CHECKOUT_EXECUTION_OUTPUT', 'checkout-pr396-evidence')).resolve()
 sys.path.insert(0, str(ROOT / 'automatizacion'))
-from scoped_content import CFClient, ScopedDeployer, Bundle, NoRedirect, same_bundle, same_json
+from scoped_content import CFClient, ScopedDeployer, Bundle, NoRedirect, same_bundle, same_json, encode_bundle
 from install_checkout import cipher, pack_capture, unpack_capture
 
 class Blocked(Exception): pass
@@ -57,21 +57,28 @@ def artifacts():
     path=ROOT/'automatizacion/revision-checkout'
     m=load(path/'prueba-privada.json')
     require(digest((path/'prueba-privada.patch').read_bytes())==PATCH_SHA,'APPROVED_PATCH_MISMATCH')
-    require(set(x['module'] for x in m['modules'])=={'checkout-entry.mjs','checkout-store.mjs'},'MODULE_SCOPE_CHANGED')
+    require(set(x['module'] for x in m['modules'])=={'checkout-entry.mjs','checkout-store.mjs','messenger-store.mjs'},'MODULE_SCOPE_CHANGED')
     replacements={}
     for item in m['modules']:
         body=(ROOT/'automatizacion'/item['module']).read_bytes()
+        if item['module']=='messenger-store.mjs':
+            body=body.replace(b"import catalog from './generated/catalogo.json' with {type:'json'};",b"import catalog from './catalog.mjs';")
         require(digest(body)==item['candidate_sha256'],'APPROVED_MODULE_MISMATCH')
         replacements[item['module']]=body
+    a=m.get('runtime_attestation',{})
+    require(a.get('protocol')=='CT_PR396_RUNTIME_V1' and
+        re.fullmatch(r'[a-f0-9]{64}',a.get('expected_fingerprint_sha256','')) is not None,'STORE_RUNTIME_MANIFEST_INVALID')
     return m,replacements
 def candidate(before):
     m,replacements=artifacts(); original={p.name:p for p in before.parts}
     for item in m['modules']:
         require(item['module'] in original and digest(original[item['module']].body)==item['before_sha256'],
             'LIVE_MODULE_IDENTITY_MISMATCH')
-    return Bundle(before.entrypoint,tuple(replace(p,body=replacements[p.name],headers=tuple(
+    after=Bundle(before.entrypoint,tuple(replace(p,body=replacements[p.name],headers=tuple(
         (k,str(len(replacements[p.name])) if k.lower()=='content-length' else v) for k,v in p.headers))
         if p.name in replacements else p for p in before.parts))
+    require(len(gzip.compress(encode_bundle(after)[0]))<3_000_000,'CHECKOUT_FREE_BUNDLE_LIMIT')
+    return after
 def client(): return CFClient(os.environ.get('CLOUDFLARE_ACCOUNT_ID'),os.environ.get('CLOUDFLARE_API_TOKEN'))
 
 SOURCE_EVAL = r'''
@@ -110,22 +117,26 @@ STATE_GET_DELAY_SECONDS = 2
 STATE_GET_BUDGET_SECONDS = 60
 STATE_ERROR_CODES = frozenset({'Not found','RUTA_NO_DISPONIBLE','Unauthorized','PRUEBA_PRIVADA_CERRADA',
     'COMPRA_NO_HABILITADA',
+    'PRUEBA_RUNTIME_SOLICITUD_INVALIDA','PRUEBA_RUNTIME_NO_AUTORIZADA',
     'PEDIDO_PRUEBA_NO_ENCONTRADO','PRUEBA_PRIVADA_YA_CONSUMIDA','CIERRE_PRUEBA_PENDIENTE',
     'IDENTIDAD_PRUEBA_INVALIDA','CONSULTA_PRUEBA_FALLIDA','DEDUPLICACION_PRUEBA_FALLIDA',
     'FUENTE_PRUEBA_NO_VIGENTE','METODO_NO_DISPONIBLE'})
-def http(path,method='GET',anonymous=False,diagnostic=None):
+def http(path,method='GET',anonymous=False,diagnostic=None,runtime_nonce=None):
     require(path in {'/api/compra/admin/prueba','/api/compra/catalogo','/api/compra/admin/pedidos'},'HTTP_SCOPE_CHANGED')
     require(method=='GET' or path=='/api/compra/admin/prueba' and method=='POST','HTTP_METHOD_SCOPE_CHANGED')
+    require(runtime_nonce is None or path=='/api/compra/admin/prueba' and method=='GET' and not anonymous
+        and isinstance(runtime_nonce,str) and re.fullmatch(r'[a-f0-9]{64}',runtime_nonce) is not None,'RUNTIME_GET_SCOPE_CHANGED')
     # The existing GET transport uses Node fetch; retain the same authenticated HTTPS semantics.
     # The Python urllib probe of /commercial/status returned 403 while the original Node transport returned 200.
     code=r"""
-let text='';for await(const c of process.stdin)text+=c;const {path,method,anonymous}=JSON.parse(text);
+let text='';for await(const c of process.stdin)text+=c;const {path,method,anonymous,runtime_nonce}=JSON.parse(text);
 const paths=new Set(['/api/compra/admin/prueba','/api/compra/catalogo','/api/compra/admin/pedidos']);
 if(!paths.has(path)||!(method==='GET'||path==='/api/compra/admin/prueba'&&method==='POST')||anonymous&&path!=='/api/compra/admin/pedidos'||!process.env.PILOT_TOKEN)process.exit(2);
-try{const response=await fetch('https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'+path,{method,redirect:'error',cache:'no-store',headers:{Accept:'application/json','Cache-Control':'no-cache, no-store',Pragma:'no-cache',...(!anonymous?{Authorization:'Bearer '+process.env.PILOT_TOKEN}:{}),...(path==='/api/compra/catalogo'?{Origin:'https://conectatech-ec.github.io'}:{})},...(method==='POST'?{body:'{}'}:{}),signal:AbortSignal.timeout(75000)});
+if(runtime_nonce!==null&&!(path==='/api/compra/admin/prueba'&&method==='GET'&&!anonymous&&/^[a-f0-9]{64}$/.test(runtime_nonce)))process.exit(2);
+try{const response=await fetch('https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'+path,{method,redirect:'error',cache:'no-store',headers:{Accept:'application/json','Cache-Control':'no-cache, no-store',Pragma:'no-cache',...(!anonymous?{Authorization:'Bearer '+process.env.PILOT_TOKEN}:{}),...(runtime_nonce!==null?{'X-CT-PR396-Nonce':runtime_nonce}:{}),...(path==='/api/compra/catalogo'?{Origin:'https://conectatech-ec.github.io'}:{})},...(method==='POST'?{body:'{}'}:{}),signal:AbortSignal.timeout(75000)});
 const chunks=[];let n=0;for await(const part of response.body){n+=part.byteLength;if(n>50000)throw Error();chunks.push(part);}let body={},json=true;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json=false;}process.stdout.write(JSON.stringify({status:response.status,body,json,entry_protocol:response.headers.get('X-CT-PR396-Entry'),store_protocol:response.headers.get('X-CT-PR396-Store')}));}catch{process.exitCode=1;}
 """
-    child=subprocess.run(['node','--input-type=module','-e',code],input=json.dumps({'path':path,'method':method,'anonymous':anonymous}),capture_output=True,text=True,timeout=85)
+    child=subprocess.run(['node','--input-type=module','-e',code],input=json.dumps({'path':path,'method':method,'anonymous':anonymous,'runtime_nonce':runtime_nonce}),capture_output=True,text=True,timeout=85)
     require(child.returncode==0,'PRIVATE_HTTPS_TRANSPORT_FAILED')
     try:
         result=json.loads(child.stdout);body=result['body']
@@ -173,7 +184,7 @@ def recover(api,capture,after,report):
         claim_continuation_put(report,'reversion_puts')
         report['recovery_phase']='restore_original_modules';save(report)
         api.put_bundle(capture['bundle']);settled(api,capture['bundle'],capture['settings'])
-        report['reversion']='original_two_modules_verified'
+        report['reversion']='original_scoped_modules_verified'
     report['recovery_phase']='public_closure';save(report)
     closure()
     report['recovery_phase']='private_route_closure';save(report)
@@ -346,6 +357,7 @@ def conclusive_existing_state(report,runtime_check):
 def run_once_or_verify(report,runtime_check):
     # Same installed authenticated verifier and permanent idempotency key.
     # A completed existing receipt is reused; any ambiguous response blocks creation.
+    verify_store_runtime(report,runtime_check)
     report.update(phase='check_existing_synthetic_test');save(report)
     status,existing=conclusive_existing_state(report,runtime_check)
     if status==200:
@@ -357,6 +369,7 @@ def run_once_or_verify(report,runtime_check):
     require(status==503 and existing.get('syntheticTest') is True
         and existing.get('error')=='PEDIDO_PRUEBA_NO_ENCONTRADO','EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION')
     require(report.get('synthetic_post_attempts')==0,'SYNTHETIC_POST_ALREADY_CONSUMED')
+    verify_store_runtime(report,runtime_check)
     runtime_check();permission()
     require(report.get('continuation_synthetic_post_attempts',0)==0,'CONTINUATION_SYNTHETIC_POST_ALREADY_CONSUMED')
     report.update(phase='synthetic_test',synthetic_post_attempts=1,continuation_synthetic_post_attempts=1);save(report)
@@ -366,6 +379,46 @@ def run_once_or_verify(report,runtime_check):
     require(result.get('quote')==200 and result.get('confirm')==201 and result.get('allocation')=='cancelled'
         and result.get('duplicatePrevented') is True and result.get('orderCount')==1,'SYNTHETIC_RESULT_NOT_VERIFIED')
     return result
+
+def verify_store_runtime(report,runtime_check):
+    # A fresh, signed response from the real DO is required every time. Never
+    # trust an old report flag or the provider's bundle readiness alone.
+    require(callable(runtime_check),'READINESS_RUNTIME_VERIFIER_REQUIRED')
+    manifest,_=artifacts()
+    expected=manifest['runtime_attestation']['expected_fingerprint_sha256']
+    require(re.fullmatch(r'[a-f0-9]{64}',expected) is not None,'STORE_RUNTIME_MANIFEST_INVALID')
+    nonce=secrets.token_hex(32)
+    report['phase']='check_store_runtime';save(report)
+    permission();runtime_check()
+    diagnostic={}
+    status,body=http('/api/compra/admin/prueba',diagnostic=diagnostic,runtime_nonce=nonce)
+    runtime_check();permission()
+    observed=body.get('runtimeSha256')
+    challenge_ok=body.get('nonce')==nonce
+    fields_ok=(set(body)=={'protocol','nonce','runtimeSha256','objectName','publicCheckoutEnabled',
+        'publicDeliveries','readOnly','proof'} and body.get('protocol')=='CT_PR396_RUNTIME_V1'
+        and body.get('objectName')=='messenger-development' and body.get('publicCheckoutEnabled') is False
+        and type(body.get('publicDeliveries')) is int and body['publicDeliveries']==0 and body.get('readOnly') is True)
+    fingerprint_ok=isinstance(observed,str) and re.fullmatch(r'[a-f0-9]{64}',observed) is not None and hmac.compare_digest(observed,expected)
+    proof_ok=False
+    token=os.environ.get('PILOT_TOKEN')
+    if (fields_ok and challenge_ok and fingerprint_ok and isinstance(body.get('proof'),str)
+        and re.fullmatch(r'[a-f0-9]{64}',body['proof']) is not None and token):
+        message=json.dumps(['CT_PR396_RUNTIME_V1','response',nonce,observed,'messenger-development',False,0,True],separators=(',',':'))
+        signed=hmac.new(token.encode(),('checkout:'+message).encode(),hashlib.sha256).hexdigest()
+        proof_ok=hmac.compare_digest(body['proof'],signed)
+    identified=(diagnostic.get('json') is True and diagnostic.get('entry_protocol')==STATE_PROTOCOL
+        and diagnostic.get('store_protocol')==STATE_PROTOCOL)
+    report.setdefault('store_runtime_checks',[]).append(dict(diagnostic,
+        expected_fingerprint_sha256=expected,
+        observed_fingerprint_sha256=observed if isinstance(observed,str) and re.fullmatch(r'[a-f0-9]{64}',observed) else None,
+        challenge_verified=challenge_ok,signature_verified=proof_ok,
+        runtime_verified=status==200 and identified and fields_ok and challenge_ok and fingerprint_ok and proof_ok))
+    save(report)
+    require(status==200 and identified,'STORE_RUNTIME_NOT_IDENTIFIED')
+    require(fields_ok and challenge_ok,'STORE_RUNTIME_CHALLENGE_NOT_VERIFIED')
+    require(fingerprint_ok,'STORE_RUNTIME_FINGERPRINT_MISMATCH')
+    require(proof_ok,'STORE_RUNTIME_SIGNATURE_NOT_VERIFIED')
 
 def execute(recovery_only=False):
     report=load(OUT/'receipt.json');api=client()

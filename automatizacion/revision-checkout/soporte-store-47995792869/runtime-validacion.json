@@ -1,0 +1,86 @@
+{
+  "schema": "conectatech.pr396.runtime-preparation-validation.v1",
+  "status": "PREPARED_LOCALLY_NOT_AUTHORIZED_NOT_DEPLOYED",
+  "date_quito": "2026-12-08",
+  "based_on_pr396_head": "06907425445bbd7960bbd84649fbb99aede0dba9",
+  "offline_diagnostic_reused_run": 48215741990,
+  "offline_diagnostic_not_repeated": true,
+  "historical_binding_target_verified": true,
+  "remote_store_runtime_identified": false,
+  "historical_infrastructure_cause_proven": false,
+  "expected_runtime_fingerprint_sha256": "7c02a23aefb53f7bbef687c81754cdcea6ea26835978a2b30aa15820c4165353",
+  "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
+  "module_byte_sha256_verified_separately": true,
+  "delta_patch_sha256": "3b2c61c91cf05bb63afcb581b01326bfe0d84608b3a574e24e4ccc5e38a65edd",
+  "candidate_modules": [
+    {
+      "module": "checkout-entry.mjs",
+      "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "candidate_sha256": "87f90d44a7dc052a26a21dcd5c3697e1c462356498b5d18a92763ae5d3d359f3"
+    },
+    {
+      "module": "checkout-store.mjs",
+      "before_sha256": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    },
+    {
+      "module": "messenger-store.mjs",
+      "before_sha256": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+      "candidate_sha256": "0c15e827437c8b4daaa273e842cc7d09d8fce388d1db6e7b4c7d12ee44b566c9"
+    }
+  ],
+  "new_tests_passed": {
+    "real_do_runtime": 4,
+    "challenge_and_pre_post_control": 12,
+    "delta_inverse_and_free_limit": 2,
+    "total": 18
+  },
+  "previous_24_tests_reused_not_repeated": true,
+  "synthetic_js_response_verified_by_python": true,
+  "runtime_probe_sql_statements": 0,
+  "runtime_probe_source_reads": 0,
+  "new_host_hook_lines": 1,
+  "patch_inverse_exact": true,
+  "support_worker_gets": 0,
+  "support_worker_puts": 0,
+  "support_synthetic_posts": 0,
+  "cumulative_counters_preserved": {
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2
+  },
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "new_installation_permission_created": false,
+  "remaining_installation_and_rollback_authorizations": 0,
+  "commercial_flags_changed": false,
+  "source_approval_changed": false,
+  "order_window_renewed": false,
+  "public_checkout_enabled": false,
+  "public_deliveries": [],
+  "cost_additional_usd": 0,
+  "main_changed": false,
+  "pilot_branch_changed": false,
+  "workflows_changed": false,
+  "operational_wrapper_changed": false,
+  "execution_owner": "Merchant Center ACTIVACION - WORK",
+  "preserved_receipts_sha256": {
+    "resultado-46487571615.json": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+    "resultado-47995792869.json": "581d18d5420df277ee3ff957372a29d32d1b1bde60d555ea2aa0e7fde398846c",
+    "cierre-47995792869.json": "7f51d33cc824c8e6f5db33d344729feac7cce0e854829ee29ca917efa6ca2e02",
+    "soporte-store-47995792869/store-diagnostic.json": "14acba78177483cbb3c9e31ac82bf1d8f49f0aa3054c8c0fcffd7d21c92df460",
+    "soporte-store-47995792869/ejecucion-offline-48215741990.json": "5e010078645704b098ba448d588e1010ca25f6c94666af5fe6677394982b69e6",
+    "ventana-20261129/autorizacion-prueba-renovada.json": "adb9273808306c57fcc6790ec7828f7d605c87b6ca0aa1d47221ee146b3ce4c3"
+  },
+  "files_sha256": {
+    "automatizacion/checkout-entry.mjs": "87f90d44a7dc052a26a21dcd5c3697e1c462356498b5d18a92763ae5d3d359f3",
+    "automatizacion/messenger-store.mjs": "d7a1607e09d98fa4705beb94d5353c57a636a6481a70ce6e23749e22334bf06e",
+    "automatizacion/revision-checkout/PRUEBA-PRIVADA-PROPUESTA.md": "9858def660cd538f9a164ff0861b99789e9f9377b4170341b6d3f06d45bfd1d3",
+    "automatizacion/revision-checkout/prueba-privada.json": "6607fb804efe16b13ed3d62a535172ddad59fd1e008c50fdd573145e681a2bb6",
+    "automatizacion/revision-checkout/prueba-privada.patch": "3b2c61c91cf05bb63afcb581b01326bfe0d84608b3a574e24e4ccc5e38a65edd",
+    "automatizacion/revision-checkout/soporte-store-47995792869/DIAGNOSTICO.md": "71b3d1d6f5aab14ae22961994c4ea6d863991d01ec22dec9500e33ced2c42482",
+    "automatizacion/revision-checkout/ventana-20261129/ejecutor-renovado.py": "64d43f0845140ac8f646d321b4e4b089254bcc3dfe3b87cd28c192437e743b2c",
+    "automatizacion/tests/checkout-store-routing.test.mjs": "ebfe8e13ba3b3bcc7f2f9a51a592e6180de4d6c8f67571a6f9ed309b0ea58be4",
+    "automatizacion/revision-checkout/ventana-20261129/test-runtime-attestation.py": "316cefbb03aeffdefd3b6766b9d1a5510e0be2b70a99ce8dfc9f8f8af4c33e7f",
+    "automatizacion/revision-checkout/soporte-store-47995792869/RUNTIME-PROPUESTA.md": "5bad2a696920fbd2a9e86648a60b0c8307c6d0176facc910bb881f335cf6ef40"
+  }
+}
