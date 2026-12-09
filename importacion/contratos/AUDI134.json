@@ -197,9 +197,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/audi134-audifonos-jbl-tune-730bt/",
-  "fecha_verificacion": "2026-12-09T03:56:33.059356+00:00",
+  "fecha_verificacion": "2026-12-09T04:23:56.983342+00:00",
   "descripcion": "Lleva tu música con los audífonos inalámbricos JBL Tune 730BT. El sonido JBL Pure Bass y la conexión multipunto acompañan tus sesiones de música y el uso entre dispositivos compatibles. Sus dos micrófonos permiten atender llamadas y el empaque anuncia hasta 76 horas de autonomía, según las condiciones de uso.",
   "descripcion_seo": "Lleva tu música con los audífonos inalámbricos JBL Tune 730BT. El sonido JBL Pure Bass y la conexión multipunto acompañan tus sesiones de música y el uso e",
   "contenido_venta": "Unos audífonos de diadema JBL Tune 730BT.",
@@ -308,6 +308,95 @@
         "promo_centavos": 6913,
         "pvp_centavos": 8641
       }
+    },
+    "movil": {
+      "solicitado": "AUDI134",
+      "sku": "AUDI134",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-09T04:25:56.756Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/audi134-audifonos-jbl-tune-730bt/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/audi134-audifonos-jbl-tune-730bt/",
+      "archivo_html": "productos/audi134-audifonos-jbl-tune-730bt/index.html",
+      "http": 200,
+      "sha256_html": "59d638c6f4680cfe06192dfac51c2d3ceb89a7aae47ac19eb03f032fe59bb599",
+      "sha256_html_local": "59d638c6f4680cfe06192dfac51c2d3ceb89a7aae47ac19eb03f032fe59bb599",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/audi134/AUDI134-r141-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/audi134/AUDI134-r141-01-600.webp?v=8a2a64b6c1584db2",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/audi134-audifonos-jbl-tune-730bt/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/audi134/AUDI134-r141-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-141/qa-publica/capturas/AUDI134-390.png",
+      "sha256": "4e58f3a27f07f33d9dc21a50608e6984a87de24fbae04032170bdd53113aca02",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-141/qa-publica/capturas/AUDI134-1280.png",
+        "sha256": "08dc36804e2f7822a82f913e44f531e536008e42081f7af2f53cf6f2d8b59882",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-141/http-publicacion.json",
+      "sha256": "a0cc7174055ca93a95d776d19302cb1c64421d3919d1d6c62a5c06dd947f6262"
     }
   }
 }
