@@ -2,7 +2,7 @@
 // Presentación web únicamente. La única clasificación comercial vive en el core compartido.
 const core=require('../assets/disponibilidad-core.js');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function statusHTML(availability,date){return '<div class="ct-availability ct-availability-'+availability.status+'" data-availability="'+availability.status+'"><span>'+esc(availability.label)+'</span>'+(availability.replenishment?'<strong>Temporalmente agotado</strong>':'')+(date?'<small>Inventario actualizado al '+esc(date)+'</small>':'')+'</div>';}
+function statusHTML(availability,date){return '<div class="ct-availability ct-availability-'+availability.status+'" data-availability="'+availability.status+'"><span>'+esc(availability.label)+'</span>'+(availability.replenishment?'<strong>Temporalmente agotado</strong>':'')+(availability.status==='backorder'?'<strong>'+esc(availability.message)+'</strong>':'')+(date?'<small>Inventario actualizado al '+esc(date)+'</small>':'')+'</div>';}
 function renderCatalogDate(html,state){
  if(!state||!/^\d{4}-\d{2}-\d{2}$/.test(state.fecha_corte))return html;
  const date=state.fecha_corte.split('-').reverse().join('/');
@@ -29,7 +29,7 @@ function renderPage(html,product,date){
   const identity={sku:product.sku,name:schema?.name||product.name};const url=esc(core.whatsappURL(identity,a));
   out=out.replace(/(<a\b[^>]*href=")https:\/\/wa\.me\/593998576759\?text=[^"]*("[^>]*>)[\s\S]*?(<\/a>)/g,(_,start,end,close)=>start+url+end+(a.replenishment?'Consultar reposición':a.status==='discontinued'?'Consultar alternativas':'Consultar disponibilidad')+close);
  }
- out=out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,raw)=>{const schema=JSON.parse(raw);if(schema.sku!==product.sku)throw Error('SKU de schema distinto');if(schema.offers){if(a.status==='unknown')delete schema.offers.availability;else schema.offers.availability='https://schema.org/'+(a.commercial_eligible?'InStock':a.status==='discontinued'?'Discontinued':'OutOfStock');}return '<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>';});
+ out=out.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/,(_,raw)=>{const schema=JSON.parse(raw);if(schema.sku!==product.sku)throw Error('SKU de schema distinto');if(schema.offers){if(a.status==='unknown')delete schema.offers.availability;else schema.offers.availability='https://schema.org/'+(a.status==='backorder'?'BackOrder':a.commercial_eligible?'InStock':a.status==='discontinued'?'Discontinued':'OutOfStock');}return '<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>';});
  return out.replace('<body>','<body data-availability-web="'+a.status+'">');
 }
 module.exports={statusHTML,renderCatalogDate,renderPage};
