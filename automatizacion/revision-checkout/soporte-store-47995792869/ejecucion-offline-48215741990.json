@@ -1,0 +1,38 @@
+{
+  "schema": "conectatech.pr396.offline-execution-receipt.v1",
+  "execution_run": 48215741990,
+  "job": 148002962387,
+  "source_backup_run": 47995792869,
+  "source_artifact_id": 16139850120,
+  "support_commit": "706e54a6a67d78bef250ecc8b2c84ee4a70be98a",
+  "executor_sha256": "4a968ccc35d430a4366e28c899c09ac0e3e1fe17b77bea3e2a7506233811d694",
+  "status": "OFFLINE_DIAGNOSTIC_COMPLETED_BINDING_TARGET_VERIFIED_RUNTIME_NOT_PROVEN",
+  "existing_encrypted_backup_hash_verified": true,
+  "historical_receipt_hash_verified": true,
+  "configuration_result": {
+    "binding_unique": true,
+    "durable_namespace": true,
+    "expected_class": true,
+    "self_script": true,
+    "no_other_environment": true,
+    "target_verified": true
+  },
+  "store_runtime_identified": false,
+  "worker_gets": 0,
+  "worker_puts": 0,
+  "synthetic_post_attempts": 0,
+  "github_token_permissions_unchanged": true,
+  "worker_api_credentials_provided": false,
+  "secret_values_exported": false,
+  "historical_counters": {
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2
+  },
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "prior_test_not_repeated": true,
+  "original_private_job_restored_commit": "daf0c77791f245f4a6fcf4bba603b30bcc799c6b",
+  "cost_additional_usd": 0,
+  "public_checkout_enabled": false,
+  "next_technical_dependency": "STORE_RUNTIME_VERSION_NOT_PROVEN; prepare minimal correction in same PR with source R17; no installation permission created"
+}
