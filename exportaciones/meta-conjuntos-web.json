@@ -2,7 +2,7 @@
   "version": 1,
   "catalog_id": "1036301566100990",
   "fecha_corte": "2026-12-08",
-  "fuente_sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+  "fuente_sha256": "5a385b61f647e03a0b31f626c1fcf7903f9e977481061b14291408202d0772e0",
   "fuente_categorias": "index.html: categoriaComercial || categoryFamilies[category] || Hogar y Accesorios",
   "groups": [
     {
@@ -29,7 +29,6 @@
         ]
       },
       "sku": [
-        "TELF001",
         "TELF002",
         "TELF005",
         "TELF011",
@@ -43,18 +42,15 @@
         "TELF026",
         "TELF027",
         "TELF034",
-        "TELF036",
         "TELF037"
       ],
       "prioridad": 1,
       "ordered_sku": [
         "TELF018",
         "TELF011",
-        "TELF036",
         "TELF022",
         "TELF020",
         "TELF014",
-        "TELF001",
         "TELF019",
         "TELF012",
         "TELF027",
@@ -68,7 +64,7 @@
       "featured_sku": [
         "TELF018",
         "TELF011",
-        "TELF036"
+        "TELF022"
       ]
     },
     {
@@ -441,7 +437,6 @@
         "AUDI088",
         "AUDI090",
         "AUDI091",
-        "AUDI092",
         "AUDI093",
         "AUDI094",
         "AUDI095",
@@ -539,14 +534,14 @@
         "AUDI016",
         "AUDI112",
         "AUDI097",
-        "AUDI111",
+        "AUDI001",
         "AUDI044",
         "AUDI123",
         "REPR002",
+        "AUDI111",
         "AUDI003",
         "AUDI082",
         "AUDI063",
-        "AUDI001",
         "AUDI129",
         "PARL026",
         "AUDI094",
@@ -559,8 +554,8 @@
         "AUDI109",
         "RADI006",
         "AUDI114",
-        "MICR039",
         "AUDI091",
+        "MICR039",
         "AUDI096",
         "PARL003",
         "PARL029",
@@ -581,7 +576,6 @@
         "PARL025",
         "PARL020",
         "AUDI038",
-        "MICR038",
         "AUDI049",
         "MICR09",
         "AUDI064",
@@ -589,6 +583,7 @@
         "PARL032",
         "AUDI081",
         "PARL041",
+        "MICR038",
         "MICR24",
         "PARL035",
         "AUDI002",
@@ -653,7 +648,6 @@
         "AUDI132",
         "AUDI118",
         "AUDI093",
-        "AUDI092",
         "AUDI072",
         "AUDI099",
         "AUDI113",
@@ -889,7 +883,6 @@
         "CARG037",
         "CARG016",
         "CARG028",
-        "CARG050",
         "CARG034",
         "CARG063",
         "CARG001",
@@ -899,6 +892,7 @@
         "PILA053",
         "PILA039",
         "CUBO016",
+        "CARG050",
         "PILA032",
         "PILA034",
         "CARG067",
@@ -936,7 +930,6 @@
         "CARG014",
         "CARG036",
         "CUBO028",
-        "POWE017",
         "POWE001",
         "CARG051",
         "POWE010",
@@ -972,6 +965,7 @@
         "CUBO008",
         "CUBO013",
         "CARG045",
+        "POWE017",
         "INVE002",
         "CARG039",
         "POWE020",
@@ -1088,9 +1082,9 @@
         "MOUS009",
         "LASE002",
         "PADM002",
-        "MOUS031",
         "MOUS003",
         "LASE001",
+        "MOUS031",
         "PRES002",
         "TECL013",
         "BASE004",
@@ -1415,6 +1409,7 @@
         "ADAP047",
         "ADAP049",
         "ADAP050",
+        "ADAP051",
         "ADAP052",
         "ADAP053",
         "ADAP054",
@@ -1666,6 +1661,7 @@
         "CABL005",
         "CABL098",
         "LECT006",
+        "ADAP051",
         "CABL102",
         "HUB025",
         "CABL031",
@@ -1733,7 +1729,6 @@
         "CABL145",
         "HUB028",
         "CABL093",
-        "CABL009",
         "ADAP040",
         "CABL141",
         "CABL122",
@@ -1795,6 +1790,7 @@
         "CABL111",
         "CABL178",
         "ADAP097",
+        "CABL009",
         "CABL039",
         "CABL110",
         "CABL166",
@@ -2534,11 +2530,11 @@
   ],
   "exclusions": [
     {
-      "sku": "PILA048",
+      "sku": "TELF001",
       "motivo": "AGOTADO"
     },
     {
-      "sku": "ADAP051",
+      "sku": "PILA048",
       "motivo": "AGOTADO"
     },
     {
@@ -2647,6 +2643,10 @@
     },
     {
       "sku": "TELF017",
+      "motivo": "AGOTADO"
+    },
+    {
+      "sku": "TELF036",
       "motivo": "AGOTADO"
     },
     {
@@ -2879,6 +2879,10 @@
     },
     {
       "sku": "AUDI056",
+      "motivo": "AGOTADO"
+    },
+    {
+      "sku": "AUDI092",
       "motivo": "AGOTADO"
     },
     {
