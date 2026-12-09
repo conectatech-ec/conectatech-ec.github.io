@@ -251,11 +251,17 @@ jobs:
     if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[checkout-private-396]')
     environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 706e54a6a67d78bef250ecc8b2c84ee4a70be98a
+          path: execution
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/checkout@v4
+        with:
+          ref: 7439ac8040d6fac4219f9bca145b3897015d4bb9
           path: approved
           persist-credentials: false
           sparse-checkout: automatizacion
@@ -265,35 +271,55 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Descargar exclusivamente el respaldo cifrado original sin permisos ampliados
-        uses: actions/download-artifact@v4
-        with:
-          artifact-ids: 16139850120
-          run-id: 47995792869
-          github-token: ${{ github.token }}
-          path: checkout-pr396-offline
-          merge-multiple: true
-      - name: Inspeccion offline del respaldo existente sin clientes ni solicitudes al Worker
-        run: |
-          python - <<'PY'
-          import hashlib
-          from pathlib import Path
-          p=Path('approved/automatizacion/revision-checkout/ventana-20261129/ejecutor-renovado.py')
-          assert hashlib.sha256(p.read_bytes()).hexdigest()=='4a968ccc35d430a4366e28c899c09ac0e3e1fe17b77bea3e2a7506233811d694','DIAGNOSTIC_EXECUTOR_IDENTITY_CHANGED'
-          PY
-          python approved/automatizacion/revision-checkout/ventana-20261129/ejecutor-renovado.py --inspect-existing-backup
+      - name: Lectura autenticada y diagnostico preciso antes de cualquier PUT
+        run: python execution/.github/scripts/checkout-pr396-run.py --prepare
         env:
+          CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
+          GITHUB_TOKEN: ${{ github.token }}
           CHECKOUT_APPROVED_REPO: ${{ github.workspace }}/approved
-          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-offline
+          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-evidence
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
-      - name: Conservar solamente el diagnostico seguro sin respaldo ni configuracion privada
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+      - name: Conservar respaldo recuperable antes de la instalacion
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkout-pr396-backup-sealed
+          path: checkout-pr396-evidence/backup.sealed.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Una instalacion temporal, una prueba sintetica y reversion especifica autorizadas
+        run: python execution/.github/scripts/checkout-pr396-run.py --run
+        env:
+          CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
+          GITHUB_TOKEN: ${{ github.token }}
+          CHECKOUT_APPROVED_REPO: ${{ github.workspace }}/approved
+          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-evidence
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+      - name: Verificar recuperacion incluso si falla el paso anterior
+        if: always()
+        run: python execution/.github/scripts/checkout-pr396-run.py --recover
+        env:
+          CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
+          GITHUB_TOKEN: ${{ github.token }}
+          CHECKOUT_APPROVED_REPO: ${{ github.workspace }}/approved
+          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-evidence
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+      - name: Conservar recibo sin datos privados
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: checkout-pr396-store-diagnostic
-          path: checkout-pr396-offline/store-diagnostic.json
+          name: checkout-pr396-remote-receipt
+          path: checkout-pr396-evidence/receipt.json
           retention-days: 7
-          if-no-files-found: warn
+          if-no-files-found: error
 
   inspeccionar_observador_593:
     if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[observer593-read]')
