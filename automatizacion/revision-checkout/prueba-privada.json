@@ -1,6 +1,6 @@
 {
   "schema": "conectatech.checkout-private-test-proposal.v1",
-  "status": "PREPARED_PENDING_SPECIFIC_AUTHORIZATION_FOUR_MODULE_COMBINED_INTERVENTION",
+  "status": "AUTHORIZED_INTERVENTION_CONSUMED_STORE_PROOF_FAILED_RESTORATION_VERIFIED",
   "base_commit": "1f316091686144a78a801cbd06ff94d5ff9385fd",
   "modules": [
     {
@@ -102,11 +102,11 @@
   "previously_verified_source_receipt_preserved": true,
   "attempted": true,
   "remote_test_completed": false,
-  "attempt_run": 47995792869,
+  "attempt_run": 48612697994,
   "consumed_counters": {
-    "installation_puts": 2,
+    "installation_puts": 3,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 2
+    "reversion_puts": 3
   },
   "restoration_verified": true,
   "automatic_repeat_authorized": false,
@@ -133,11 +133,12 @@
     "order_window_renewed": true,
     "new_owner_installation_approval_required": true,
     "new_installation_permission_created": false,
-    "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
-    "new_checks_passed": 18
+    "status": "REMOTE_CHALLENGE_FAILED_STORE_NOT_IDENTIFIED",
+    "new_checks_passed": 18,
+    "remote_runtime_verified": false
   },
   "historical_authorization_granted": true,
-  "candidate_status": "PREPARED_PENDING_SPECIFIC_AUTHORIZATION_FOUR_MODULE_COMBINED_INTERVENTION",
+  "candidate_status": "REMOTE_STORE_PROOF_FAILED",
   "historical_window_renewal_note": "testUntil; store unchanged; no new test idempotency key",
   "remaining_installation_puts": 0,
   "remaining_specific_reversion_puts": 0,

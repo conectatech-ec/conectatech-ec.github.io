@@ -1,3 +1,5 @@
+> **Intervención autorizada consumida — 10/12/2026.** Ejecución48612697994: Store no acreditado,503COMPRA_NO_HABILITADA; cero POST sintéticos. Acumulados3/0/3. Los cuatro módulos originales y el cierre público se restauraron y verificaron; no hay permiso restante de instalación/reversión. La propuesta siguiente se conserva como historial. La única operación nueva preparada es una lectura adicional de metadatos, aún no autorizada, en `../soporte-store-48612697994/LECTURA-PROPUESTA.md`.
+
 # Autorización técnica específica — una intervención combinada PR #396
 
 **Preparado; autorización pendiente. No instalado.** Artefactos `298de07d62f9e438c247d1ac84e20a5a6ce39401`.
