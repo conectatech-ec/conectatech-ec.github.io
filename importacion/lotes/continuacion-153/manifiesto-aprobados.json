@@ -1,0 +1,111 @@
+{
+  "version": 3,
+  "lote": "continuacion-153",
+  "cantidad_seleccionada": 3,
+  "skus": [
+    "TRIP030",
+    "AUDI140",
+    "JUGU178"
+  ],
+  "imagenes": {
+    "TRIP030": [
+      {
+        "archivo": "importacion/lotes/continuacion-153/editorial-imagenes/TRIP030.png",
+        "sha256": "04cea37380535b4961e8d4123aa56fe264a81e1c416cfae16a4d6748d982a131",
+        "posicion": 1,
+        "revision_regla": 1,
+        "revision_publicacion": 153,
+        "modelo_revisado": true,
+        "calidad_revisada": true,
+        "sin_datos_privados": true,
+        "fuente": "reportes/continuacion-153/fuentes-verificadas.json#TRIP030",
+        "contiene_caja": false,
+        "fondo_aprobado": true,
+        "referencia_fabricante": false,
+        "nota_revision": "Cinco fotos propias y fila exacta593 identifican C12,seguimiento IA,altura1.8m,cuatro patas,sujetador ycontrol. Maestro cotejado con dos vistas de la unidad: mismos controles,clamp ybase; postura parcialmente extendida,sin simular vista a1,8m ni añadir teléfono,puertos,luces oaccesorios.",
+        "ajustes": {}
+      }
+    ],
+    "AUDI140": [
+      {
+        "archivo": "importacion/lotes/continuacion-153/editorial-imagenes/AUDI140.png",
+        "sha256": "44b26b6fb6205f9daa7fd42ac289983b504bdc3c6113ac1d8eb3dd9c3bee9bf5",
+        "posicion": 1,
+        "revision_regla": 1,
+        "revision_publicacion": 153,
+        "modelo_revisado": true,
+        "calidad_revisada": true,
+        "sin_datos_privados": true,
+        "fuente": "reportes/continuacion-153/fuentes-verificadas.json#AUDI140",
+        "contiene_caja": false,
+        "fondo_aprobado": true,
+        "referencia_fabricante": false,
+        "nota_revision": "Ocho fotos propias verifican tres diseños del mismo formato ypantalla frontal. El maestro muestra alternativas,no un pack de tres. No se atribuyen ANC,IA,versión Bluetooth,autonomía,licencia oficial de personajes ni fabricante no declarado.",
+        "ajustes": {}
+      }
+    ],
+    "JUGU178": [
+      {
+        "archivo": "importacion/lotes/continuacion-153/editorial-imagenes/JUGU178.png",
+        "sha256": "1e48b49e087e1fe6d1888e1048bfb059f5a7922678b88391eb3ecd890713e156",
+        "posicion": 1,
+        "revision_regla": 1,
+        "revision_publicacion": 153,
+        "modelo_revisado": true,
+        "calidad_revisada": true,
+        "sin_datos_privados": true,
+        "fuente": "reportes/continuacion-153/fuentes-verificadas.json#JUGU178",
+        "contiene_caja": false,
+        "fondo_aprobado": true,
+        "referencia_fabricante": false,
+        "nota_revision": "Tres fotos propias del empaque cotejan modelo47116,426piezas,6+ ydimensiones31,3×10×18cm. Maestro final en el mismo lateral izquierdo del diagrama,con resorte trasero rojo ygeometría cotejada; propuesta anterior conservada sin aprobar. No se atribuye fabricante real de motocicletas ni licencia no verificados.",
+        "ajustes": {}
+      }
+    ]
+  },
+  "aprobaciones": {
+    "TRIP030": {
+      "estado": "APROBADO",
+      "identidad_verificada": true,
+      "ficha_verificada": true,
+      "uso_comercial_permitido": true
+    },
+    "AUDI140": {
+      "estado": "APROBADO",
+      "identidad_verificada": true,
+      "ficha_verificada": true,
+      "uso_comercial_permitido": true
+    },
+    "JUGU178": {
+      "estado": "APROBADO",
+      "identidad_verificada": true,
+      "ficha_verificada": true,
+      "uso_comercial_permitido": true
+    }
+  },
+  "contratos": {
+    "TRIP030": "importacion/contratos/TRIP030.json",
+    "AUDI140": "importacion/contratos/AUDI140.json",
+    "JUGU178": "importacion/contratos/JUGU178.json"
+  },
+  "categorias_comerciales": {
+    "Tripodes": {
+      "nombre": "Fotografía y Creación de Contenido",
+      "subcategoria": "Tripodes",
+      "verificada": true,
+      "fuente": "importacion/categorias-comerciales.json"
+    },
+    "Audifonos": {
+      "nombre": "Audio y Audífonos",
+      "subcategoria": "Audifonos",
+      "verificada": true,
+      "fuente": "importacion/categorias-comerciales.json"
+    },
+    "Juguetes": {
+      "nombre": "Juguetes y Coleccionables",
+      "subcategoria": "Juguetes",
+      "verificada": true,
+      "fuente": "importacion/categorias-comerciales.json"
+    }
+  }
+}

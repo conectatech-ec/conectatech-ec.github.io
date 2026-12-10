@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
   "cantidad_sku_original": 1635,
-  "cantidad_sku_web": 1242,
+  "cantidad_sku_web": 1245,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -6214,6 +6214,21 @@
       "stock": 1,
       "promo_centavos": 3631,
       "pvp_centavos": 4176
+    },
+    "TRIP030": {
+      "stock": 1,
+      "promo_centavos": 4215,
+      "pvp_centavos": 5269
+    },
+    "AUDI140": {
+      "stock": 3,
+      "promo_centavos": 1915,
+      "pvp_centavos": 2394
+    },
+    "JUGU178": {
+      "stock": 1,
+      "promo_centavos": 1985,
+      "pvp_centavos": 2481
     }
   },
   "verificacion": {
@@ -6245,7 +6260,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "212d9e61a9cdd52ab833d2d8ba942acb67ad892ed6bd61106f0156b7f80aba87",
+    "projection_sha256": "d12b3e885e4fa02faf2adf89827ea6ea9ab3dc35032ee905bf40025cf6da3528",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -6447,6 +6462,7 @@
       "AUDI135": "c8f4e9afa9d2702c96ff3559bff97f028d72a6ad94c2dff5db30416fc05bc6aa",
       "AUDI138": "3232be0fc46379ba400dad11a4205b88ea117a59f00cf85c7f8d8463ef029a0a",
       "AUDI139": "55503b4d245749858427ded9bb52b7cf969a8cf428534f175e0fb18f4c30cfee",
+      "AUDI140": "e948172df606b95dbdc15a8c87250615200718294897ee2adc09ae25b525140f",
       "BAL001": "ed7254622a7f17fd02693418f66dd65c31592cfa996482a73470bfa176afa913",
       "BAL002": "6b78f1462dd12df587c6340f530ad4027ed94e07a8189584b50fc7a06ad306c8",
       "BARR002": "11f31da028578cd9d090b90c1a8947f086edcd337283c78f39711eb580c57e86",
@@ -7026,6 +7042,7 @@
       "JUGU175": "e02fa3a4846d46d46cc78c47651a9ea84b1f81344cd67f2df8271de643d5e921",
       "JUGU176": "864b5cbe43da1cb496e79779e687707513859d388129c1c01f97aea41fed84ba",
       "JUGU177": "4836b393220fd225f587ec7206d6e0fe3c5c1f44a1ce4b4f52ad800d9794a5df",
+      "JUGU178": "9aaed4ece5fbba74e1dfe4ef41db52c8c2f91e008945a81c7726120470edc8ee",
       "KIT003": "a2209a18c91808fed7107003b7257cc6fd719e8af1e2e29d90b001ba0d318b7f",
       "LAMP001": "85e1826016c3d00da9448697015c69527d1613e9231230e28d0b9bc8110b6aef",
       "LAMP002": "65b8715225fc14e6892869dd013f37f3ae2911e868b1b7c456cae21c59b4ec69",
@@ -7470,6 +7487,7 @@
       "TRIP025": "5cda4acf713557c395afee5806f06b4a43cb309f6f91a2e3b1d3c2c3dbc3cc14",
       "TRIP026": "f3065405afde41f1e3140d31e9222b2355b7194931628a264d9dde1fdead5c58",
       "TRIP028": "2b9aa54a37a525495e8c8e6fe2dfb8205fc9bcdf65eb99375c49b38b1edeec1c",
+      "TRIP030": "b5cdce6c9a6f7a1339b8fae296e7450da65a2a4ccf398c7212965881a21e42b8",
       "TVBO001": "2c10bb7f2846e4422fcb73e45cd8e55b2b728812d770ec60f89e1ff0aa5d0573",
       "TVBO002": "d8983867d092810cb47c65bbdb5ac4b3ec993b76fb5c1fea1a86b7a5a671e6f1",
       "TVBO004": "d69b9cb44b85c703384e0265f5929baabdd9a47a8f2a00470ef742cbb4e8f7a9",
@@ -7490,7 +7508,7 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "7f135499d19deda68e711d9b94f6dc1037eea08e34013588d027854d7c926feb"
+    "attestation_sha256": "7fc981ac862ae190a2d2f3243123e993d1c6ad2709b670145ba439d0a1819761"
   },
   "altas_validadas": [
     {
@@ -7606,6 +7624,18 @@
       "fuente": "Reporte-Inventario.xlsx",
       "sha256_original": "5a385b61f647e03a0b31f626c1fcf7903f9e977481061b14291408202d0772e0",
       "evidencia": "reportes/continuacion-141/base-593.json",
+      "alcance": "Sólo altas nuevas. Todos los registros anteriores y exclusiones vigentes se conservan; no es una sincronización global."
+    },
+    {
+      "fecha": "2026-12-09",
+      "skus": [
+        "TRIP030",
+        "AUDI140",
+        "JUGU178"
+      ],
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "evidencia": "reportes/continuacion-153/base-593.json",
       "alcance": "Sólo altas nuevas. Todos los registros anteriores y exclusiones vigentes se conservan; no es una sincronización global."
     }
   ]
