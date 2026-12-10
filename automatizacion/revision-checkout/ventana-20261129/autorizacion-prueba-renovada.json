@@ -1,7 +1,7 @@
 {
   "schema": "conectatech.checkout-private-execution-authorization.v1",
-  "status": "PREPARED_PENDING_SPECIFIC_COMBINED_FOUR_MODULE_AUTHORIZATION",
-  "authorization_granted": false,
+  "status": "AUTHORIZED_ONE_COMBINED_INTERVENTION",
+  "authorization_granted": true,
   "artifact_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
   "execution_parent": "1f316091686144a78a801cbd06ff94d5ff9385fd",
   "execution_workflow": ".github/workflows/central-593.yml",
@@ -111,5 +111,18 @@
   },
   "new_derivation_checks_passed": 5,
   "renewed_runtime_and_expiry_verified": true,
-  "module_and_execution_patch_inverses_exact": true
+  "module_and_execution_patch_inverses_exact": true,
+  "owner_approved_review_commit": "d649c6322ce6e68b5e45b1b5fac1557b3a85ff20",
+  "owner_authorized_cumulative_maximums": {
+    "installation_puts": 3,
+    "synthetic_post_attempts": 1,
+    "reversion_puts": 3
+  },
+  "authorization_basis": "DG_EXPRESS_AUTHORIZATION_CURRENT_CONVERSATION_2026_12_10",
+  "current_counters_before_execution": {
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2
+  },
+  "automatic_retry_authorized": false
 }
