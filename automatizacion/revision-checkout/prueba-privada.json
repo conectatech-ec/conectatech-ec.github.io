@@ -1,12 +1,12 @@
 {
   "schema": "conectatech.checkout-private-test-proposal.v1",
-  "status": "INSTALL_AND_ROLLBACK_CONSUMED_BLOCKED_BEFORE_SYNTHETIC_POST",
-  "base_commit": "780a2f80a7e5fcb20bca0b15b98975b6fab9b650",
+  "status": "PREPARED_PENDING_SPECIFIC_AUTHORIZATION_FOUR_MODULE_COMBINED_INTERVENTION",
+  "base_commit": "1f316091686144a78a801cbd06ff94d5ff9385fd",
   "modules": [
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "87f90d44a7dc052a26a21dcd5c3697e1c462356498b5d18a92763ae5d3d359f3"
+      "candidate_sha256": "795ce9c87b455865f5c1692b37d1e013c665495a8a659b48cbf5c19e763c8b0a"
     },
     {
       "module": "checkout-store.mjs",
@@ -17,10 +17,15 @@
       "module": "messenger-store.mjs",
       "before_sha256": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
       "candidate_sha256": "0c15e827437c8b4daaa273e842cc7d09d8fce388d1db6e7b4c7d12ee44b566c9"
+    },
+    {
+      "module": "shared-hub.mjs",
+      "before_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+      "candidate_sha256": "c063dedaf0482e653f2bf6f1e7e2794713e3069873466483f6e8abf0e176d9f2"
     }
   ],
-  "patch_sha256": "3b2c61c91cf05bb63afcb581b01326bfe0d84608b3a574e24e4ccc5e38a65edd",
-  "expiry_utc": "2026-12-09T03:26:11Z",
+  "patch_sha256": "b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab",
+  "expiry_utc": "2026-12-11T03:09:29Z",
   "public_checkout_enabled": false,
   "public_deliveries": [],
   "new_permissions": false,
@@ -35,26 +40,34 @@
   },
   "cost_additional_usd": 0,
   "remote_test_executed": false,
-  "new_targeted_checks_passed": 18,
+  "new_targeted_checks_passed": 5,
   "source_preflight": {
-    "approved_public_cut": "2026-12-07",
-    "candidate_original_sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
-    "generated_at": "2026-12-08T03:31:11.000Z",
-    "expires_at": "2026-12-09T03:31:11.000Z",
-    "officially_published": true,
-    "current_worker_read_run": 47986811441,
+    "cut_date": "2026-12-09",
+    "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "sequence": 20,
+    "generated_at": "2026-12-10T03:14:29.000Z",
+    "expires_at": "2026-12-11T03:14:29.000Z",
+    "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
     "adap004": {
       "stock": 11,
-      "priceCents": 350,
-      "pvpCents": 402
-    }
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    },
+    "expiry": "2026-12-11T03:09:29Z",
+    "current_worker_read_run": 48466728465,
+    "reader_candidate_in_memory_only": true,
+    "effective_checkout_in_stock_count_in_candidate_memory": 900,
+    "negative_stock_excluded_skus": [
+      "TELF001"
+    ],
+    "read_only_before_patch_failed": true
   },
   "renewal_only_change": "Runtime challenge and one pre-cleanup host hook; no renewal of the order-test window",
   "identity_read": {
-    "run": 47995161547,
-    "source_current_at_read": true,
+    "run": 48466728465,
     "worker_puts": 0,
-    "synthetic_posts": 0
+    "synthetic_posts": 0,
+    "reader_candidate_in_memory_verified": true
   },
   "authorization_granted": false,
   "installation_blocked_until": [
@@ -69,16 +82,16 @@
   "precreation_protocol": "CT_PR396_STATE_V1",
   "get_route_support_receipt": "46487571615",
   "previous_attempt": {
-    "run": 46487571615,
-    "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
-    "installation_puts": 1,
+    "run": 47995792869,
+    "receipt_sha256": "581d18d5420df277ee3ff957372a29d32d1b1bde60d555ea2aa0e7fde398846c",
+    "installation_puts": 2,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 1
+    "reversion_puts": 2
   },
   "cumulative_maximums_after_approval": {
-    "installation_puts": 2,
+    "installation_puts": 3,
     "synthetic_post_attempts": 1,
-    "reversion_puts": 2
+    "reversion_puts": 3
   },
   "additional_scope_requested": {
     "installation_puts": 1,
@@ -109,7 +122,7 @@
   },
   "runtime_attestation": {
     "protocol": "CT_PR396_RUNTIME_V1",
-    "expected_fingerprint_sha256": "7c02a23aefb53f7bbef687c81754cdcea6ea26835978a2b30aa15820c4165353",
+    "expected_fingerprint_sha256": "3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596",
     "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
     "full_module_bytes_verified_separately": true,
     "challenge_bytes": 32,
@@ -117,15 +130,18 @@
     "probe_sql_statements": 0,
     "probe_source_reads": 0,
     "bypasses_existing_host_cleanup_for_probe_only": true,
-    "order_window_renewed": false,
+    "order_window_renewed": true,
     "new_owner_installation_approval_required": true,
     "new_installation_permission_created": false,
     "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
     "new_checks_passed": 18
   },
   "historical_authorization_granted": true,
-  "candidate_status": "STORE_RUNTIME_ATTESTATION_PREPARED_NOT_AUTHORIZED",
+  "candidate_status": "PREPARED_PENDING_SPECIFIC_AUTHORIZATION_FOUR_MODULE_COMBINED_INTERVENTION",
   "historical_window_renewal_note": "testUntil; store unchanged; no new test idempotency key",
   "remaining_installation_puts": 0,
-  "remaining_specific_reversion_puts": 0
+  "remaining_specific_reversion_puts": 0,
+  "reader_delta": "Authenticate signed negative stock in complete projection; retain SHARED_STOCK_INVALID block and checkout exclusion. No stock changes.",
+  "support_18_checks_preserved_not_repeated": true,
+  "new_runtime_fingerprint_verified_after_window_change": true
 }

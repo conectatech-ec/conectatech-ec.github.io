@@ -43,7 +43,7 @@ export async function publishedSourceEvidence(pointer,cut,fallback,now=Date.now(
  if(!rows||Array.isArray(rows)||!ids||Array.isArray(ids))throw Error('SHARED_HUB_ATTESTATION_COVERAGE');
  const skus=Object.keys(rows).sort();
  if(!skus.length||skus.length>5000||skus.length!==cut.cantidad_sku_web||skus.length!==pointer.sku_web||skus.join('|')!==Object.keys(ids).sort().join('|'))throw Error('SHARED_HUB_ATTESTATION_COVERAGE');
- const projection=skus.map(sku=>{const q=rows[sku];if(!/^[A-Z0-9_-]{3,40}$/.test(sku)||!hex.test(ids[sku]||'')||!q||!Number.isSafeInteger(q.stock)||q.stock<0||![q.promo_centavos,q.pvp_centavos].every(n=>Number.isSafeInteger(n)&&n>0)||q.pvp_centavos<q.promo_centavos)throw Error('SHARED_HUB_ATTESTATION_PRODUCT');return [sku,q.stock,q.promo_centavos,q.pvp_centavos];});
+ const projection=skus.map(sku=>{const q=rows[sku];if(!/^[A-Z0-9_-]{3,40}$/.test(sku)||!hex.test(ids[sku]||'')||!q||!Number.isSafeInteger(q.stock)||![q.promo_centavos,q.pvp_centavos].every(n=>Number.isSafeInteger(n)&&n>0)||q.pvp_centavos<q.promo_centavos)throw Error('SHARED_HUB_ATTESTATION_PRODUCT');return [sku,q.stock,q.promo_centavos,q.pvp_centavos];});
  const {attestation_sha256,...body}=e;
  if(!hex.test(e.projection_sha256||'')||await digest(JSON.stringify(projection))!==e.projection_sha256||!hex.test(attestation_sha256||'')||await digest(stable(body))!==attestation_sha256)throw Error('SHARED_HUB_ATTESTATION_INTEGRITY');
  const verified=[];

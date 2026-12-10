@@ -21,7 +21,7 @@ const stamped = (response, layer) => {
   headers.set('X-CT-PR396-' + layer, privateStateProtocol);
   return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
 };
-const testUntil = Date.parse('2026-12-09T03:26:11Z');
+const testUntil = Date.parse('2026-12-11T03:09:29Z');
 const json = (value, status = 200) => Response.json(value, {status, headers: {'Cache-Control': 'no-store'}});
 const contact = Object.freeze({name: 'Cliente sintético prueba privada', phone: '0000000000', email: '',
   city: 'Quito', address: 'Dirección sintética sin entrega', postalCode: '000000'});

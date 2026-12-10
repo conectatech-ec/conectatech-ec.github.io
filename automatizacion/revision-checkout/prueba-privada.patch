@@ -1,8 +1,7 @@
 diff --git a/automatizacion/checkout-entry.mjs b/automatizacion/checkout-entry.mjs
-index 7e4069ee4..2d46994f2 100644
 --- a/automatizacion/checkout-entry.mjs
 +++ b/automatizacion/checkout-entry.mjs
-@@ -5,10 +5,173 @@ import {readSharedHub} from './shared-hub.mjs';
+@@ -5,10 +5,173 @@
  import {seal, unseal} from './messenger-control.mjs';
  import {CHECKOUT_CONFIG as config} from './checkout-config.mjs';
  import {readCheckoutSource} from './checkout-shared-source.mjs';
@@ -24,7 +23,7 @@ index 7e4069ee4..2d46994f2 100644
 +  headers.set('X-CT-PR396-' + layer, privateStateProtocol);
 +  return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
 +};
-+const testUntil = Date.parse('2026-12-09T03:26:11Z');
++const testUntil = Date.parse('2026-12-11T03:09:29Z');
 +const json = (value, status = 200) => Response.json(value, {status, headers: {'Cache-Control': 'no-store'}});
 +const contact = Object.freeze({name: 'Cliente sintético prueba privada', phone: '0000000000', email: '',
 +  city: 'Quito', address: 'Dirección sintética sin entrega', postalCode: '000000'});
@@ -180,10 +179,9 @@ index 7e4069ee4..2d46994f2 100644
 +  }
 +}
 diff --git a/automatizacion/checkout-store.mjs b/automatizacion/checkout-store.mjs
-index e1a94c35b..60b2734ff 100644
 --- a/automatizacion/checkout-store.mjs
 +++ b/automatizacion/checkout-store.mjs
-@@ -154,7 +154,9 @@ export async function checkoutFetch(path, req, box, {config, sourceProvider, sea
+@@ -154,7 +154,9 @@
          if (subtotal !== q.subtotalCents || shipping.costCents !== q.shippingCents || shipping.earliest !== q.delivery.earliest || shipping.latest !== q.delivery.latest) fail('CONDICIONES_CAMBIARON_COTIZAR_NUEVAMENTE', 409);
          if (row(box, 'SELECT COUNT(*) AS n FROM checkout_orders WHERE created>=?', Math.floor(commitNow / 86400000) * 86400000).n >= config.maxOrdersPerDay || row(box, "SELECT COUNT(*) AS n FROM checkout_orders WHERE allocation='pending_web'").n >= config.maxOpenOrders) fail('LIMITE_TEMPORAL_ALCANZADO', 429);
          const r = {...q, id: 'CT-' + crypto.randomUUID(), createdAt: new Date(commitNow).toISOString(), status: 'pedido_recibido_contraentrega',
@@ -195,10 +193,9 @@ index e1a94c35b..60b2734ff 100644
          return r;
        });
 diff --git a/automatizacion/messenger-store.mjs b/automatizacion/messenger-store.mjs
-index 4669bea4a..facf081bf 100644
 --- a/automatizacion/messenger-store.mjs
 +++ b/automatizacion/messenger-store.mjs
-@@ -30,6 +30,7 @@ export class MessengerTestInbox {
+@@ -30,6 +30,7 @@
   cleanup(now){this.sql.exec('DELETE FROM events WHERE expires <= ?',now);this.sql.exec('DELETE FROM reviews WHERE k NOT IN (SELECT k FROM events)');this.sql.exec('DELETE FROM counters WHERE day < ?',Math.floor(now/86400000)-6);controlCleanup(this,now);sellerCleanup(this,now);alexCleanup(this,now);commercialCleanup(this,now);}
   async fetch(req) {
    const path=new URL(req.url).pathname;
@@ -206,3 +203,15 @@ index 4669bea4a..facf081bf 100644
    this.cleanup(Date.now());
    const checkout=await handleCheckoutStore(path,req,this);if(checkout)return checkout;
    const commercial=await commercialFetch(path,req,this);if(commercial)return commercial;
+diff --git a/automatizacion/shared-hub.mjs b/automatizacion/shared-hub.mjs
+--- a/automatizacion/shared-hub.mjs
++++ b/automatizacion/shared-hub.mjs
+@@ -43,7 +43,7 @@
+  if(!rows||Array.isArray(rows)||!ids||Array.isArray(ids))throw Error('SHARED_HUB_ATTESTATION_COVERAGE');
+  const skus=Object.keys(rows).sort();
+  if(!skus.length||skus.length>5000||skus.length!==cut.cantidad_sku_web||skus.length!==pointer.sku_web||skus.join('|')!==Object.keys(ids).sort().join('|'))throw Error('SHARED_HUB_ATTESTATION_COVERAGE');
+- const projection=skus.map(sku=>{const q=rows[sku];if(!/^[A-Z0-9_-]{3,40}$/.test(sku)||!hex.test(ids[sku]||'')||!q||!Number.isSafeInteger(q.stock)||q.stock<0||![q.promo_centavos,q.pvp_centavos].every(n=>Number.isSafeInteger(n)&&n>0)||q.pvp_centavos<q.promo_centavos)throw Error('SHARED_HUB_ATTESTATION_PRODUCT');return [sku,q.stock,q.promo_centavos,q.pvp_centavos];});
++ const projection=skus.map(sku=>{const q=rows[sku];if(!/^[A-Z0-9_-]{3,40}$/.test(sku)||!hex.test(ids[sku]||'')||!q||!Number.isSafeInteger(q.stock)||![q.promo_centavos,q.pvp_centavos].every(n=>Number.isSafeInteger(n)&&n>0)||q.pvp_centavos<q.promo_centavos)throw Error('SHARED_HUB_ATTESTATION_PRODUCT');return [sku,q.stock,q.promo_centavos,q.pvp_centavos];});
+  const {attestation_sha256,...body}=e;
+  if(!hex.test(e.projection_sha256||'')||await digest(JSON.stringify(projection))!==e.projection_sha256||!hex.test(attestation_sha256||'')||await digest(stable(body))!==attestation_sha256)throw Error('SHARED_HUB_ATTESTATION_INTEGRITY');
+  const verified=[];
