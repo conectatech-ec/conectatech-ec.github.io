@@ -52,9 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Autorización técnica específica del paquete combinado4 módulos, con acumulados3/1/3 como máximos si se aprueba",
-    "Ejecutar acreditaciónStore y ensayo único con reversión específica en misma ejecución; cero compras públicas",
-    "Actualizar feed desdeR20 mediante productor existente y cerrar elegibilidad individual después de requisitos comerciales"
+    "Lectura oficial de metadatos de namespace/deployments para identificar destino real; propuesta revisable enPR396, no ejecutada",
+    "No repetir instalación ni probar pedido con permisos3/0/3 consumidos; mantener la misma clave",
+    "Cerrar elegibilidad individual y condiciones operativas sólo para apertura posterior; políticas aprobadas conservadas"
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -1084,6 +1084,62 @@
     },
     "approved_policies_unchanged": true,
     "courier_data_only_conditions_opening": true,
+    "cost_usd": 0
+  },
+  "ejecucion_combinada_autorizada_20261210": {
+    "run": 48612697994,
+    "review": "d649c6322ce6e68b5e45b1b5fac1557b3a85ff20",
+    "source": {
+      "cutDate": "2026-12-09",
+      "sourceHash": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "sourceGeneratedAt": "2026-12-10T03:14:29.000Z",
+      "sourceTimestampBasis": "original_workbook_core",
+      "product": {
+        "sku": "ADAP004",
+        "stock": 11,
+        "priceCents": 350,
+        "pvpCents": 402
+      }
+    },
+    "status": "BLOCKED_BEFORE_POST_RESTORATION_VERIFIED",
+    "initial_failure": {
+      "phase": "check_store_runtime",
+      "code": "STORE_RUNTIME_NOT_IDENTIFIED"
+    },
+    "store_proof": [
+      {
+        "path": "/api/compra/admin/prueba",
+        "method": "GET",
+        "http_status": 503,
+        "json": true,
+        "entry_protocol": "CT_PR396_STATE_V1",
+        "store_protocol": null,
+        "synthetic_test": false,
+        "error_code": "COMPRA_NO_HABILITADA",
+        "expected_fingerprint_sha256": "3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596",
+        "observed_fingerprint_sha256": null,
+        "challenge_verified": false,
+        "signature_verified": false,
+        "runtime_verified": false
+      }
+    ],
+    "cumulative_counters": {
+      "installation_puts": 3,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 3
+    },
+    "all_four_original_sha256": {
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+      "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+    },
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_anonymous_http": 401,
+    "temporary_route_http": 404,
+    "quote_confirm_persistence_dedup_cancellation_executed": false,
+    "source_not_modified": true,
     "cost_usd": 0
   }
 }

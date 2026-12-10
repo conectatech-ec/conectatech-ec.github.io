@@ -214,20 +214,35 @@
     "publicado": false
   },
   "comprobacion_privada_checkout": {
-    "run": 47995792869,
-    "status": "BLOCKED_BEFORE_POST_RESTORATION_VERIFIED",
-    "receipt_path": "automatizacion/revision-checkout/resultado-47995792869.json",
-    "installation_puts": 2,
+    "run": 48612697994,
+    "status": "STORE_RUNTIME_NOT_IDENTIFIED; FOUR_MODULE_RESTORATION_VERIFIED",
+    "receipt_path": "automatizacion/revision-checkout/resultado-48612697994.json",
+    "receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
+    "installation_puts": 3,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 2,
-    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "reversion_puts": 3,
+    "source": {
+      "cutDate": "2026-12-09",
+      "sourceHash": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "sourceGeneratedAt": "2026-12-10T03:14:29.000Z",
+      "sourceTimestampBasis": "original_workbook_core",
+      "product": {
+        "sku": "ADAP004",
+        "stock": 11,
+        "priceCents": 350,
+        "pvpCents": 402
+      }
+    },
+    "error": "STORE_RUNTIME_NOT_IDENTIFIED",
+    "observed_http": 503,
+    "observed_safe_error": "COMPRA_NO_HABILITADA",
     "restored_original_modules": true,
     "other_modules_and_settings_preserved": true,
     "public_checkout_http": 503,
     "admin_unauthorized_http": 401,
     "private_route_after_reversion_http": 404,
-    "blocker": "GET503_IDENTIFICA_ENTRY_PERO_NO_STORE",
     "new_orders_created_by_attempt": 0,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
     "automatic_repeat_permitted": false
   },
   "datos_repartidor_condicionan_ensayo_privado": false,
@@ -356,9 +371,9 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "bloqueos_tecnicos_actuales": [
-    "Autorizar específicamente el paquete combinado de4 módulos en PR396; un PUT temporal, un único POST restante y una reversión específica",
-    "El lector instalado rechaza el corte por TELF001 negativo; ajuste candidato probado en memoria sin alterar inventario y manteniendo su exclusión",
-    "Actualizar el feed mediante productor original desde R20:ADAP051/AUDI092 disponibilidad yMICR038/MICR039 precios; no activar ni publicar cambios comerciales sin autorización"
+    "STORE_RUNTIME_NOT_IDENTIFIED: el desafío recibeCOMPRA_NO_HABILITADA sin Store, sin POST ni pedido",
+    "Propuesta de lectura oficial de namespace/deployments del proveedor enPR396; control de lectura adicionalfalse; no otra instalación",
+    "FeedR17 pendiente de actualización por productor original: diferencias poridentificador ya coordinadas, sin reabrir las políticas"
   ],
   "actualizacion_20261208": {
     "checkout_publico": false,
@@ -419,7 +434,15 @@
     },
     "new_owner_authorization": false,
     "public_checkout_closed": true,
-    "combined_store_attestation_and_order_test": true
+    "combined_store_attestation_and_order_test": true,
+    "status": "AUTHORIZED_INTERVENTION_CONSUMED_AND_RESTORED; PRIVATE_TEST_NOT_COMPLETED",
+    "run": 48612697994,
+    "cumulative_counters": {
+      "installation_puts": 3,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 3
+    },
+    "remaining_installation_or_reversion_permissions": 0
   },
   "feed_comparacion_R20_preparada": {
     "scope": "PRICE_AND_STOCK_COMPARISON_ONLY_NOT_GOOGLE_ELIGIBILITY",
@@ -526,5 +549,31 @@
     ],
     "feed_regenerated": false,
     "all_destinations_still_excluded": true
+  },
+  "comprobacion_privada_checkout_anterior": {
+    "run": 47995792869,
+    "status": "BLOCKED_BEFORE_POST_RESTORATION_VERIFIED",
+    "receipt_path": "automatizacion/revision-checkout/resultado-47995792869.json",
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "restored_original_modules": true,
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "private_route_after_reversion_http": 404,
+    "blocker": "GET503_IDENTIFICA_ENTRY_PERO_NO_STORE",
+    "new_orders_created_by_attempt": 0,
+    "automatic_repeat_permitted": false
+  },
+  "estado_restauracion_final": {
+    "run": 48612697994,
+    "all_four_original_modules": true,
+    "alex_and_other_modules_preserved": true,
+    "settings_preserved": true,
+    "original_runner_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
+    "public_checkout_closed": true,
+    "cost_usd": 0
   }
 }
