@@ -52,9 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Acreditar runtime Store coherente: diagnóstico offline completado, binding histórico correcto; causa de desfase no demostrada",
-    "Preparar delta mínimo de soporte en PR396 antes de cualquier autorización futura de instalación/reversión",
-    "Conciliar lista final de elegibilidad; conservar36 aislados y restricciones, excluir47 agotados"
+    "Autorización técnica específica del paquete combinado4 módulos, con acumulados3/1/3 como máximos si se aprueba",
+    "Ejecutar acreditaciónStore y ensayo único con reversión específica en misma ejecución; cero compras públicas",
+    "Actualizar feed desdeR20 mediante productor existente y cerrar elegibilidad individual después de requisitos comerciales"
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -934,5 +934,156 @@
     "policies_unchanged": true,
     "courier_conditions_only_for_opening": true,
     "cost_additional_usd": 0
+  },
+  "actualizacion_operativa_R20": {
+    "cut": {
+      "cut_date": "2026-12-09",
+      "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "sequence": 20,
+      "generated_at": "2026-12-10T03:14:29.000Z",
+      "expires_at": "2026-12-11T03:14:29.000Z",
+      "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+      "adap004": {
+        "stock": 11,
+        "promo_centavos": 350,
+        "pvp_centavos": 402
+      }
+    },
+    "read_only_runs": [
+      48466363704,
+      48466728465
+    ],
+    "worker_puts": 0,
+    "synthetic_posts": 0,
+    "reader_original_error": "SHARED_HUB_ATTESTATION_PRODUCT",
+    "negative_stock_sku_excluded_in_candidate": "TELF001",
+    "candidate_reader_success_in_memory_only": true,
+    "eligible_checkout_candidates_in_memory": 900,
+    "not_google_eligibility": true,
+    "prepared_combined_scope": {
+      "review_commit": "cc7bae2089a993474c2d33076ea90faf515ffdc1",
+      "artifact_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
+      "new_temporary_module_count": 4,
+      "installation_puts_requested": 1,
+      "remaining_synthetic_post_budget": 1,
+      "specific_reversion_puts_requested": 1,
+      "consumed_counters": {
+        "installation_puts": 2,
+        "synthetic_post_attempts": 0,
+        "reversion_puts": 2
+      },
+      "new_owner_authorization": false,
+      "public_checkout_closed": true,
+      "combined_store_attestation_and_order_test": true
+    },
+    "feed_comparison": {
+      "scope": "PRICE_AND_STOCK_COMPARISON_ONLY_NOT_GOOGLE_ELIGIBILITY",
+      "feed_commit": "cfe8f2e9b65c5db83909da82a016e6107c48bb5d",
+      "feed_source_cut": "2026-12-08_R17",
+      "latest_source": {
+        "cut_date": "2026-12-09",
+        "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+        "sequence": 20,
+        "generated_at": "2026-12-10T03:14:29.000Z",
+        "expires_at": "2026-12-11T03:14:29.000Z",
+        "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+        "adap004": {
+          "stock": 11,
+          "promo_centavos": 350,
+          "pvp_centavos": 402
+        }
+      },
+      "feed_items": 450,
+      "available_in_old_feed": 403,
+      "available_under_R20": 403,
+      "mismatches": [
+        {
+          "sku": "ADAP051",
+          "xml_availability": "out_of_stock",
+          "xml_price_cents": 935,
+          "current_availability": "in_stock",
+          "current_price_cents": 935
+        },
+        {
+          "sku": "AUDI092",
+          "xml_availability": "in_stock",
+          "xml_price_cents": 4830,
+          "current_availability": "out_of_stock",
+          "current_price_cents": 4830
+        },
+        {
+          "sku": "MICR038",
+          "xml_availability": "in_stock",
+          "xml_price_cents": 2680,
+          "current_availability": "in_stock",
+          "current_price_cents": 3590
+        },
+        {
+          "sku": "MICR039",
+          "xml_availability": "in_stock",
+          "xml_price_cents": 3499,
+          "current_availability": "in_stock",
+          "current_price_cents": 4900
+        }
+      ],
+      "price_mismatches": [
+        "MICR038",
+        "MICR039"
+      ],
+      "unavailable_under_R20": [
+        "ADAP016",
+        "ANTE001",
+        "AUDI009",
+        "AUDI056",
+        "AUDI092",
+        "AUDI126",
+        "CAMA002",
+        "CAMA010",
+        "CARG062",
+        "CASE003",
+        "CORT03",
+        "ESTAB005",
+        "EXTE003",
+        "FLAS021",
+        "JUGU058",
+        "JUGU084",
+        "JUGU089",
+        "JUGU116",
+        "JUGU154",
+        "LED003",
+        "MONI004",
+        "MOUS011",
+        "MOUS021",
+        "PARL028",
+        "PARL039",
+        "SOPO043",
+        "SOPO047",
+        "SOPO056",
+        "TABL002",
+        "TABL004",
+        "TECL002",
+        "TECL010",
+        "TECL015",
+        "TECL033",
+        "TELF003",
+        "TELF004",
+        "TELF008",
+        "TELF010",
+        "TELF013",
+        "TELF016",
+        "TELF017",
+        "TELF021",
+        "TELF023",
+        "TELF024",
+        "TELF028",
+        "TELF035",
+        "TELF038"
+      ],
+      "feed_regenerated": false,
+      "all_destinations_still_excluded": true
+    },
+    "approved_policies_unchanged": true,
+    "courier_data_only_conditions_opening": true,
+    "cost_usd": 0
   }
 }

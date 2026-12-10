@@ -181,21 +181,25 @@
     "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
   },
   "estado_inventario_checkout": {
-    "cut_date": "2026-12-08",
-    "sequence": 17,
-    "sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
-    "generated_at": "2026-12-08T17:07:36.000Z",
-    "expires_at": "2026-12-09T17:07:36.000Z",
-    "official_publication_commit": "5fc379c18793d7eb1eae92f0bf252451086c4261",
-    "officially_published": true,
-    "effective_worker_read_performed": false,
+    "cut_date": "2026-12-09",
+    "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "sequence": 20,
+    "generated_at": "2026-12-10T03:14:29.000Z",
+    "expires_at": "2026-12-11T03:14:29.000Z",
+    "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
     "adap004": {
       "stock": 11,
       "promo_centavos": 350,
       "pvp_centavos": 402
     },
-    "current_at_official_read": true,
-    "scope": "ULTIMO_CORTE_PUBLICADO_PARA_PLANIFICACION; NO_SE_CONSULTO_WORKER_EN_DIAGNOSTICO_OFFLINE"
+    "current_official_source": true,
+    "live_reader_status": "BLOCKED_BY_AUTHENTIC_NEGATIVE_STOCK_RECORD",
+    "blocking_sku": "TELF001",
+    "candidate_reader_verified_in_memory_run": 48466728465,
+    "candidate_checkout_products_in_stock": 900,
+    "effective_live_reader_changed": false,
+    "isolated_36_preserved": true,
+    "historical_922_conciliations_preserved": true
   },
   "aviso_datos_preparado": {
     "ruta": "/compra/privacidad.html",
@@ -352,9 +356,9 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "bloqueos_tecnicos_actuales": [
-    "Acreditar el runtime Store privado coherente tras diagnóstico offline que verifica la configuración de binding histórica",
-    "Soporte concreto en PR396 sin reinstalar por hipótesis ni reutilizar permisos2/0/2 consumidos",
-    "Lista final de SKU elegibles tras controles comerciales y Merchant;403 con stock no equivale a elegibilidad"
+    "Autorizar específicamente el paquete combinado de4 módulos en PR396; un PUT temporal, un único POST restante y una reversión específica",
+    "El lector instalado rechaza el corte por TELF001 negativo; ajuste candidato probado en memoria sin alterar inventario y manteniendo su exclusión",
+    "Actualizar el feed mediante productor original desde R20:ADAP051/AUDI092 disponibilidad yMICR038/MICR039 precios; no activar ni publicar cambios comerciales sin autorización"
   ],
   "actualizacion_20261208": {
     "checkout_publico": false,
@@ -385,13 +389,142 @@
     "additional_installation_permission": false
   },
   "estado_inventario_checkout_anterior_verificado": {
-    "cut_date": "2026-12-07",
-    "sequence": 16,
-    "sha256": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
-    "generated_at": "2026-12-08T03:31:11.000Z",
-    "expires_at": "2026-12-09T03:31:11.000Z",
+    "cut_date": "2026-12-08",
+    "sequence": 17,
+    "sha256": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+    "generated_at": "2026-12-08T17:07:36.000Z",
+    "expires_at": "2026-12-09T17:07:36.000Z",
+    "official_publication_commit": "5fc379c18793d7eb1eae92f0bf252451086c4261",
     "officially_published": true,
-    "worker_verified_by_run": 47995792869,
-    "current_at_read": true
+    "effective_worker_read_performed": false,
+    "adap004": {
+      "stock": 11,
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    },
+    "current_at_official_read": true,
+    "scope": "ULTIMO_CORTE_PUBLICADO_PARA_PLANIFICACION; NO_SE_CONSULTO_WORKER_EN_DIAGNOSTICO_OFFLINE"
+  },
+  "preparacion_prueba_privada_final": {
+    "review_commit": "cc7bae2089a993474c2d33076ea90faf515ffdc1",
+    "artifact_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
+    "new_temporary_module_count": 4,
+    "installation_puts_requested": 1,
+    "remaining_synthetic_post_budget": 1,
+    "specific_reversion_puts_requested": 1,
+    "consumed_counters": {
+      "installation_puts": 2,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 2
+    },
+    "new_owner_authorization": false,
+    "public_checkout_closed": true,
+    "combined_store_attestation_and_order_test": true
+  },
+  "feed_comparacion_R20_preparada": {
+    "scope": "PRICE_AND_STOCK_COMPARISON_ONLY_NOT_GOOGLE_ELIGIBILITY",
+    "feed_commit": "cfe8f2e9b65c5db83909da82a016e6107c48bb5d",
+    "feed_source_cut": "2026-12-08_R17",
+    "latest_source": {
+      "cut_date": "2026-12-09",
+      "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "sequence": 20,
+      "generated_at": "2026-12-10T03:14:29.000Z",
+      "expires_at": "2026-12-11T03:14:29.000Z",
+      "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+      "adap004": {
+        "stock": 11,
+        "promo_centavos": 350,
+        "pvp_centavos": 402
+      }
+    },
+    "feed_items": 450,
+    "available_in_old_feed": 403,
+    "available_under_R20": 403,
+    "mismatches": [
+      {
+        "sku": "ADAP051",
+        "xml_availability": "out_of_stock",
+        "xml_price_cents": 935,
+        "current_availability": "in_stock",
+        "current_price_cents": 935
+      },
+      {
+        "sku": "AUDI092",
+        "xml_availability": "in_stock",
+        "xml_price_cents": 4830,
+        "current_availability": "out_of_stock",
+        "current_price_cents": 4830
+      },
+      {
+        "sku": "MICR038",
+        "xml_availability": "in_stock",
+        "xml_price_cents": 2680,
+        "current_availability": "in_stock",
+        "current_price_cents": 3590
+      },
+      {
+        "sku": "MICR039",
+        "xml_availability": "in_stock",
+        "xml_price_cents": 3499,
+        "current_availability": "in_stock",
+        "current_price_cents": 4900
+      }
+    ],
+    "price_mismatches": [
+      "MICR038",
+      "MICR039"
+    ],
+    "unavailable_under_R20": [
+      "ADAP016",
+      "ANTE001",
+      "AUDI009",
+      "AUDI056",
+      "AUDI092",
+      "AUDI126",
+      "CAMA002",
+      "CAMA010",
+      "CARG062",
+      "CASE003",
+      "CORT03",
+      "ESTAB005",
+      "EXTE003",
+      "FLAS021",
+      "JUGU058",
+      "JUGU084",
+      "JUGU089",
+      "JUGU116",
+      "JUGU154",
+      "LED003",
+      "MONI004",
+      "MOUS011",
+      "MOUS021",
+      "PARL028",
+      "PARL039",
+      "SOPO043",
+      "SOPO047",
+      "SOPO056",
+      "TABL002",
+      "TABL004",
+      "TECL002",
+      "TECL010",
+      "TECL015",
+      "TECL033",
+      "TELF003",
+      "TELF004",
+      "TELF008",
+      "TELF010",
+      "TELF013",
+      "TELF016",
+      "TELF017",
+      "TELF021",
+      "TELF023",
+      "TELF024",
+      "TELF028",
+      "TELF035",
+      "TELF038"
+    ],
+    "feed_regenerated": false,
+    "all_destinations_still_excluded": true
   }
 }
