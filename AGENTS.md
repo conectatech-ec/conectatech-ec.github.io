@@ -1,3 +1,13 @@
+## Altas153 R20 — 09/12/2026, Guayaquil
+
+Tres altas verificadas por HTTP y Chromium públicos390/1280: TRIP030, AUDI140, JUGU178. Total1240productos y1048portadas;1237productos y1045portadas anteriores conservados. Reutilizar los tres maestros153 y nueveWebP, sin regenerarlos. Fuente593R20, SHA6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed, lector/adaptador/checkout originales; sin modificar el normalizador ni observador. Conservar originales de identificación privados y fuente de clasificación del propietario, sin inferir fabricante o licencia de personajes.
+
+AUDI140 se vende un par con un estuche, diseño surtido; imagen presenta alternativas, no pack de tres. TRIP030:C12 con seguimientoIA, hasta1,8m y cuatro patas; JUGU178:moto Racing armable47116 de426piezas,6+, sin marca de moto no verificada. Precios/stock porR20:TRIP03042,15/52,69/1;AUDI14019,15/23,94/3;JUGU17819,85/24,81/1. Sin cambios comerciales de otrosSKU.
+
+Primarios inmutables: reportes/continuacion-153/http-publicacion.json yqa-publica/movil.json. Fechas sólo desdeHTTP real 2026-12-10T04:14:35.040930+00:00; no regenerarPDP enlazados a esa prueba. Verificar después dePages queTRIP030,AUDI140,JUGU178 abren el catálogo primero enrecientes, seguidos porTELF002 negro ya cerrado. Móvil2columnas/escritorio5, Recomendados manual,búsqueda yrotaciones conservados. Entregar sólo estas tres referencias porCT_SIGNATURE_HANDOFF_V1 enissue91; no duplicar el relevo143 deTELF002 ni atribuirPNG/PDF finales sin comprobante propio deFábrica.
+
+TELF039 queda separado: fuentes externas aportadas y autorización expresa de dos dominios recibida; la herramientaCloud no completó la confirmación y la política279 siguió con siete dominios. Falta obtener/cotejar foto exacta, no usarotroRedmi. TRIP029 yJUGU179: filasR20 presentes, falta fotografía identificada. Estuches excluidos. No detener las demás altas por pendientes individuales. Mismos motores deFábrica,Sincronización,Merchant ycola original; costo adicional0.
+
 ## TELF002 negro143 — 9dic2026, Guayaquil
 
 El propietario aprobó expresamente la versión optimizada negra para web y Fábrica. Foto ya verificada en la ficha pública porHTTP/SHA yChromium390/1280; primarios inmutables reportes/correccion-telf002-143/http-publicacion.json yqa-publica/movil.json, fecha real2026-12-09T18:41:02.322165+00:00. Conservar maestro143, maestro dorado histórico y los tresWebP; no regenerarlos. Mismos títulos, RAM,235,90contado,294,88PVP,stock1 yURL. Otros1236productos conservados. Única alineación técnica adicional:22,5W en metadatos coincide con la potencia ya visible; rendercompleto en memoria idéntico a la ficha primaria, sin cambiar motores ni reescribirPDP.

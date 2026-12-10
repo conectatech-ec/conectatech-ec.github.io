@@ -220,9 +220,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/audi140-audifonos-inalambricos-amigos/",
-  "fecha_verificacion": "2026-12-10T03:52:48.118676+00:00",
+  "fecha_verificacion": "2026-12-10T04:14:35.040930+00:00",
   "descripcion": "Dale personalidad a tu música con estos audífonos inalámbricos de diseños animados. Su estuche de carga incorpora una pantalla digital frontal y acompaña los audífonos a donde vayas. Se vende un par con su estuche; el diseño se entrega surtido según disponibilidad.",
   "descripcion_seo": "Dale personalidad a tu música con estos audífonos inalámbricos de diseños animados. Su estuche de carga incorpora una pantalla digital frontal y acompaña l",
   "contenido_venta": "Un par de audífonos inalámbricos con un estuche de carga; diseño surtido según disponibilidad.",
@@ -354,6 +354,95 @@
         "promo_centavos": 1915,
         "pvp_centavos": 2394
       }
+    },
+    "movil": {
+      "solicitado": "AUDI140",
+      "sku": "AUDI140",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-10T04:15:25.677Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/audi140-audifonos-inalambricos-amigos/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/audi140-audifonos-inalambricos-amigos/",
+      "archivo_html": "productos/audi140-audifonos-inalambricos-amigos/index.html",
+      "http": 200,
+      "sha256_html": "0d17193395dec12f7e35f305a4214e79990b259c43905a951afefc88193f1443",
+      "sha256_html_local": "0d17193395dec12f7e35f305a4214e79990b259c43905a951afefc88193f1443",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/audi140/AUDI140-r153-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/audi140/AUDI140-r153-01-600.webp?v=5383b80b95d8faad",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/audi140-audifonos-inalambricos-amigos/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/audi140/AUDI140-r153-01.webp",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-153/qa-publica/capturas/AUDI140-390.png",
+      "sha256": "589ba40b25a428166f976e82dbdf1e7f0ae0a80ebec78dcdf690630a64afb47e",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-153/qa-publica/capturas/AUDI140-1280.png",
+        "sha256": "f2c478b0b6916c875e2a9c398fbe30c099e5c60f8cac70d322a66265f6188a65",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-153/http-publicacion.json",
+      "sha256": "2fe863d7795e7662ed9e61e039a3cf548caf5ca358f8d70fbbdb4fd30ca48968"
     }
   }
 }
