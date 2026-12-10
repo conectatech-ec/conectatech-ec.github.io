@@ -1,0 +1,48 @@
+{
+  "fecha_corte": "2026-12-09",
+  "archivo": "Reporte-Inventario.xlsx",
+  "sha256_original": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+  "productos": {
+    "TRIP030": {
+      "fila": 1589,
+      "nombre": "TRIPODE CON SEGUIMIENTO IA 1.8M C12",
+      "stock": 1,
+      "promo_contado": 42.15,
+      "pvp_final": 52.69,
+      "pvp_neto": 45.82,
+      "iva_pvp_importe": 6.87,
+      "precio_general_publico": 36.65,
+      "iva_porcentaje": 15.0,
+      "categoria593Original": null,
+      "clasificacion593Original": null
+    },
+    "AUDI140": {
+      "fila": 207,
+      "nombre": "AUDIFONOS INALAMBRICOS ANIMADOS PEQUENOS",
+      "stock": 3,
+      "promo_contado": 19.15,
+      "pvp_final": 23.94,
+      "pvp_neto": 20.82,
+      "iva_pvp_importe": 3.12,
+      "precio_general_publico": 16.65,
+      "iva_porcentaje": 15.0,
+      "categoria593Original": null,
+      "clasificacion593Original": null
+    },
+    "JUGU178": {
+      "fila": 866,
+      "nombre": "JUGUETE ARMABLE MOTO 426 PCS",
+      "stock": 1,
+      "promo_contado": 19.85,
+      "pvp_final": 24.81,
+      "pvp_neto": 21.57,
+      "iva_pvp_importe": 3.24,
+      "precio_general_publico": 17.26,
+      "iva_porcentaje": 15.0,
+      "categoria593Original": null,
+      "clasificacion593Original": null
+    }
+  },
+  "regla_precios": "Promo=columnaQ V.TOTAL. PVP=columnaX PVP+importeIVA columnaY. No se recalcula desde contado ni se publican costos.",
+  "alcance": "Únicamente altas nuevas; se preserva el corte comercial anterior para todos los SKU existentes."
+}
