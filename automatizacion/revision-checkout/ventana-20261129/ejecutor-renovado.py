@@ -7,11 +7,11 @@ import base64, gzip, hashlib, hmac, json, os, re, secrets, subprocess, sys, time
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = '0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e'
-PATCH_SHA = '3b2c61c91cf05bb63afcb581b01326bfe0d84608b3a574e24e4ccc5e38a65edd'
-SOURCE_SHA = 'd2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced'
-EXPIRY = 1796786771  # 2026-12-09T03:26:11Z
-SOURCE_GENERATED = '2026-12-08T03:31:11Z'
+APPROVED_COMMIT = '298de07d62f9e438c247d1ac84e20a5a6ce39401'
+PATCH_SHA = 'b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab'
+SOURCE_SHA = '6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed'
+EXPIRY = 1796958569  # 2026-12-11T03:09:29Z
+SOURCE_GENERATED = '2026-12-10T03:14:29Z'
 BASE = 'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'
 ROOT = Path(os.environ.get('CHECKOUT_APPROVED_REPO', '.')).resolve()
 OUT = Path(os.environ.get('CHECKOUT_EXECUTION_OUTPUT', 'checkout-pr396-evidence')).resolve()
@@ -30,11 +30,11 @@ def save(report):
 def initial():
     return dict(schema='conectatech.pr396.remote.v1', approved_commit=APPROVED_COMMIT,
         patch_sha256=PATCH_SHA, run_id=os.environ.get('GITHUB_RUN_ID'),
-        worker='conectatech-comercial-piloto', installation_puts=1, reversion_puts=1,
+        worker='conectatech-comercial-piloto', installation_puts=2, reversion_puts=2,
         synthetic_post_attempts=0, continuation_installation_puts=0, continuation_reversion_puts=0,
-        continuation_synthetic_post_attempts=0, previous_attempt_run='46487571615',
-        previous_receipt_sha256='e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86',
-        cumulative_maximums={'installation_puts':2,'reversion_puts':2,'synthetic_post_attempts':1},
+        continuation_synthetic_post_attempts=0, previous_attempt_run='47995792869',
+        previous_receipt_sha256='581d18d5420df277ee3ff957372a29d32d1b1bde60d555ea2aa0e7fde398846c',
+        cumulative_maximums={'installation_puts':3,'reversion_puts':3,'synthetic_post_attempts':1},
         public_checkout_enabled=False, cost_additional_usd=0)
 def permission(fresh=True):
     require(os.environ.get('GITHUB_REF')=='refs/heads/automatizacion/piloto-cloud-3sku-20261015'
@@ -44,7 +44,7 @@ def permission(fresh=True):
         'APPROVED_COMMIT_MISMATCH')
     executor=Path(os.environ['CHECKOUT_EXECUTOR_REPO'])
     git=lambda *args: subprocess.check_output(['git',*args],cwd=executor,text=True).strip()
-    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='75a57a783ec4860c4a9d462e74e2e8b0754cc5ca',
+    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='1f316091686144a78a801cbd06ff94d5ff9385fd',
         'EXECUTION_COMMIT_OR_PARENT_CHANGED')
     require(set(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())=={
         '.github/workflows/central-593.yml','.github/scripts/checkout-pr396-run.py'},'EXECUTION_WRAPPER_SCOPE_CHANGED')
@@ -57,12 +57,14 @@ def artifacts():
     path=ROOT/'automatizacion/revision-checkout'
     m=load(path/'prueba-privada.json')
     require(digest((path/'prueba-privada.patch').read_bytes())==PATCH_SHA,'APPROVED_PATCH_MISMATCH')
-    require(set(x['module'] for x in m['modules'])=={'checkout-entry.mjs','checkout-store.mjs','messenger-store.mjs'},'MODULE_SCOPE_CHANGED')
+    require(set(x['module'] for x in m['modules'])=={'checkout-entry.mjs','checkout-store.mjs','messenger-store.mjs','shared-hub.mjs'},'MODULE_SCOPE_CHANGED')
     replacements={}
     for item in m['modules']:
         body=(ROOT/'automatizacion'/item['module']).read_bytes()
         if item['module']=='messenger-store.mjs':
             body=body.replace(b"import catalog from './generated/catalogo.json' with {type:'json'};",b"import catalog from './catalog.mjs';")
+        elif item['module']=='shared-hub.mjs':
+            body=body.replace(b"import attestations from './central/source-attestations.json' with {type:'json'};",b"import attestations from './source-attestations.mjs';")
         require(digest(body)==item['candidate_sha256'],'APPROVED_MODULE_MISMATCH')
         replacements[item['module']]=body
     a=m.get('runtime_attestation',{})
@@ -89,13 +91,19 @@ const allowed=new Set(['datos-593/estado-ultimo-corte.json','datos-593/corte-com
 const fetcher=(url,options={})=>{const u=new URL(url);if(u.origin!=='https://conectatech-ec.github.io'||u.search||u.hash||!allowed.has(u.pathname.slice(1))||options.method&&options.method!=='GET')throw Error('SOURCE_READ_SCOPE_DENIED');return fetch(url,options);};
 const context=vm.createContext({fetch:fetcher,Date,URL,AbortSignal,TextEncoder,crypto:webcrypto,structuredClone});
 async function get(name){if(modules.has(name))return modules.get(name);if(!Object.hasOwn(bodies,name))throw Error('SOURCE_MODULE_NOT_CAPTURED');const m=new vm.SourceTextModule(bodies[name],{context,identifier:name});modules.set(name,m);await m.link((specifier,parent)=>{if(!specifier.startsWith('./'))throw Error('SOURCE_IMPORT_SCOPE_DENIED');return get(path.posix.normalize(path.posix.join(path.posix.dirname(parent.identifier),specifier)));});return m;}
-try{const central=await get('central-source.mjs');await central.evaluate();const hub=await get('shared-hub.mjs');await hub.evaluate();const checkout=await get('checkout-shared-source.mjs');await checkout.evaluate();const s=await checkout.namespace.readCheckoutSource({central:central.namespace.central,readSharedHub:async(...args)=>{effective=await hub.namespace.readSharedHub(...args);return effective;},fetcher});const p=s.products.find(p=>p.sku==='ADAP004');process.stdout.write(JSON.stringify({cutDate:s.cutDate,sourceHash:s.sourceHash,sourceGeneratedAt:s.sourceGeneratedAt,sourceTimestampBasis:s.sourceTimestampBasis,product:p?{sku:p.sku,stock:p.stock,priceCents:p.priceCents,pvpCents:p.pvpCents}:null}));}catch(error){const codes=['SOURCE_MODULE_NOT_CAPTURED','SOURCE_IMPORT_SCOPE_DENIED','SOURCE_READ_SCOPE_DENIED','SHARED_HUB_VERSION_MISMATCH','SHARED_HUB_RELABELED_REPORT','SHARED_HUB_DATE','SHARED_HUB_SCHEMA','SHARED_HUB_UNAVAILABLE','SHARED_HUB_SIZE','SHARED_HUB_OLDER_THAN_LAST_VALID','SHARED_HUB_READ_FAILED','CENTRAL_SCHEMA','CENTRAL_DATE','CENTRAL_PRODUCT','CENTRAL_PRICE','CENTRAL_PRIVATE_FIELD','CHECKOUT_SOURCE_UNVERIFIED','CHECKOUT_SOURCE_UNAVAILABLE','CHECKOUT_SOURCE_SIZE','CHECKOUT_SOURCE_VERSION_MISMATCH','CHECKOUT_SOURCE_PRODUCT_MISMATCH','CHECKOUT_SOURCE_EMPTY'];const diagnostic=effective?{source_sha256:effective.source?.sha256,cut_date:effective.source?.cut_date,generated_at:effective.source?.generated_at,expires_at:effective.expires_at,timestamp_basis:effective.source?.timestamp_basis,shared_state:effective.shared_hub_status?.state,products:effective.products.length,blocked_products:effective.products.filter(p=>p.availability==='blocked'||p.blocked_reasons?.length).length,price_matches_true:effective.products.filter(p=>p.web?.price_matches===true).length,adap004:(()=>{const p=effective.products.find(p=>p.sku==='ADAP004');return p?{availability:p.availability,blocked_reasons:p.blocked_reasons,web_price_matches:p.web?.price_matches??null,has_product_url:!!p.web?.url?.startsWith('https://conectatech-ec.github.io/productos/'),has_product_image:!!(effective.presentation?.products?.[p.sku]?.approved_media?.url||p.web?.image_url)?.startsWith('https://conectatech-ec.github.io/imagenes/'),promo_cents:p.prices?.promo_cash_cents,pvp_cents:p.prices?.pvp_card_cents}:null;})()}:null;process.stdout.write(JSON.stringify({diagnostic,error:codes.includes(error.message)?error.message:'LIVE_SOURCE_EVALUATOR_INTERNAL_ERROR',error_type:['Error','TypeError','ReferenceError','SyntaxError'].includes(error.name)?error.name:'OtherError',node_code:['ERR_VM_MODULE_LINK_FAILURE','ERR_VM_MODULE_NOT_MODULE','ERR_MODULE_NOT_FOUND','ERR_VM_MODULE_STATUS'].includes(error.code)?error.code:null}));process.exitCode=1;}
+try{const central=await get('central-source.mjs');await central.evaluate();const hub=await get('shared-hub.mjs');await hub.evaluate();const checkout=await get('checkout-shared-source.mjs');await checkout.evaluate();const s=await checkout.namespace.readCheckoutSource({central:central.namespace.central,readSharedHub:async(...args)=>{effective=await hub.namespace.readSharedHub(...args);return effective;},fetcher});const p=s.products.find(p=>p.sku==='ADAP004');process.stdout.write(JSON.stringify({cutDate:s.cutDate,sourceHash:s.sourceHash,sourceGeneratedAt:s.sourceGeneratedAt,sourceTimestampBasis:s.sourceTimestampBasis,product:p?{sku:p.sku,stock:p.stock,priceCents:p.priceCents,pvpCents:p.pvpCents}:null}));}catch(error){const codes=['SHARED_HUB_ATTESTATION_PRODUCT','SOURCE_MODULE_NOT_CAPTURED','SOURCE_IMPORT_SCOPE_DENIED','SOURCE_READ_SCOPE_DENIED','SHARED_HUB_VERSION_MISMATCH','SHARED_HUB_RELABELED_REPORT','SHARED_HUB_DATE','SHARED_HUB_SCHEMA','SHARED_HUB_UNAVAILABLE','SHARED_HUB_SIZE','SHARED_HUB_OLDER_THAN_LAST_VALID','SHARED_HUB_READ_FAILED','CENTRAL_SCHEMA','CENTRAL_DATE','CENTRAL_PRODUCT','CENTRAL_PRICE','CENTRAL_PRIVATE_FIELD','CHECKOUT_SOURCE_UNVERIFIED','CHECKOUT_SOURCE_UNAVAILABLE','CHECKOUT_SOURCE_SIZE','CHECKOUT_SOURCE_VERSION_MISMATCH','CHECKOUT_SOURCE_PRODUCT_MISMATCH','CHECKOUT_SOURCE_EMPTY'];const diagnostic=effective?{source_sha256:effective.source?.sha256,cut_date:effective.source?.cut_date,generated_at:effective.source?.generated_at,expires_at:effective.expires_at,timestamp_basis:effective.source?.timestamp_basis,shared_state:effective.shared_hub_status?.state,products:effective.products.length,blocked_products:effective.products.filter(p=>p.availability==='blocked'||p.blocked_reasons?.length).length,price_matches_true:effective.products.filter(p=>p.web?.price_matches===true).length,adap004:(()=>{const p=effective.products.find(p=>p.sku==='ADAP004');return p?{availability:p.availability,blocked_reasons:p.blocked_reasons,web_price_matches:p.web?.price_matches??null,has_product_url:!!p.web?.url?.startsWith('https://conectatech-ec.github.io/productos/'),has_product_image:!!(effective.presentation?.products?.[p.sku]?.approved_media?.url||p.web?.image_url)?.startsWith('https://conectatech-ec.github.io/imagenes/'),promo_cents:p.prices?.promo_cash_cents,pvp_cents:p.prices?.pvp_card_cents}:null;})()}:null;process.stdout.write(JSON.stringify({diagnostic,error:codes.includes(error.message)?error.message:'LIVE_SOURCE_EVALUATOR_INTERNAL_ERROR',error_type:['Error','TypeError','ReferenceError','SyntaxError'].includes(error.name)?error.name:'OtherError',node_code:['ERR_VM_MODULE_LINK_FAILURE','ERR_VM_MODULE_NOT_MODULE','ERR_MODULE_NOT_FOUND','ERR_VM_MODULE_STATUS'].includes(error.code)?error.code:null}));process.exitCode=1;}
 '''
 def source_preflight(capture,report):
     names={'central-source.mjs','central-data.mjs','central-enrichment.mjs','source-attestations.mjs',
            'shared-hub.mjs','checkout-shared-source.mjs'}
     values={p.name:p.body.decode() for p in capture['bundle'].parts if p.name in names}
     require(set(values)==names,'SOURCE_MODULE_LAYOUT_CHANGED')
+    m,replacements=artifacts()
+    reader=next(x for x in m['modules'] if x['module']=='shared-hub.mjs')
+    require(digest(values['shared-hub.mjs'].encode())==reader['before_sha256'],'SOURCE_PREFLIGHT_ORIGINAL_READER_CHANGED')
+    values['shared-hub.mjs']=replacements['shared-hub.mjs'].decode()
+    report['source_preflight_reader']='APPROVED_CANDIDATE_IN_MEMORY'
+    report['source_preflight_reader_sha256']=reader['candidate_sha256']
     result=subprocess.run(['node','--experimental-vm-modules','--input-type=module','-e',SOURCE_EVAL],
         input=json.dumps(values),capture_output=True,text=True,timeout=100,
         env={'PATH':os.environ['PATH']})
@@ -103,7 +111,7 @@ def source_preflight(capture,report):
     except Exception: raise Blocked('LIVE_SOURCE_EVALUATION_FAILED') from None
     report['effective_source_preflight']=observed;save(report)
     require(result.returncode==0,observed.get('error','LIVE_SOURCE_EVALUATION_FAILED'))
-    require(observed.get('cutDate')=='2026-12-07' and observed.get('sourceHash')==SOURCE_SHA,
+    require(observed.get('cutDate')=='2026-12-09' and observed.get('sourceHash')==SOURCE_SHA,
         'EFFECTIVE_SOURCE_IDENTITY_MISMATCH')
     from scoped_policy import source_time
     require(source_time(observed.get('sourceGeneratedAt'))==source_time(SOURCE_GENERATED),
@@ -284,19 +292,22 @@ def verify_protected_modules(parts,current):
         'CURRENT_PROTECTED_RUNTIME_IDENTITY_CHANGED')
 
 def verify_prior_receipt():
-    raw=(ROOT/'automatizacion/revision-checkout/resultado-46487571615.json').read_bytes()
-    require(digest(raw)=='e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86','PRIOR_RECEIPT_CHANGED')
+    path=ROOT/'automatizacion/revision-checkout'
+    first=(path/'resultado-46487571615.json').read_bytes()
+    require(digest(first)=='e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86','FIRST_RECEIPT_CHANGED')
+    raw=(path/'resultado-47995792869.json').read_bytes()
+    require(digest(raw)=='581d18d5420df277ee3ff957372a29d32d1b1bde60d555ea2aa0e7fde398846c','PRIOR_RECEIPT_CHANGED')
     p=json.loads(raw)
-    require((p.get('installation_puts'),p.get('synthetic_post_attempts'),p.get('reversion_puts'))==(1,0,1)
+    require((p.get('installation_puts'),p.get('synthetic_post_attempts'),p.get('reversion_puts'))==(2,0,2)
         and p.get('other_modules_and_settings_preserved') is True,'PRIOR_COUNTERS_OR_RESTORATION_CHANGED')
 
 def claim_continuation_put(report,kind):
     require(kind in {'installation_puts','reversion_puts'},'CONTINUATION_PUT_KIND_INVALID')
     phase='continuation_'+kind
-    require(report.get(kind)==1 and report.get(phase)==0,'CONTINUATION_PUT_BUDGET_EXHAUSTED_OR_RESET')
+    require(report.get(kind)==2 and report.get(phase)==0,'CONTINUATION_PUT_BUDGET_EXHAUSTED_OR_RESET')
     if kind=='reversion_puts':
         require(report.get('continuation_installation_puts')==1,'NO_CONTINUATION_INSTALLATION_TO_RECOVER')
-    report[kind]=2;report[phase]=1;save(report)
+    report[kind]=3;report[phase]=1;save(report)
 
 def prepare():
     permission();verify_prior_receipt();m,_=artifacts();api=client();guard=ScopedDeployer(api)
@@ -306,7 +317,7 @@ def prepare():
     source_install=load(ROOT/'automatizacion/revision-checkout/resultado-fuente-45915507220.json')
     require(source_install.get('status')=='INSTALLED_VERIFIED_BY_INDEPENDENT_READ' and source_install.get('installed_sha256')=='10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9','SOURCE_INSTALLATION_NOT_VERIFIED')
     installed['shared-hub.mjs']=source_install['installed_sha256']
-    current=load(ROOT/'automatizacion/revision-checkout/resultado-compatibilidad-47995161547.json')
+    current=load(ROOT/'automatizacion/revision-checkout/resultado-compatibilidad-48466728465.json')
     # The historical installation dispatcher changed in authorized ALEX updates.
     # Pin its current independently authenticated identity; all 17 current pins are checked below.
     installed['worker.mjs']=current['active_modules_sha256']['worker.mjs']
@@ -315,7 +326,7 @@ def prepare():
         'INSTALLED_CHECKOUT_BASELINE_CHANGED')
     require(current.get('status')=='CURRENT_COMPATIBILITY_READ_VERIFIED' and current.get('stable_during_read') is True
         and current.get('worker_puts')==0 and current.get('synthetic_posts')==0
-        and current.get('preserved_counters')=={'installation_puts':1,'synthetic_post_attempts':0,'reversion_puts':1},'CURRENT_COMPATIBILITY_RECEIPT_INVALID')
+        and current.get('preserved_counters')=={'installation_puts':2,'synthetic_post_attempts':0,'reversion_puts':2},'CURRENT_COMPATIBILITY_RECEIPT_INVALID')
     verify_protected_modules(parts,current)
     # All other live modules/settings are captured and preserved by candidate(),
     # guard.check_before_put(), exact() and the specific rollback; never replace them from Git.
@@ -428,7 +439,7 @@ def execute(recovery_only=False):
     if recovery_only:
         if report.get('continuation_installation_puts'): recorded_recovery(report,lambda:recover(api,capture,after,report))
         return
-    require(report.get('status')=='PREPARED_AUTHENTICATED' and report['installation_puts']==1 and report.get('continuation_installation_puts')==0,'EXECUTION_ALREADY_CONSUMED')
+    require(report.get('status')=='PREPARED_AUTHENTICATED' and report['installation_puts']==2 and report.get('continuation_installation_puts')==0,'EXECUTION_ALREADY_CONSUMED')
     guard=ScopedDeployer(api);guard.check_before_put(capture);source_preflight(capture,report)
     def operation():
         permission();report.update(phase='installation');claim_continuation_put(report,'installation_puts')

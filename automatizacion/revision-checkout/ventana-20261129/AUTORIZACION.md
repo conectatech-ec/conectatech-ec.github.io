@@ -1,55 +1,58 @@
-> **Resultado 08/12/2026 — permiso de instalación y reversión consumido.** Ejecución47995792869: GET privado503 identificado sólo en Entry, sin identificación Store en las seis lecturas. Cero POST sintéticos y cero pedidos creados por este intento. Acumulados2 instalaciones /0 POST /2 reversiones. Recuperación final verificada: módulos originales, otros módulos/configuración preservados, compra503, administración anónima401 y ruta temporal404. No repetir instalación. Ver `resultado-47995792869.json` y `cierre-47995792869.json`. La preparación siguiente queda como historial; no es un permiso pendiente ni renovable automáticamente.
+# Autorización técnica específica — una intervención combinada PR #396
 
-# Renovación técnica puntual — continuación privada PR #396
+**Preparado; autorización pendiente. No instalado.** Artefactos `298de07d62f9e438c247d1ac84e20a5a6ce39401`.
 
-**Estado: preparado, pendiente de autorización específica. No instalado.**
+Se solicita una sola instalación temporal y una sola recuperación específica de los cuatro módulos de la tabla, con hasta el único POST sintético restante de ADAP004 (una unidad, datos ficticios). El desafío autenticado de almacenamiento y el ensayo completo se realizan dentro de esa misma ejecución. No se hace otra instalación sólo para diagnosticar.
 
-La instalación permanente del checkout y del lector se conserva. La corrección entregada en el comentario 7289374642 de PR #396 tiene 20 comprobaciones aprobadas y no se vuelve a desarrollar ni instalar como un paquete completo.
+## Por qué son cuatro módulos
 
-## Antecedente y presupuesto conservados
+La solución CODEX8d7525501 de acreditación Store (18 comprobaciones conservadas) añade la firma HMAC y un gancho antes de cleanup en el host existente. La ventana renovada cambia la huella esperada.
 
-El recibo original 46487571615 permanece intacto: SHA-256 `e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86`, **instalación 1 / POST 0 / reversión 1**, restauración verificada. No se reinician estos contadores ni la clave durable `CT_PRIVATE_TEST_20261119_V1`.
+La lectura autenticada48466363704 comprobó las identidades actuales, pero R20 no pudo pasar el lector. La comprobación acotada48466728465 demostró el código exacto `SHARED_HUB_ATTESTATION_PRODUCT`: TELF001 tiene stock negativo auténtico en R20. El verificador de la proyección rechaza ese registro antes de alcanzar el aislamiento por producto que ya existe. No se cambia ningún dato del inventario.
 
-Se solicita únicamente **una instalación temporal adicional**, hasta **un POST sintético dentro del presupuesto restante** y **una reversión específica adicional**. Los máximos acumulados, después de aprobar, serán **instalación 2 / POST 1 / reversión 2**. Si ya existe un recibo sintético completo, único y cancelado, se reutiliza sin POST. No se borra ni rearma el permiso durable; si está consumido sin pedido, se detiene.
+El cuarto módulo, shared-hub.mjs, requiere únicamente dejar que ese entero firmado participe íntegramente en la comprobación criptográfica de la proyección. La validación por SKU `row.stock<0 → SHARED_STOCK_INVALID` y la exclusión posterior del checkout siguen intactas. Firmas, identidades, precios, fechas, cobertura y hashes se conservan. En memoria, con los seis módulos instalados capturados, el candidato aceptó R20, excluyó TELF001 y devolvió900 SKU disponibles, con ADAP004 a11 unidades /350centavos contado /402centavos PVP. No son900 fichas Google aprobadas ni un cambio de los922 históricos o los36 aislados.
 
-## Compatibilidad actual comprobada
+El ajuste lector se incorpora y se restaura dentro del mismo PUT de cuatro módulos. El lector instalado no se reinstala por separado. ALEX, receptor, #416, Fábrica, SIGNATURE y demás módulos/configuración se conservan desde la captura viva; no se sustituyen desde una rama antigua.
 
-La lectura autenticada original 47986811441 terminó SUCCESS con **cero PUT y cero POST**. Su recibo `resultado-compatibilidad-47986811441.json` conserva el inventario efectivo y las huellas del bundle activo, sin cuerpos privados ni credenciales. Compra pública 503, administración anónima 401 y ruta temporal ausente 404; ese 404 no demuestra ausencia de un pedido anterior.
+## Delta autorizado a revisar
 
-- Fuente 593 publicada: corte **07/12/2026**, secuencia 16.
-- SHA original: `d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced`.
-- Generación original: **07/12 a las 22:31:11 Quito**; vencimiento auténtico **08/12 a las 22:31:11 Quito**.
-- ADAP004: 11 unidades; USD 3,50 contado y USD 4,02 PVP. El ensayo usa una unidad y entrega ficticia de USD 5, que no aprueba una tarifa comercial.
-- El flujo original se restauró exactamente después de esa lectura. La actualización e instalación independientes de ALEX (ejecución 47988118963), cerradas en `d8d07697b179c4bba10bac84cf54e9eaf2aba526` queda preservada. Ambos flujos comparten `comercial-cloud-piloto`, sin cancelación de ejecuciones, y el cambio de checkout no activa las rutas de despliegue de ALEX.
-
-## Paquete preciso solicitado
-
-Artefactos: `bd1071acefc91c0932c39567d6416446fdc86aed`. Sólo se reemplazan temporalmente estos dos módulos:
-
-| Módulo | SHA-256 temporal |
+| Módulo | SHA-256 compilado temporal |
 | --- | --- |
-| checkout-entry.mjs | `28d3b388c332e0b4df04b1014bc4661b5c179bf90a618c1033083db6351948db` |
+| checkout-entry.mjs | `795ce9c87b455865f5c1692b37d1e013c665495a8a659b48cbf5c19e763c8b0a` |
 | checkout-store.mjs | `ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d` |
+| messenger-store.mjs | `0c15e827437c8b4daaa273e842cc7d09d8fce388d1db6e7b4c7d12ee44b566c9` |
+| shared-hub.mjs | `c063dedaf0482e653f2bf6f1e7e2794713e3069873466483f6e8abf0e176d9f2` |
 
-Parche de módulos: `481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0`.
-Las huellas del ejecutor y del parche de ejecución están en `autorizacion-prueba-renovada.json`.
+Delta de módulos SHA-256: `b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab`.
+Huella del código Store realmente cargado: `3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596`. Los hashes de bytes completos se comprueban por separado.
+Ejecutor SHA-256: `c0a97e7d7372929c32346f4394828f5edc751b57390b0a4f4a2ae1722a2b8b00`.
+Parche del ejecutor/workflow: `c66f6abecb6513084fe772f76538b385930408af851bc29c2b2f0751c6bdda80`.
+Padre de ejecución preparado: `1f316091686144a78a801cbd06ff94d5ff9385fd`; sólo se proponen el wrapper original y el ref de artefactos del mismo job. No se ha aplicado ese cambio a la rama piloto ni al Worker; no se fusiona el PR completo.
 
-Se conserva la corrección de disponibilidad: cabeceras autenticadas `X-CT-PR396-Entry` y `X-CT-PR396-Store`, protocolo `CT_PR396_STATE_V1`, hasta 6 GET y presupuesto 60 s. Sólo ambas capas identificadas y ausencia explícita permiten llegar al control de un POST. Un 404 o una respuesta ambigua nunca habilitan creación.
+## Fuente y ventana auténticas
 
-Respecto de la corrección validada, el módulo entry sólo renueva `testUntil`; store permanece idéntico. El ejecutor acumula los presupuestos 1/0/1 y fija fuente/ventana/base vigentes. Se verifican los 17 módulos relevantes del checkout, lector, cifrado, receptor y #416; el resto se conserva desde la captura viva, sin reemplazarlo por una copia histórica. Bundle completo y settings se revalidan antes y después de las operaciones, con respaldo cifrado y recuperación específica también ante fallo.
+- Corte oficial09/12/2026, secuencia20; SHA `6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed`.
+- Generación:09/12/2026 22:14:29 Quito. Vencimiento original:10/12/2026 22:14:29 Quito.
+- Ventana del ensayo hasta10/12/2026 22:09:29 Quito; último inicio10/12 22:06:29, manteniendo180s de margen y cinco minutos antes del vencimiento de fuente.
+- Se revalidan fuente, ADAP004, identidades, ausencia de concurrencia y respaldo recuperable antes de cualquier PUT. Si cambian o caducan, detener; no cambiar fechas ni reutilizar una aprobación para identidades distintas.
 
-La aplicación propuesta cambia exclusivamente el ejecutor original y el ref de artefactos del mismo job en `.github/workflows/central-593.yml`, sobre padre `d8d07697b179c4bba10bac84cf54e9eaf2aba526`. No modifica otros jobs, permisos, módulos o infraestructura y no fusiona la rama completa.
+## Presupuesto y recorrido único
 
-## Ventana y resultado exigido
+Los recibos anteriores quedan intactos: acumulados **2 instalaciones /0 POST sintéticos /2 reversiones**. No se reinicia el permiso durable ni la clave `CT_PRIVATE_TEST_20261119_V1`.
 
-La ventana termina el **08/12/2026 a las 22:26:11 Quito**, cinco minutos antes del vencimiento auténtico. El inicio requiere al menos 180 s de margen adicional: último inicio **08/12 a las 22:23:11 Quito**. Inmediatamente antes de escribir se verifica el mismo inventario vigente, las identidades y la ausencia de deriva concurrente. Si alguna condición falla, detener sin ampliar fechas ni encadenar reintentos.
+Se solicita exactamente **1 PUT de instalación adicional, hasta1 POST sintético restante y1 PUT de reversión adicional**. Máximos acumulados después de aprobar: **3 /1 /3**. Este documento y el manifiesto mantienen autorización false.
 
-Objetivo: cotización, confirmación sintética, persistencia, consulta independiente, deduplicación y cancelación; conservar un único registro sintético cancelado. Al cierre deben recuperarse exactamente:
+1. Respaldar cifrado y validar los cuatro módulos y bundle/settings completos.
+2. Instalar una vez el delta fijado. Compra pública, entregas y pagos siguen cerrados.
+3. Exigir desafío con nonce fresco, HMAC válido y huella real Store coincidente, sin SQL ni lecturas de inventario del desafío.
+4. Consultar el ensayo existente. Reutilizarlo si ya es único, completo y cancelado. Sólo una ausencia explícita y acreditada permite avanzar. Un404, un503 ambiguo, un permiso consumido sin pedido, firma incorrecta o huella anterior bloquean creación.
+5. Antes del único POST, exigir otro desafío fresco. Cotizar, confirmar con datos ficticios, consultar persistencia, deduplicar y cancelar; conservar un solo registro sintético cancelado.
+6. Restaurar específicamente los cuatro módulos incluso ante fallo; comprobar sus SHA originales, bundle/settings completos, compra pública503, administración anónima401 y ruta temporal404. No hay rollback global ni bucle de reinstalación.
 
-- entry original `218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5`.
-- store original `23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea`.
-- compra pública 503, administración anónima 401 y ruta temporal retirada 404; otros módulos y configuración intactos.
+No se envían mensajes, despachos ni cobros. Los5USD son una fixture del ensayo, sin aprobar tarifa comercial. Fichas y Ads no se activan. Costo adicional autorizadoUSD0.
 
-Validaciones nuevas: 6 comprobaciones de presupuestos acumulados, 1 del cierre exacto de ventana y 2 de preservación de módulos ajenos; sintaxis y parches/inversas exactos. Las 20 comprobaciones del soporte y las baterías generales concluidas no se repitieron.
+## Verificación de la preparación
 
-No se autorizan ventas reales, cobros, despachos, avisos a clientes, activación de fichas ni Ads. Repartidor, tarifa real y calendario corresponden a la apertura posterior y no bloquean este ensayo. Fábrica, SIGNATURE, inventario593 y automatizaciones originales se conservan. **Costo adicional USD 0.**
+Se conservan las18 comprobaciones de CODEX y las24 anteriores sin repetirlas. Se añadieron cinco comprobaciones del presupuesto2→3, rechazo de reinicio y recuperación indebida, firma JavaScript real aceptada por el verificador Python con la huella renovada y delta mínimo del lector. Se derivó además la huella con la clase real candidata y se verificó cierre exacto de ventana sin SQL ni lecturas de fuente. Ambos parches y sus inversas son exactos.
+
+La compatibilidad R20 y exclusión de TELF001 se comprobaron sólo en memoria; los dos controles GET de preparación no efectuaron PUT ni POST sintéticos. El job y wrapper originales quedaron restituidos. **La instalación y la prueba remota del paquete final siguen pendientes de esta autorización específica.**
