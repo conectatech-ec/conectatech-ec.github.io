@@ -261,7 +261,7 @@ jobs:
           sparse-checkout: .github/scripts
       - uses: actions/checkout@v4
         with:
-          ref: 7439ac8040d6fac4219f9bca145b3897015d4bb9
+          ref: 8d7525501c69f8c0541665670de82457f89aaf13
           path: approved
           persist-credentials: false
           sparse-checkout: automatizacion
@@ -283,6 +283,7 @@ jobs:
           PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
           CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
       - name: Conservar respaldo recuperable antes de la instalacion
+        if: false
         uses: actions/upload-artifact@v4
         with:
           name: checkout-pr396-backup-sealed
@@ -290,6 +291,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
       - name: Una instalacion temporal, una prueba sintetica y reversion especifica autorizadas
+        if: false
         run: python execution/.github/scripts/checkout-pr396-run.py --run
         env:
           CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
@@ -301,7 +303,7 @@ jobs:
           PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
           CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
       - name: Verificar recuperacion incluso si falla el paso anterior
-        if: always()
+        if: false
         run: python execution/.github/scripts/checkout-pr396-run.py --recover
         env:
           CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
