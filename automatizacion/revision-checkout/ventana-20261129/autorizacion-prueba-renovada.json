@@ -1,7 +1,7 @@
 {
   "schema": "conectatech.checkout-private-execution-authorization.v1",
-  "status": "AUTHORIZED_ONE_COMBINED_INTERVENTION",
-  "authorization_granted": true,
+  "status": "CONSUMED_STORE_RUNTIME_PROOF_FAILED_RESTORATION_VERIFIED",
+  "authorization_granted": false,
   "artifact_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
   "execution_parent": "1f316091686144a78a801cbd06ff94d5ff9385fd",
   "execution_workflow": ".github/workflows/central-593.yml",
@@ -98,7 +98,7 @@
   "rollback_required_even_on_failure": true,
   "unrelated_modules_and_settings_must_match_capture": true,
   "permissions_or_binding_changes": false,
-  "remote_installation_executed": false,
+  "remote_installation_executed": true,
   "cost_additional_usd": 0,
   "preserved_receipts": {
     "first": "resultado-46487571615.json",
@@ -112,17 +112,48 @@
   "new_derivation_checks_passed": 5,
   "renewed_runtime_and_expiry_verified": true,
   "module_and_execution_patch_inverses_exact": true,
-  "owner_approved_review_commit": "d649c6322ce6e68b5e45b1b5fac1557b3a85ff20",
-  "owner_authorized_cumulative_maximums": {
+  "historical_authorization_granted": true,
+  "approved_review_commit": "d649c6322ce6e68b5e45b1b5fac1557b3a85ff20",
+  "attempt_run": 48612697994,
+  "execution_commit": "9b807efa3c4f7d7850d19f193d68c7938f11f592",
+  "consumed_counters": {
     "installation_puts": 3,
-    "synthetic_post_attempts": 1,
+    "synthetic_post_attempts": 0,
     "reversion_puts": 3
   },
-  "authorization_basis": "DG_EXPRESS_AUTHORIZATION_CURRENT_CONVERSATION_2026_12_10",
-  "current_counters_before_execution": {
-    "installation_puts": 2,
+  "remaining_installation_authorizations": 0,
+  "remaining_specific_reversion_authorizations": 0,
+  "remaining_synthetic_post_budget": 1,
+  "remote_test_completed": false,
+  "synthetic_post_executed": false,
+  "store_runtime_verified": false,
+  "restoration_verified": true,
+  "original_runner_restored_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
+  "automatic_retry_authorized": false,
+  "provider_metadata_read_proposal": {
+    "status": "PREPARED_PENDING_EXPLICIT_ADDITIONAL_READ_SCOPE",
+    "authorization_granted": false,
+    "code_path": "automatizacion/revision-checkout/soporte-store-48612697994/leer-metadatos-proveedor.py",
+    "code_sha256": "d20be46b510e7fc98623c670e60c98672f78cfb9df82b177cd208edec0a9668a",
+    "source_receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
+    "new_metadata_gets_maximum": 2,
+    "original_settings_gets": 2,
+    "worker_application_gets": 0,
+    "worker_puts": 0,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 2
-  },
-  "automatic_retry_authorized": false
+    "objects_or_storage_reads": 0,
+    "token_permission_changes": false,
+    "existing_sdk_changed": false,
+    "existing_environment": "conectatech-piloto-gratis",
+    "existing_workflow_job": "prueba_privada_checkout_396",
+    "new_workflow": false,
+    "private_values_exported": false,
+    "paths": [
+      "GET /workers/durable_objects/namespaces?per_page=1000&page=1",
+      "GET /workers/scripts/conectatech-comercial-piloto/deployments"
+    ],
+    "why_new_scope_required": "Original CFClient.request allows only settings/content GET and content PUT; namespace/deployment metadata are outside that transport allowlist. No new token permission requested.",
+    "local_checks_passed": 5,
+    "cost_usd": 0
+  }
 }
