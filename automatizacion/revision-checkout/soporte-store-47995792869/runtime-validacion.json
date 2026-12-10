@@ -82,5 +82,56 @@
     "automatizacion/tests/checkout-store-routing.test.mjs": "ebfe8e13ba3b3bcc7f2f9a51a592e6180de4d6c8f67571a6f9ed309b0ea58be4",
     "automatizacion/revision-checkout/ventana-20261129/test-runtime-attestation.py": "316cefbb03aeffdefd3b6766b9d1a5510e0be2b70a99ce8dfc9f8f8af4c33e7f",
     "automatizacion/revision-checkout/soporte-store-47995792869/RUNTIME-PROPUESTA.md": "5bad2a696920fbd2a9e86648a60b0c8307c6d0176facc910bb881f335cf6ef40"
+  },
+  "final_work_preparation": {
+    "artifact_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
+    "source": {
+      "cut_date": "2026-12-09",
+      "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "sequence": 20,
+      "generated_at": "2026-12-10T03:14:29.000Z",
+      "expires_at": "2026-12-11T03:14:29.000Z",
+      "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+      "adap004": {
+        "stock": 11,
+        "promo_centavos": 350,
+        "pvp_centavos": 402
+      }
+    },
+    "scope_modules": [
+      {
+        "module": "checkout-entry.mjs",
+        "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+        "candidate_sha256": "795ce9c87b455865f5c1692b37d1e013c665495a8a659b48cbf5c19e763c8b0a"
+      },
+      {
+        "module": "checkout-store.mjs",
+        "before_sha256": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+        "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+      },
+      {
+        "module": "messenger-store.mjs",
+        "before_sha256": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+        "candidate_sha256": "0c15e827437c8b4daaa273e842cc7d09d8fce388d1db6e7b4c7d12ee44b566c9"
+      },
+      {
+        "module": "shared-hub.mjs",
+        "before_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+        "candidate_sha256": "c063dedaf0482e653f2bf6f1e7e2794713e3069873466483f6e8abf0e176d9f2"
+      }
+    ],
+    "expected_runtime_fingerprint_sha256": "3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596",
+    "patch_sha256": "b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab",
+    "derived_checks_passed": 5,
+    "support_18_checks_not_repeated": true,
+    "offline_24_checks_not_repeated": true,
+    "reader_in_memory_proof_run": 48466728465,
+    "reader_negative_excluded_skus": [
+      "TELF001"
+    ],
+    "new_installation_permission": false,
+    "worker_puts": 0,
+    "synthetic_post_attempts": 0,
+    "cost_usd": 0
   }
 }

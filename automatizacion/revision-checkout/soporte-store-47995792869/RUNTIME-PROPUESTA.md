@@ -1,3 +1,5 @@
+> **Preparación final WORK — R20, 09/12/2026 Quito.** La solución de este documento se integró sin repetir sus18 comprobaciones. El candidato definitivo requiere cuatro módulos: los tres de acreditación Store y un ajuste mínimo de shared-hub.mjs por incompatibilidad comprobada de R20 con TELF001 negativo. Se comprobó en memoria que conserva la firma completa de la proyección, aísla ese SKU y admite900 disponibles, sin cambiar inventario ni código activo. Se renovó la ventana hasta10/12 22:09:29 Quito y la huella real derivada a3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596. Artefactos298de07d62f9e438c247d1ac84e20a5a6ce39401; autorización false. Ver `../ventana-20261129/AUTORIZACION.md` (ruta desde revision-checkout) y manifiesto actual. Las identidades y ventana siguientes describen exclusivamente el soporte histórico8d7525501; no deben instalarse con sus datos vencidos.
+
 # PR #396 — acreditar el código ejecutado por el Store antes del pedido
 
 Preparación del 08/12/2026, Quito, desde el [recibo de WORK](https://github.com/conectatech-ec/conectatech-ec.github.io/pull/396#issuecomment-7538574128).
