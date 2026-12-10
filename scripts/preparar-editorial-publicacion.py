@@ -78,7 +78,7 @@ for p in products:
  if any(norm(brand) in norm(p['name']) for brand in cfg.get('marcasOmitidasEnTitulosSubtitulos',[])):
   assert p['sku'] in cfg['productos'],p['sku']
   assert 'Marca de referencia' in seo[p['sku']]['caracteristicas'],p['sku']
-publicCfg=json.loads(subprocess.check_output(['node','-e',"const p=require('./scripts/politica-publicacion-web.cjs');let s='';process.stdin.on('data',x=>s+=x).on('end',()=>process.stdout.write(JSON.stringify(p.publicValue(JSON.parse(s)))));"],input=json.dumps(cfg,ensure_ascii=False),text=True))
+publicCfg=json.loads(subprocess.check_output(['node','-e',"const p=require('./scripts/politica-publicacion-web.cjs');let s='';process.stdin.setEncoding('utf8');process.stdin.on('data',x=>s+=x).on('end',()=>process.stdout.write(JSON.stringify(p.publicValue(JSON.parse(s)))));"],input=json.dumps(cfg,ensure_ascii=False),text=True))
 out='window.CONECTATECH_TITULOS_PRO_DATOS='+json.dumps(publicCfg,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+';\n';Path('assets/editorial-titulos-datos.js').write_text(out)
 # Versionar sólo estos tres recursos evita servir datos de un lote anterior.
 for name in ['editorial-titulos-datos.js','editorial-titulos.js','editorial-titulos.css']:
