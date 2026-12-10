@@ -1,8 +1,8 @@
 {
   "fecha_corte": "2026-12-09",
   "fuente": "Reporte-Inventario.xlsx",
-  "sha256_original": "f9373dd36e84325c09a4fe925c9732f8ff4e3aab5192c00f964c890ba11884b0",
-  "cantidad_sku_original": 1630,
+  "sha256_original": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+  "cantidad_sku_original": 1635,
   "cantidad_sku_web": 1242,
   "productos": {
     "ADAP002": {
@@ -1696,7 +1696,7 @@
       "pvp_centavos": 517
     },
     "CABL154": {
-      "stock": 1,
+      "stock": 0,
       "promo_centavos": 445,
       "pvp_centavos": 512
     },
@@ -2366,7 +2366,7 @@
       "pvp_centavos": 1829
     },
     "CUBO016": {
-      "stock": 5,
+      "stock": 2,
       "promo_centavos": 500,
       "pvp_centavos": 575
     },
@@ -2991,7 +2991,7 @@
       "pvp_centavos": 1379
     },
     "GADG002": {
-      "stock": 307,
+      "stock": 306,
       "promo_centavos": 185,
       "pvp_centavos": 213
     },
@@ -3691,7 +3691,7 @@
       "pvp_centavos": 3352
     },
     "JUGU135": {
-      "stock": 1,
+      "stock": 3,
       "promo_centavos": 3200,
       "pvp_centavos": 3680
     },
@@ -4036,7 +4036,7 @@
       "pvp_centavos": 690
     },
     "MICA005": {
-      "stock": 311,
+      "stock": 310,
       "promo_centavos": 600,
       "pvp_centavos": 690
     },
@@ -5601,7 +5601,7 @@
       "pvp_centavos": 36988
     },
     "TABL003": {
-      "stock": 3,
+      "stock": 2,
       "promo_centavos": 20990,
       "pvp_centavos": 26238
     },
@@ -6217,27 +6217,27 @@
     }
   },
   "verificacion": {
-    "stock_cambiado": 0,
-    "disponibilidad_cambiada": 0,
+    "stock_cambiado": 6,
+    "disponibilidad_cambiada": 1,
     "promo_cambiado": 0,
     "pvp_cambiado": 0,
     "precios_productos_cambiados": 0
   },
   "revision_fuente": {
     "version": 1,
-    "anterior_sha256": "5a385b61f647e03a0b31f626c1fcf7903f9e977481061b14291408202d0772e0",
-    "secuencia": 19,
-    "generado_en": "2026-12-09T16:52:04.000Z",
-    "recibido_en": "2026-12-09T16:56:22.317Z",
+    "anterior_sha256": "f9373dd36e84325c09a4fe925c9732f8ff4e3aab5192c00f964c890ba11884b0",
+    "secuencia": 20,
+    "generado_en": "2026-12-10T03:14:29.000Z",
+    "recibido_en": "2026-12-10T03:16:31.196Z",
     "evidencia": "XLSX_CORE_CREATED_EQUALS_MODIFIED"
   },
   "evidencia_checkout": {
     "schema": "conectatech.checkout-source-attestation.v1",
-    "source_sha256": "f9373dd36e84325c09a4fe925c9732f8ff4e3aab5192c00f964c890ba11884b0",
+    "source_sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
     "cut_date": "2026-12-09",
-    "generated_at": "2026-12-09T16:52:04.000Z",
-    "expires_at": "2026-12-10T16:52:04.000Z",
-    "revision_sequence": 19,
+    "generated_at": "2026-12-10T03:14:29.000Z",
+    "expires_at": "2026-12-11T03:14:29.000Z",
+    "revision_sequence": 20,
     "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
     "validator_modules_sha256": {
       "report_identity.py": "d023d449cb7cec2bddfbfdbea89ad47881f9a765578e947bbfa191adcb3d955b",
@@ -6245,7 +6245,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "4825fa13a9dcb083af9c8908f446fdfaddaae5f98f4305bd05f4e1cc5af62024",
+    "projection_sha256": "212d9e61a9cdd52ab833d2d8ba942acb67ad892ed6bd61106f0156b7f80aba87",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -7490,7 +7490,7 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "05936c7e3f503d6cd42edcec3084e65fb3b3e30fd2c1c10fe23a28c863364637"
+    "attestation_sha256": "7f135499d19deda68e711d9b94f6dc1037eea08e34013588d027854d7c926feb"
   },
   "altas_validadas": [
     {
