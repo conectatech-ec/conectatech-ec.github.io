@@ -6,18 +6,18 @@
   "costo_autorizado": 0,
   "publicacion_habilitada": false,
   "estado": "SOLO_VALIDACION_COMERCIAL_PENDIENTE",
-  "source_commit": "4201ce1905975b37ed8c099750f10582a1c7ba82",
+  "source_commit": "84a06af4a1c537b83dbdbf07302ac870d9b5cc81",
   "validacion": "local_y_http_publico",
   "inventario_corregido": {
-    "fecha_corte": "2026-12-08",
+    "fecha_corte": "2026-12-11",
     "archivo_origen": "Reporte-Inventario.xlsx",
-    "sha256_xlsx_privado": "f7e10d63d9506abd5e84905a4b319f7f1ba0aaec36de1c64d8bfb62fdbe362e8",
+    "sha256_xlsx_privado": "895352cf8abd319ec9b508b40f4f8b8c11296ba4196d441f0bf85c453ac07fa0",
     "fuente_publica": "datos-593/corte-comercial-publico-validado.json",
-    "fuente_publica_sha256": "e8633f91de935b2ee23e39d4719ae30fba3836538ed183cd3a3c74991e4bafe9",
-    "fuente_commit": "4201ce1905975b37ed8c099750f10582a1c7ba82",
+    "fuente_publica_sha256": "18a14e691f2a722a27677281f7971af52187ef0388d26408de2e18254ad5ca09",
+    "fuente_commit": "84a06af4a1c537b83dbdbf07302ac870d9b5cc81",
     "alcance": "Solo SKU del catálogo web presentes en el corte comercial público validado; disponibilidad binaria y precios ya públicos. Sin cantidades.",
     "stock_tiempo_real": false,
-    "referencias_exportadas": 1219,
+    "referencias_exportadas": 1241,
     "campos_publicos": [
       "sku",
       "availability",
@@ -31,10 +31,10 @@
       "costos",
       "márgenes"
     ],
-    "sha256_productos": "221762b633c3abdab2b5315fc3f62312042bc04c86027b8b8dbe4b0080463ec0"
+    "sha256_productos": "6a2a4968210920592ae535ad27e2511881ad0f877356030607ffad1ffd78c8c7"
   },
-  "productos_origen": 1219,
-  "incluidos": 450,
+  "productos_origen": 1241,
+  "incluidos": 472,
   "excluidos": 769,
   "motivos": {
     "enlaces_ficha_no_coinciden": 1,
@@ -47,7 +47,7 @@
     "sin_contrato": 1,
     "titulo_catalogo_no_coincide": 6
   },
-  "feed_sha256": "2742b7297b2bc0b27829d35dc6056837bf5fa0beb9cac30d873d85143b4ed95d",
+  "feed_sha256": "b506a7268642884180f4772d52236c4541195f4d727c474310d5f35968cf6353",
   "advertencias": [
     "Stock registrado: no implica inventario en tiempo real.",
     "Faltan verificar compra online, precio final, envíos y devoluciones; XML válido no garantiza aprobación de Google.",
