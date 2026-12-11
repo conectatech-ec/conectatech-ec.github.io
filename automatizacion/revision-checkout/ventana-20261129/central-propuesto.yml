@@ -248,11 +248,18 @@ jobs:
           retention-days: 1
 
   prueba_privada_checkout_396:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[checkout-private-396]')
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && startsWith(github.event.head_commit.message, '[checkout-private-396] ') && github.event.before == '1f316091686144a78a801cbd06ff94d5ff9385fd' && !contains(github.event.head_commit.message, '[skip ci]')
     environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 35
     steps:
+      - name: Reservar plazo del job para operacion y cierre independiente
+        run: |
+          python3 - <<'PY'
+          import os,time
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('CHECKOUT_JOB_DEADLINE_EPOCH='+str(int(time.time())+29*60)+'\n')
+          PY
       - uses: actions/checkout@v4
         with:
           path: execution
@@ -261,7 +268,7 @@ jobs:
           sparse-checkout: .github/scripts
       - uses: actions/checkout@v4
         with:
-          ref: 6a8dc0cbf18155f66023b5be8a3dfff7c546f31d
+          ref: 298de07d62f9e438c247d1ac84e20a5a6ce39401
           path: approved
           persist-credentials: false
           sparse-checkout: automatizacion

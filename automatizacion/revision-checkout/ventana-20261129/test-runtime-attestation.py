@@ -1,5 +1,5 @@
 """New runtime challenge/gate only. All HTTP/permissions are synthetic mocks."""
-import ast,gzip,hashlib,hmac,json,os,re,secrets,subprocess,sys,tempfile,types,unittest
+import ast,contextlib,gzip,hashlib,hmac,json,os,re,secrets,signal,subprocess,sys,tempfile,types,unittest
 from dataclasses import replace
 from pathlib import Path
 from unittest.mock import Mock,patch
@@ -24,10 +24,18 @@ class RuntimeAttestation(unittest.TestCase):
         self.reply={'syntheticTest':True,'verifiedInSeparateRequest':True,'id':'SYNTHETIC_ONLY',
             'quote':200,'confirm':201,'allocation':'cancelled','duplicatePrevented':True,'orderCount':1}
         self.env=patch.dict(os.environ,{'PILOT_TOKEN':TOKEN});self.env.start();self.addCleanup(self.env.stop)
-        names={'verify_store_runtime','run_once_or_verify'}
+        names={'verify_store_runtime','probe_store_runtime','readiness_deadline','run_once_or_verify'}
+        self.elapsed=0
+        def sleep(seconds):self.elapsed+=seconds
         self.ns=dict(require=require,Blocked=Blocked,re=re,hmac=hmac,json=json,os=os,hashlib=hashlib,
-            secrets=secrets,artifacts=lambda:(MANIFEST,{}),permission=lambda:None,save=lambda r:None,
+            secrets=secrets,signal=signal,contextmanager=contextlib.contextmanager,
+            ReadinessDeadline=type('ReadinessDeadline',(BaseException,),{}),
+            time=types.SimpleNamespace(monotonic=lambda:self.elapsed,sleep=sleep),
+            artifacts=lambda:(MANIFEST,{}),permission=lambda **kw:None,save=lambda r:None,
             http=self.http,conclusive_existing_state=lambda *a:self.read_state(),STATE_PROTOCOL='CT_PR396_STATE_V1')
+        constants=[n for n in TREE.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and
+            t.id.startswith(('RUNTIME_','RECOVERY_','ORDER_','PRE_','START_')) for t in n.targets)]
+        exec(compile(ast.Module(body=constants,type_ignores=[]),'runtime-policy-fixture','exec'),self.ns)
         exec(compile(ast.Module(body=[n for n in TREE.body if isinstance(n,ast.FunctionDef) and n.name in names],type_ignores=[]),'actual-runtime-gate','exec'),self.ns)
         self.report={'installation_puts':2,'synthetic_post_attempts':0,'reversion_puts':2}
 
@@ -42,7 +50,7 @@ class RuntimeAttestation(unittest.TestCase):
 
     def runtime_check(self):self.checks+=1
     def read_state(self):self.calls.append(('GET','state'));return self.state
-    def http(self,path,method='GET',diagnostic=None,runtime_nonce=None):
+    def http(self,path,method='GET',diagnostic=None,runtime_nonce=None,timeout_seconds=75):
         self.assertEqual(path,'/api/compra/admin/prueba')
         self.calls.append((method,'runtime' if runtime_nonce else 'order'))
         if method=='POST':return 200,self.reply
@@ -65,12 +73,12 @@ class RuntimeAttestation(unittest.TestCase):
         self.no_post()
 
     def test_02_permanent_store_503_never_reaches_state_or_post(self):
-        def old(path,method='GET',diagnostic=None,runtime_nonce=None):
+        def old(path,method='GET',diagnostic=None,runtime_nonce=None,timeout_seconds=75):
             self.calls.append((method,'runtime'));diagnostic.update(json=True,entry_protocol='CT_PR396_STATE_V1',store_protocol=None,error_code='COMPRA_NO_HABILITADA')
             return 503,{'error':'COMPRA_NO_HABILITADA'}
         self.ns['http']=old
-        with self.assertRaisesRegex(Blocked,'STORE_RUNTIME_NOT_IDENTIFIED'):self.run_once()
-        self.assertEqual(self.calls,[('GET','runtime')]);self.no_post()
+        with self.assertRaisesRegex(Blocked,'STORE_RUNTIME_ADOPTION_TIMEOUT'):self.run_once()
+        self.assertGreater(len(self.calls),1);self.assertTrue(all(call==('GET','runtime') for call in self.calls));self.no_post()
 
     def test_03_replayed_response_for_a_different_nonce_is_rejected(self):
         self.change=lambda b,n:(200,self.signed('0'*64))

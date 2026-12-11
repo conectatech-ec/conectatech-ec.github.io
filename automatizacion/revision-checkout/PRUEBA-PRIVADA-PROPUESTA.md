@@ -1,4 +1,15 @@
-# Continuidad de soporte — 08/12/2026
+# Continuidad vigente — adopción progresiva del Store
+
+La instalación permanente inactiva está terminada. El intento `48612697994`
+restauró su base: acumulado **3 instalaciones / 0 POST / 3 restauraciones**.
+WORK acreditó el namespace, Worker y clase en `48679499929`; no se repite esa
+consulta. El runtime Store y la prueba privada siguen pendientes de recibo.
+**Merchant Center ACTIVACION - WORK conserva la ejecución exclusiva.**
+Se entrega la [corrección de propagación y disparos de restauración](soporte-store-48612697994/PROPAGACION-PROPUESTA.md),
+con 20 pruebas nuevas aprobadas y permisos agotados. Sin intervención remota,
+renovación de ventana ni cambio de fuente o configuración.
+
+# Historial de soporte — 08/12/2026
 
 La instalación permanente del checkout inactivo está terminada. La continuación
 `47995792869` restauró su base y quedó bloqueada antes del POST; acumulado **2/0/2**
