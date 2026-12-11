@@ -131,8 +131,8 @@
   "original_runner_restored_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
   "automatic_retry_authorized": false,
   "provider_metadata_read_proposal": {
-    "status": "PREPARED_PENDING_EXPLICIT_ADDITIONAL_READ_SCOPE",
-    "authorization_granted": false,
+    "status": "AUTHORIZED_SINGLE_READ_PENDING_EXECUTION",
+    "authorization_granted": true,
     "code_path": "automatizacion/revision-checkout/soporte-store-48612697994/leer-metadatos-proveedor.py",
     "code_sha256": "d20be46b510e7fc98623c670e60c98672f78cfb9df82b177cd208edec0a9668a",
     "source_receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
@@ -154,6 +154,10 @@
     ],
     "why_new_scope_required": "Original CFClient.request allows only settings/content GET and content PUT; namespace/deployment metadata are outside that transport allowlist. No new token permission requested.",
     "local_checks_passed": 5,
-    "cost_usd": 0
+    "cost_usd": 0,
+    "authorization_source": "Dirección General, autorización de consulta y desbloqueo definitivo en conversación empresarial; dos rutas GET propuestas, sin instalaciones, configuración, pedidos ni ampliación de token",
+    "authorized_at_utc": "2026-12-11T00:08:30Z",
+    "execution_limit": 1,
+    "automatic_retries_authorized": false
   }
 }
