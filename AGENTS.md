@@ -1,3 +1,13 @@
+## TELF039 PRO158 — 11dic2026, continuación cerrando prioridad
+
+Propietario confirma PRO, sin MAX. TELF039 Redmi Note17Pro5G negro512GB,8GB físicos+hasta8GB virtuales,hasta16GB RAM total. Misma fuente593R20 SHA6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed, stock1,contado425,90,PVP532,38; no actualizar fecha/recepción/vencimiento del corte9dic por este alta.1241web/1049portadas/1246canónicos,1240productos anteriores conservados.
+
+Conservar referencia nativa original-faa6683d8bf1a1bb.webp y maestro optimizado original-c8a94babd6dce152.png; WebP TELF039-r158-01.webp y600/300. Edición asistida078 desde referencia comercial accesible, cotejada y presentada al propietario; no foto oficial Xiaomi ni licencia externa atribuida. No sustituir por otro Redmi ni asignar el EAN de la referencia ProMax.
+
+Ficha pública productos/telf039-redmi-note-17-pro-5g-512gb/ ya pasó HTTP/SHA y Chromium390/1280 con enlaces válidos. Primarios inmutables reportes/continuacion-158/http-publicacion.json yqa-publica/movil.json; primera prueba HTTP2026-12-11T04:27:51.645191+00:00, PDP SHA8cf3be9dd98a3c977939f651186a642f8d13a62da874b19d8d97c84b59d0a621. No regenerar esePDP para registrar prioridad. Registro original lo clasifica nuevo; comprobar trasPages queTELF039 aparezca primero enrecientes, con móvil2columnas y escritorio5, Recomendadosmanual conservado.
+
+Fábrica: entrega ya realizada y releída enissue91#issuecomment-7609874597, request_idct-signature-alta-telf039-158-20261211-858ddbd1ab23. No duplicar ni atribuir piezas finales sin comprobante propio. Otros pendientes individuales y estuches excluidos se conservan; no modificar motores deFábrica/Sincronización/observador/Merchant. Costo adicional0.
+
 ## Altas153 R20 — 09/12/2026, Guayaquil
 
 Tres altas verificadas por HTTP y Chromium públicos390/1280: TRIP030, AUDI140, JUGU178. Total1240productos y1048portadas;1237productos y1045portadas anteriores conservados. Reutilizar los tres maestros153 y nueveWebP, sin regenerarlos. Fuente593R20, SHA6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed, lector/adaptador/checkout originales; sin modificar el normalizador ni observador. Conservar originales de identificación privados y fuente de clasificación del propietario, sin inferir fabricante o licencia de personajes.

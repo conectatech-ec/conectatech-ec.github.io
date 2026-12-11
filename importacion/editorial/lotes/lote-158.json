@@ -2,7 +2,7 @@
   "version": 1,
   "lote": "editorial-158",
   "maximo": 30,
-  "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+  "estado": "PUBLICADO_VERIFICADO",
   "skus": [
     "TELF039"
   ],
@@ -43,9 +43,17 @@
       "sha256Foto": "858ddbd1ab231b095799dfa39e02409cea90a02a3c542d65a876c927187437f4",
       "causa": "Alta nueva; propietario confirma PRO, no PRO MAX; identidad y presentación comercial cotejadas.",
       "lote": "editorial-158",
-      "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+      "estado": "PUBLICADO_VERIFICADO",
       "publicacionVerificada": null,
-      "mostrarTituloEnFicha": true
+      "mostrarTituloEnFicha": true,
+      "verificacionAltaSKU": {
+        "fecha": "2026-12-11T04:27:51.645191+00:00",
+        "reporteHTTP": "reportes/continuacion-158/http-publicacion.json",
+        "sha256InformeHTTP": "cc1e3e7ba7f8a2a75d9bdce67dc0d0ff664e74a62938428937f18875cb79d94f",
+        "reporteChromium": "reportes/continuacion-158/qa-publica/movil.json",
+        "sha256InformeChromium": "47887baab47326fbf6db8140ee002dddbc61e1c4ccabc036d02abd8778807235",
+        "esAltaNueva": true
+      }
     }
   }
 }
