@@ -52,9 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Lectura oficial de metadatos de namespace/deployments para identificar destino real; propuesta revisable enPR396, no ejecutada",
-    "No repetir instalación ni probar pedido con permisos3/0/3 consumidos; mantener la misma clave",
-    "Cerrar elegibilidad individual y condiciones operativas sólo para apertura posterior; políticas aprobadas conservadas"
+    "Corregir offline enPR396 la espera y acreditación del DO tras publicación; namespace real correcto y una versión actual100% comprobados en48679499929",
+    "No repetir instalación con permisos3/0/3 consumidos; misma clave y una prueba sintética restante sin autorización de instalación nueva",
+    "FeedR17 requiere regeneración por productor original contraR20: cuatro diferencias porSKU ya coordinadas enPR363; conservar exclusiones"
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -1141,5 +1141,44 @@
     "quote_confirm_persistence_dedup_cancellation_executed": false,
     "source_not_modified": true,
     "cost_usd": 0
+  },
+  "consulta_metadatos_almacenamiento": {
+    "run": 48679499929,
+    "status": "READ_ONLY_METADATA_COMPLETED",
+    "pr396_commit": "43a7961fa2256a5e8860db7335983ce3efa766e7",
+    "coordination_comment": 7605108549,
+    "provider_namespace_matches_worker_class_sqlite": true,
+    "current_version_count": 1,
+    "current_version_full_traffic": true,
+    "store_runtime_verified": false,
+    "root_cause_remotely_proven": false,
+    "preparation_gap": "El ejecutor no contempla la adopción diferida de código del DO; corregir readiness offline sin cambiar estrategia ni binding.",
+    "worker_puts": 0,
+    "synthetic_posts": 0,
+    "settings_unchanged": true,
+    "cumulative_counters": {
+      "installation_puts": 3,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 3
+    },
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "reader_approval_consumed": true,
+    "new_installation_permission": false
+  },
+  "continuidad_comercial_lectura_metadatos": {
+    "main_at_read": "c6c0d940d8c735e4ba095382782dc02850989263",
+    "cut_date": "2026-12-09",
+    "sequence": 20,
+    "source_sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "source_generated_at": "2026-12-10T03:14:29.000Z",
+    "source_expires_at": "2026-12-11T03:14:29.000Z",
+    "feed_branch_head": "cfe8f2e9b65c5db83909da82a016e6107c48bb5d",
+    "original_producer_coordination_comment": 7574464720,
+    "feed_producer_not_duplicated": true,
+    "worker_inventory_not_queried_in_metadata_read": true,
+    "approved_policies_changed": false,
+    "shipping_and_refund_capacity_gate_only_opening": true,
+    "excluded_36_preserved": true,
+    "historical_922_preserved": true
   }
 }

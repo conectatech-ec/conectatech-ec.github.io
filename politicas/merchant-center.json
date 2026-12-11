@@ -35,9 +35,9 @@
     "no_defectuoso": "A cargo del comprador cuando la devolución sea por su decisión y legalmente proceda."
   },
   "bloqueos": [
-    "Renovación técnica puntual para una instalación temporal y reversión adicionales del GET corregido, sin reiniciar1/0/1",
-    "Cierre de prueba sintética y consulta independiente con control durable de duplicados",
-    "Apertura posterior: condiciones reales del repartidor, capacidad del reembolso aprobado, lista final por SKU y autorización comercial"
+    "Cierre de prueba privada tras corrección de readiness enPR396 y autorización técnica concreta futura; no habilitar ventas para superarCOMPRA_NO_HABILITADA",
+    "Apertura posterior: cobertura, tarifa final, días, hora de corte y plazo real del repartidor; capacidad de acreditar reembolsos en7días ya aprobados",
+    "Catálogo final porSKU contra fuente593 vigente, publicar selectivamente páginas preparadas y habilitar únicamenteFree_listings tras autorización comercial"
   ],
   "configuracion_cuenta_modificada": false,
   "feed_modificado": false,
@@ -169,7 +169,7 @@
     "fuente_pais_idioma_procesamiento": "COMPROBADOS",
     "politicas_y_enlaces_borrador": "CONSERVAR_APROBADOS_SIN_PUBLICAR",
     "configuracion_de_devoluciones_en_google": "RECOMENDADA_OPCIONAL; NO CREAR DATOS NO CONFIRMADOS",
-    "datos_tecnicos_feed": "449_PREPARADOS_R16;404_CON_STOCK;45_AGOTADOS; DESTINOS_EXCLUIDOS; NO_LISTA_FINAL_ELEGIBLE",
+    "datos_tecnicos_feed": "450_PREPARADOS_R17;403_CON_STOCK;47_AGOTADOS;4_DIFERENCIAS_R20_COORDINADAS;DESTINOS_EXCLUIDOS;NO_LISTA_FINAL_ELEGIBLE",
     "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION",
     "procesamiento_google": "OBSERVADO_30NOV_10H:442_SIN_ERRORES_BASICOS; IMPORTACION_XML_443_POSTERIOR_NO_ACREDITADA"
   },
@@ -371,9 +371,9 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "bloqueos_tecnicos_actuales": [
-    "STORE_RUNTIME_NOT_IDENTIFIED: el desafío recibeCOMPRA_NO_HABILITADA sin Store, sin POST ni pedido",
-    "Propuesta de lectura oficial de namespace/deployments del proveedor enPR396; control de lectura adicionalfalse; no otra instalación",
-    "FeedR17 pendiente de actualización por productor original: diferencias poridentificador ya coordinadas, sin reabrir las políticas"
+    "Corregir offline enPR396 la espera y acreditación del DO tras publicación; namespace real correcto y una versión actual100% comprobados en48679499929",
+    "No repetir instalación con permisos3/0/3 consumidos; misma clave y una prueba sintética restante sin autorización de instalación nueva",
+    "FeedR17 requiere regeneración por productor original contraR20: cuatro diferencias porSKU ya coordinadas enPR363; conservar exclusiones"
   ],
   "actualizacion_20261208": {
     "checkout_publico": false,
@@ -575,5 +575,44 @@
     "original_runner_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
     "public_checkout_closed": true,
     "cost_usd": 0
+  },
+  "consulta_metadatos_almacenamiento": {
+    "run": 48679499929,
+    "status": "READ_ONLY_METADATA_COMPLETED",
+    "pr396_commit": "43a7961fa2256a5e8860db7335983ce3efa766e7",
+    "coordination_comment": 7605108549,
+    "provider_namespace_matches_worker_class_sqlite": true,
+    "current_version_count": 1,
+    "current_version_full_traffic": true,
+    "store_runtime_verified": false,
+    "root_cause_remotely_proven": false,
+    "preparation_gap": "El ejecutor no contempla la adopción diferida de código del DO; corregir readiness offline sin cambiar estrategia ni binding.",
+    "worker_puts": 0,
+    "synthetic_posts": 0,
+    "settings_unchanged": true,
+    "cumulative_counters": {
+      "installation_puts": 3,
+      "synthetic_post_attempts": 0,
+      "reversion_puts": 3
+    },
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "reader_approval_consumed": true,
+    "new_installation_permission": false
+  },
+  "continuidad_comercial_lectura_metadatos": {
+    "main_at_read": "c6c0d940d8c735e4ba095382782dc02850989263",
+    "cut_date": "2026-12-09",
+    "sequence": 20,
+    "source_sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "source_generated_at": "2026-12-10T03:14:29.000Z",
+    "source_expires_at": "2026-12-11T03:14:29.000Z",
+    "feed_branch_head": "cfe8f2e9b65c5db83909da82a016e6107c48bb5d",
+    "original_producer_coordination_comment": 7574464720,
+    "feed_producer_not_duplicated": true,
+    "worker_inventory_not_queried_in_metadata_read": true,
+    "approved_policies_changed": false,
+    "shipping_and_refund_capacity_gate_only_opening": true,
+    "excluded_36_preserved": true,
+    "historical_922_preserved": true
   }
 }
