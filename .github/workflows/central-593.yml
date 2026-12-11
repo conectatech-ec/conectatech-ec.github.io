@@ -251,40 +251,73 @@ jobs:
     if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[checkout-private-396]')
     environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 823480f2cfbd71d17301427a97452b6b2aae8351
+          path: execution
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/checkout@v4
+        with:
+          ref: 7439ac8040d6fac4219f9bca145b3897015d4bb9
           path: approved
           persist-credentials: false
           sparse-checkout: automatizacion
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Consulta autorizada de dos metadatos; cero escrituras
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lectura autenticada y diagnostico preciso antes de cualquier PUT
+        run: python execution/.github/scripts/checkout-pr396-run.py --prepare
         env:
+          CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
+          GITHUB_TOKEN: ${{ github.token }}
           CHECKOUT_APPROVED_REPO: ${{ github.workspace }}/approved
-          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-metadata
+          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-evidence
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
           CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
-        run: |
-          python - <<'PY'
-          import hashlib,os,runpy,sys
-          from pathlib import Path
-          p=Path(os.environ['CHECKOUT_APPROVED_REPO'])/'automatizacion/revision-checkout/soporte-store-48612697994/leer-metadatos-proveedor.py'
-          if hashlib.sha256(p.read_bytes()).hexdigest()!='d20be46b510e7fc98623c670e60c98672f78cfb9df82b177cd208edec0a9668a':
-              raise SystemExit('METADATA_CODE_IDENTITY_CHANGED')
-          sys.argv=[str(p),'--read-provider-metadata']
-          runpy.run_path(str(p),run_name='__main__')
-          PY
-      - name: Conservar únicamente recibo filtrado
+      - name: Conservar respaldo recuperable antes de la instalacion
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkout-pr396-backup-sealed
+          path: checkout-pr396-evidence/backup.sealed.json
+          retention-days: 1
+          if-no-files-found: error
+      - name: Una instalacion temporal, una prueba sintetica y reversion especifica autorizadas
+        run: python execution/.github/scripts/checkout-pr396-run.py --run
+        env:
+          CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
+          GITHUB_TOKEN: ${{ github.token }}
+          CHECKOUT_APPROVED_REPO: ${{ github.workspace }}/approved
+          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-evidence
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+      - name: Verificar recuperacion incluso si falla el paso anterior
+        if: always()
+        run: python execution/.github/scripts/checkout-pr396-run.py --recover
+        env:
+          CHECKOUT_EXECUTOR_REPO: ${{ github.workspace }}/execution
+          GITHUB_TOKEN: ${{ github.token }}
+          CHECKOUT_APPROVED_REPO: ${{ github.workspace }}/approved
+          CHECKOUT_EXECUTION_OUTPUT: ${{ github.workspace }}/checkout-pr396-evidence
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PILOT_TOKEN: ${{ secrets.PILOT_TOKEN }}
+          CF_FREE_ONLY_CONFIRMED: ${{ vars.CF_FREE_ONLY_CONFIRMED }}
+      - name: Conservar recibo sin datos privados
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: checkout-pr396-provider-metadata
-          path: checkout-pr396-metadata/provider-metadata-diagnostic.json
+          name: checkout-pr396-remote-receipt
+          path: checkout-pr396-evidence/receipt.json
           retention-days: 7
           if-no-files-found: error
 
