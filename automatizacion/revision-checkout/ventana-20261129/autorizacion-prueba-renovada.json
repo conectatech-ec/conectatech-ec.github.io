@@ -1,0 +1,201 @@
+{
+  "schema": "conectatech.checkout-private-execution-authorization.v1",
+  "status": "CONSUMED_STORE_RUNTIME_PROOF_FAILED_RESTORATION_VERIFIED",
+  "authorization_granted": false,
+  "artifact_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
+  "execution_parent": "1f316091686144a78a801cbd06ff94d5ff9385fd",
+  "execution_workflow": ".github/workflows/central-593.yml",
+  "execution_job": "prueba_privada_checkout_396",
+  "module_patch_sha256": "b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab",
+  "executor_sha256": "c0a97e7d7372929c32346f4394828f5edc751b57390b0a4f4a2ae1722a2b8b00",
+  "execution_patch_sha256": "c66f6abecb6513084fe772f76538b385930408af851bc29c2b2f0751c6bdda80",
+  "modules": [
+    {
+      "module": "checkout-entry.mjs",
+      "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "candidate_sha256": "795ce9c87b455865f5c1692b37d1e013c665495a8a659b48cbf5c19e763c8b0a"
+    },
+    {
+      "module": "checkout-store.mjs",
+      "before_sha256": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    },
+    {
+      "module": "messenger-store.mjs",
+      "before_sha256": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+      "candidate_sha256": "0c15e827437c8b4daaa273e842cc7d09d8fce388d1db6e7b4c7d12ee44b566c9"
+    },
+    {
+      "module": "shared-hub.mjs",
+      "before_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+      "candidate_sha256": "c063dedaf0482e653f2bf6f1e7e2794713e3069873466483f6e8abf0e176d9f2"
+    }
+  ],
+  "source": {
+    "cut_date": "2026-12-09",
+    "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "sequence": 20,
+    "generated_at": "2026-12-10T03:14:29.000Z",
+    "expires_at": "2026-12-11T03:14:29.000Z",
+    "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+    "adap004": {
+      "stock": 11,
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    }
+  },
+  "source_effective_read_run": 48466728465,
+  "source_effective_read_scope": "ORIGINAL_READER_BLOCK_CONFIRMED; APPROVED_CANDIDATE_READER_VERIFIED_IN_MEMORY_ONLY",
+  "new_reader_required": true,
+  "negative_stock_isolated_skus": [
+    "TELF001"
+  ],
+  "checkout_products_in_stock_in_memory": 900,
+  "current_public_checkout_closed": true,
+  "public_checkout_enabled": false,
+  "source_expires_at": "2026-12-11T03:14:29.000Z",
+  "expires_at": "2026-12-11T03:09:29Z",
+  "expiry_quito": "2026-12-10T22:09:29-05:00",
+  "latest_start_quito": "2026-12-10T22:06:29-05:00",
+  "historical_counters": {
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2
+  },
+  "additional_scope_requested": {
+    "installation_puts": 1,
+    "remaining_synthetic_post_budget": 1,
+    "specific_reversion_puts": 1
+  },
+  "cumulative_maximums_if_approved": {
+    "installation_puts": 3,
+    "synthetic_post_attempts": 1,
+    "reversion_puts": 3
+  },
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "runtime_attestation": {
+    "protocol": "CT_PR396_RUNTIME_V1",
+    "expected_fingerprint_sha256": "3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596",
+    "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
+    "full_module_bytes_verified_separately": true,
+    "challenge_bytes": 32,
+    "response_hmac": "HMAC_SHA256_EXISTING_PILOT_TOKEN_CHECKOUT_PREFIX",
+    "probe_sql_statements": 0,
+    "probe_source_reads": 0,
+    "bypasses_existing_host_cleanup_for_probe_only": true,
+    "order_window_renewed": true,
+    "new_owner_installation_approval_required": true,
+    "new_installation_permission_created": false,
+    "status": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+    "new_checks_passed": 18
+  },
+  "sku": "ADAP004",
+  "quantity": 1,
+  "synthetic_shipping_cents": 500,
+  "synthetic_shipping_is_commercial_approval": false,
+  "existing_completed_test_must_be_reused": true,
+  "opaque_or404_or_unsigned_state_never_allows_post": true,
+  "rollback_required_even_on_failure": true,
+  "unrelated_modules_and_settings_must_match_capture": true,
+  "permissions_or_binding_changes": false,
+  "remote_installation_executed": true,
+  "cost_additional_usd": 0,
+  "preserved_receipts": {
+    "first": "resultado-46487571615.json",
+    "last": "resultado-47995792869.json",
+    "offline": "soporte-store-47995792869/store-diagnostic.json"
+  },
+  "support_tests_preserved_without_repeat": {
+    "runtime_attestation": 18,
+    "offline_diagnostic": 24
+  },
+  "new_derivation_checks_passed": 5,
+  "renewed_runtime_and_expiry_verified": true,
+  "module_and_execution_patch_inverses_exact": true,
+  "historical_authorization_granted": true,
+  "approved_review_commit": "d649c6322ce6e68b5e45b1b5fac1557b3a85ff20",
+  "attempt_run": 48612697994,
+  "execution_commit": "9b807efa3c4f7d7850d19f193d68c7938f11f592",
+  "consumed_counters": {
+    "installation_puts": 3,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 3
+  },
+  "remaining_installation_authorizations": 0,
+  "remaining_specific_reversion_authorizations": 0,
+  "remaining_synthetic_post_budget": 1,
+  "remote_test_completed": false,
+  "synthetic_post_executed": false,
+  "store_runtime_verified": false,
+  "restoration_verified": true,
+  "original_runner_restored_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
+  "automatic_retry_authorized": false,
+  "provider_metadata_read_proposal": {
+    "status": "READ_ONLY_METADATA_COMPLETED_AUTHORIZATION_CONSUMED",
+    "authorization_granted": false,
+    "code_path": "automatizacion/revision-checkout/soporte-store-48612697994/leer-metadatos-proveedor.py",
+    "code_sha256": "d20be46b510e7fc98623c670e60c98672f78cfb9df82b177cd208edec0a9668a",
+    "source_receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
+    "new_metadata_gets_maximum": 2,
+    "original_settings_gets": 2,
+    "worker_application_gets": 0,
+    "worker_puts": 0,
+    "synthetic_post_attempts": 0,
+    "objects_or_storage_reads": 0,
+    "token_permission_changes": false,
+    "existing_sdk_changed": false,
+    "existing_environment": "conectatech-piloto-gratis",
+    "existing_workflow_job": "prueba_privada_checkout_396",
+    "new_workflow": false,
+    "private_values_exported": false,
+    "paths": [
+      "GET /workers/durable_objects/namespaces?per_page=1000&page=1",
+      "GET /workers/scripts/conectatech-comercial-piloto/deployments"
+    ],
+    "why_new_scope_required": "Original CFClient.request allows only settings/content GET and content PUT; namespace/deployment metadata are outside that transport allowlist. No new token permission requested.",
+    "local_checks_passed": 5,
+    "cost_usd": 0,
+    "authorization_source": "Dirección General, autorización de consulta y desbloqueo definitivo en conversación empresarial; dos rutas GET propuestas, sin instalaciones, configuración, pedidos ni ampliación de token",
+    "authorized_at_utc": "2026-12-11T00:08:30Z",
+    "execution_limit": 1,
+    "automatic_retries_authorized": false,
+    "historical_owner_authorization_granted": true,
+    "execution_run": 48679499929,
+    "execution_commit": "0908152e4911cbdbac2b2e2bacc3138b8ab0c1ab",
+    "authorization_commit": "823480f2cfbd71d17301427a97452b6b2aae8351",
+    "runner_restored_commit": "7051fd3633de0edacf9ca398a36b09fb7f97ea31",
+    "runner_restored_blob_sha": "27cd206368d133d140dec9678eaaf47f5fe7ec6c",
+    "metadata_gets_consumed": 2,
+    "original_settings_gets_consumed": 2,
+    "remaining_authorized_executions": 0,
+    "result_path": "automatizacion/revision-checkout/soporte-store-48612697994/provider-metadata-diagnostic.json",
+    "provider_checks": {
+      "namespace_found": true,
+      "provider_script_matches_expected_worker": true,
+      "provider_class_matches_expected_class": true,
+      "sqlite_backend": true,
+      "store_runtime_identified": false,
+      "provider_namespace_target_verified": true,
+      "active_versions_count": 1,
+      "single_full_traffic_version": true,
+      "version_set_sha256": "ce2732847e88ec6a115ad8464c5513ef5dd28f3c9a7ec964784385fd7227c6a8"
+    },
+    "root_cause_proven": false,
+    "next_action": "CODEX: correlacionar offline el código de DO ejecutado y las versiones del último intento; no otra instalación diagnóstica. Registro de namespace correcto y una sola versión actual al100%, sin acreditar runtime anterior ni eliminar el control de cierre.",
+    "analysis": {
+      "namespace_destination_verified": true,
+      "wrong_namespace_or_worker_not_observed": true,
+      "single_current_deployment_full_traffic": true,
+      "previous_attempt_runtime_version_proven": false,
+      "actual_store_runtime_not_attested": true,
+      "root_cause_proven": false,
+      "proven_preparation_gap": "The executor calls runtime attestation immediately after bundle/settings settling, without accounting for Durable Object deferred code adoption.",
+      "documented_provider_default_delay_seconds": 300,
+      "explicit_strategy_write_only": true,
+      "live_strategy_not_assumed_verified": true,
+      "likely_explanation": "New Entry was active while the already-running DO still executed permanent checkout code; compatible with the received COMPRA_NO_HABILITADA without Store marker, but not conclusively demonstrated by the two metadata reads.",
+      "next_support_scope": "Offline correction of executor readiness; retain HMAC nonce/fingerprint fail-closed before state/order, one synthetic budget and same key, specific restoration, no binding/strategy change, no installation just for diagnosis.",
+      "source": "https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/"
+    }
+  }
+}

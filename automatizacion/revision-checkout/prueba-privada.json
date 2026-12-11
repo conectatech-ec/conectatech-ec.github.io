@@ -1,0 +1,148 @@
+{
+  "schema": "conectatech.checkout-private-test-proposal.v1",
+  "status": "AUTHORIZED_INTERVENTION_CONSUMED_STORE_PROOF_FAILED_RESTORATION_VERIFIED",
+  "base_commit": "1f316091686144a78a801cbd06ff94d5ff9385fd",
+  "modules": [
+    {
+      "module": "checkout-entry.mjs",
+      "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "candidate_sha256": "795ce9c87b455865f5c1692b37d1e013c665495a8a659b48cbf5c19e763c8b0a"
+    },
+    {
+      "module": "checkout-store.mjs",
+      "before_sha256": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    },
+    {
+      "module": "messenger-store.mjs",
+      "before_sha256": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+      "candidate_sha256": "0c15e827437c8b4daaa273e842cc7d09d8fce388d1db6e7b4c7d12ee44b566c9"
+    },
+    {
+      "module": "shared-hub.mjs",
+      "before_sha256": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9",
+      "candidate_sha256": "c063dedaf0482e653f2bf6f1e7e2794713e3069873466483f6e8abf0e176d9f2"
+    }
+  ],
+  "patch_sha256": "b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab",
+  "expiry_utc": "2026-12-11T03:09:29Z",
+  "public_checkout_enabled": false,
+  "public_deliveries": [],
+  "new_permissions": false,
+  "new_credentials": false,
+  "max_synthetic_orders": 1,
+  "sku": "ADAP004",
+  "synthetic_shipping_cents": 500,
+  "source": "existing_sourceProvider_without_bypass",
+  "required_puts_if_authorized": {
+    "installation": 1,
+    "specific_reversion": 1
+  },
+  "cost_additional_usd": 0,
+  "remote_test_executed": false,
+  "new_targeted_checks_passed": 5,
+  "source_preflight": {
+    "cut_date": "2026-12-09",
+    "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "sequence": 20,
+    "generated_at": "2026-12-10T03:14:29.000Z",
+    "expires_at": "2026-12-11T03:14:29.000Z",
+    "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+    "adap004": {
+      "stock": 11,
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    },
+    "expiry": "2026-12-11T03:09:29Z",
+    "current_worker_read_run": 48466728465,
+    "reader_candidate_in_memory_only": true,
+    "effective_checkout_in_stock_count_in_candidate_memory": 900,
+    "negative_stock_excluded_skus": [
+      "TELF001"
+    ],
+    "read_only_before_patch_failed": true
+  },
+  "renewal_only_change": "Runtime challenge and one pre-cleanup host hook; no renewal of the order-test window",
+  "identity_read": {
+    "run": 48466728465,
+    "worker_puts": 0,
+    "synthetic_posts": 0,
+    "reader_candidate_in_memory_verified": true
+  },
+  "authorization_granted": false,
+  "installation_blocked_until": [
+    "MISMO_SHA_VALIDADO_Y_PUBLICADO_POR_FLUJO_ORIGINAL",
+    "FUENTE_EFECTIVA_VIGENTE_Y_COINCIDENTE_INMEDIATAMENTE_ANTES_DE_PUT",
+    "CONCURRENCIA_Y_RESPALDO_RECUPERABLE_VERIFICADOS",
+    "NUEVO_DELTA_TRES_MODULOS_REVISADO_Y_PERMISO_NUEVO_DEL_PROPIETARIO"
+  ],
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "preexisting_completed_test_check_required": true,
+  "synthetic_shipping_is_commercial_approval": false,
+  "precreation_protocol": "CT_PR396_STATE_V1",
+  "get_route_support_receipt": "46487571615",
+  "previous_attempt": {
+    "run": 47995792869,
+    "receipt_sha256": "581d18d5420df277ee3ff957372a29d32d1b1bde60d555ea2aa0e7fde398846c",
+    "installation_puts": 2,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 2
+  },
+  "cumulative_maximums_after_approval": {
+    "installation_puts": 3,
+    "synthetic_post_attempts": 1,
+    "reversion_puts": 3
+  },
+  "additional_scope_requested": {
+    "installation_puts": 1,
+    "synthetic_post_attempts_up_to_remaining_total_budget": 1,
+    "reversion_puts": 1
+  },
+  "authorization_scope": "DG_EXPRESS_CONTINUATION_ONE_ADDITIONAL_INSTALL_AND_SPECIFIC_ROLLBACK_POST_TOTAL_ONE",
+  "previously_verified_source_receipt_preserved": true,
+  "attempted": true,
+  "remote_test_completed": false,
+  "attempt_run": 48612697994,
+  "consumed_counters": {
+    "installation_puts": 3,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 3
+  },
+  "restoration_verified": true,
+  "automatic_repeat_authorized": false,
+  "executed_candidate_preserved": {
+    "commit": "0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e",
+    "patch_sha256": "481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0",
+    "module_sha256": {
+      "checkout-entry.mjs": "28d3b388c332e0b4df04b1014bc4661b5c179bf90a618c1033083db6351948db",
+      "checkout-store.mjs": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    },
+    "receipt": "resultado-47995792869.json",
+    "authorization_consumed": true
+  },
+  "runtime_attestation": {
+    "protocol": "CT_PR396_RUNTIME_V1",
+    "expected_fingerprint_sha256": "3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596",
+    "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
+    "full_module_bytes_verified_separately": true,
+    "challenge_bytes": 32,
+    "response_hmac": "HMAC_SHA256_EXISTING_PILOT_TOKEN_CHECKOUT_PREFIX",
+    "probe_sql_statements": 0,
+    "probe_source_reads": 0,
+    "bypasses_existing_host_cleanup_for_probe_only": true,
+    "order_window_renewed": true,
+    "new_owner_installation_approval_required": true,
+    "new_installation_permission_created": false,
+    "status": "REMOTE_CHALLENGE_FAILED_STORE_NOT_IDENTIFIED",
+    "new_checks_passed": 18,
+    "remote_runtime_verified": false
+  },
+  "historical_authorization_granted": true,
+  "candidate_status": "REMOTE_STORE_PROOF_FAILED",
+  "historical_window_renewal_note": "testUntil; store unchanged; no new test idempotency key",
+  "remaining_installation_puts": 0,
+  "remaining_specific_reversion_puts": 0,
+  "reader_delta": "Authenticate signed negative stock in complete projection; retain SHARED_STOCK_INVALID block and checkout exclusion. No stock changes.",
+  "support_18_checks_preserved_not_repeated": true,
+  "new_runtime_fingerprint_verified_after_window_change": true
+}

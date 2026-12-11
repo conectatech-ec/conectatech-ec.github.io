@@ -20,7 +20,9 @@ mock.method(Date,'now',()=>now);after(()=>mock.restoreAll());
 const ids=['TELF017','TELF018','TELF019','TELF001','REL046',...guards];
 const source={schema:'conectatech.commercial.v1',source:{sha256:cutSha,cut_date:'2026-11-02',generated_at:generated},normalized_at:generated,published_at:null,expires_at:'2026-11-03T22:48:22.000Z',products:ids.map(sku=>({sku,source_name:'SYNTHETIC RAW '+sku,variant_gb:[128],name:'Nombre anterior '+sku,availability:guards.includes(sku)?'blocked':'in_stock',blocked_reasons:guards.includes(sku)?['IDENTITY_VARIANT_REVIEW']:[],prices:guards.includes(sku)?null:{currency:'USD',promo_cash_cents:1234,pvp_card_cents:1567},web:{url:'https://conectatech-ec.github.io/productos/'+sku.toLowerCase()+'/'}}))};
 const seed={fuente_fecha:generated,productos:ids.map(sku=>({sku,nombre:'Nombre anterior '+sku,public_name:'Nombre anterior '+sku,descripcion:'Descripción conservada',caracteristicas:{Material:'Conservado'},foto:null,foto_sha256:null,banner:null,banner_sha256:null,promo:12.34,pvp:15.67,stock:1,url:'https://conectatech-ec.github.io/productos/'+sku.toLowerCase()+'/'}))};
-write(runtime,'central/current.json',source);write(runtime,'central/enrichment.json',{schema:'conectatech.enrichment.v1',products:{}});write(runtime,'central/source-attestations.json',{});write(runtime,'generated/catalogo.json',seed);write(runtime,'generated/alex-productos-extra.json',{productos:[]});fs.copyFileSync(path.join(reference,'automatizacion/alex-policy.json'),path.join(runtime,'alex-policy.json'));
+write(runtime,'central/current.json',source);write(runtime,'central/enrichment.json',{schema:'conectatech.enrichment.v1',products:{}});// This legacy presentation harness explicitly approves only its synthetic cut.
+// Production attestations and automatic published-source checks are unchanged.
+write(runtime,'central/source-attestations.json',{[cutSha]:{cut_date:'2026-11-02',generated_at:'2026-11-02T05:00:00.000Z',identity_verified_skus:ids.filter(sku=>!guards.includes(sku)),preserve_blocks:true}});write(runtime,'generated/catalogo.json',seed);write(runtime,'generated/alex-productos-extra.json',{productos:[]});fs.copyFileSync(path.join(reference,'automatizacion/alex-policy.json'),path.join(runtime,'alex-policy.json'));
 write(runtime,'marketplace-library.json',{schema:'conectatech.approved_library.handoff.v1',live_registry_connection_verified:false,no_send_to_buyers:true,messaging_enabled:false,products:{}});
 write(runtime,'alex-signature-release.json',{schema:'conectatech.alex.signature.private.v1',scope:'private_simulator',owner_approved:false,external_delivery_allowed:false,products:{}});
 const consumer=await import(pathToFileURL(path.join(runtime,'central-source.mjs'))),catalog=await import(pathToFileURL(path.join(runtime,'alex-catalog.mjs'))),alex=await import(pathToFileURL(path.join(runtime,'alex.mjs'))),store=await import(pathToFileURL(path.join(runtime,'alex-store.mjs'))),live=await import(pathToFileURL(path.join(runtime,'live.mjs')));
@@ -124,6 +126,13 @@ test('Official editorial activo and prefix exclusions use the existing fallback 
   const f=fixture('editorial-'+name),data={...config,productos:{REL046:{titulo:'Must not apply',subtitulo:''}}};write(f.root,'importacion/editorial/publicados.json',data);write(f.root,'assets/editorial-titulos-datos.js','window.CONECTATECH_TITULOS_PRO_DATOS='+JSON.stringify(data)+';\n');
   const record={...f.record,title:'Nombre anterior REL046'};write(f.root,'exportaciones/contenido-multicanal.csv',csv(['sku','title','image_link'],record));write(f.root,'exportaciones/meta-catalogo-piloto.csv',csv(['id','title','image_link'],record));assert.equal(preparePresentation(f.root).products.REL046.display_title,'Nombre anterior REL046');
  }
+});
+test('Unapproved synthetic shared cut is rejected before presentation or quotation',async()=>{
+ const {publishedSourceEvidence}=await import(pathToFileURL(path.join(runtime,'shared-hub.mjs')));
+ const f=sharedFixture(null),unapproved='b'.repeat(64);
+ const pointer={fecha_corte:'2026-11-02',origen_sha256:unapproved,referencia:'datos-593/corte-comercial-publico-validado.json'};
+ const cut={fecha_corte:'2026-11-02',sha256_original:unapproved};
+ await assert.rejects(publishedSourceEvidence(pointer,cut,f.compiled,now),/SHARED_HUB_ATTESTATION_REQUIRED/);
 });
 function sharedFixture(presentation,failPresentation=false){
  const compiled=structuredClone(source);compiled.source.sha256='c'.repeat(64);compiled.source.cut_date='2026-11-01';compiled.source.generated_at='2026-11-01T22:48:22.000Z';compiled.expires_at='2026-11-02T22:48:22.000Z';
