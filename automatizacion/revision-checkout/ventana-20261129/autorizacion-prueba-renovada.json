@@ -131,8 +131,8 @@
   "original_runner_restored_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
   "automatic_retry_authorized": false,
   "provider_metadata_read_proposal": {
-    "status": "AUTHORIZED_SINGLE_READ_PENDING_EXECUTION",
-    "authorization_granted": true,
+    "status": "READ_ONLY_METADATA_COMPLETED_AUTHORIZATION_CONSUMED",
+    "authorization_granted": false,
     "code_path": "automatizacion/revision-checkout/soporte-store-48612697994/leer-metadatos-proveedor.py",
     "code_sha256": "d20be46b510e7fc98623c670e60c98672f78cfb9df82b177cd208edec0a9668a",
     "source_receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
@@ -158,6 +158,44 @@
     "authorization_source": "Dirección General, autorización de consulta y desbloqueo definitivo en conversación empresarial; dos rutas GET propuestas, sin instalaciones, configuración, pedidos ni ampliación de token",
     "authorized_at_utc": "2026-12-11T00:08:30Z",
     "execution_limit": 1,
-    "automatic_retries_authorized": false
+    "automatic_retries_authorized": false,
+    "historical_owner_authorization_granted": true,
+    "execution_run": 48679499929,
+    "execution_commit": "0908152e4911cbdbac2b2e2bacc3138b8ab0c1ab",
+    "authorization_commit": "823480f2cfbd71d17301427a97452b6b2aae8351",
+    "runner_restored_commit": "7051fd3633de0edacf9ca398a36b09fb7f97ea31",
+    "runner_restored_blob_sha": "27cd206368d133d140dec9678eaaf47f5fe7ec6c",
+    "metadata_gets_consumed": 2,
+    "original_settings_gets_consumed": 2,
+    "remaining_authorized_executions": 0,
+    "result_path": "automatizacion/revision-checkout/soporte-store-48612697994/provider-metadata-diagnostic.json",
+    "provider_checks": {
+      "namespace_found": true,
+      "provider_script_matches_expected_worker": true,
+      "provider_class_matches_expected_class": true,
+      "sqlite_backend": true,
+      "store_runtime_identified": false,
+      "provider_namespace_target_verified": true,
+      "active_versions_count": 1,
+      "single_full_traffic_version": true,
+      "version_set_sha256": "ce2732847e88ec6a115ad8464c5513ef5dd28f3c9a7ec964784385fd7227c6a8"
+    },
+    "root_cause_proven": false,
+    "next_action": "CODEX: correlacionar offline el código de DO ejecutado y las versiones del último intento; no otra instalación diagnóstica. Registro de namespace correcto y una sola versión actual al100%, sin acreditar runtime anterior ni eliminar el control de cierre.",
+    "analysis": {
+      "namespace_destination_verified": true,
+      "wrong_namespace_or_worker_not_observed": true,
+      "single_current_deployment_full_traffic": true,
+      "previous_attempt_runtime_version_proven": false,
+      "actual_store_runtime_not_attested": true,
+      "root_cause_proven": false,
+      "proven_preparation_gap": "The executor calls runtime attestation immediately after bundle/settings settling, without accounting for Durable Object deferred code adoption.",
+      "documented_provider_default_delay_seconds": 300,
+      "explicit_strategy_write_only": true,
+      "live_strategy_not_assumed_verified": true,
+      "likely_explanation": "New Entry was active while the already-running DO still executed permanent checkout code; compatible with the received COMPRA_NO_HABILITADA without Store marker, but not conclusively demonstrated by the two metadata reads.",
+      "next_support_scope": "Offline correction of executor readiness; retain HMAC nonce/fingerprint fail-closed before state/order, one synthetic budget and same key, specific restoration, no binding/strategy change, no installation just for diagnosis.",
+      "source": "https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/"
+    }
   }
 }

@@ -1,0 +1,53 @@
+{
+  "schema": "conectatech.pr396.provider-metadata-execution.v1",
+  "operation": "READ_ONLY_METADATA",
+  "execution_run": 48679499929,
+  "execution_commit": "0908152e4911cbdbac2b2e2bacc3138b8ab0c1ab",
+  "approved_code_sha256": "d20be46b510e7fc98623c670e60c98672f78cfb9df82b177cd208edec0a9668a",
+  "result_sha256": "6d98d131e549fa028480799947ac3c7e8ffd6f09ed8bb2cef49db9dcf93e0e5d",
+  "artifact": {
+    "id": 16471276870,
+    "archive_sha256": "7d4590e887c01cbae95e93f879dc22dbbf1902826c48206b165892c8fbdeeeae"
+  },
+  "runner_restore": {
+    "commit": "7051fd3633de0edacf9ca398a36b09fb7f97ea31",
+    "original_blob_sha": "27cd206368d133d140dec9678eaaf47f5fe7ec6c",
+    "original_tree_restored": true
+  },
+  "cleanup_trigger_incident": {
+    "run": 48679613821,
+    "trigger": "Restoration commit retained checkout-private-396 marker unintentionally",
+    "guard": "EXECUTION_COMMIT_OR_PARENT_CHANGED",
+    "blocked_before_intervention": true,
+    "installation_puts": 0,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 0,
+    "receipt_path": "automatizacion/revision-checkout/soporte-store-48612697994/cleanup-48679613821.json",
+    "retry": false
+  },
+  "cumulative_counters": {
+    "installation_puts": 3,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 3
+  },
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "settings_unchanged_during_read": true,
+  "private_values_exported": false,
+  "public_checkout_enabled": false,
+  "cost_additional_usd": 0,
+  "analysis": {
+    "namespace_destination_verified": true,
+    "wrong_namespace_or_worker_not_observed": true,
+    "single_current_deployment_full_traffic": true,
+    "previous_attempt_runtime_version_proven": false,
+    "actual_store_runtime_not_attested": true,
+    "root_cause_proven": false,
+    "proven_preparation_gap": "The executor calls runtime attestation immediately after bundle/settings settling, without accounting for Durable Object deferred code adoption.",
+    "documented_provider_default_delay_seconds": 300,
+    "explicit_strategy_write_only": true,
+    "live_strategy_not_assumed_verified": true,
+    "likely_explanation": "New Entry was active while the already-running DO still executed permanent checkout code; compatible with the received COMPRA_NO_HABILITADA without Store marker, but not conclusively demonstrated by the two metadata reads.",
+    "next_support_scope": "Offline correction of executor readiness; retain HMAC nonce/fingerprint fail-closed before state/order, one synthetic budget and same key, specific restoration, no binding/strategy change, no installation just for diagnosis.",
+    "source": "https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/"
+  }
+}
