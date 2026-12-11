@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
   "cantidad_sku_original": 1635,
-  "cantidad_sku_web": 1245,
+  "cantidad_sku_web": 1246,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -6229,6 +6229,11 @@
       "stock": 1,
       "promo_centavos": 1985,
       "pvp_centavos": 2481
+    },
+    "TELF039": {
+      "stock": 1,
+      "promo_centavos": 42590,
+      "pvp_centavos": 53238
     }
   },
   "verificacion": {
@@ -6260,7 +6265,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "d12b3e885e4fa02faf2adf89827ea6ea9ab3dc35032ee905bf40025cf6da3528",
+    "projection_sha256": "226336ebe36c239349bc078964ce079289ed3faea68c72ab542f8db4e2e508dc",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -7466,6 +7471,7 @@
       "TELF036": "5079d2566d31630dfdc6ee69822db99d74daf9e6a6476cc07e4b12aef349f773",
       "TELF037": "16bdc9545deb51102043b696f52f4e096c968e3553cb75430cc4ef9f26887807",
       "TELF038": "633c41a8203f0af8ce89a2c39587367abf8aa26468c1ab90f5ff22ba14a69f73",
+      "TELF039": "29ec8aa628ab206a8c20518fca9f5184a273f4b8378e797e9bcecb0cecb91463",
       "TERM001": "c5fb2b2ed32b6be94f96879410273e8286cb8c215dbbf1c444d8839e15a166f9",
       "TIMB001": "39c297a5b0adc25e2a105add04c16363c531da462a7f36a70d1c08a6ad05a005",
       "TOMA001": "78195321691084cc9bb10f0fc7a6cd109c4f28b7f014390896d356b6526036af",
@@ -7508,7 +7514,7 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "7fc981ac862ae190a2d2f3243123e993d1c6ad2709b670145ba439d0a1819761"
+    "attestation_sha256": "ceaf9b0edd42e68e6b16809ba9dac8b3124cb3053ec5969592805ac46c4abb86"
   },
   "altas_validadas": [
     {
@@ -7637,6 +7643,15 @@
       "sha256_original": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
       "evidencia": "reportes/continuacion-153/base-593.json",
       "alcance": "Sólo altas nuevas. Todos los registros anteriores y exclusiones vigentes se conservan; no es una sincronización global."
+    },
+    {
+      "skus": [
+        "TELF039"
+      ],
+      "fecha": "2026-12-09",
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "evidencia": "reportes/continuacion-158/base-593.json"
     }
   ]
 }
