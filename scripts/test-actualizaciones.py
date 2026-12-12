@@ -129,6 +129,29 @@ class UpdateTests(unittest.TestCase):
         after, _ = self.register(self.http_report('2026-10-11T07:00:00+00:00'), state)
         self.assertEqual(after, state)
 
+    def test_editorial_phone_title_and_split_4g_compatibility_are_registered(self):
+        sku = 'TELF001'; self.products[sku] = self.products.pop('TEST001'); self.products[sku]['sku'] = sku
+        self.seo[sku] = self.seo.pop('TEST001'); self.slugs[sku] = self.slugs.pop('TEST001').replace('test', 'telf')
+        self.products[sku]['name'] = 'Teléfono Modelo 4G 256 GB'
+        self.products[sku]['specs']['Carga máxima'] = '45 W'
+        self.seo[sku].update(nombre='Teléfono Modelo 256 GB | 8 GB RAM total', compatibilidad='Dual SIM 4G')
+        self.seo[sku]['caracteristicas'] = dict(self.products[sku]['specs'])
+        contract = self.root / 'importacion/contratos/TELF001.json'; contract.parent.mkdir(parents=True)
+        contract.write_text(json.dumps({'sku': sku, 'titulo_comercial': self.seo[sku]['nombre']}))
+        editorial = self.root / 'importacion/editorial'; (editorial / 'lotes').mkdir(parents=True)
+        (editorial / 'publicados.json').write_text(json.dumps({'productos': {sku: {
+            'lote': 'editorial-001', 'titulo': 'Modelo 256 GB', 'subtitulo': '8 GB RAM total'}}}))
+        (editorial / 'lotes/lote-001.json').write_text(json.dumps({'skus': [sku], 'productos': {sku: {'titulo': 'Modelo 256 GB'}}}))
+        report = self.http_report(); path = self.root / 'productos/telf001/index.html'
+        body = path.read_text().replace('Dual SIM 4G', 'Dual SIM · Conectividad móvil 4G').replace('45 W', '45W')
+        body = body.replace('</body>', '<h1>Modelo 256 GB</h1><p>8 GB RAM total</p></body>')
+        path.write_text(body)
+        phone_receipt = next(row for row in report['resultados'] if row['sku'] == sku)
+        phone_receipt['sha256_ficha'] = m.sha(path.read_bytes())
+        state, rows = self.register(report)
+        phone_result = next(row for row in rows if row['sku'] == sku)
+        self.assertIn(sku, state['productos'], rows); self.assertEqual(phone_result['estado'], 'incorporado')
+
     def test_unpublished_local_change_and_duplicate_report_cannot_advance(self):
         state, _ = self.register(self.http_report()); report = self.http_report('2026-10-11T07:00:00+00:00')
         self.seo['TEST001']['descripcion'] = 'Cambio local no publicado'; self.write_inputs()

@@ -71,6 +71,31 @@ def equal_number(left, right):
         return False
 
 
+def approved_editorial_title(root, sku, contract, public_title, visible):
+    """Acepta la presentación revisada sólo si contrato y lote vigente coinciden."""
+    try:
+        config = json.loads(safe(root, 'importacion/editorial/publicados.json').read_text())
+        entry = config['productos'][sku]
+        lot = entry['lote'].removeprefix('editorial-')
+        if not re.fullmatch(r'[0-9]{3}(?:r[0-9]+)?', lot):
+            return False
+        manifest = json.loads(safe(root, f'importacion/editorial/lotes/lote-{lot}.json').read_text())
+        approved = manifest['productos'][sku]
+        title = entry['titulo']
+        subtitle = entry.get('subtitulo', '')
+        return (sku in manifest['skus'] and approved['titulo'] == title and
+                contract.get('titulo_comercial') == public_title and normalized(title) in visible and
+                (not subtitle or normalized(subtitle) in visible))
+    except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return False
+
+
+def published_text(value, visible):
+    expected = normalized(str(value)) if value else ''
+    compact_watts = re.sub(r'(?i)(?<=\d)\s+(?=W\b)', '', expected)
+    return not value or expected in visible or compact_watts in visible
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(); self.capture = False; self.schema = ''; self.canonical = None
@@ -105,14 +130,17 @@ def inspect_sku(root, sku, product, custom, slug, row):
     if sha(data) != row.get('sha256_ficha'):
         raise ValueError('El HTML local todavía no corresponde a la publicación comprobada')
     page = Page(); page.feed(data.decode()); schema = json.loads(page.schema)
+    visible = normalized(' '.join(page.text))
     title = custom.get('nombre') or product['name']; description = custom.get('descripcion', '')
     title_matches = product['name'] == title
     if not title_matches:
         # Una presentación editorial revisada puede conservar el nombre593 anterior.
         contract = json.loads(safe(root, 'importacion/contratos/' + sku + '.json').read_text())
-        spec = importlib.util.spec_from_file_location('registration_editorial_contract', safe(root, 'scripts/validar-contrato.py'))
-        validator = importlib.util.module_from_spec(spec); spec.loader.exec_module(validator)
-        title_matches = contract.get('sku') == sku and contract.get('titulo_comercial') == title and not validator.validate_editorial(root, contract, {'productos': {sku: product}})
+        title_matches = contract.get('sku') == sku and approved_editorial_title(root, sku, contract, title, visible)
+        if not title_matches and contract.get('sku') == sku and contract.get('titulo_comercial') == title:
+            spec = importlib.util.spec_from_file_location('registration_editorial_contract', safe(root, 'scripts/validar-contrato.py'))
+            validator = importlib.util.module_from_spec(spec); spec.loader.exec_module(validator)
+            title_matches = not validator.validate_editorial(root, contract, {'productos': {sku: product}})
     if page.canonical != expected_url or schema.get('sku') != sku or schema.get('name') != title or not title_matches:
         raise ValueError('Identidad/título local no coincide con la ficha servida')
     if schema.get('description', '') != description:
@@ -160,14 +188,21 @@ def inspect_sku(root, sku, product, custom, slug, row):
     if product.get('specs', specs) != specs:
         raise ValueError('Características de catálogo y ficha todavía no coinciden')
     public_category = custom.get('categoriaComercial') or product.get('category')
-    visible = normalized(' '.join(page.text))
     # Evita fechar metadatos nuevos que aún no se regeneraron en la ficha publicada.
     for text in [public_category, custom.get('compatibilidad'), custom.get('contenidoVenta'), *specs.keys(), *specs.values()]:
-        if text and normalized(str(text)) not in visible:
+        present = published_text(text, visible)
+        # En teléfonos 4G la presentación comercial omite el descriptor, pero
+        # la ficha debe conservar por separado la compatibilidad y la red real.
+        if (not present and sku.startswith('TELF') and text == custom.get('compatibilidad') and
+                re.search(r'(?i)(?<![A-Z0-9])(?:4G|LTE)(?![A-Z0-9])', str(text))):
+            technical = re.sub(r'(?i)(?<![A-Z0-9])(?:4G|LTE)(?![A-Z0-9])', ' ', str(text))
+            technical = normalized(technical)
+            present = (not technical or technical in visible) and ('4G' in visible or 'LTE' in visible)
+        if not present:
             raise ValueError('Campo local aún no visible en la ficha comprobada: ' + str(text))
     for benefit in custom.get('beneficios', []):
         for text in benefit.values():
-            if normalized(str(text)) not in visible:
+            if not published_text(text, visible):
                 raise ValueError('Beneficio todavía no visible en la ficha publicada: ' + str(text))
     if custom.get('tituloSeo') and page.title != custom['tituloSeo']:
         raise ValueError('Título SEO no corresponde al HTML publicado')
@@ -198,7 +233,7 @@ def inspect_sku(root, sku, product, custom, slug, row):
             raise ValueError('Confirmación de teléfono liberado aún no visible')
         content['telefonoLiberado'] = True
     if custom.get('destacadosComerciales'):
-        if any(normalized(x) not in visible for x in custom['destacadosComerciales']):
+        if any(not published_text(x, visible) for x in custom['destacadosComerciales']):
             raise ValueError('Características destacadas todavía no visibles')
         content['destacadosComerciales'] = normalized(custom['destacadosComerciales'])
     image = {'src': image_url, 'srcset': ', '.join(cover['versiones'][s]['url'] + '?v=' + cover['versiones'][s]['sha256'][:16] + ' ' + s + 'w' for s in ('300', '600', '1200'))}

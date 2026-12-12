@@ -9,6 +9,7 @@ function validarCoberturaEditorial(products,cfg){
 }
 function loteSolicitado(c){const n=process.env.LOTE_EDITORIAL_VERIFICAR||c.loteActual;assert(/^[0-9]{3}(?:r[0-9]+)?$/.test(n),'Lote editorial inválido');return n;}
 const base=process.env.BASE_EDITORIAL||'http://127.0.0.1:8824',isPublic=base.startsWith('https://conectatech-ec.github.io'),cfg=JSON.parse(fs.readFileSync('importacion/editorial/publicados.json')),loteVerificar=loteSolicitado(cfg),manifest=JSON.parse(fs.readFileSync('importacion/editorial/lotes/lote-'+loteVerificar+'.json')),folder='reportes/editorial-selectivo/lote-'+loteVerificar,sha=b=>crypto.createHash('sha256').update(b).digest('hex'),full=fs.readFileSync('index.html','utf8'),products=JSON.parse(full.match(/const products=(\[[\s\S]*?\]);\s*\n/)[1]);
+fs.mkdirSync(folder,{recursive:true});
 const visibleEditorialSkus=validarCoberturaEditorial(products,cfg),entries=Object.fromEntries(manifest.skus.filter(s=>!policy.deniedSku(s)).map(s=>{assert(cfg.productos[s],'SKU de lote sin entrada editorial: '+s);return[s,cfg.productos[s]];})),skus=Object.keys(entries);
 assert(skus.length,'El lote no tiene SKU visibles para verificar');
 // Una tanda agrega lotes explícitos ya autorizados; cada hijo conserva sus comprobaciones y evidencia propias.
