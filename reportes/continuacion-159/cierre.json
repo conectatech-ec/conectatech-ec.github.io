@@ -1,0 +1,52 @@
+{
+  "schema": "CT_CATALOG_TECHNICAL_CLOSURE_V1",
+  "sku": "TELF039",
+  "tipo": "delta_tecnico_publicado",
+  "estado": "PUBLICADO_VERIFICADO",
+  "fecha_http": "2026-12-12T01:21:17.934859+00:00",
+  "propietario_registro": "Produccion SKU/Catalogo",
+  "contrato": {
+    "archivo": "importacion/contratos/TELF039.json",
+    "sha256": "7aac51e57ae920634c07a5f92785b03251c987b455e09c051fe877a9a64a3f1e"
+  },
+  "fuente_oficial": {
+    "url": "https://www.mi.com/latin-es/product/redmi-note-17-pro-5g/specs/",
+    "evidencia": "reportes/continuacion-159/fuente-oficial-telf039.json"
+  },
+  "publicacion": {
+    "url": "https://conectatech-ec.github.io/productos/telf039-redmi-note-17-pro-5g-512gb/",
+    "sha256_ficha": "4e6ff3277282dcc101e504550bb846ff1e2a4dc708fa481fbd941b7654a5f42e",
+    "reporte_http": "reportes/continuacion-159/http-publicacion.json",
+    "sha256_reporte_http": "bba49bc71c94034c78c3d3d72fcc513b8e261906e2a74960b1e4c71e0d7f0211"
+  },
+  "qa_publica": {
+    "archivo": "reportes/continuacion-159/qa-publica/movil.json",
+    "sha256": "05a46e59d158ead87b5c8ab56b322c49e40e602ef6868483d8f9e1d03246caae",
+    "movil": "VERIFICADO",
+    "escritorio": "VERIFICADO"
+  },
+  "registro_actualizaciones": {
+    "huella": "98b0dd032ae96b05a9298deef36122212ed4b49f63822240360522c1240c5da2",
+    "tipoCambio": "actualizado",
+    "fecha": "2026-12-12T01:21:17.934859+00:00"
+  },
+  "approved_media": {
+    "1200": "858ddbd1ab231b095799dfa39e02409cea90a02a3c542d65a876c927187437f4",
+    "600": "cf006018ec030b77c1707729e862d35a1a3409f28437f5b18787751053548937",
+    "300": "95653147a385679b027d6486a74846ae1ce93565dd07f85c2a46deb0403e70ac"
+  },
+  "invariantes": {
+    "alta_repetida": false,
+    "foto_repetida": false,
+    "corte_593_repetido": false,
+    "ram": "8GB fisicos + hasta 8GB virtuales",
+    "almacenamiento": "512GB",
+    "precios_stock_hub593_intactos": true
+  },
+  "destino": {
+    "contrato": "CT_SIGNATURE_HANDOFF_V1",
+    "issue": 91,
+    "fabrica_invocada": false,
+    "pdf_generado_por_catalogo": false
+  }
+}
