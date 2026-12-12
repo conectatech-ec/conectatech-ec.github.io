@@ -59,7 +59,10 @@
     "reportes/continuacion-158/fuentes-verificadas.json#TELF039-02",
     "reportes/continuacion-158/fuentes-verificadas.json#TELF039-03",
     "reportes/continuacion-158/base-593.json",
-    "reportes/continuacion-158/revision-visual.json"
+    "reportes/continuacion-158/revision-visual.json",
+    "reportes/continuacion-159/fuente-oficial-telf039.json",
+    "https://www.mi.com/latin-es/product/redmi-note-17-pro-5g/specs/",
+    "https://github.com/conectatech-ec/conectatech-ec.github.io/issues/91#issuecomment-7631621028"
   ],
   "imagen_principal": "/imagenes/telf039/TELF039-r158-01.webp",
   "imagenes_secundarias": [],
@@ -191,6 +194,56 @@
       "publicar": true
     },
     {
+      "nombre": "Pantalla",
+      "valor": "AMOLED de 6,83 pulgadas, resolución 1.5K (2772 × 1280) y tasa de actualización de hasta 120Hz",
+      "fuentes": [
+        "reportes/continuacion-159/fuente-oficial-telf039.json",
+        "https://www.mi.com/latin-es/product/redmi-note-17-pro-5g/specs/"
+      ],
+      "estado": "VERIFICADO",
+      "publicar": true
+    },
+    {
+      "nombre": "Procesador",
+      "valor": "Snapdragon 6s Gen 4 con proceso de fabricación de 4nm",
+      "fuentes": [
+        "reportes/continuacion-159/fuente-oficial-telf039.json",
+        "https://www.mi.com/latin-es/product/redmi-note-17-pro-5g/specs/"
+      ],
+      "estado": "VERIFICADO",
+      "publicar": true
+    },
+    {
+      "nombre": "Cámara principal",
+      "valor": "50MP con estabilización óptica de imagen (OIS)",
+      "fuentes": [
+        "reportes/continuacion-159/fuente-oficial-telf039.json",
+        "https://www.mi.com/latin-es/product/redmi-note-17-pro-5g/specs/"
+      ],
+      "estado": "VERIFICADO",
+      "publicar": true
+    },
+    {
+      "nombre": "Batería",
+      "valor": "8340mAh (típica), silicio-carbono",
+      "fuentes": [
+        "reportes/continuacion-159/fuente-oficial-telf039.json",
+        "https://www.mi.com/latin-es/product/redmi-note-17-pro-5g/specs/"
+      ],
+      "estado": "VERIFICADO",
+      "publicar": true
+    },
+    {
+      "nombre": "Carga máxima",
+      "valor": "67W HyperCharge",
+      "fuentes": [
+        "reportes/continuacion-159/fuente-oficial-telf039.json",
+        "https://www.mi.com/latin-es/product/redmi-note-17-pro-5g/specs/"
+      ],
+      "estado": "VERIFICADO",
+      "publicar": true
+    },
+    {
       "nombre": "Contenido de venta",
       "valor": "Un teléfono Redmi Note 17 Pro 5G negro.",
       "fuentes": [
@@ -205,9 +258,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "PUBLICADO_VERIFICADO",
+  "estado_publicacion": "PENDIENTE",
   "url_publica": "https://conectatech-ec.github.io/productos/telf039-redmi-note-17-pro-5g-512gb/",
-  "fecha_verificacion": "2026-12-11T04:27:51.645191+00:00",
+  "fecha_verificacion": "2026-12-12T00:16:31.285235Z",
   "descripcion": "Guarda tus fotos, videos y aplicaciones en los 512GB del Redmi Note 17 Pro 5G. Esta variante negra combina 8GB de RAM física con hasta 8GB virtuales mediante almacenamiento disponible, para un máximo de 16GB de RAM total.",
   "descripcion_seo": "Guarda tus fotos, videos y aplicaciones en los 512GB del Redmi Note 17 Pro 5G. Esta variante negra combina 8GB de RAM física con hasta 8GB virtuales median",
   "contenido_venta": "Un teléfono Redmi Note 17 Pro 5G negro.",
@@ -286,8 +339,8 @@
     },
     "ficha": {
       "verificada": true,
-      "fuente": "reportes/continuacion-158/revision-visual.json",
-      "evidencia": "Alta nueva; propietario confirma PRO, no PRO MAX; identidad y presentación comercial cotejadas."
+      "fuente": "reportes/continuacion-159/fuente-oficial-telf039.json",
+      "evidencia": "Los cinco campos técnicos nuevos fueron cotejados con la ficha oficial de Xiaomi Latinoamérica para REDMI Note 17 Pro 5G, no Pro Max. La variante oficial 8GB+512GB existe; fotografía, identidad local, memoria, almacenamiento, stock y precios se conservan."
     },
     "revision_visual": {
       "estado": "VERIFICADO",
@@ -321,7 +374,130 @@
         "pvp_centavos": 53238
       }
     },
+    "historial_publicacion_158": {
+      "estado": "PUBLICADO_VERIFICADO",
+      "contrato_sha256": "50e4d3f2a660673d4665e8bff5ab92b8827eed4c266890299f111f77b67e73da",
+      "fecha_verificacion": "2026-12-11T04:27:51.645191+00:00",
+      "sha256_html": "8cf3be9dd98a3c977939f651186a642f8d13a62da874b19d8d97c84b59d0a621",
+      "reporte_movil": {
+        "archivo": "reportes/continuacion-158/qa-publica/movil.json",
+        "sha256": "47887baab47326fbf6db8140ee002dddbc61e1c4ccabc036d02abd8778807235"
+      },
+      "reporte_http": {
+        "archivo": "reportes/continuacion-158/http-publicacion.json",
+        "sha256": "cc1e3e7ba7f8a2a75d9bdce67dc0d0ff664e74a62938428937f18875cb79d94f"
+      }
+    },
     "movil": {
+      "solicitado": "TELF039",
+      "sku": "TELF039",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-12T01:12:12.060Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/telf039-redmi-note-17-pro-5g-512gb/",
+      "url_comprobada": "http://127.0.0.1:8765/productos/telf039-redmi-note-17-pro-5g-512gb/",
+      "archivo_html": "productos/telf039-redmi-note-17-pro-5g-512gb/index.html",
+      "http": 200,
+      "sha256_html": "4e6ff3277282dcc101e504550bb846ff1e2a4dc708fa481fbd941b7654a5f42e",
+      "sha256_html_local": "4e6ff3277282dcc101e504550bb846ff1e2a4dc708fa481fbd941b7654a5f42e",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/telf039/TELF039-r158-01.webp",
+        "url_cargada": "http://127.0.0.1:8765/imagenes/telf039/TELF039-r158-01-600.webp?v=cf006018ec030b77",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [],
+      "enlaces_internos": [
+        {
+          "url": "http://127.0.0.1:8765/productos/telf039-redmi-note-17-pro-5g-512gb/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/imagenes/telf039/TELF039-r158-01.webp",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/productos/mica006-mica-hd-para-android/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/productos/estu050-estuche-transparente-para-android/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/productos/carg053-cargador-30w-usb-c-con-cable-1hora/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "http://127.0.0.1:8765/productos/cabl025-cable-iin-zii-usb-c-1-20m-8822/",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-159/qa-local/capturas/TELF039-390.png",
+      "sha256": "c374b673d665c289ded033fd23d51e9e4861139c20f960d19cf3766e7a562083",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-159/qa-local/capturas/TELF039-1280.png",
+        "sha256": "d928d7f3dad96f9240ee08913a561f86c71095a5f1cfd8fafdc069d76333e68b",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      },
+      "reporte": {
+        "archivo": "reportes/continuacion-159/qa-local/movil.json",
+        "sha256": "40ef3d196f773d9e25719c2ee16698b55eec2091a7eecdb9598268102e71b90e"
+      }
+    },
+    "movil_anterior_158": {
       "solicitado": "TELF039",
       "sku": "TELF039",
       "estado": "VERIFICADO",
@@ -426,7 +602,7 @@
         "imagen_cargada": true
       }
     },
-    "publicacion_http": {
+    "publicacion_http_anterior_158": {
       "archivo": "reportes/continuacion-158/http-publicacion.json",
       "sha256": "cc1e3e7ba7f8a2a75d9bdce67dc0d0ff664e74a62938428937f18875cb79d94f"
     }
