@@ -13,6 +13,10 @@ const editorial=fs.existsSync(editorialFile)?JSON.parse(fs.readFileSync(editoria
 const editorialTitles=require('../assets/editorial-titulos.js');
 const photos=require('./editorial-fotografia-efectiva.cjs')(products,content);
 const titleFor=p=>editorialTitles.entry(p,editorial)?.titulo||content[p.sku]?.nombre||p.name;
+// La presentación web puede omitir descriptores comerciales sin alterar el feed
+// estructurado ya gobernado por su consumidor independiente.
+const channelTitleFor=p=>content[p.sku]?.tituloCanalEstructurado||titleFor(p);
+const channelDescriptionFor=(p,o)=>o.descripcionCanalEstructurado||o.descripcion||o.descripcionSeo||p.name;
 const imageFor=p=>photos[p.sku]?.imagen||content[p.sku]?.imagen||p.imageUrl||'';
 const categoriesWeb=require('./categorias-meta-web.cjs');
 const classificationWeb=categoriesWeb.classify(products,content,categoriesWeb.familiesFromHTML(html));
@@ -55,14 +59,14 @@ const csvField=x=>'"'+String(x??'').replace(/"/g,'""').replace(/\r?\n/g,' ').tri
 const csv=(columns,rows)=>[columns.join(','),...rows.map(row=>columns.map(key=>csvField(row[key])).join(','))].join('\n')+'\n';
 const rows=products.filter(p=>p.stock>0&&p.promo>0).map(p=>{
   const o=content[p.sku]||{};
-  return {sku:p.sku,title:titleFor(p),description:o.descripcion||o.descripcionSeo||p.name,
+  return {sku:p.sku,title:channelTitleFor(p),description:channelDescriptionFor(p,o),
     price:p.promo.toFixed(2)+' USD',pvp:p.pvp.toFixed(2)+' USD',availability:'in stock',condition:'new',
     link:base+'/productos/'+urls[p.sku]+'/',image_link:imageFor(p)?new URL(imageFor(p),base).href:'',
     category:p.category,stock:p.stock,
-    facebook_title:titleFor(p).slice(0,150),
-    facebook_copy:(o.descripcion||o.descripcionSeo||p.name)+'\nPROMO CONTADO $'+p.promo.toFixed(2)+' · PVP $'+p.pvp.toFixed(2)+'\nConsulta disponibilidad en Quito. '+base+'/productos/'+urls[p.sku]+'/'};
+    facebook_title:channelTitleFor(p).slice(0,150),
+    facebook_copy:channelDescriptionFor(p,o)+'\nPROMO CONTADO $'+p.promo.toFixed(2)+' · PVP $'+p.pvp.toFixed(2)+'\nConsulta disponibilidad en Quito. '+base+'/productos/'+urls[p.sku]+'/'};
 });
-const salesProducts=products.filter(p=>p.stock>0&&p.promo>0).map(p=>({sku:p.sku,nombre:titleFor(p),categoria:p.category,stock:p.stock,promo:p.promo,pvp:p.pvp,url:base+'/productos/'+urls[p.sku]+'/'}));
+const salesProducts=products.filter(p=>p.stock>0&&p.promo>0).map(p=>({sku:p.sku,nombre:channelTitleFor(p),categoria:p.category,stock:p.stock,promo:p.promo,pvp:p.pvp,url:base+'/productos/'+urls[p.sku]+'/'}));
 outputs.set('exportaciones/catalogo-ventas.json',JSON.stringify({fechaCatalogo:new Date().toISOString(),fecha_corte:inventoryState?.fecha_corte||null,fuente_sha256:inventoryState?.origen_sha256||null,fuente:'Sistema 593: disponibilidad y precios sujetos a confirmación',productos:salesProducts})+'\n');
 outputs.set('exportaciones/contenido-multicanal.csv',csv(['sku','title','description','price','pvp','availability','link','image_link','category','stock','facebook_title','facebook_copy'],rows));
 const ready=rows.filter(p=>/^https?:\/\//.test(p.image_link));
@@ -81,7 +85,7 @@ const meta=products.filter(p=>p.promo>0).map(p=>{
  if(!image)return null;
  const image_link=new URL(image,base).href;
  if(!/^https?:\/\//.test(image_link))return null;
- return {id:p.sku,title:titleFor(p),description:o.descripcion||o.descripcionSeo||p.name,
+ return {id:p.sku,title:channelTitleFor(p),description:channelDescriptionFor(p,o),
  availability:p.stock>0?'in stock':'out of stock',condition:'new',price:p.promo.toFixed(2)+' USD',
  link:base+'/productos/'+urls[p.sku]+'/',image_link,brand:knownBrand(p.sku),product_type:productType(p.sku),custom_label_0:classificationWeb.bySKU.get(p.sku).label};
 }).filter(Boolean);
