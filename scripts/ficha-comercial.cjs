@@ -10,10 +10,15 @@ const money=n=>'$'+Number(n).toFixed(2).replace('.',',');
 module.exports=function ficha(p,c,url){
  const policy=require('./politica-publicacion-web.cjs');
  p=policy.publicValue(p);c=policy.publicValue(c);
- c={...c,relacionados:(c.relacionados||[]).filter(r=>!policy.deniedSku(r.sku)&&!policy.excluded(r))};
+ c={...c,
+  nombre:policy.phoneCommercialText(p.sku,c.nombre||p.name),
+  tituloSeo:policy.phoneCommercialText(p.sku,c.tituloSeo),
+  descripcionSeo:policy.phoneCommercialText(p.sku,c.descripcionSeo),
+  descripcion:policy.phoneCommercialText(p.sku,c.descripcion),
+  relacionados:(c.relacionados||[]).filter(r=>!policy.deniedSku(r.sku)&&!policy.excluded(r)).map(r=>({...r,nombre:policy.phoneCommercialText(r.sku,r.nombre)}))};
  const editorial=require('../assets/editorial-titulos.js').entry(p,editorialMap);
  const presentation=editorial?.mostrarTituloEnFicha?editorial:null;
- const name=c.nombre||p.name, img=c.imagen?new URL(c.imagen,origin).href:'';
+ const name=c.nombre||policy.phoneCommercialText(p.sku,p.name), img=c.imagen?new URL(c.imagen,origin).href:'';
  const cover=c.imagenProfesional;
  const gallery=calidadGalerias.secundarias(p.sku,c.galeria||[]);
  const frame=c.encuadreProducto;
@@ -37,7 +42,7 @@ module.exports=function ficha(p,c,url){
 <header><nav aria-label="Principal"><a href="/" aria-label="ConectaTech, inicio"><img src="/logo-conectatech.png" alt="ConectaTech"></a><a href="/#catalogo">Ver catálogo →</a></nav></header>
 <main><div class="crumb"><a href="/">Catálogo</a> / ${esc(c.categoriaComercial||p.category)} / ${esc(p.sku)}</div>
 <article class="product"><div class="visual">${photo}${gallery.length?`<div class="gallery">${gallery.map(i=>`<a href="${esc(versionUrl(i.versiones['1200']))}" target="_blank" rel="noopener"><img src="${esc(versionUrl(i.versiones['300']))}" alt="Vista adicional de ${esc(name)}" width="${i.miniaturaAncho||110}" height="${i.miniaturaAlto||110}" loading="lazy"></a>`).join('')}</div>`:''}</div>
-<div><div class="eyebrow">ConectaTech · ${esc(specs.Marca||c.categoriaEncabezado||p.category)}</div><h1>${esc(presentation?.titulo||name)}</h1>${presentation?.subtitulo.trim()?`<p class="ct-editorial-subtitle" style="color:#68788b;margin:-6px 0 16px;font-size:15px;line-height:1.4">${esc(presentation.subtitulo)}</p>`:''}<div class="sku">Código ${esc(p.sku)}${classification?' · '+esc(classification):''}</div><div class="status ${available?'':'unavailable'}"${available?'':' style="border:1px solid #fecaca;font-weight:800"'}>${esc(availability)}</div>
+<div><div class="eyebrow">ConectaTech · ${esc(specs.Marca||c.categoriaEncabezado||p.category)}</div><h1>${esc(policy.phoneCommercialText(p.sku,presentation?.titulo||name))}</h1>${presentation?.subtitulo.trim()?`<p class="ct-editorial-subtitle" style="color:#68788b;margin:-6px 0 16px;font-size:15px;line-height:1.4">${esc(policy.phoneCommercialText(p.sku,presentation.subtitulo))}</p>`:''}<div class="sku">Código ${esc(p.sku)}${classification?' · '+esc(classification):''}</div><div class="status ${available?'':'unavailable'}"${available?'':' style="border:1px solid #fecaca;font-weight:800"'}>${esc(availability)}</div>
 <div class="pricing"><div class="promo-label">PROMO CONTADO</div><div class="price">${money(p.promo)}</div><div class="pvp">PVP ${money(p.pvp)}</div></div>
 <ul class="quick">${Object.entries(specs).filter(([k,v])=>!['Marca','Modelo','Modelo técnico','Marca de referencia'].includes(k)&&(!presentation||!editorialMap.criterioCodigosTecnicosFueraDeTitulos?.some(code=>String(v).toLowerCase().includes(code.toLowerCase())))).slice(0,3).map(([k,v])=>`<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join('')}</ul>
 <a class="cta" href="${esc(wa)}" target="_blank" rel="noopener">${available?'Consultar y comprar por WhatsApp':'Consultar próxima disponibilidad'}</a><div class="note">Precios y disponibilidad sujetos a confirmación.</div></div></article>

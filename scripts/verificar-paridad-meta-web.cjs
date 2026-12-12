@@ -39,7 +39,7 @@ const publicEditorial=require('./politica-publicacion-web.cjs').publicValue(edit
 assert.deepEqual(JSON.parse(browser[1]),publicEditorial,'Las aprobaciones consumidas deben coincidir con su proyección pública aprobada en Web');
 const browserSourceMatches=true;
 const titleEntry=require('../assets/editorial-titulos.js').entry,photos=require('./editorial-fotografia-efectiva.cjs')(products,seo);
-const expected=new Map(products.map(p=>[p.sku,{title:titleEntry(p,editorial)?.titulo||seo[p.sku]?.nombre||p.name,image_link:(photos[p.sku]?.imagen||seo[p.sku]?.imagen||p.imageUrl)?new URL(photos[p.sku]?.imagen||seo[p.sku]?.imagen||p.imageUrl,'https://conectatech-ec.github.io').href:''}]));
+const expected=new Map(products.map(p=>[p.sku,{title:seo[p.sku]?.tituloCanalEstructurado||titleEntry(p,editorial)?.titulo||seo[p.sku]?.nombre||p.name,image_link:(photos[p.sku]?.imagen||seo[p.sku]?.imagen||p.imageUrl)?new URL(photos[p.sku]?.imagen||seo[p.sku]?.imagen||p.imageUrl,'https://conectatech-ec.github.io').href:''}]));
 const files=fs.readdirSync('exportaciones').map(n=>'exportaciones/'+n).filter(f=>fs.statSync(f).isFile());
 const before=new Map(files.map(f=>[f,fs.readFileSync(f)]));
 function generate(){
