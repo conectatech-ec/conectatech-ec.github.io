@@ -18,6 +18,29 @@ test('las seis referencias están bloqueadas aunque cambien el titulo',()=>{for(
 test('catalogo y mapas públicos no contienen referencias retiradas',()=>{assert(products.every(p=>!policy.excluded(p)));for(const sku of ['ENCH003','FLAS013','FLAS014','FLAS017','FLAS033','FOCO004'])assert(!html.includes(sku))});
 test('presentación pública omite Yantech sin alterar URL ni fuente privada',()=>{const input={name:'Soporte Yantech T7-01',searchTerms:'YAN Tech soporte',url:'https://conectatech-ec.github.io/productos/tarj004-yan-tech/',specs:{Marca:'YANTECH'}};const output=policy.publicValue(input);assert.equal(output.name,'Soporte T7-01');assert.equal(output.searchTerms,'soporte');assert.equal(output.specs.Marca,'');assert.equal(output.url,input.url);assert.equal(policy.publicText('6,35 mm / 1/4 de pulgada'),'6,35 mm / 1/4 de pulgada');assert.match(fs.readFileSync('importacion/reglas-sku.json','utf8'),/Yantech/);assert(!products.some(p=>/\b(?:Yantech|YAN[\s-]+TECH)\b/i.test(JSON.stringify(p))));});
 test('recurso editorial público omite la denominación privada fuera de URLs estables',()=>{const raw=fs.readFileSync('assets/editorial-titulos-datos.js','utf8'),cfg=JSON.parse(raw.slice(raw.indexOf('=')+1).trim().replace(/;$/,''));assert.deepEqual(cfg,policy.publicValue(cfg));});
+test('teléfonos 4G omiten red en presentación comercial y teléfonos 5G la conservan',()=>{
+ const seo=JSON.parse(fs.readFileSync('seo-contenido.json')),editorial=JSON.parse(fs.readFileSync('importacion/editorial/publicados.json'));
+ const four=/(^|[^A-Za-z0-9])(?:4G|LTE)(?![A-Za-z0-9])/i,five=/(^|[^A-Za-z0-9])5G(?![A-Za-z0-9])/i;
+ for(const p of products.filter(p=>/^TELF\d+$/.test(p.sku))){
+  const meta=seo[p.sku]||{},entry=editorial.productos?.[p.sku],title=entry?.mostrarTituloEnFicha?entry.titulo:(meta.nombre||p.name);
+  for(const [field,value]of Object.entries({title,tituloSeo:meta.tituloSeo,descripcionSeo:meta.descripcionSeo,descripcion:meta.descripcion}))if(value)assert(!four.test(value),p.sku+' '+field+' expone 4G/LTE');
+  if(five.test(JSON.stringify(p.specs||{})))assert(five.test(title),p.sku+' omite 5G acreditado');
+ }
+ for(const file of fs.readdirSync('importacion/contratos').filter(name=>/^TELF\d+\.json$/.test(name))){
+  const c=JSON.parse(fs.readFileSync('importacion/contratos/'+file));
+  assert(!four.test(c.titulo_comercial),c.sku+' contrato expone 4G/LTE en título');
+  if(c.descripcion)assert(!four.test(c.descripcion),c.sku+' contrato expone 4G/LTE en descripción');
+  if(five.test(JSON.stringify(c.especificaciones||[])))assert(five.test(c.titulo_comercial),c.sku+' contrato omite 5G acreditado');
+ }
+ assert.equal(policy.phoneCommercialText('TELF021','Redmi Note 15 Pro 4G 256 GB'),'Redmi Note 15 Pro 256 GB');
+ assert.equal(policy.phoneCommercialText('TELF039','Redmi Note 17 Pro 5G 512 GB'),'Redmi Note 17 Pro 5G 512 GB');
+ assert.equal(policy.phoneCommercialText('ROUT001','Router 4G LTE'),'Router 4G LTE');
+ assert.equal(policy.phoneCommercialText('TELF038','4 GB RAM'),'4 GB RAM');
+ const titles=require('../assets/editorial-titulos.js'),phone={sku:'TELF021',name:'Redmi Note 15 Pro 4G 256 GB | 16 GB RAM total'};
+ assert.equal(titles.commercialName(phone),'Redmi Note 15 Pro 256 GB | 16 GB RAM total');
+ assert(!four.test(titles.nameHTML(phone,'/productos/telf021/')),'tarjeta expone 4G/LTE en texto o tooltip');
+ assert.equal(titles.commercialName({sku:'ROUT001',name:'Router 4G LTE'}),'Router 4G LTE');
+});
 test('cobertura completa distingue exclusión de pérdida de inventario',()=>{assert.equal(validar({products,inventoryState:state,cut}),true);assert.equal(products.length+Object.keys(cut.productos).filter(policy.deniedSku).length,state.sku_web)});
 test('una ausencia de producto permitido sigue rechazándose',()=>assert.throws(()=>validar({products:products.slice(1),inventoryState:state,cut}),/Cobertura/));
 test('precio de otro producto no puede cambiar',()=>{const p=clone(products);p[0].promo+=1;assert.throws(()=>validar({products:p,inventoryState:state,cut}),/Precio distinto/)});

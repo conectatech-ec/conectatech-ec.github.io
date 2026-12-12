@@ -10,10 +10,19 @@ const BRAND=/\bSTEREN\b/i;
 // Las URLs son identidades estables y se preservan expresamente.
 const PRIVATE_PUBLIC_BRAND=/\b(?:YANTECH|YAN[\s-]+TECH)\b/gi;
 const PRIVATE_PUBLIC_BRAND_KEY=/\b(?:YANTECH|YAN[\s-]+TECH)\b/i;
+// Orden permanente DG 12/12/2026: 4G/LTE se conserva en identidad y ficha
+// técnica, pero no se usa como descriptor comercial visible de teléfonos.
+const PHONE_4G=/(^|[^A-Za-z0-9])(?:4G|LTE)(?![A-Za-z0-9])/gi;
+const PHONE_4G_KEY=/(^|[^A-Za-z0-9])(?:4G|LTE)(?![A-Za-z0-9])/i;
 function publicText(value){
  const source=String(value);
  if(!PRIVATE_PUBLIC_BRAND_KEY.test(source))return source;
  return source.replace(PRIVATE_PUBLIC_BRAND,'').replace(/\s+([,.;:])/g,'$1').replace(/([(/])\s+/g,'$1').replace(/\s{2,}/g,' ').trim();
+}
+function phoneCommercialText(sku,value){
+ const source=String(value??'');
+ if(!/^TELF\d+$/i.test(String(sku||''))||!PHONE_4G_KEY.test(source))return source;
+ return source.replace(PHONE_4G,'$1').replace(/\s+([,.;:])/g,'$1').replace(/\s{2,}/g,' ').trim();
 }
 function stableLocation(value,key=''){
  return typeof value==='string'&&(/^(?:https?:)?\/\//i.test(value)||value.startsWith('/')||/(?:url|ruta|pagina|archivo|informe)$/i.test(key));
@@ -87,5 +96,5 @@ function apply(){
  const keptSkus=new Set(keep.map(p=>p.sku));
  return {removed:all.filter(p=>!keptSkus.has(p.sku)).map(p=>p.sku),publicCount:keep.length};
 }
-module.exports={excluded,deniedSku,visible,publicText,publicValue,previousCut,completeForValidation,apply,retired};
+module.exports={excluded,deniedSku,visible,publicText,publicValue,phoneCommercialText,previousCut,completeForValidation,apply,retired};
 if(require.main===module)console.log(JSON.stringify(apply()));
