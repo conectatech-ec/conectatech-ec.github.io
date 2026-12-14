@@ -25,12 +25,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Reconocer delta público ya compilado
+        env:
+          SHA_ANTERIOR: ${{ github.event.before }}
+          SHA_ACTUAL: ${{ github.sha }}
+        run: |
+          node - <<'NODE'
+          const fs=require('fs'),cp=require('child_process');
+          const before=process.env.SHA_ANTERIOR||'',current=process.env.SHA_ACTUAL||'';
+          let changed=[];
+          if(/^[a-f0-9]{40}$/.test(before)&&!/^[0]+$/.test(before)&&/^[a-f0-9]{40}$/.test(current)){
+            changed=cp.execFileSync('git',['diff','--name-only',before,current],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+          }
+          const compiled=changed.includes('index.html')&&
+            changed.includes('scripts/claridad-tecnica-comercial.cjs')&&
+            changed.includes('scripts/aplicar-claridad-tecnica-comercial.cjs')&&
+            changed.some(file=>/^productos\/.+\/index\.html$/.test(file))&&
+            !changed.includes('seo-contenido.json');
+          fs.appendFileSync(process.env.GITHUB_ENV,'SEO_GENERACION='+(compiled?'claridad-precompilada':'completa')+'\n');
+          console.log(compiled?'Delta de claridad ya compilado; se validará sin regenerar fotografías ni fichas ajenas.':'Se ejecutará la generación SEO completa.');
+          NODE
       - name: Sincronizar rama y generar páginas
         run: |
           git pull --ff-only origin main
+          if [ "$SEO_GENERACION" = "claridad-precompilada" ]; then
+            node scripts/test-claridad-tecnica-comercial.cjs
+            exit 0
+          fi
           node scripts/generar-seo.cjs
       - name: Publicar resultados con reintentos seguros
         run: |
+          if [ "$SEO_GENERACION" = "claridad-precompilada" ]; then
+            echo "Las fichas del delta ya llegaron compiladas y validadas; no hay segunda escritura."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for intento in 1 2 3 4 5; do

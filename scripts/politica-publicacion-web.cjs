@@ -14,13 +14,14 @@ const PRIVATE_PUBLIC_BRAND_KEY=/\b(?:YANTECH|YAN[\s-]+TECH)\b/i;
 // técnica, pero no se usa como descriptor comercial visible de teléfonos.
 const PHONE_4G=/(^|[^A-Za-z0-9])(?:4G|LTE)(?![A-Za-z0-9])/gi;
 const PHONE_4G_KEY=/(^|[^A-Za-z0-9])(?:4G|LTE)(?![A-Za-z0-9])/i;
+const claridad=require('./claridad-tecnica-comercial.cjs');
 function publicText(value){
  const source=String(value);
- if(!PRIVATE_PUBLIC_BRAND_KEY.test(source))return source;
- return source.replace(PRIVATE_PUBLIC_BRAND,'').replace(/\s+([,.;:])/g,'$1').replace(/([(/])\s+/g,'$1').replace(/\s{2,}/g,' ').trim();
+ const branded=PRIVATE_PUBLIC_BRAND_KEY.test(source)?source.replace(PRIVATE_PUBLIC_BRAND,'').replace(/\s+([,.;:])/g,'$1').replace(/([(/])\s+/g,'$1').replace(/\s{2,}/g,' ').trim():source;
+ return claridad.texto(branded);
 }
 function phoneCommercialText(sku,value){
- const source=String(value??'');
+ const source=publicText(value??'');
  if(!/^TELF\d+$/i.test(String(sku||''))||!PHONE_4G_KEY.test(source))return source;
  return source.replace(PHONE_4G,'$1').replace(/\s+([,.;:])/g,'$1').replace(/\s{2,}/g,' ').trim();
 }
@@ -30,8 +31,22 @@ function stableLocation(value,key=''){
 function publicValue(value,key=''){
  if(typeof value==='string')return stableLocation(value,key)?value:publicText(value);
  if(Array.isArray(value))return value.map(v=>publicValue(v,key));
- if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).filter(([k])=>!PRIVATE_PUBLIC_BRAND_KEY.test(k)).map(([k,v])=>[k,publicValue(v,k)]));
+ if(value&&typeof value==='object'){
+  const result={};
+  for(const [rawKey,rawValue]of Object.entries(value)){
+   if(PRIVATE_PUBLIC_BRAND_KEY.test(rawKey))continue;
+   const publicKey=publicText(rawKey);if(!publicKey)continue;
+   if(Object.hasOwn(result,publicKey))throw Error('La política pública produce una clave duplicada: '+publicKey);
+   result[publicKey]=publicValue(rawValue,rawKey);
+  }
+  return result;
+ }
  return value;
+}
+const PRESENTATION_FIELDS=new Set(['nombre','tituloSeo','descripcionSeo','descripcion','caracteristicas','contenidoVenta','compatibilidad','relacionados','beneficios','destacadosComerciales','categoriaEncabezado']);
+function publicPresentation(value){
+ if(!value||typeof value!=='object'||Array.isArray(value))return publicValue(value);
+ return Object.fromEntries(Object.entries(value).map(([key,entry])=>[key,PRESENTATION_FIELDS.has(key)?publicValue(entry,key):entry]));
 }
 function excluded(p,meta={}){
  if(typeof p==='string')p={sku:p};
@@ -96,5 +111,5 @@ function apply(){
  const keptSkus=new Set(keep.map(p=>p.sku));
  return {removed:all.filter(p=>!keptSkus.has(p.sku)).map(p=>p.sku),publicCount:keep.length};
 }
-module.exports={excluded,deniedSku,visible,publicText,publicValue,phoneCommercialText,previousCut,completeForValidation,apply,retired};
+module.exports={excluded,deniedSku,visible,publicText,publicValue,publicPresentation,phoneCommercialText,previousCut,completeForValidation,apply,retired};
 if(require.main===module)console.log(JSON.stringify(apply()));
