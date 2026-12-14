@@ -9,7 +9,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'$'+Number(n).toFixed(2).replace('.',',');
 module.exports=function ficha(p,c,url){
  const policy=require('./politica-publicacion-web.cjs');
- p=policy.publicValue(p);c=policy.publicValue(c);
+ p=policy.publicValue(p);c=policy.publicPresentation(c);
  c={...c,
   nombre:policy.phoneCommercialText(p.sku,c.nombre||p.name),
   tituloSeo:policy.phoneCommercialText(p.sku,c.tituloSeo),

@@ -170,6 +170,7 @@ jobs:
         run: |
           if [ -f importacion/editorial/publicados.json ]; then
             python scripts/preparar-editorial-publicacion.py
+            node scripts/test-claridad-tecnica-comercial.cjs
             if [ -f scripts/test-editorial-texto593.py ]; then python scripts/test-editorial-texto593.py; fi
             if [ -f scripts/test-editorial-fase-final.cjs ]; then node scripts/test-editorial-fase-final.cjs; fi
             python scripts/test-contrato.py
