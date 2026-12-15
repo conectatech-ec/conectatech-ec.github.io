@@ -6,7 +6,7 @@
   "costo_autorizado": 0,
   "publicacion_habilitada": false,
   "estado": "SOLO_VALIDACION_COMERCIAL_PENDIENTE",
-  "source_commit": "37c8f5983251babb9511323220933805d2ba8929",
+  "source_commit": "949cd52d6649caa06e42d002cbcbe735a4ec9307",
   "validacion": "local_y_http_publico",
   "inventario_corregido": {
     "fecha_corte": "2026-12-14",
@@ -14,7 +14,7 @@
     "sha256_xlsx_privado": "844606ece0ad0aa893f6ee0c966e3bc4ca8aa8294400ead0114ec5ce7aca35b7",
     "fuente_publica": "datos-593/corte-comercial-publico-validado.json",
     "fuente_publica_sha256": "146470a8adcb3bd61326d6f4a46ca4df08f69172c297fb3bb95de96171c3a792",
-    "fuente_commit": "37c8f5983251babb9511323220933805d2ba8929",
+    "fuente_commit": "949cd52d6649caa06e42d002cbcbe735a4ec9307",
     "alcance": "Solo SKU del catálogo web presentes en el corte comercial público validado; disponibilidad binaria y precios ya públicos. Sin cantidades.",
     "stock_tiempo_real": false,
     "referencias_exportadas": 1241,
@@ -34,11 +34,10 @@
     "sha256_productos": "048555d180f0e45ccdd776725e00961135f07d6a7a064b6ed53ce364ab19556f"
   },
   "productos_origen": 1241,
-  "incluidos": 375,
-  "excluidos": 866,
+  "incluidos": 471,
+  "excluidos": 770,
   "motivos": {
     "enlaces_ficha_no_coinciden": 1,
-    "ficha_no_coincide": 96,
     "fotografia_no_aprobada": 4,
     "identidad_pendiente": 4,
     "imagen_no_coincide": 548,
@@ -48,7 +47,7 @@
     "sin_contrato": 1,
     "titulo_catalogo_no_coincide": 8
   },
-  "feed_sha256": "d811fd37586334fe3ecf4f5f2f8ed9406bbee53ddebd86e8f07b8b6c464ac5a8",
+  "feed_sha256": "f1139ec14d38c3b8931aa5cd193527136e9465f610f89f298e9bdbbc9cf5fca2",
   "advertencias": [
     "Stock registrado: no implica inventario en tiempo real.",
     "Faltan verificar compra online, precio final, envíos y devoluciones; XML válido no garantiza aprobación de Google.",
