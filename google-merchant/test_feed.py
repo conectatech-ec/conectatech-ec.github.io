@@ -67,6 +67,25 @@ class FeedTest(unittest.TestCase):
             self.assertNotIn(key, row)
         self.assertEqual(before, self.p)
 
+    def test_same_verified_wording_as_web_preserves_all_gates(self):
+        self.o['descripcion'] = 'Comprueba los valores indicados en la etiqueta del adaptador.'
+        before = copy.deepcopy(self.o)
+        self.schema['description'] = 'Comprueba los valores del adaptador.'
+        self.save()
+        row, _ = self.run_candidate()
+        self.assertEqual(self.schema['description'], row['description'])
+        self.assertEqual(self.o, before)
+        self.assertEqual(row['excluded_destination'], ['Shopping_ads', 'Free_listings'])
+        self.schema['description'] = 'Otro modelo.'
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'ficha_no_coincide'):
+            self.run_candidate()
+
+    def test_different_wording_module_is_never_executed(self):
+        (self.root / feed.CLARITY).write_text("throw Error('UNVERIFIED')")
+        with self.assertRaisesRegex(feed.SourceIntegrityError, 'politica_web_no_acreditada'):
+            self.run_candidate()
+
     def test_bad_prices_rejected(self):
         for price in [0, -1, True, 'NaN', 'Infinity', 1.234, None]:
             with self.subTest(price=price), self.assertRaises((ValueError, TypeError)):

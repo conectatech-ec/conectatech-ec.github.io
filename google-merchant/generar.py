@@ -25,7 +25,7 @@ from PIL import Image
 BASE = 'https://conectatech-ec.github.io'
 NS = 'http://base.google.com/ns/1.0'
 ET.register_namespace('g', NS)
-PUBLICATION_HELPERS = ('scripts/validar-contrato.py', 'scripts/reglas_sku.py', 'scripts/presentacion_sellada.py')
+PUBLICATION_HELPERS = ('scripts/validar-contrato.py', 'scripts/reglas_sku.py', 'scripts/presentacion_sellada.py', 'scripts/claridad-tecnica-comercial.cjs')
 
 
 def publication_reference(root, evidence, suffixes=('.json',)):
@@ -306,11 +306,46 @@ def approved_contract(root, p, o):
     return contract, image, image_bytes
 
 
-def candidate(root, p, o, slug, master):
+# Keep the approved source untouched. Only the display copy uses the exact
+# version of the commercial wording policy already reviewed on the website.
+CLARITY = 'scripts/claridad-tecnica-comercial.cjs'
+CLARITY_SHA = '62518976260faa24e971f5e384eadd04770b8939d5b1eb07a9e87baa92155e44'
+
+
+def display_descriptions(root, seo):
+    helper = Path(root) / CLARITY
+    if helper.resolve() != Path(root).resolve() / CLARITY or not helper.is_file() or hashlib.sha256(helper.read_bytes()).hexdigest() != CLARITY_SHA:
+        raise SourceIntegrityError('politica_web_no_acreditada')
+    originals = {sku: meta['descripcion'] for sku, meta in seo.items()
+                 if isinstance(meta, dict) and isinstance(meta.get('descripcion'), str)
+                 and 0 < len(meta['descripcion']) <= 5000}
+    program = """
+const fs=require('node:fs'),crypto=require('node:crypto');
+const file=process.argv[1];
+if(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==process.argv[2])process.exit(2);
+const policy=require(file),input=JSON.parse(fs.readFileSync(0,'utf8'));
+const entries=Object.entries(input).map(([sku,value])=>{
+ try{return [sku,policy.texto(value)];}catch{return [sku,null];}
+});
+process.stdout.write(JSON.stringify(Object.fromEntries(entries)));
+"""
+    result = subprocess.run(['node', '-e', program, str(helper.resolve()), CLARITY_SHA],
+                            input=json.dumps(originals), text=True, capture_output=True, timeout=90, check=True)
+    copies = json.loads(result.stdout)
+    if not isinstance(copies, dict) or copies.keys() != originals.keys():
+        raise SourceIntegrityError('cobertura_texto_invalida')
+    return copies
+
+
+def candidate(root, p, o, slug, master, *, display=None):
     contract, image, image_bytes = approved_contract(root, p, o)
     sku = p['sku']
     cp = root / 'importacion/contratos' / (sku + '.json')
-    title, description = o['nombre'], o['descripcion']
+    if display is None:
+        display = display_descriptions(root, {sku: o})
+    title, description = o['nombre'], display.get(sku)
+    if not isinstance(description, str) or not description.strip() or len(description) > 5000 or re.search('<[^>]+>', description):
+        raise ValueError('descripcion_comercial_no_verificada')
     publication_verified(root, contract, o.get('galeria') or [o.get('imagenProfesional', {})])
     if not master:
         raise ValueError('sin_revision_limitada_corte16')
@@ -407,10 +442,11 @@ def generate(root, out, public=False, inventory=None):
                 master[row['sku']]['categoria'] = row.get('categoria', '')
     if len(master) != len(master_rows) or len({p['sku'] for p in products}) != len(products):
         raise ValueError('SKU duplicado; se cancela toda la exportación')
+    display = display_descriptions(root, seo)
     pairs, exclusions = [], []
     for p in sorted(products, key=lambda p: p['sku']):
         try:
-            pairs.append(candidate(root, p, seo.get(p['sku'], {}), urls.get(p['sku']), master.get(p['sku'])))
+            pairs.append(candidate(root, p, seo.get(p['sku'], {}), urls.get(p['sku']), master.get(p['sku']), display=display))
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
             exclusions.append(dict(sku=p['sku'], motivo=str(exc)))
     if public:
