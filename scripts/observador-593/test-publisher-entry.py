@@ -92,5 +92,33 @@ class Tests(unittest.TestCase):
   self.claim()
   with patch.object(m,'run',return_value=SimpleNamespace(returncode=1,stderr='ERROR_593 SOURCE_CANONICAL_BLOCKED_SECRET=PRIVATE\n',stdout='')):
    with self.assertRaisesRegex(ValueError,'^ORIGINAL_VALIDATOR_REJECTED$'):self.e.prepare()
+ def test_fenced_source_rejection_private_and_terminal(self):
+  self.claim();self.calls=[]
+  def call(path,body=None):
+   if body:
+    self.calls.append(body)
+    self.assertEqual(body,dict(status='rejected',sha256=SHA,lease_token='1'*36,error_code='NEGATIVE_STOCK'))
+    return {'completed':True,'status':'rejected','raw_file_erased':True}
+   self.assertEqual(path,'/commercial/status?sha256='+SHA)
+   return dict(sha256=SHA,status='rejected',error_code='NEGATIVE_STOCK',lease_active=False)
+  self.e.call=call
+  with patch.object(m,'run',return_value=SimpleNamespace(returncode=1,stderr='ERROR_593 SOURCE_CANONICAL_BLOCKED DEMO001 NEGATIVE_STOCK\n',stdout='')):
+   with self.assertRaisesRegex(ValueError,'^SOURCE_CANONICAL_BLOCKED$'):self.e.prepare()
+  self.e.release()
+  self.assertEqual(len(self.calls),1)
+  self.assertEqual(m.read(self.e.journal)['blocked_sku'],'DEMO001')
+  self.assertEqual(self.e.journal.stat().st_mode&0o777,0o600)
+  self.assertFalse((self.repo/m.CUT).exists())
+ def test_rejection_must_be_confirmed_by_same_receipt(self):
+  self.claim()
+  self.e.call=lambda path,body=None:({'completed':True,'status':'rejected'} if body else dict(sha256=OLD,status='rejected',error_code='IDENTITY_NAME_CHANGED_REVIEW',lease_active=False))
+  with patch.object(m,'run',return_value=SimpleNamespace(returncode=1,stderr='ERROR_593 SOURCE_CANONICAL_BLOCKED DEMO001 IDENTITY_NAME_CHANGED_REVIEW\n',stdout='')):
+   with self.assertRaisesRegex(ValueError,'^REJECTION_NOT_VERIFIED$'):self.e.prepare()
+  self.assertNotEqual(m.read(self.e.journal)['stage'],'rejected')
+ def test_malformed_or_transient_failure_never_rejects(self):
+  self.claim();self.e.call=lambda *a:self.fail('unexpected receiver write')
+  for err in ['PREVIOUS_XLSX_SHA_MISMATCH','SOURCE_CANONICAL_BLOCKED DEMO001 NEGATIVE_STOCK\nextra','SOURCE_CANONICAL_BLOCKED DEMO001 UNRECOGNIZED']:
+   with patch.object(m,'run',return_value=SimpleNamespace(returncode=1,stderr='ERROR_593 '+err,stdout='')):
+    with self.assertRaises(ValueError):self.e.prepare()
 if __name__=='__main__':unittest.main()
 

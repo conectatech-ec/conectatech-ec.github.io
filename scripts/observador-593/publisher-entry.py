@@ -80,6 +80,14 @@ class Entry:
         completed=run(args,timeout=180)
         if completed.returncode:
             record.update(stage='validation_blocked',validation_started_at=start,validation_finished_at=stamp());save(self.journal,record)
+            # Only a complete, deterministic source rejection from the pinned CLI.
+            # Never echo the row, name, SKU or stderr to Actions.
+            reason=re.fullmatch(r'ERROR_593 SOURCE_CANONICAL_BLOCKED ([A-Z0-9_-]{3,40}) (NEGATIVE_STOCK|IDENTITY_NAME_CHANGED_REVIEW)\n?',completed.stderr)
+            if completed.returncode==1 and reason and not completed.stdout and not candidate.exists():
+                code=reason.group(2)
+                record.update(blocked_sku=reason.group(1),blocked_reason=code)
+                save(self.journal,record)
+                self.reject_source(record,code)
             # Never print arbitrary subprocess output: it can contain file data.
             known=re.search(r'(?:^|\n)ERROR_593 (PREVIOUS_[A-Z_]+|APPROVED_ALTA_[A-Z_]+|SOURCE_CANONICAL_BLOCKED)(?=\s|$)',completed.stderr)
             raise ValueError(known.group(1) if known else 'ORIGINAL_VALIDATOR_REJECTED')
@@ -88,6 +96,23 @@ class Entry:
         (self.repo/CUT).write_bytes(candidate.read_bytes())
         record.update(stage='prepared',validation_started_at=start,validation_finished_at=stamp(),base_sha256=state['origen_sha256']);save(self.journal,record)
         print(json.dumps({'stage':'validated','started_at':start,'finished_at':record['validation_finished_at'],'source_sha256':self.sha,'revision':cut['revision_fuente']['secuencia']}))
+    def reject_source(self,record,code):
+        # Fenced terminal receipt. The receiver clears its transient inbox copy.
+        # The source in Drive and the last published cut remain untouched.
+        if record['lease_until']<=datetime.now(timezone.utc).timestamp()*1000:
+            raise ValueError('RESERVATION_EXPIRED')
+        if read(self.repo/STATE)['origen_sha256']==self.sha:
+            raise ValueError('SOURCE_ALREADY_PUBLISHED')
+        result=self.call('/commercial/complete',{'status':'rejected','sha256':self.sha,
+            'lease_token':record['lease_token'],'error_code':code})
+        if result.get('completed') is not True or result.get('status')!='rejected':
+            raise ValueError('REJECTION_NOT_VERIFIED')
+        receipt=self.call('/commercial/status?sha256='+self.sha)
+        if (receipt.get('sha256')!=self.sha or receipt.get('status')!='rejected'
+                or receipt.get('error_code')!=code or receipt.get('lease_active') is not False):
+            raise ValueError('REJECTION_NOT_VERIFIED')
+        record.update(stage='rejected',completed_at=stamp())
+        save(self.journal,record)
     def complete(self):
         record=read(self.journal)
         fetched=run(['git','fetch','origin','main'],cwd=self.repo,timeout=50)
@@ -107,7 +132,7 @@ class Entry:
     def release(self):
         if not self.journal.is_file():return
         record=read(self.journal)
-        if record.get('stage')=='complete':return
+        if record.get('stage') in ('complete','rejected'):return
         try:self.call('/commercial/complete',{'status':'release','sha256':self.sha,'lease_token':record['lease_token']})
         except ValueError as e:
             if str(e)!='RECEIVER_HTTP_409':raise
