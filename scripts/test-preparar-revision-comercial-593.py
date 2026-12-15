@@ -13,7 +13,7 @@ h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h)
 NOW=datetime(2026,11,16,22,30,tzinfo=timezone.utc)
 N=1000
 
-def workbook(folder,hour,*,cash=10,stock=1,duplicate=False,remove=0,formula=False,modified=True,extra=0,first_sku='TEST0000'):
+def workbook(folder,hour,*,cash=10,stock=1,duplicate=False,remove=0,formula=False,modified=True,extra=0,first_sku='TEST0000',incidents=None):
     folder.mkdir(parents=True,exist_ok=True);path=folder/'Reporte-Inventario.xlsx'
     stamp=f'2026-11-16T{hour:02d}:00:00Z'
     core=f'<core xmlns:dcterms="http://purl.org/dc/terms/"><dcterms:created>{stamp}</dcterms:created>'+ (f'<dcterms:modified>{stamp}</dcterms:modified>' if modified else '')+'</core>'
@@ -27,6 +27,7 @@ def workbook(folder,hour,*,cash=10,stock=1,duplicate=False,remove=0,formula=Fals
     order=list(range(N-remove+extra))+([0] if duplicate else [])
     for number,index in enumerate(order,5):
         sku=first_sku if index==0 else f'TEST{index:04d}';values={'B':stock if index==0 else 1,'C':'Producto '+sku,'D':sku,'F':'PRODUCTO','J':'TELEFONOS' if index<N else '', 'Q':cash if index==0 else 10,'X':'12.00','Y':'1.80'}
+        values.update((incidents or {}).get(sku,{}))
         rows.append(xmlrow(number,values,formula and index==0))
     sheet='<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+''.join(rows)+'</sheetData></worksheet>'
     with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
@@ -43,11 +44,12 @@ def base_cut(excel):
 
 def state_of(cut):
     result={'tipo_corte':'comercial','fecha_corte':cut['fecha_corte'],'origen_sha256':cut['sha256_original'],'sku_web':len(cut['productos']),'referencia':'datos-593/corte-comercial-publico-validado.json'}
+    if 'cobertura' in cut:result['cobertura']=copy.deepcopy(cut['cobertura'])
     if 'revision_fuente' in cut:result['revision_fuente']=copy.deepcopy(cut['revision_fuente'])
     return result
 
 def catalog_of(cut):
-    return {'fecha_corte':cut['fecha_corte'],'fuente_sha256':cut['sha256_original'],'productos':[{'sku':sku,'nombre':'Producto '+sku,'stock':p['stock'],'promo':p['promo_centavos']/100,'pvp':p['pvp_centavos']/100,'categoria':'Telefonos','url':'https://conectatech-ec.github.io/productos/'+sku.lower()+'-producto/'} for sku,p in cut['productos'].items()]}
+    return {**({'cobertura':cut['cobertura']} if 'cobertura' in cut else {}),'fecha_corte':cut['fecha_corte'],'fuente_sha256':cut['sha256_original'],'productos':[{'sku':sku,'nombre':'Producto '+sku,'stock':p['stock'],'promo':p['promo_centavos']/100,'pvp':p['pvp_centavos']/100,'categoria':'Telefonos','url':'https://conectatech-ec.github.io/productos/'+sku.lower()+'-producto/'} for sku,p in cut['productos'].items()]}
 
 class PrepareOriginal(unittest.TestCase):
     @classmethod
@@ -66,7 +68,7 @@ class PrepareOriginal(unittest.TestCase):
         root=self.root/'publisher';(root/'scripts').mkdir(parents=True,exist_ok=True)
         (root/'assets').mkdir(exist_ok=True)
         shutil.copyfile(HERE.parent/'assets/disponibilidad-core.js',root/'assets/disponibilidad-core.js')
-        for name in ['aplicar-corte-comercial-593.cjs','revisiones-comerciales-593.cjs','proteger-inventario-593.cjs','politica-publicacion-web.cjs','claridad-tecnica-comercial.cjs']:
+        for name in ['aplicar-corte-comercial-593.cjs','revisiones-comerciales-593.cjs','proteger-inventario-593.cjs','politica-publicacion-web.cjs','claridad-tecnica-comercial.cjs','validar-exportacion-593.cjs']:
             source=HERE/name
             if not source.is_file():source=HERE.parent.parent/'runtime'/'scripts'/name
             shutil.copyfile(source,root/'scripts'/name)
@@ -262,6 +264,80 @@ class PrepareOriginal(unittest.TestCase):
         self.assertFalse(h.verified_name_correction(self.root,prior,row,product))
         prior[sku]['values']['C']='Other hardware'
         self.assertFalse(check())
+    def test_isolate_and_recover_only_verified_rows(self):
+        from unittest.mock import patch
+        with patch.dict(globals(),{'N':1012}):
+            old=workbook(self.root/'base',15);base=base_cut(old)
+            cat=catalog_of(base);csv_text=baseline_csv()
+            for number in [1,2,10]:
+                with self.subTest(number=number):
+                    root=self.fake_repo(cat)
+                    slugs={s:s.lower()+'-estable' for s in base['productos']}
+                    (root/'seo-pages.json').write_text(json.dumps(slugs))
+                    cases=[{'B':-4},{'C':'Modelo diferente 128 GB'},{'Q':0},{'Q':'x'}]
+                    issues={f'TEST{i:04d}':cases[i%4] for i in range(number)}
+                    data=workbook(self.root/'incoming',16,incidents={**issues,'TEST1001':{'B':4,'Q':11}})
+                    initial=h.digest(data);audit={}
+                    out=self.run_prepare(data,previous=base,state=state_of(base),catalog=cat,
+                        previous_excel=old,repo=root,baseline_csv=csv_text,private_audit=audit)
+                    self.assertEqual(initial,h.digest(data))
+                    self.assertEqual(out['cobertura']['retenidos'],sorted(issues))
+                    self.assertEqual(out['cobertura']['validados'],N-number)
+                    self.assertEqual(len(audit['filas']),N)
+                    self.assertEqual(audit['filas'][0]['causas'],['NEGATIVE_STOCK'])
+                    self.assertEqual(audit['filas'][0]['saldo_fuente'],'-4')
+                    self.assertEqual(out['productos']['TEST1001']['stock'],4)
+                    self.assertEqual(out['productos']['TEST1001']['promo_centavos'],1100)
+                    self.assertNotIn('NEGATIVE_STOCK',json.dumps(out))
+                    self.assertNotIn('Modelo diferente',json.dumps(out))
+                    for sku in issues:
+                        self.assertNotIn(sku,out['productos'])
+                        self.assertNotIn(sku,out['evidencia_checkout']['identity_signatures'])
+                        self.assertFalse({'promo','pvp','stock'}&set(out['retenciones'][sku]['ficha']))
+                    script="""const fs=require('fs'),assert=require('node:assert/strict');
+const {cut,prior,base}=JSON.parse(fs.readFileSync(0,'utf8'));
+const {prepare}=require('./scripts/aplicar-corte-comercial-593.cjs');
+const {validar}=require('./scripts/validar-exportacion-593.cjs');
+const html=fs.readFileSync('index.html','utf8'), {summary,html:next}=prepare(html,cut,prior,base);
+const products=JSON.parse(next.split('const products=')[1].split(';')[0]);
+validar({products,inventoryState:summary,cut});
+assert.deepEqual(prepare(next,cut,summary,cut).changed,[]);
+assert.throws(()=>validar({products,inventoryState:{...summary,cobertura:null},cut}),/HELD_STATE/);
+const broken=structuredClone(cut);broken.cobertura.validados++;
+assert.throws(()=>prepare(html,broken,prior,base),/HELD_COVERAGE/);
+assert.throws(()=>validar({products:[...products,{sku:'TEST0000'}],inventoryState:summary,cut}),/HELD_EXPORT/);
+fs.writeFileSync('index.html',next);fs.mkdirSync('datos-593',{recursive:true});
+fs.writeFileSync('datos-593/estado-ultimo-corte.json',JSON.stringify(summary));
+require('./scripts/politica-publicacion-web.cjs').apply();
+assert.match(fs.readFileSync('productos/test0000-estable/index.html','utf8'),/noindex/);
+process.stdout.write(JSON.stringify(summary));"""
+                    run=subprocess.run(['node','-e',script],cwd=root,text=True,capture_output=True,
+                        input=json.dumps(dict(cut=out,prior=state_of(base),base=base)))
+                    self.assertEqual(run.returncode,0,run.stderr[:800])
+                    shared=dict(previous=out,previous_excel=data,state=json.loads(run.stdout),repo=root,
+                        catalog=dict(catalog_of(out),cobertura=out['cobertura']),baseline_csv=csv_text,
+                        received_at='2026-11-16T17:01:00Z')
+                    self.assertEqual(out,self.run_prepare(data,**shared))
+                    again=workbook(self.root/'again',17,incidents=issues)
+                    self.assertEqual(self.run_prepare(again,**shared)['cobertura']['retenidos'],sorted(issues))
+                    fixed=workbook(self.root/'fixed',17)
+                    result=self.run_prepare(fixed,**shared)
+                    self.assertEqual(result['cobertura']['estado'],'VALIDADO')
+                    self.assertEqual(len(result['productos']),N)
+                    self.assertEqual(result['rutas_reintegradas'],{s:slugs[s] for s in issues})
+                    shared['catalog'].pop('cobertura')
+                    with self.assertRaisesRegex(ValueError,'HELD_PREVIOUS'):
+                        self.run_prepare(fixed,**shared)
+    def test_audit_only_inside_private_envelope(self):
+        from unittest.mock import patch
+        audit={'sha256':'3'*64,'filas':[dict(fila=5,sku='TEST0000',saldo_fuente='-4',causas=['NEGATIVE_STOCK'])]}
+        with patch.dict(os.environ,{'PILOT_TOKEN':os.urandom(32).hex()}):
+            box=h.seal_audit(audit,HERE.parent)
+        self.assertNotIn('NEGATIVE_STOCK',json.dumps(box))
+        self.assertEqual(box['algorithm'],'AES-256-GCM-HKDF-SHA256')
+        with patch.dict(os.environ,{'PILOT_TOKEN':''}):
+            with self.assertRaisesRegex(ValueError,'HELD_AUDIT_FAILED'):
+                h.seal_audit(audit,HERE.parent)
     def test_unverified_validator_code_never_executes(self):
         folder=self.root/'untrusted';folder.mkdir();(folder/'report_identity.py').write_text("raise RuntimeError('UNTRUSTED_CODE_EXECUTED')")
         with self.assertRaisesRegex(ValueError,'ORIGINAL_VALIDATOR_SHA_MISMATCH'):

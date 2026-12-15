@@ -46,7 +46,9 @@ const skuIndex=process.argv.indexOf('--sku');
 const selected=skuIndex<0?null:new Set(process.argv.slice(skuIndex+1));
 for(const p of products){
  if(!(p.promo>0))continue;
- const id=stable[p.sku]||slug(p),url=origin+'/productos/'+id+'/';
+ const restored=corteComercial?.sha256_original===estadoStock?.origen_sha256&&corteComercial?.rutas_reintegradas?.[p.sku];
+ if(restored&&(!/^[a-z0-9-]+$/.test(restored)||Object.entries(stable).some(([s,id])=>s!==p.sku&&id===restored)))throw Error('HELD_URL_CONFLICT');
+ const id=stable[p.sku]||restored||slug(p),url=origin+'/productos/'+id+'/';
  links[p.sku]=id;urls.push(url);
  if(selected&&!selected.has(p.sku))continue;
  const fechaSku=fechaInventarioSku(p.sku,estadoStock,corteComercial,leerFuenteAlta);

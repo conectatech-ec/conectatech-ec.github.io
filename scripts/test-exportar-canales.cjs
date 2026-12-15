@@ -157,3 +157,23 @@ const malformed=generate(inventory,input=>{publicPresentationInput(input,{previo
 const malformedSales=JSON.parse(malformed.get('exportaciones/catalogo-ventas.json'));assert.equal(malformedSales.presentation,null);assert.equal(malformedSales.presentation_status,'PRESENTATION_PREPARATION_FAILED');assert(!JSON.stringify(malformedSales).includes('PRIVATE_MUST_NOT_LEAK'));assert.deepEqual(malformedSales.productos,publicSales.productos);
 console.log('Proyección pública opcional: digest/medios aprobados, error sin impacto comercial, conservación de último válido sin reetiquetar y error repetido con 0 escrituras.');
 
+
+// Retención individual: la misma cobertura acompaña cada consumidor, nunca la oferta.
+{
+ const source='a'.repeat(64),held='HOLD001';
+ const coverage={version:1,fuente_sha256:source,filas:6,universo_comercial:6,validados:5,
+  cantidad_retenidos:1,retenidos:[held],fuera_de_alcance:0,estado:'CON_RETENCIONES'};
+ const files=generate(inventory,input=>{
+  for(const key of ['datos-593/corte-comercial-publico-validado.json','datos-593/estado-ultimo-corte.json']){
+   const obj=JSON.parse(input[key]);obj.cobertura=coverage;
+   if(obj.productos)Object.assign(obj,{cantidad_sku_original:6,cantidad_sku_web:5,
+    retenciones:{[held]:{ficha:{sku:held},fila:8,identidad_verificada:'b'.repeat(64)}}});
+   input[key]=JSON.stringify(obj);
+  }
+ });
+ for(const name of ['catalogo-ventas','resumen-canales','meta-conjuntos-web','whatsapp-organizacion-pendiente']){
+  const doc=JSON.parse(files.get('exportaciones/'+name+'.json'));
+  assert.deepEqual(doc.cobertura,coverage);delete doc.cobertura;assert(!JSON.stringify(doc).includes(held));
+ }
+ for(const name of ['meta-catalogo-piloto','contenido-multicanal'])assert(!files.get('exportaciones/'+name+'.csv').includes(held));
+}

@@ -59,7 +59,49 @@ function reconcileGroups(plan,existing){
    (stable(found.filter)!==stable(g.filter)||found.retailer_id!==g.retailer_id?'ACTUALIZAR':'SIN_CAMBIOS')};
  });
 }
+// update_only keeps old rows that are omitted from the commercial feed.
+// Only withdraw an existing active ID. Never send a price or create an item here.
+function heldIds(plan){
+ const c=plan.cobertura;if(!c)return new Set();
+ if(c.version!==1||c.fuente_sha256!==plan.fuente_sha256||!Array.isArray(c.retenidos)||
+    !/^[a-f0-9]{64}$/.test(c.fuente_sha256)||c.retenidos.length!==c.cantidad_retenidos||
+    c.retenidos.some(s=>!/^[A-Z0-9_-]{3,40}$/.test(s)))throw Error('META_COBERTURA_INVALIDA');
+ const held=new Set(c.retenidos);
+ if(held.size!==c.retenidos.length||plan.groups.some(g=>g.sku.some(s=>held.has(s)))||
+    plan.exclusions?.some(p=>held.has(p.sku)))throw Error('META_RETENCION_INCOMPATIBLE');
+ return held;
+}
+async function withhold({api,held,plan,catalogId,feed,uploads,poll,onCheckpoint,receipt,checkpoint}){
+ if(!held.size)return null;
+ const rows=await api.list(catalogId+'/products','id,retailer_id,custom_label_0,availability');
+ const found=rows.filter(p=>held.has(p.retailer_id));
+ if(new Set(found.map(p=>p.retailer_id)).size!==found.length)throw Error('META_SKU_DUPLICADO');
+ if(found.some(p=>!['in stock','out of stock'].includes(stock(p.availability))))throw Error('META_RETENCION_ESTADO_DESCONOCIDO');
+ const active=found.filter(p=>stock(p.availability)==='in stock').map(p=>p.retailer_id).sort();
+ if(!active.length)return null;
+ const content='id,availability\n'+active.map(s=>s+',out of stock\n').join('');
+ const digest=crypto.createHash('sha256').update(plan.fuente_sha256+'\n'+content).digest('hex');
+ const name='ct-'+digest+'.csv',prior=checkpoint?.retencion;
+ let task=uploads.find(u=>String(u.filename||'').endsWith(name));
+ if(!task&&checkpoint?.catalog_id===catalogId&&checkpoint.feed_id===feed.id&&prior?.digest===digest){
+  task=uploads.find(u=>u.id===prior.id);
+  if(!task)throw Error('META_RETENCION_RECIBO_PENDIENTE');
+ }
+ if(!task){
+  if(uploads.some(u=>!u.end_time&&!u.error_count&&u.id!==receipt.upload_id))throw Error('META_IMPORTACION_PREVIA_EN_CURSO');
+  task=await api.request('POST',feed.id+'/uploads',{update_only:true},{name,content});
+ }
+ if(!/^\d+$/.test(task?.id||''))throw Error('META_RETENCION_SIN_ID');
+ const retencion={digest,id:task.id,fuente_sha256:plan.fuente_sha256,cantidad:active.length};
+ onCheckpoint({...receipt,retencion});
+ const done=await poll(task);
+ if(!done?.end_time||done.error_count||done.num_invalid_items||done.num_persisted_items!==active.length)
+  throw Error('META_RETENCION_NO_CONFIRMADA');
+ return retencion;
+}
 function checkRemote(plan,remote){
+ const held=heldIds(plan);
+ for(const r of remote)if(held.has(r.retailer_id)&&stock(r.availability)!=='out of stock')throw Error('META_IMPORTACION_NO_COINCIDE_'+r.retailer_id);
  const by=new Map();for(const r of remote){if(by.has(r.retailer_id))throw Error('META_SKU_DUPLICADO');by.set(r.retailer_id,r);}
  const expected=new Map(plan.groups.flatMap(g=>g.sku.map(s=>[s,g.label])));
  for(const [sku,label] of expected){const r=by.get(sku);if(!r||r.custom_label_0!==label||stock(r.availability)!=='in stock')throw Error('META_IMPORTACION_NO_COINCIDE_'+sku);}
@@ -79,6 +121,7 @@ async function synchronizeCatalog({plan,csv,api,target,wait=pause,attempts=40,up
  const catalogId=target?.id;
  if(!/^\d+$/.test(catalogId||'')||!target.name||typeof target.selectFeed!=='function')throw Error('Destino Meta inválido');
  if(plan.catalog_id!==catalogId||!plan.groups.length||!plan.productos_meta)throw Error('Plan Meta inválido');
+ const held=heldIds(plan);
  const catalog=await api.request('GET',catalogId,{fields:'id,name'});
  if(catalog.id!==catalogId||normal(catalog.name)!==normal(target.name))throw Error('Identidad del catálogo de destino no coincide');
  const feeds=await api.list(catalogId+'/product_feeds','id,name,schedule');
@@ -100,7 +143,9 @@ async function synchronizeCatalog({plan,csv,api,target,wait=pause,attempts=40,up
   return current;
  };
  const recorded=checkpoint?.catalog_id===catalogId&&checkpoint.feed_id===feed.id&&checkpoint.feed_sha256===digest;
- let upload=uploads.find(u=>String(u.filename||'').endsWith(filename)&&!u.error_count&&!u.num_invalid_items)||
+ // A recovered item can make the CSV byte-identical to a pre-hold file.
+ const restoring=plan.reintegrados?.length>0;
+ let upload=uploads.find(u=>(!restoring||recorded&&checkpoint.upload_id===u.id)&&String(u.filename||'').endsWith(filename)&&!u.error_count&&!u.num_invalid_items)||
   (recorded?uploads.find(u=>u.id===checkpoint.upload_id):null);
  if(!upload){
   const pending=uploads.find(u=>!u.end_time&&!u.error_count);
@@ -110,10 +155,13 @@ async function synchronizeCatalog({plan,csv,api,target,wait=pause,attempts=40,up
   if(!/^\d+$/.test(submitted.id||''))throw Error('Respuesta de importación sin ID');
   upload={id:submitted.id};
  }
- onCheckpoint({catalog_id:catalogId,feed_id:feed.id,feed_sha256:digest,upload_id:upload.id});
+ const receipt={catalog_id:catalogId,feed_id:feed.id,feed_sha256:digest,upload_id:upload.id};
+ if(recorded&&checkpoint.retencion?.fuente_sha256===plan.fuente_sha256)receipt.retencion=checkpoint.retencion;
+ onCheckpoint(receipt);
  upload=await poll(upload);
  if(!upload?.end_time)throw Error('META_IMPORTACION_PENDIENTE');
  if(upload.error_count||upload.num_invalid_items||upload.num_persisted_items<plan.productos_meta)throw Error('META_IMPORTACION_CON_ERRORES_O_INCOMPLETA');
+ const retencion=await withhold({api,held,plan,catalogId,feed,uploads,poll,onCheckpoint,receipt,checkpoint});
  // Verificar primero la importación y disponibilidad; no crear conjuntos sobre datos antiguos.
  let verified=false;
  for(let i=0;i<attempts;i++){
@@ -144,7 +192,7 @@ async function synchronizeCatalog({plan,csv,api,target,wait=pause,attempts=40,up
   results.push({id,familia:g.family,accion:action,sku:g.sku.length,estado:'CONJUNTO_META_VERIFICADO',prioridad_solicitada:g.prioridad,orden});onProgress('CONJUNTO_META_VERIFICADO');
  }
  return {estado:'META_SINCRONIZADO',catalog_id:catalogId,fuente_sha256:plan.fuente_sha256,feed_sha256:digest,importacion_id:upload.id,
-  conjuntos:results,colecciones_whatsapp_verificadas:false,
+  ...(retencion?{retencion}:{}),conjuntos:results,colecciones_whatsapp_verificadas:false,
   orden_colecciones_whatsapp:'PENDIENTE_REORDENAR_EN_APLICACION',
   nota:'Importación y pertenencia comprobadas en Meta. Visibilidad y orden de colecciones en WhatsApp requieren evidencia de cliente.'};
 }

@@ -27,6 +27,62 @@ function revisionExpresa1611(cut,prior){
  const data=Object.keys(cut.productos||{}).sort().map(s=>[s,cut.productos[s].stock,cut.productos[s].promo_centavos,cut.productos[s].pvp_centavos]);
  return require('crypto').createHash('sha256').update(JSON.stringify(data)).digest('hex')==="dd44d1a6a1fb3eab937bdec2bcaa6daa7fc4e0dc184f952ec8adc3f9901e7f46";
 }
+// No historical price or quantity enters a held listing. Keep its public
+// presentation only, so recovery never has to rebuild it from an ERP name.
+function coverage(cut) {
+ const holds=cut.retenciones||{}, keys=Object.keys(holds).sort(), c=cut.cobertura;
+ if(!c&&!keys.length)return keys;
+ const count=Object.keys(cut.productos).length;
+ if(!c||count!==cut.cantidad_sku_web||!Number.isSafeInteger(c.filas)||c.version!==1||c.fuente_sha256!==cut.sha256_original||c.filas!==cut.cantidad_sku_original||
+    c.validados!==count||c.cantidad_retenidos!==keys.length||c.universo_comercial!==count+keys.length||
+    c.fuera_de_alcance!==c.filas-c.universo_comercial||c.fuera_de_alcance<0||
+    c.estado!==(keys.length?'CON_RETENCIONES':'VALIDADO')||
+    JSON.stringify(c.retenidos)!==JSON.stringify(keys))throw Error('HELD_COVERAGE_MISMATCH');
+ for(const sku of keys){
+   const item=holds[sku],p=item.ficha;
+   if(!/^[A-Z0-9_-]{3,40}$/.test(sku)||Object.hasOwn(cut.productos,sku)||p?.sku!==sku||
+      !Number.isSafeInteger(item.fila)||item.fila<1||!(/^[a-f0-9]{64}$/.test(item.identidad_verificada))||
+      ['stock','promo','pvp'].some(k=>Object.hasOwn(p,k))||Object.hasOwn(cut.evidencia_checkout?.identity_signatures||{},sku))
+     throw Error('HELD_ITEM_INVALID');
+ }
+ return keys;
+}
+function isolate(items,cut,baseline,prior,policy) {
+ if(prior?.cobertura&&!cut.cobertura)throw Error('HELD_COVERAGE_MISSING');
+ if(baseline)for(const sku of Object.keys(baseline.productos||{})){
+   if(policy.deniedSku(sku)&&!Object.hasOwn(cut.productos,sku))throw Error('La exclusión web no permite omitir inventario conservado: '+sku);
+ }
+ const held=coverage(cut), previous=baseline?.retenciones||{};
+ if(prior?.origen_sha256===cut.sha256_original&&!require('util').isDeepStrictEqual(prior.cobertura,cut.cobertura))throw Error('HELD_STATE_MISMATCH');
+ if(!held.length&&!Object.keys(previous).length&&!prior?.cobertura?.cantidad_retenidos)return items;
+ const same=prior?.origen_sha256===cut.sha256_original;
+ const old=same?cut:baseline;
+ if(!old||old.sha256_original!==prior?.origen_sha256||
+   !require('util').isDeepStrictEqual(prior.cobertura,old.cobertura))throw Error('HELD_BASE_MISMATCH');
+ const last=coverage(old),present=new Map(items.map(p=>[p.sku,p]));
+ if(present.size!==items.length)throw Error('HELD_DUPLICATE');
+ const union=c=>[...Object.keys(c.productos),...Object.keys(c.retenciones||{})].sort();
+ if(!require('util').isDeepStrictEqual(union(cut),union(old)))throw Error('HELD_UNIVERSE_MISMATCH');
+ for(const sku of last){
+   if(present.has(sku))throw Error('HELD_WEB_LEAK');
+   if(!held.includes(sku)){
+     if(policy.deniedSku(sku))throw Error('HELD_POLICY_CONFLICT');
+     const template=old.retenciones[sku].ficha;
+     if(policy.excluded(template))throw Error('HELD_POLICY_CONFLICT');
+     present.set(sku,{...template,stock:null,promo:null,pvp:null});
+   }
+ }
+ for(const sku of held){
+   const oldItem=old.retenciones?.[sku]?.ficha||present.get(sku);
+   if(!oldItem||policy.deniedSku(sku))throw Error('HELD_SOURCE_MISSING');
+   const template={...oldItem};
+   for(const key of ['stock','promo','pvp'])delete template[key];
+   if(!require('util').isDeepStrictEqual(cut.retenciones[sku].ficha,template))throw Error('HELD_TEMPLATE_CHANGED');
+   present.delete(sku);
+ }
+ return [...present.values()];
+}
+
 function prepare(html,cut,prior,baseline=null){
  if(!cut||!/^20\d{2}-\d{2}-\d{2}$/.test(cut.fecha_corte)||!/^[a-f0-9]{64}$/.test(cut.sha256_original))throw Error('Fuente o fecha invalida');
  if(prior?.fecha_corte>cut.fecha_corte)throw Error('Retroceso de fecha de inventario');
@@ -34,7 +90,9 @@ function prepare(html,cut,prior,baseline=null){
  const revision=legacy?null:require('./revisiones-comerciales-593.cjs').validar(cut,prior,baseline);
  const m=html.match(RX);if(!m)throw Error('No se encontro array de productos');
  const policy=require('./politica-publicacion-web.cjs');
- const all=policy.completeForValidation(JSON.parse(m[1]),cut,baseline||(prior?.origen_sha256===cut.sha256_original?cut:null));
+ const original=JSON.parse(m[1]);
+ const filtered=isolate(original,cut,baseline,prior,policy);
+ const all=policy.completeForValidation(filtered,cut,baseline||(prior?.origen_sha256===cut.sha256_original?cut:null));
  const by=Object.keys(cut.productos||{});
  if(all.length!==cut.cantidad_sku_web||all.length!==by.length||all.length<1000)throw Error('Cobertura de SKU insuficiente');
  if(cut.cantidad_sku_original<cut.cantidad_sku_web||cut.cantidad_sku_original<1000)throw Error('Excel no completo');
@@ -52,6 +110,8 @@ function prepare(html,cut,prior,baseline=null){
   updated.push({...p,stock,promo:promo_centavos/100,pvp:pvp_centavos/100});
  }
  require('./proteger-inventario-593.cjs').comprobar({before:all,after:updated,sourceSkus:by,sourceCount:cut.cantidad_sku_original});
+ if(filtered!==original)require('./proteger-inventario-593.cjs').comprobar({
+   before:original,after:updated,sourceSkus:by.concat(Object.keys(cut.retenciones||{})),sourceCount:cut.cantidad_sku_original});
  const diff=updated.filter(p=>p.stock!==before.get(p.sku).stock||
     Math.round(p.promo*100)!==Math.round(before.get(p.sku).promo*100)||
     Math.round(p.pvp*100)!==Math.round(before.get(p.sku).pvp*100));
@@ -92,6 +152,7 @@ function prepare(html,cut,prior,baseline=null){
   demas_atributos_intactos:true,referencia:'datos-593/corte-comercial-publico-validado.json'
  };
  if(revision)summary.revision_fuente=revision;
+ if(cut.cobertura)summary.cobertura=cut.cobertura;
  if(!already)summary.sku_modificados_comerciales=diff.map(p=>p.sku).sort();
  else if(prior.sku_modificados_comerciales)summary.sku_modificados_comerciales=prior.sku_modificados_comerciales;
  return {summary,html:html.replace(m[0],'const products='+JSON.stringify(policy.visible(updated))+';\n'),changed:diff};
@@ -109,5 +170,5 @@ function run(){
  console.log(JSON.stringify({modo:process.env.APLICAR_COMERCIAL_593==='SI'?'APLICADO':'SIMULADO',...result.summary},null,2));
  return result;
 }
-module.exports={prepare,run};
+module.exports={prepare,run,coverage};
 if(require.main===module)run();
