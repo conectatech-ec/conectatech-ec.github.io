@@ -66,7 +66,7 @@ class PrepareOriginal(unittest.TestCase):
         root=self.root/'publisher';(root/'scripts').mkdir(parents=True,exist_ok=True)
         (root/'assets').mkdir(exist_ok=True)
         shutil.copyfile(HERE.parent/'assets/disponibilidad-core.js',root/'assets/disponibilidad-core.js')
-        for name in ['aplicar-corte-comercial-593.cjs','revisiones-comerciales-593.cjs','proteger-inventario-593.cjs','politica-publicacion-web.cjs']:
+        for name in ['aplicar-corte-comercial-593.cjs','revisiones-comerciales-593.cjs','proteger-inventario-593.cjs','politica-publicacion-web.cjs','claridad-tecnica-comercial.cjs']:
             source=HERE/name
             if not source.is_file():source=HERE.parent.parent/'runtime'/'scripts'/name
             shutil.copyfile(source,root/'scripts'/name)
