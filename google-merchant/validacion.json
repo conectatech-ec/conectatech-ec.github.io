@@ -6,15 +6,15 @@
   "costo_autorizado": 0,
   "publicacion_habilitada": false,
   "estado": "SOLO_VALIDACION_COMERCIAL_PENDIENTE",
-  "source_commit": "84a06af4a1c537b83dbdbf07302ac870d9b5cc81",
+  "source_commit": "37c8f5983251babb9511323220933805d2ba8929",
   "validacion": "local_y_http_publico",
   "inventario_corregido": {
-    "fecha_corte": "2026-12-11",
+    "fecha_corte": "2026-12-14",
     "archivo_origen": "Reporte-Inventario.xlsx",
-    "sha256_xlsx_privado": "895352cf8abd319ec9b508b40f4f8b8c11296ba4196d441f0bf85c453ac07fa0",
+    "sha256_xlsx_privado": "844606ece0ad0aa893f6ee0c966e3bc4ca8aa8294400ead0114ec5ce7aca35b7",
     "fuente_publica": "datos-593/corte-comercial-publico-validado.json",
-    "fuente_publica_sha256": "18a14e691f2a722a27677281f7971af52187ef0388d26408de2e18254ad5ca09",
-    "fuente_commit": "84a06af4a1c537b83dbdbf07302ac870d9b5cc81",
+    "fuente_publica_sha256": "146470a8adcb3bd61326d6f4a46ca4df08f69172c297fb3bb95de96171c3a792",
+    "fuente_commit": "37c8f5983251babb9511323220933805d2ba8929",
     "alcance": "Solo SKU del catálogo web presentes en el corte comercial público validado; disponibilidad binaria y precios ya públicos. Sin cantidades.",
     "stock_tiempo_real": false,
     "referencias_exportadas": 1241,
@@ -31,23 +31,24 @@
       "costos",
       "márgenes"
     ],
-    "sha256_productos": "6a2a4968210920592ae535ad27e2511881ad0f877356030607ffad1ffd78c8c7"
+    "sha256_productos": "048555d180f0e45ccdd776725e00961135f07d6a7a064b6ed53ce364ab19556f"
   },
   "productos_origen": 1241,
-  "incluidos": 472,
-  "excluidos": 769,
+  "incluidos": 375,
+  "excluidos": 866,
   "motivos": {
     "enlaces_ficha_no_coinciden": 1,
+    "ficha_no_coincide": 96,
     "fotografia_no_aprobada": 4,
     "identidad_pendiente": 4,
-    "imagen_no_coincide": 549,
+    "imagen_no_coincide": 548,
     "producto_no_aprobado": 194,
     "publicacion_no_verificada": 2,
     "publicacion_sin_hash_valido": 8,
     "sin_contrato": 1,
-    "titulo_catalogo_no_coincide": 6
+    "titulo_catalogo_no_coincide": 8
   },
-  "feed_sha256": "b506a7268642884180f4772d52236c4541195f4d727c474310d5f35968cf6353",
+  "feed_sha256": "d811fd37586334fe3ecf4f5f2f8ed9406bbee53ddebd86e8f07b8b6c464ac5a8",
   "advertencias": [
     "Stock registrado: no implica inventario en tiempo real.",
     "Faltan verificar compra online, precio final, envíos y devoluciones; XML válido no garantiza aprobación de Google.",
