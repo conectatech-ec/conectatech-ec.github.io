@@ -248,6 +248,20 @@ class PrepareOriginal(unittest.TestCase):
         self.assertEqual(result['revision_fuente']['secuencia'],prior['revision_fuente']['secuencia']+1)
         self.assertEqual(before,{str(p):h.digest(p) for p in protected})
         self.assertFalse((repo/'.git').exists())
+    def test_contract_name_correction_is_exact_and_directional(self):
+        contract=h.read_json(HERE.parent/'importacion/contratos/AUDI093.json')
+        sku=contract['sku'];v={'D':sku,'F':'PRODUCTO','J':'AUDIFONOS','C':'AUDIFONOS KLIPXTREME OPEN AIR COM'}
+        prior={sku:{'values':dict(v,C=contract['validaciones']['base_593']['fila']['nombre'])}}
+        row={'values':v,'formulas':[]}
+        product=dict(sku=sku,blocked_reasons=['IDENTITY_NAME_CHANGED_REVIEW'],source_name=v['C'],variant_gb=[])
+        check=lambda:h.verified_name_correction(HERE.parent,prior,row,product)
+        self.assertTrue(check())
+        for key,bad in [('variant_gb',[128]),('sku','OTHER'),('source_name',v['C']+' PLUS'),
+                        ('blocked_reasons',['IDENTITY_NAME_CHANGED_REVIEW','NEGATIVE_STOCK'])]:
+            old=product[key];product[key]=bad;self.assertFalse(check());product[key]=old
+        self.assertFalse(h.verified_name_correction(self.root,prior,row,product))
+        prior[sku]['values']['C']='Other hardware'
+        self.assertFalse(check())
     def test_unverified_validator_code_never_executes(self):
         folder=self.root/'untrusted';folder.mkdir();(folder/'report_identity.py').write_text("raise RuntimeError('UNTRUSTED_CODE_EXECUTED')")
         with self.assertRaisesRegex(ValueError,'ORIGINAL_VALIDATOR_SHA_MISMATCH'):
