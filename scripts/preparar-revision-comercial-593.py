@@ -161,6 +161,35 @@ def baseline_for_normalizer(text,cut,prior_rows,normalizer):
     stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(by.values())
     return stream.getvalue()
 
+def verified_name_correction(repo, prior_rows, row, product):
+    """Directional equivalence from the reviewed contract, never a prefix match."""
+    if not repo or product.get('blocked_reasons')!=['IDENTITY_NAME_CHANGED_REVIEW']:
+        return False
+    v=row['values'];sku=v.get('D')
+    if sku!='AUDI093' or product.get('sku')!=sku or row['formulas']:return False
+    prior=prior_rows.get(sku,{}).get('values',{})
+    if (prior.get('D')!=sku or prior.get('F')!='PRODUCTO' or v.get('F')!='PRODUCTO'
+        or prior.get('J')!='AUDIFONOS' or v.get('J')!=prior.get('J')
+        or v.get('C')!='AUDIFONOS KLIPXTREME OPEN AIR COM' or product.get('source_name')!=v['C']
+        or product.get('variant_gb')!=[]):return False
+    root=Path(repo);contract=root/'importacion/contratos/AUDI093.json'
+    if not contract.is_file() or digest(contract)!='14b46ec311c4eb30ae1ae0cfcaf5a1f3571a4b398e4c6d31c43ea71b068de8af':return False
+    doc=read_json(contract); checks=doc['validaciones'];identity=checks['identidad']
+    if (checks['base_593']['fila']['nombre']!=prior.get('C') or doc['sku']!=sku
+        or not all(identity[k] is True for k in ('sku_verificado','marca_verificado','modelo_verificado','variante_verificado'))
+        or identity['discrepancias_pendientes'] or checks['revision_visual']['estado']!='VERIFICADO'
+        or doc['derechos_imagen']['estado']!='AUTORIZADO'):return False
+    image=root/doc['imagen_principal'].lstrip('/')
+    if not image.is_file() or digest(image)!='b3856964f4ed235e0ac2a3e6652ab15cdd81d71bc0efcb38e586bad69354259a':return False
+    html=(root/'index.html').read_text(encoding='utf-8')
+    start=html.index('const products=')+len('const products=')
+    items,_=json.JSONDecoder().raw_decode(html[start:].lstrip())
+    matches=[p for p in items if p.get('sku')==sku]
+    if len(matches)!=1:return False
+    item=matches[0];specs=item.get('specs') or {}
+    return (item.get('name')==doc['titulo_comercial'] and item.get('imageUrl')==doc['imagen_principal']
+            and specs.get('Modelo')==doc['modelo'] and specs.get('Color')==doc['variante'])
+
 def approved_backorders(repo, rows):
     """Consulta la misma excepción comercial de la web; nunca altera el stock original."""
     if not repo:return set()
@@ -256,11 +285,14 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
     if len(required)<1000 or validation['unique_sku']<1000:raise ValueError('REPORT_BELOW_EXISTING_MINIMUM_1000')
     normalized={p['sku']:p for p in canonical['products']}
     raw={r['values']['D']:r for r in rows}
-    projected={};backorders=approved_backorders(repo,rows)
+    corrected=[];projected={};backorders=approved_backorders(repo,rows)
     for sku in sorted(required):
         p=normalized.get(sku);row=raw.get(sku)
         if not p or not row:raise ValueError('SOURCE_CANONICAL_SKU_MISSING '+sku)
-        if p['blocked_reasons'] and not (sku in backorders and p['blocked_reasons']==['NEGATIVE_STOCK']):raise ValueError('SOURCE_CANONICAL_BLOCKED '+sku+' '+','.join(p['blocked_reasons']))
+        if p['blocked_reasons'] and not (sku in backorders and p['blocked_reasons']==['NEGATIVE_STOCK']):
+            if not verified_name_correction(repo,prior_rows,row,p):
+                raise ValueError('SOURCE_CANONICAL_BLOCKED '+sku+' '+','.join(p['blocked_reasons']))
+            corrected.append(sku)
         # Importes YA calculados/validados por normalizar_593; stock procede de
         # su misma fila validada, sin tratar ausencia como cero.
         stock=int(Decimal(row['values']['B']))
@@ -287,6 +319,7 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
             'cantidad_sku_original':validation['unique_sku'],'cantidad_sku_web':len(projected),'productos':projected,
             'verificacion':counters,'revision_fuente':r}
     result['evidencia_checkout']=checkout_evidence(result,source,rows,normalizer,repo=repo)
+    if corrected:result['equivalencias_nominales']=[{'sku':s,'contrato_sha256':digest(Path(repo)/('importacion/contratos/'+s+'.json'))} for s in corrected]
     if previous.get('altas_validadas'):result['altas_validadas']=copy.deepcopy(previous['altas_validadas'])
     if repo:
         script="const fs=require('fs'),path=require('path');const repo=process.argv[1];const data=JSON.parse(fs.readFileSync(0,'utf8'));const result=require(path.join(repo,'scripts/aplicar-corte-comercial-593.cjs')).prepare(fs.readFileSync(path.join(repo,'index.html'),'utf8'),data.cut,data.state,data.previous);process.stdout.write(JSON.stringify(result.summary));"
