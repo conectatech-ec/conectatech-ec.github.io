@@ -94,16 +94,20 @@ const retired='<html lang="es"><head><meta charset="utf-8"><meta name="robots" c
 function apply(){
  const web=path.join(root,'index.html'),rx=/const products=(\[[\s\S]*?\]);\s*\n/;
  let html=fs.readFileSync(web,'utf8');const m=html.match(rx);if(!m)throw Error('No se encontro catalogo para aplicar exclusion');
- const all=JSON.parse(m[1]),keep=visible(all),pagesFile=path.join(root,'seo-pages.json');
+ const stateFile=path.join(root,'datos-593/estado-ultimo-corte.json');
+ const state=fs.existsSync(stateFile)?JSON.parse(fs.readFileSync(stateFile,'utf8')):null;
+ const held=new Set(state?.cobertura?.retenidos||[]);
+ if(state?.cobertura&&(state.cobertura.fuente_sha256!==state.origen_sha256||held.size!==state.cobertura.cantidad_retenidos))throw Error('HELD_STATE_MISMATCH');
+ const all=JSON.parse(m[1]),keep=visible(all).filter(p=>!held.has(p.sku)),pagesFile=path.join(root,'seo-pages.json');
  const pages=JSON.parse(fs.readFileSync(pagesFile,'utf8'));
- for(const [sku,slug]of Object.entries(pages))if(deniedSku(sku)){
+ for(const [sku,slug]of Object.entries(pages))if(deniedSku(sku)||held.has(sku)){
   if(!/^[a-z0-9-]+$/.test(slug))throw Error('Ruta retirada invalida');
   const dir=path.join(root,'productos',slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),retired);delete pages[sku];
  }
  html=html.replace(m[0],'const products='+JSON.stringify(keep)+';\n');
  for(const key of ['productFrames','seoPages']){
   const re=new RegExp('const '+key+'=(\\{[^\\n]*\\});\\s*\\n');const found=html.match(re);if(!found)continue;
-  const data=JSON.parse(found[1]);for(const sku of Object.keys(data))if(deniedSku(sku))delete data[sku];
+  const data=JSON.parse(found[1]);for(const sku of Object.keys(data))if(deniedSku(sku)||held.has(sku))delete data[sku];
   html=html.replace(found[0],'const '+key+'='+JSON.stringify(data)+';\n');
  }
  if(html!==fs.readFileSync(web,'utf8'))fs.writeFileSync(web,html);

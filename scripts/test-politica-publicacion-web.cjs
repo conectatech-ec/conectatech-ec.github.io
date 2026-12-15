@@ -7,6 +7,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));let checks=0;
 const nextDay=new Date(cut.fecha_corte+'T00:00:00Z');nextDay.setUTCDate(nextDay.getUTCDate()+1);const nextCutDate=nextDay.toISOString().slice(0,10);
 // Revisiones sintéticas completas: el recibo publicado no se reutiliza para otra fuente.
 function withNextRevision(candidate,run){
+ if(candidate.cobertura)candidate.cobertura.fuente_sha256=candidate.sha256_original;
  const generated=nextCutDate+'T17:00:00.000Z',received=nextCutDate+'T17:00:01.000Z';
  candidate.revision_fuente={version:1,anterior_sha256:state.origen_sha256,secuencia:(state.revision_fuente?.secuencia||0)+1,generado_en:generated,recibido_en:received,evidencia:'XLSX_CORE_CREATED_EQUALS_MODIFIED'};
  const previousNow=Date.now;
@@ -58,4 +59,4 @@ test('presentacion publica firmada válida y sin productos retirados',()=>{const
 console.log(JSON.stringify({passed:checks,canonical_sku:state.sku_web,public_sku:products.length,source_unchanged:true}));
 
 test('recomendaciones estáticas no exponen ninguna referencia retirada',()=>{for(const dir of fs.readdirSync('productos')){const file='productos/'+dir+'/index.html';if(fs.existsSync(file)){const s=fs.readFileSync(file,'utf8');for(const sku of ['ENCH003','FLAS013','FLAS014','FLAS017','FLAS033','FOCO004'])assert(!s.includes(sku),file+' '+sku)}}});
-test('renderer filtra relacionados sin modificar la fuente editorial',()=>{const seo=JSON.parse(fs.readFileSync('seo-contenido.json'));const p=products.find(p=>p.sku==='FLAS003'),c=seo.FLAS003,before=JSON.stringify(c);const result=require('./ficha-comercial.cjs')(p,c,'https://conectatech-ec.github.io/productos/flas003-flash-memory-64gb-2-0-kingston-tipo-llavero/');assert(!/flas013|Flash Memory 128GB Steren/i.test(result));assert.equal(JSON.stringify(c),before)});
+test('renderer filtra relacionados sin modificar la fuente editorial',()=>{const seo=JSON.parse(fs.readFileSync('seo-contenido.json'));const p=products.find(p=>p.sku==='FLAS003')||cut.retenciones?.FLAS003?.ficha,c=seo.FLAS003,before=JSON.stringify(c);const result=require('./ficha-comercial.cjs')(p,c,'https://conectatech-ec.github.io/productos/flas003-flash-memory-64gb-2-0-kingston-tipo-llavero/');assert(!/flas013|Flash Memory 128GB Steren/i.test(result));assert.equal(JSON.stringify(c),before)});

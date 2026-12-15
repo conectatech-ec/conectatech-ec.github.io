@@ -97,7 +97,10 @@ async function syncSecondary({config,plan,api,...options}){
  const available=p=>String(p.availability).toLowerCase().replace(/_/g,' ')==='in stock';
  const out=p=>String(p.availability).toLowerCase().replace(/_/g,' ')==='out of stock';
  const expected=plan.groups.reduce((n,g)=>n+g.sku.length,0);
- if(products.length!==plan.productos_meta||products.filter(available).length!==expected||products.some(p=>!available(p)&&!out(p)))throw Error('TOTALES_SECUNDARIOS_NO_COINCIDEN');
+ const held=new Set(plan.cobertura?.retenidos||[]);
+ const retained=products.filter(p=>held.has(p.retailer_id));
+ if(retained.some(p=>!out(p))||new Set(retained.map(p=>p.retailer_id)).size!==retained.length)throw Error('SECUNDARIO_RETENCION_NO_VERIFICADA');
+ if(products.length-retained.length!==plan.productos_meta||products.filter(available).length!==expected||products.some(p=>!available(p)&&!out(p)))throw Error('TOTALES_SECUNDARIOS_NO_COINCIDEN');
  return {...result,phone:PHONE,productos_verificados:products.length,disponibles:expected,agotados:products.filter(out).length};
 }
 function save(path,data){fs.mkdirSync('work/auto-meta',{recursive:true});fs.writeFileSync(path,JSON.stringify(data,null,2)+'\n');}

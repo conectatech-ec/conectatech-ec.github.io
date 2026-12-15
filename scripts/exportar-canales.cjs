@@ -91,6 +91,7 @@ const meta=products.filter(p=>p.promo>0).map(p=>{
 }).filter(Boolean);
 outputs.set('exportaciones/meta-catalogo-piloto.csv',csv(['id','title','description','availability','condition','price','link','image_link','brand','product_type','custom_label_0'],meta));
 outputs.set('exportaciones/resumen-canales.json',JSON.stringify({
+ ...(cut.cobertura?{cobertura:cut.cobertura}:{}),
  generated_at:new Date().toISOString(),fecha_corte:inventoryState?.fecha_corte||null,fuente_sha256:inventoryState?.origen_sha256||null,total_products:rows.length,
  with_image_url:ready.length,without_image_url:rows.length-ready.length,
  meta_pilot_items:meta.length,
@@ -102,8 +103,11 @@ outputs.set('exportaciones/resumen-canales.json',JSON.stringify({
 },null,2)+'\n');
 
 const webPlan=categoriesWeb.planFromFeed(classificationWeb,meta,inventoryState);
+if(cut.cobertura)webPlan.cobertura=cut.cobertura;
+if(cut.reintegrados?.length)webPlan.reintegrados=cut.reintegrados;
 outputs.set('exportaciones/meta-conjuntos-web.json',JSON.stringify(webPlan,null,2)+'\n');
 outputs.set('exportaciones/whatsapp-organizacion-pendiente.json',JSON.stringify({
+ ...(cut.cobertura?{cobertura:cut.cobertura}:{}),
  catalogo_id:webPlan.catalog_id,fecha_corte:webPlan.fecha_corte,fuente_sha256:webPlan.fuente_sha256,
  fuente_categorias:webPlan.fuente_categorias,publicacion_habilitada:false,colecciones_automaticas_verificadas:false,
  colecciones:Object.fromEntries(webPlan.groups.filter(g=>g.sku.length).map(g=>[g.family,g.sku])),
@@ -123,6 +127,11 @@ const publicPresentation=require('./presentacion-publica-alex.cjs').preparePrese
  webProducts:products,photos,previous:previousSales?.presentation,readAsset:url=>fs.readFileSync('.'+url)
 });
 const sales=JSON.parse(outputs.get(salesPath));
+if(cut.cobertura)sales.cobertura=cut.cobertura;
+if(cut.cobertura&&(publicPresentation.status!=='PRESENTATION_READY'||
+   publicPresentation.presentation?.source_sha256!==cut.sha256_original||
+   cut.cobertura.retenidos.some(s=>Object.hasOwn(publicPresentation.presentation.products,s))))
+ throw Error('HELD_PRESENTATION_MISMATCH');
 sales.presentation=publicPresentation.presentation;sales.presentation_status=publicPresentation.status;
 if(previousSales){
  const core=value=>{const copy={...value};delete copy.fechaCatalogo;delete copy.presentation;delete copy.presentation_status;return copy;};

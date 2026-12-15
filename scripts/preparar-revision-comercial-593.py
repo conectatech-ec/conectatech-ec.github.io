@@ -141,6 +141,8 @@ def previous_report(path,cut,normalizer,now,*,repo=None,supplemental_excel=None,
         if not stock.is_finite() or stock!=stock.to_integral_value():raise ValueError('PREVIOUS_STOCK_INVALID')
         triple=(int(stock),normalizer.cents(values['Q']),normalizer.cents(values['X'])+normalizer.cents(values['Y']))
         if triple!=(p['stock'],p['promo_centavos'],p['pvp_centavos']):raise ValueError('PREVIOUS_CANONICAL_VALUES_MISMATCH '+sku)
+    for sku,item in checked_holds(cut).items():
+        if sku not in by or by[sku]['row']!=item['fila']:raise ValueError('HELD_ROW_MISMATCH')
     return source,by
 
 def baseline_for_normalizer(text,cut,prior_rows,normalizer):
@@ -160,6 +162,53 @@ def baseline_for_normalizer(text,cut,prior_rows,normalizer):
         row.update(stock=str(p['stock']),promo_contado=format(Decimal(p['promo_centavos'])/100,'.2f'),pvp_final=format(Decimal(p['pvp_centavos'])/100,'.2f'))
     stream=io.StringIO();writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader();writer.writerows(by.values())
     return stream.getvalue()
+
+# Isolate only problems that can be attributed to a unique, authenticated row.
+# Structural errors and the original completeness/impact limits remain global.
+ISOLATABLE=frozenset(('NEGATIVE_STOCK','IDENTITY_NAME_CHANGED_REVIEW',
+    'VARIANT_CHANGED_REVIEW_MEDIA','ZERO_OR_INVERTED_PRICE','INVALID_PRICE','INVALID_NAME'))
+
+def identity_key(values):
+    return hashlib.sha256(json.dumps([values.get(k) for k in ('D','C','F','J')],
+        ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+def checked_holds(cut):
+    held=cut.get('retenciones',{})
+    coverage=cut.get('cobertura')
+    if not held and coverage is None:return {}
+    if (not isinstance(held,dict) or not isinstance(coverage,dict) or set(held)&set(cut['productos'])
+        or coverage!=coverage_for(cut,held)):raise ValueError('HELD_COVERAGE_MISMATCH')
+    for sku,item in held.items():
+        if (type(item.get('fila')) is not int or item['fila']<1 or item.get('ficha',{}).get('sku')!=sku
+            or sku in cut.get('evidencia_checkout',{}).get('identity_signatures',{}) or {'stock','promo','pvp'}&item['ficha'].keys()
+            or not isinstance(item.get('identidad_verificada'),str) or len(item['identidad_verificada'])!=64):
+            raise ValueError('HELD_TEMPLATE_INVALID')
+    return held
+
+def coverage_for(cut,held):
+    n=len(cut['productos']);total=n+len(held)
+    if total>cut['cantidad_sku_original']:raise ValueError('HELD_COVERAGE_MISMATCH')
+    return dict(version=1,fuente_sha256=cut['sha256_original'],filas= cut['cantidad_sku_original'],
+        universo_comercial=total,validados=n,retenidos=sorted(held),cantidad_retenidos=len(held),
+        fuera_de_alcance=cut['cantidad_sku_original']-total,estado='CON_RETENCIONES' if held else 'VALIDADO')
+
+def hold_row(repo,sku,row,previous_rows,previous_holds,templates,slugs):
+    if sku in previous_holds:
+        held=copy.deepcopy(previous_holds[sku])
+    else:
+        if sku not in previous_rows:raise ValueError('HELD_IDENTITY_NOT_VERIFIED')
+        if not templates:
+            text=(Path(repo)/'index.html').read_text(encoding='utf-8')
+            start=text.index('const products=')+len('const products=')
+            items,_=json.JSONDecoder().raw_decode(text[start:].lstrip())
+            templates.update((item['sku'],item) for item in items)
+            if len(templates)!=len(items):raise ValueError('HELD_DUPLICATE_WEB_IDENTITY')
+        if sku not in templates:raise ValueError('HELD_TEMPLATE_MISSING')
+        held={'identidad_verificada':identity_key(previous_rows[sku]['values']),
+              'ficha':{k:v for k,v in templates[sku].items() if k not in ('stock','promo','pvp')},
+              'ruta':slugs.get(sku)}
+    held['fila']=row['row']
+    return held
 
 def verified_name_correction(repo, prior_rows, row, product):
     """Directional equivalence from the reviewed contract, never a prefix match."""
@@ -246,12 +295,16 @@ def checkout_evidence(cut,source,rows,normalizer,*,repo=None):
     evidence['attestation_sha256']=hashlib.sha256(encode(evidence)).hexdigest()
     return evidence
 
-def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,name=None,previous_excel=None,repo=None,now=None):
+def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,name=None,previous_excel=None,repo=None,now=None,private_audit=None):
     """Función sin escrituras. now sólo permite reloj fijo en pruebas aisladas."""
     now=now or datetime.now(timezone.utc);received=utc(received_at)
     if received>now:raise ValueError('RECEPTION_TIMESTAMP_FROM_FUTURE')
     if previous.get('sha256_original')!=state.get('origen_sha256') or previous.get('fecha_corte')!=state.get('fecha_corte'):raise ValueError('PREVIOUS_CUT_STATE_MISMATCH')
     if catalog.get('fuente_sha256')!=state['origen_sha256'] or catalog.get('fecha_corte')!=state['fecha_corte']:raise ValueError('CURRENT_CATALOG_STATE_MISMATCH')
+    previous_holds=checked_holds(previous)
+    if (state.get('cobertura')!=previous.get('cobertura') or
+            catalog.get('cobertura')!=previous.get('cobertura') or (previous_holds and not previous_excel and digest(excel)!=state['origen_sha256'])):
+        raise ValueError('HELD_PREVIOUS_EVIDENCE_REQUIRED')
     candidate_sha=digest(excel)
     if candidate_sha==state['origen_sha256']:
         # El mismo original ya validado no cambia recibos, fecha ni datos, y no
@@ -281,7 +334,11 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
     if generated>received:raise ValueError('EXPORT_AFTER_RECEIPT')
     if validation.get('duplicate_sku'):raise ValueError('DUPLICATE_SKU')
     old_products=previous['productos'];web={p['sku']:p for p in catalog['productos']}
-    required=set(old_products)|set(web)
+    required=set(old_products)|set(web)|set(previous_holds)
+    if set(web)&set(previous_holds):raise ValueError('HELD_SALES_LEAK')
+    holds={};templates={};issues={}
+    slugs_file=Path(repo)/'seo-pages.json' if repo else None
+    slugs=read_json(slugs_file) if slugs_file and slugs_file.is_file() else {}
     if len(required)<1000 or validation['unique_sku']<1000:raise ValueError('REPORT_BELOW_EXISTING_MINIMUM_1000')
     normalized={p['sku']:p for p in canonical['products']}
     raw={r['values']['D']:r for r in rows}
@@ -289,14 +346,29 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
     for sku in sorted(required):
         p=normalized.get(sku);row=raw.get(sku)
         if not p or not row:raise ValueError('SOURCE_CANONICAL_SKU_MISSING '+sku)
-        if p['blocked_reasons'] and not (sku in backorders and p['blocked_reasons']==['NEGATIVE_STOCK']):
-            if not verified_name_correction(repo,prior_rows,row,p):
-                raise ValueError('SOURCE_CANONICAL_BLOCKED '+sku+' '+','.join(p['blocked_reasons']))
-            corrected.append(sku)
+        reasons=set(p['blocked_reasons'])
+        if sku in previous_holds:
+            # An unresolved identity must not approve itself on a later export.
+            if identity_key(row['values'])!=previous_holds[sku]['identidad_verificada']:
+                reasons.add('IDENTITY_NAME_CHANGED_REVIEW')
+            else:
+                reasons.difference_update(('IDENTITY_NAME_CHANGED_REVIEW','VARIANT_CHANGED_REVIEW_MEDIA'))
+        elif reasons and verified_name_correction(repo,prior_rows,row,p):
+            corrected.append(sku);reasons.clear()
+        if sku in backorders and reasons=={'NEGATIVE_STOCK'}:reasons.clear()
+        if reasons:
+            if (not repo or not previous_source or not reasons<=ISOLATABLE or row['formulas']
+                or row['values'].get('F')!='PRODUCTO' or Decimal(row['values']['B'])< -10000):
+                raise ValueError('SOURCE_CANONICAL_BLOCKED '+sku+' '+','.join(sorted(reasons)))
+            holds[sku]=hold_row(repo,sku,row,prior_rows,previous_holds,templates,slugs)
+            issues[sku]=sorted(reasons)
+            continue
         # Importes YA calculados/validados por normalizar_593; stock procede de
         # su misma fila validada, sin tratar ausencia como cero.
         stock=int(Decimal(row['values']['B']))
         projected[sku]={'stock':stock,'promo_centavos':p['prices']['promo_cash_cents'],'pvp_centavos':p['prices']['pvp_card_cents']}
+    if (set(projected)|set(holds)!=required or set(projected)&set(holds)
+        or len(projected)<1000):raise ValueError('HELD_UNSAFE_COVERAGE')
     prior_receipt=state.get('revision_fuente') or previous.get('revision_fuente')
     r={'version':1,'anterior_sha256':state['origen_sha256'],'secuencia':(prior_receipt or {}).get('secuencia',0)+1,
        'generado_en':milliseconds(source['generated_at']),'recibido_en':milliseconds(received_at),'evidencia':'XLSX_CORE_CREATED_EQUALS_MODIFIED'}
@@ -310,6 +382,10 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
     counters=dict(stock_cambiado=0,disponibilidad_cambiada=0,promo_cambiado=0,pvp_cambiado=0,precios_productos_cambiados=0)
     for sku,p in projected.items():
         before=old_products.get(sku)
+        if sku in previous_holds:
+            counters['stock_cambiado']+=1;counters['disponibilidad_cambiada']+=p['stock']>0
+            for key in ('promo_cambiado','pvp_cambiado','precios_productos_cambiados'):counters[key]+=1
+            continue
         if before is None:
             w=web[sku];before={'stock':w['stock'],'promo_centavos':normalizer.cents(w['promo']),'pvp_centavos':normalizer.cents(w['pvp'])}
         counters['stock_cambiado']+=p['stock']!=before['stock'];counters['disponibilidad_cambiada']+=(p['stock']>0)!=(before['stock']>0)
@@ -319,6 +395,13 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
             'cantidad_sku_original':validation['unique_sku'],'cantidad_sku_web':len(projected),'productos':projected,
             'verificacion':counters,'revision_fuente':r}
     result['evidencia_checkout']=checkout_evidence(result,source,rows,normalizer,repo=repo)
+    result['cobertura']=coverage_for(result,holds)
+    if holds or previous_holds:
+        result['retenciones']=holds
+        result['reintegrados']=sorted(set(previous_holds)&set(projected))
+        result['rutas_reintegradas']={sku:item['ruta'] for sku,item in previous_holds.items()
+            if sku in projected and item.get('ruta')}
+        checked_holds(result)
     if corrected:result['equivalencias_nominales']=[{'sku':s,'contrato_sha256':digest(Path(repo)/('importacion/contratos/'+s+'.json'))} for s in corrected]
     if previous.get('altas_validadas'):result['altas_validadas']=copy.deepcopy(previous['altas_validadas'])
     if repo:
@@ -327,7 +410,31 @@ def prepare(excel,state,previous,catalog,baseline_csv,received_at,*,normalizer,n
         if completed.returncode:raise ValueError('PUBLICADOR_PREVALIDATION_FAILED '+completed.stderr[-1600:])
         summary=json.loads(completed.stdout)
         if summary['origen_sha256']!=candidate_sha or summary['revision_fuente']['secuencia']!=r['secuencia']:raise ValueError('PUBLICADOR_PREVALIDATION_RECEIPT_MISMATCH')
+    if private_audit is not None:
+        private_audit.update(sha256=candidate_sha,cobertura=result.get('cobertura'),filas=[
+            dict(fila=row['row'],sku=sku,estado='retenido' if sku in holds else 'validado' if sku in projected else 'fuera_de_alcance',
+                **({'saldo_fuente':row['values']['B']} if sku in holds else {}),
+                causas=issues.get(sku,[]) if sku in required else normalized[sku]['blocked_reasons'])
+            for sku,row in raw.items()])
     return result
+
+def seal_audit(audit,root):
+    """Use the existing encrypted ZIP transport. Never stage a plaintext audit."""
+    import zipfile
+    raw=io.BytesIO()
+    with zipfile.ZipFile(raw,'w',zipfile.ZIP_DEFLATED) as target:
+        target.writestr('auditoria-593.json',json.dumps(audit,ensure_ascii=False,separators=(',',':')))
+    archive=raw.getvalue()
+    program="""import fs from 'node:fs';import {pathToFileURL} from 'node:url';
+const {seal,unseal}=await import(pathToFileURL(process.argv[2]));
+const raw=fs.readFileSync(0),hash=process.argv[3],box=seal(raw,hash);
+if(!unseal(box,hash).equals(raw))throw Error('HELD_AUDIT_FAILED');
+process.stdout.write(JSON.stringify(box));"""
+    path=Path(root).resolve()/'scripts/observador-593/source-cache.mjs'
+    result=subprocess.run(['node','--input-type=module','-e',program,'audit',str(path),hashlib.sha256(archive).hexdigest()],
+                          input=archive,capture_output=True,check=False)
+    if result.returncode:raise ValueError('HELD_AUDIT_FAILED')
+    return json.loads(result.stdout)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -335,9 +442,12 @@ def main():
     p.add_argument('--catalogo',required=True,type=Path);p.add_argument('--base-csv',required=True,type=Path);p.add_argument('--recibido-en',required=True)
     p.add_argument('--nombre-original');p.add_argument('--excel-anterior',type=Path);p.add_argument('--validador',type=Path);p.add_argument('--repo',type=Path);p.add_argument('--salida',type=Path)
     a=p.parse_args()
+    audit={}
     with original_validator(a.validador) as normalizer:
         result=prepare(a.excel,read_json(a.estado),read_json(a.corte_anterior),read_json(a.catalogo),a.base_csv.read_text(encoding='utf-8-sig'),a.recibido_en,
-                       normalizer=normalizer,name=a.nombre_original,previous_excel=a.excel_anterior,repo=a.repo)
+                       normalizer=normalizer,name=a.nombre_original,previous_excel=a.excel_anterior,repo=a.repo,private_audit=audit)
+    if audit.get('cobertura') and a.repo and a.salida and (result.get('retenciones') or os.environ.get('PILOT_TOKEN')):
+        result['auditoria_cifrada']=seal_audit(audit,a.repo)
     text=json.dumps(result,ensure_ascii=False,indent=2)+'\n'
     if a.salida:
         if a.salida.resolve() in {f.resolve() for f in [a.excel,a.estado,a.corte_anterior,a.catalogo,a.base_csv,a.excel_anterior] if f}:raise ValueError('OUTPUT_CANNOT_OVERWRITE_SOURCE')

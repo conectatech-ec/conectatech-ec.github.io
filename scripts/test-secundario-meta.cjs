@@ -35,7 +35,14 @@ function fixture({badName=false,badMembers=false,badImport=false,scheduled=false
   }else if(path===config.catalog_id+'/products')data={data:remote};
   else if(feeds.some(f=>path===f.id+'/uploads')){
    if(options.method==='POST'){
-    assert.equal(params.update_only,'true');assert.equal(await params.file.text(),'csv-publico');
+    assert.equal(params.update_only,'true');const contents=await params.file.text();
+    if(contents==='id,availability\nRET001,out of stock\n'){
+     const row=remote.find(p=>p.retailer_id==='RET001');assert(row);
+     row.availability='out of stock';
+     const u={id:String(seq++),filename:params.file.name,end_time:'done',error_count:0,num_invalid_items:0,num_persisted_items:1};uploads.push(u);
+     return new Response(JSON.stringify({id:u.id}));
+    }
+    assert.equal(contents,'csv-publico');
     const u={id:String(seq++),filename:params.file.name,end_time:pendingUpload?null:'done',error_count:badImport?1:0,num_invalid_items:0,num_persisted_items:2};uploads.push(u);data={id:u.id};
    }else data={data:structuredClone(uploads)};
   }else if(uploads.some(u=>u.id===path))data=uploads.find(u=>u.id===path);
@@ -205,4 +212,16 @@ test('reverificación fallida cuenta conjuntos y conserva último éxito/checkpo
  assert(error);const result=failureReceipt(error);assert.equal(result.codigo,'TOTALES_SECUNDARIOS_NO_COINCIDEN');assert.equal(result.diagnostico.stage,'verify_catalog_totals');assert.equal(result.diagnostico.sets_verified,1);assert.equal(result.diagnostico.feed_submission_attempts,0);assert.equal(result.diagnostico.pending_upload_polls,0);assert.equal(result.estado,'ERROR_SECUNDARIO');assert.equal(result.colecciones_whatsapp_verificadas,false);
  assert.equal(f.uploads.length,1);assert.equal(f.calls.filter(c=>c.method==='POST').length,posts);assert.equal(JSON.stringify(previous),snapshot);assert.equal(JSON.stringify(checkpoint),checkpointBytes);
  const resumed=writes.find(([p])=>p==='work/auto-meta/importacion-secundario.json');assert(resumed);assert.equal(JSON.stringify(resumed[1]),checkpointBytes,'checkpoint idéntico: ningún delta funcional que pueda crear un commit');assert(!writes.some(([p])=>p==='work/auto-meta/resultado-secundario.json'),'no emitir falso éxito después del error');
+});
+
+test('retiro por SKU en el mismo feed sin precio o borrado, con lectura e idempotencia',async()=>{
+ const f=fixture(),held={...plan,cobertura:{version:1,fuente_sha256:plan.fuente_sha256,retenidos:['RET001','RET002'],cantidad_retenidos:2}};
+ f.remote.push({id:'34',retailer_id:'RET001',custom_label_0:'',availability:'in stock'});
+ let checkpoint=null;
+ const run=()=>syncSecondary({config,plan:held,api:f.api,csv:'csv-publico',wait:async()=>{},attempts:1,checkpoint,onCheckpoint:c=>checkpoint=c});
+ const result=await run();assert.equal(result.retencion.cantidad,1);assert.equal(f.uploads.length,2);
+ assert.equal(f.remote.at(-1).availability,'out of stock');
+ await run();assert.equal(f.uploads.length,2);assert(!f.calls.some(c=>c.method==='DELETE'));
+ held.cobertura.retenidos[0]='TABL001';
+ await assert.rejects(run,/RETENCION_INCOMPATIBLE/);
 });

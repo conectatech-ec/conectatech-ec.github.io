@@ -8,6 +8,12 @@ function validar({products,inventoryState,cut}){
  const hash=commercial?cut.sha256_original:cut?.sha256;
  if(cut?.fecha_corte!==state.fecha_corte||hash!==state.origen_sha256)throw Error('Corte y estado 593 no coinciden');
  const source=commercial?cut.productos:cut.stock_por_sku;
+ if(!require('util').isDeepStrictEqual(cut.cobertura,state.cobertura))throw Error('HELD_STATE_MISMATCH');
+ if(cut.cobertura||cut.retenciones){
+  if(!commercial)throw Error('HELD_COMMERCIAL_SOURCE_REQUIRED');
+  const held=require('./aplicar-corte-comercial-593.cjs').coverage(cut);
+  if(products.some(p=>held.includes(p.sku)))throw Error('HELD_EXPORT_LEAK');
+ }
  const excluded=Object.keys(source||{}).filter(s=>policy.deniedSku(s));
  if(products.length+excluded.length!==state.sku_web)throw Error('Cobertura web distinta del estado 593');
  const seen=new Set();
