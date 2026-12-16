@@ -8,11 +8,11 @@ from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = '298de07d62f9e438c247d1ac84e20a5a6ce39401'
-PATCH_SHA = 'b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab'
-SOURCE_SHA = '6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed'
-EXPIRY = 1796958569  # 2026-12-11T03:09:29Z
-SOURCE_GENERATED = '2026-12-10T03:14:29Z'
+APPROVED_COMMIT = '623201b9a10ed3d7ec7c9d9f6eb72ea45501d873'
+PATCH_SHA = '58530738e7a1ca516d86267523a8f2751cedb0bc8df3f8485070d4e3426d9506'
+SOURCE_SHA = '7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578'
+EXPIRY = 1797482977  # 2026-12-17T04:49:37Z
+SOURCE_GENERATED = '2026-12-16T04:54:37.000Z'
 BASE = 'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'
 ROOT = Path(os.environ.get('CHECKOUT_APPROVED_REPO', '.')).resolve()
 OUT = Path(os.environ.get('CHECKOUT_EXECUTION_OUTPUT', 'checkout-pr396-evidence')).resolve()
@@ -66,7 +66,7 @@ def initial():
         synthetic_post_attempts=0, continuation_installation_puts=0, continuation_reversion_puts=0,
         continuation_synthetic_post_attempts=0, previous_attempt_run='48612697994',
         previous_receipt_sha256='d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4',
-        cumulative_maximums={'installation_puts':3,'reversion_puts':3,'synthetic_post_attempts':1},
+        cumulative_maximums={'installation_puts':4,'reversion_puts':4,'synthetic_post_attempts':1},
         public_checkout_enabled=False, cost_additional_usd=0)
 def permission(fresh=True,minimum_remaining=RECOVERY_RESERVE_SECONDS):
     require(os.environ.get('GITHUB_REF')=='refs/heads/automatizacion/piloto-cloud-3sku-20261015'
@@ -76,7 +76,7 @@ def permission(fresh=True,minimum_remaining=RECOVERY_RESERVE_SECONDS):
         'APPROVED_COMMIT_MISMATCH')
     executor=Path(os.environ['CHECKOUT_EXECUTOR_REPO'])
     git=lambda *args: subprocess.check_output(['git',*args],cwd=executor,text=True).strip()
-    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='1f316091686144a78a801cbd06ff94d5ff9385fd',
+    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='366f75ba92b2630d85ab3d65f5ec63de8dffe659',
         'EXECUTION_COMMIT_OR_PARENT_CHANGED')
     require(set(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())=={
         '.github/workflows/central-593.yml','.github/scripts/checkout-pr396-run.py'},'EXECUTION_WRAPPER_SCOPE_CHANGED')
@@ -158,7 +158,7 @@ def source_preflight(capture,report):
     except Exception: raise Blocked('LIVE_SOURCE_EVALUATION_FAILED') from None
     report['effective_source_preflight']=observed;save(report)
     require(result.returncode==0,observed.get('error','LIVE_SOURCE_EVALUATION_FAILED'))
-    require(observed.get('cutDate')=='2026-12-09' and observed.get('sourceHash')==SOURCE_SHA,
+    require(observed.get('cutDate')=='2026-12-15' and observed.get('sourceHash')==SOURCE_SHA,
         'EFFECTIVE_SOURCE_IDENTITY_MISMATCH')
     from scoped_policy import source_time
     require(source_time(observed.get('sourceGeneratedAt'))==source_time(SOURCE_GENERATED),
