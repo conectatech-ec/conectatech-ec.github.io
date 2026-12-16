@@ -1,0 +1,89 @@
+{
+  "review_commit": "faf24eb5a5bf399c9c3d7945a3ca4c7941e1aec7",
+  "execution_commit": "3e5719f1a3380557a08762be3ab1cdeff2a03c36",
+  "restore_commit": "61e3b0a172a067820f0849582387b9150a837621",
+  "pilot_tree": "f14af6dc089e55e5a6e813ee8b1c1204f574fbb1",
+  "original_tree_and_runner_verified": true,
+  "restoration_workflow_runs": 0,
+  "approved_scope": "DG R23 #396/7760083368",
+  "run_id": 49725346610,
+  "attempt": 1,
+  "job_id": 153178413650,
+  "job_conclusion": "failure",
+  "remote_test_completed": false,
+  "execution_budget_consumed": true,
+  "synthetic_post_at_this_attempt": 0,
+  "order_created": false,
+  "attempt_counters": [
+    1,
+    0,
+    1
+  ],
+  "cumulative_counters": [
+    4,
+    0,
+    4
+  ],
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "post_authorized_standalone": false,
+  "automatic_retry_authorized": false,
+  "source_verified_in_memory": {
+    "cutDate": "2026-12-15",
+    "sourceHash": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
+    "sourceGeneratedAt": "2026-12-16T04:54:37.000Z",
+    "sourceTimestampBasis": "original_workbook_core",
+    "product": {
+      "sku": "ADAP004",
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    }
+  },
+  "first_runtime_check": {
+    "path": "/api/compra/admin/prueba",
+    "method": "GET",
+    "http_status": 404,
+    "json": true,
+    "entry_protocol": null,
+    "store_protocol": null,
+    "synthetic_test": false,
+    "error_code": "Not found",
+    "attempt": 1,
+    "elapsed_seconds": 2.161,
+    "wait_for_adoption": true,
+    "legacy_permanent_gate": false,
+    "provider_write_identity_sha256": "6401d3af8b158d560b4226a673926d1dd2831a76e118048818132ad746d3143a",
+    "expected_fingerprint_sha256": "dc460422cc1c922b01a2fa1cd60572074e06bd5c1922a19fe6ba30262b94aab7",
+    "observed_fingerprint_sha256": null,
+    "challenge_verified": false,
+    "signature_verified": false,
+    "runtime_verified": false
+  },
+  "error": "STORE_RUNTIME_NOT_IDENTIFIED",
+  "stage": "check_store_runtime",
+  "analysis": "GET 404 JSON Not found sin cabeceras Entry ni Store. No satisface el único caso transitorio identificado por f935032b7. No hay evidencia de versión adoptada ni de fallo de almacenamiento o de credenciales. No se alcanzó la consulta de pedido ni la creación.",
+  "restoration_checked_twice": true,
+  "restoration_steps": [
+    "original_scoped_modules_verified",
+    "original_bundle_verified_no_put_needed"
+  ],
+  "restored_modules_identical": true,
+  "public_checkout_status": 503,
+  "unauthorized_admin": 401,
+  "temporary_route_after": 404,
+  "other_modules_and_settings_preserved": true,
+  "artifacts": [
+    {
+      "id": 16965363103,
+      "name": "checkout-pr396-remote-receipt",
+      "digest": "sha256:b08a968c92412b13c5ab7ef35a16b9ed4e7504566f165ab197628c9a247f94fb"
+    },
+    {
+      "id": 16965218946,
+      "name": "checkout-pr396-backup-sealed",
+      "digest": "sha256:b3c6c8bed028710ef391d1455e242cbfa0a35437dc221cb1ab4fb86017166aba"
+    }
+  ],
+  "receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a",
+  "cost_additional_usd": 0
+}

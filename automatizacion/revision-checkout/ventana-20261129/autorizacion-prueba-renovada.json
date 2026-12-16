@@ -20,8 +20,9 @@
   "cost_additional_usd": 0,
   "preserved_receipts": {
     "first": "resultado-46487571615.json",
-    "last": "resultado-47995792869.json",
-    "offline": "soporte-store-47995792869/store-diagnostic.json"
+    "last": "resultado-49725346610.json",
+    "offline": "soporte-store-47995792869/store-diagnostic.json",
+    "previous": "resultado-48612697994.json"
   },
   "provider_metadata_read_proposal": {
     "status": "READ_ONLY_METADATA_COMPLETED_AUTHORIZATION_CONSUMED",
@@ -92,15 +93,15 @@
     }
   },
   "consumed_counters": {
-    "installation_puts": 3,
+    "installation_puts": 4,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 3
+    "reversion_puts": 4
   },
   "remaining_installation_authorizations": 0,
   "remaining_specific_reversion_authorizations": 0,
   "remaining_synthetic_post_budget": 1,
   "automatic_retry_authorized": false,
-  "status": "R23_READY_FOR_SPECIFIC_REVIEW_ONLY",
+  "status": "R23_CONSUMED_BLOCKED_BEFORE_POST_RESTORATION_VERIFIED",
   "authorization_granted": false,
   "artifact_commit": "623201b9a10ed3d7ec7c9d9f6eb72ea45501d873",
   "artifact_parent": "969ef42faba911917f1477f932e5b06b85e7f65d",
@@ -151,7 +152,7 @@
   "expires_at": "2026-12-17T04:49:37Z",
   "expiry_quito": "2026-12-16T23:49:37-05:00",
   "start_before_exclusive_quito": "2026-12-16T23:32:37-05:00",
-  "source_effective_read_scope": "REQUIRED_AUTHENTICATED_IN_MEMORY_BEFORE_PUT; NOT_EXECUTED_IN_REVIEW",
+  "source_effective_read_scope": "R23_VERIFIED_BEFORE_PUT_WITH_PINNED_CANDIDATE_IN_MEMORY",
   "publication": {
     "main": "e43248e9804a555f6f8481c2717ad3007eae4a37",
     "run": 49722250248,
@@ -194,7 +195,7 @@
     "order_window_renewed": true,
     "new_owner_installation_approval_required": true,
     "new_installation_permission_created": false,
-    "status": "UNVERIFIED_PENDING_OWNER",
+    "status": "STORE_RUNTIME_NOT_IDENTIFIED_HTTP404_NO_ENTRY_OR_STORE",
     "remote_runtime_verified": false
   },
   "readiness": {
@@ -242,13 +243,23 @@
     "protected_checks_unchanged": true,
     "only_job_modified_in_proposal": "prueba_privada_checkout_396",
     "live_pilot_changed": false,
-    "worker_calls": 0
+    "worker_calls": 0,
+    "scope": "PREPARATION_ONLY_SEE_CLOSURE_FOR_EXECUTION"
   },
   "public_checkout_enabled": false,
-  "remote_installation_executed": false,
+  "remote_installation_executed": true,
   "remote_test_completed": false,
   "synthetic_post_executed": false,
   "store_runtime_verified": false,
-  "restoration_verified": null,
-  "expected_synthetic_total_cents": 850
+  "restoration_verified": true,
+  "expected_synthetic_total_cents": 850,
+  "approved_review_commit": "faf24eb5a5bf399c9c3d7945a3ca4c7941e1aec7",
+  "attempt_run": 49725346610,
+  "execution_commit": "3e5719f1a3380557a08762be3ab1cdeff2a03c36",
+  "original_runner_restored_commit": "61e3b0a172a067820f0849582387b9150a837621",
+  "historical_authorization_granted": true,
+  "source_effective_read_run": 49725346610,
+  "standalone_post_authorized": false,
+  "closure_receipt": "cierre-49725346610.json",
+  "last_receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a"
 }
