@@ -1,24 +1,27 @@
 {
   "cobertura": {
     "version": 1,
-    "fuente_sha256": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
-    "filas": 1636,
+    "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "filas": 1641,
     "universo_comercial": 1246,
-    "validados": 1246,
-    "retenidos": [],
-    "cantidad_retenidos": 0,
-    "fuera_de_alcance": 390,
-    "estado": "VALIDADO"
+    "validados": 1245,
+    "retenidos": [
+      "HUB017"
+    ],
+    "cantidad_retenidos": 1,
+    "fuera_de_alcance": 395,
+    "estado": "CON_RETENCIONES"
   },
   "catalogo_id": "1036301566100990",
-  "fecha_corte": "2026-12-15",
-  "fuente_sha256": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
+  "fecha_corte": "2026-12-17",
+  "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
   "fuente_categorias": "index.html: categoriaComercial || categoryFamilies[category] || Hogar y Accesorios",
   "publicacion_habilitada": false,
   "colecciones_automaticas_verificadas": false,
   "colecciones": {
     "Celulares y Smartphones": [
       "TELF002",
+      "TELF005",
       "TELF011",
       "TELF012",
       "TELF014",
@@ -44,6 +47,7 @@
       "TELE003"
     ],
     "Monitores": [
+      "MONI004",
       "MONI005"
     ],
     "Smartwatches y Wearables": [
@@ -113,6 +117,7 @@
       "TARJ014",
       "TARJ015",
       "TARJ016",
+      "TARJ017",
       "TARJ018",
       "TARJ019"
     ],
@@ -166,7 +171,6 @@
       "AUDI095",
       "AUDI096",
       "AUDI097",
-      "AUDI098",
       "AUDI099",
       "AUDI100",
       "AUDI103",
@@ -220,7 +224,6 @@
       "MICR32",
       "MICR33",
       "MICR34",
-      "MICR35",
       "MICR36",
       "PARL001",
       "PARL002",
@@ -751,7 +754,6 @@
       "HUB014",
       "HUB015",
       "HUB016",
-      "HUB017",
       "HUB020",
       "HUB021",
       "HUB022",
@@ -925,7 +927,6 @@
       "JUGU069",
       "JUGU070",
       "JUGU072",
-      "JUGU075",
       "JUGU076",
       "JUGU079",
       "JUGU080",
@@ -2905,6 +2906,7 @@
       "familia_web": "Audio y Audífonos",
       "aprobacion_editorial": true,
       "estados": [
+        "AGOTADO",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -3600,7 +3602,6 @@
       "familia_web": "Computación y Periféricos",
       "aprobacion_editorial": true,
       "estados": [
-        "AGOTADO",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -4619,7 +4620,6 @@
       "familia_web": "Almacenamiento",
       "aprobacion_editorial": true,
       "estados": [
-        "AGOTADO",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -9301,17 +9301,6 @@
       "visible_whatsapp": null
     },
     {
-      "sku": "HUB017",
-      "categoria_web": "Hub",
-      "familia_web": "Cables y Conectividad",
-      "aprobacion_editorial": true,
-      "estados": [
-        "PENDIENTE_APROBACIÓN"
-      ],
-      "verificacion_meta_pendiente": true,
-      "visible_whatsapp": null
-    },
-    {
       "sku": "HUB001",
       "categoria_web": "Hub",
       "familia_web": "Cables y Conectividad",
@@ -9826,6 +9815,7 @@
       "familia_web": "Juguetes y Coleccionables",
       "aprobacion_editorial": true,
       "estados": [
+        "AGOTADO",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -11310,6 +11300,7 @@
       "familia_web": "Audio y Audífonos",
       "aprobacion_editorial": true,
       "estados": [
+        "AGOTADO",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -14077,7 +14068,6 @@
       "familia_web": "Celulares y Smartphones",
       "aprobacion_editorial": true,
       "estados": [
-        "AGOTADO",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
