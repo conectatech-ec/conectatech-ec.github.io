@@ -4,7 +4,7 @@
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "35a87c362da279fad23560baf896d21a962873f3f14f153bc6775e77f4475723"
+      "candidate_sha256": "006d39a5fcc8af90b521bc72a804050c184097787834b35cbc83f1fdad3a7d94"
     },
     {
       "module": "checkout-store.mjs",
@@ -40,11 +40,11 @@
     "specific_reversion": 1
   },
   "consumed_counters": {
-    "installation_puts": 3,
+    "installation_puts": 4,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 3
+    "reversion_puts": 4
   },
-  "status": "REVIEW_ONLY",
+  "status": "OFFLINE_ENTRY_FIX_R23_EXPIRED_NO_GRANT",
   "authorization_granted": false,
   "base_commit": "366f75ba92b2630d85ab3d65f5ec63de8dffe659",
   "expiry_utc": "2026-12-17T04:49:37Z",
@@ -66,7 +66,7 @@
   },
   "runtime_attestation": {
     "protocol": "CT_PR396_RUNTIME_V1",
-    "expected_fingerprint_sha256": "dc460422cc1c922b01a2fa1cd60572074e06bd5c1922a19fe6ba30262b94aab7",
+    "expected_fingerprint_sha256": "5ea0b86413f5b7505a82a12ee683370186f3ed8cf862ff443d8abf729deabbfa",
     "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
     "full_module_bytes_verified_separately": true,
     "challenge_bytes": 32,
@@ -74,14 +74,16 @@
     "probe_sql_statements": 0,
     "probe_source_reads": 0,
     "bypasses_existing_host_cleanup_for_probe_only": true,
-    "order_window_renewed": true,
+    "order_window_renewed": false,
     "new_owner_installation_approval_required": true,
     "new_installation_permission_created": false,
-    "status": "UNVERIFIED_PENDING_OWNER",
-    "remote_runtime_verified": false
+    "status": "OFFLINE_ONLY",
+    "remote_runtime_verified": false,
+    "entry_protocol": "CT_PR396_ENTRY_V1",
+    "expected_entry_sha256": "dde0cf7fd32335c65ed1d9692049cc47a866252f24976cde4754cd7fcb94ff87"
   },
-  "patch_sha256": "58530738e7a1ca516d86267523a8f2751cedb0bc8df3f8485070d4e3426d9506",
-  "previous_attempt": 48612697994,
+  "patch_sha256": "53329549ee9232425b78fc49a611c1eff97074eb4802bdbb1273c78ba4d2275f",
+  "previous_attempt": 49725346610,
   "cumulative_maximums_after_approval": {
     "installation_puts": 4,
     "synthetic_post_attempts": 1,

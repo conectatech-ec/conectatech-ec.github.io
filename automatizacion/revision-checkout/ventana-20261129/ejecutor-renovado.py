@@ -9,7 +9,7 @@ from dataclasses import replace
 from pathlib import Path
 
 APPROVED_COMMIT = '623201b9a10ed3d7ec7c9d9f6eb72ea45501d873'
-PATCH_SHA = '58530738e7a1ca516d86267523a8f2751cedb0bc8df3f8485070d4e3426d9506'
+PATCH_SHA = '53329549ee9232425b78fc49a611c1eff97074eb4802bdbb1273c78ba4d2275f'
 SOURCE_SHA = '7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578'
 EXPIRY = 1797482977  # 2026-12-17T04:49:37Z
 SOURCE_GENERATED = '2026-12-16T04:54:37.000Z'
@@ -24,6 +24,9 @@ RUNTIME_ADOPTION_SECONDS = 360
 RUNTIME_RECHECK_SECONDS = 60
 RUNTIME_PROBE_SECONDS = 10
 RUNTIME_MAX_ATTEMPTS = 20
+ENTRY_MAX_ATTEMPTS = 5
+ENTRY_PROBE_PATH = '/api/compra/admin/pedidos'
+ENTRY_PROTOCOL = 'CT_PR396_ENTRY_V1'
 RUNTIME_RETRY_SECONDS = (2, 4, 8, 16, 30)
 RECOVERY_RESERVE_SECONDS = 300
 ORDER_VERIFY_SECONDS = 180
@@ -62,10 +65,10 @@ def save(report):
 def initial():
     return dict(schema='conectatech.pr396.remote.v1', approved_commit=APPROVED_COMMIT,
         patch_sha256=PATCH_SHA, run_id=os.environ.get('GITHUB_RUN_ID'),
-        worker='conectatech-comercial-piloto', installation_puts=3, reversion_puts=3,
+        worker='conectatech-comercial-piloto', installation_puts=4, reversion_puts=4,
         synthetic_post_attempts=0, continuation_installation_puts=0, continuation_reversion_puts=0,
-        continuation_synthetic_post_attempts=0, previous_attempt_run='48612697994',
-        previous_receipt_sha256='d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4',
+        continuation_synthetic_post_attempts=0, previous_attempt_run='49725346610',
+        previous_receipt_sha256='4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a',
         cumulative_maximums={'installation_puts':4,'reversion_puts':4,'synthetic_post_attempts':1},
         public_checkout_enabled=False, cost_additional_usd=0)
 def permission(fresh=True,minimum_remaining=RECOVERY_RESERVE_SECONDS):
@@ -100,6 +103,8 @@ def artifacts():
         require(digest(body)==item['candidate_sha256'],'APPROVED_MODULE_MISMATCH')
         replacements[item['module']]=body
     a=m.get('runtime_attestation',{})
+    require(a.get('entry_protocol')==ENTRY_PROTOCOL and
+        re.fullmatch(r'[a-f0-9]{64}',a.get('expected_entry_sha256','')) is not None,'ENTRY_RUNTIME_MANIFEST_INVALID')
     require(a.get('protocol')=='CT_PR396_RUNTIME_V1' and
         re.fullmatch(r'[a-f0-9]{64}',a.get('expected_fingerprint_sha256','')) is not None,'STORE_RUNTIME_MANIFEST_INVALID')
     return m,replacements
@@ -179,7 +184,8 @@ STATE_ERROR_CODES = frozenset({'Not found','RUTA_NO_DISPONIBLE','Unauthorized','
 def http(path,method='GET',anonymous=False,diagnostic=None,runtime_nonce=None,timeout_seconds=75):
     require(path in {'/api/compra/admin/prueba','/api/compra/catalogo','/api/compra/admin/pedidos'},'HTTP_SCOPE_CHANGED')
     require(method=='GET' or path=='/api/compra/admin/prueba' and method=='POST','HTTP_METHOD_SCOPE_CHANGED')
-    require(runtime_nonce is None or path=='/api/compra/admin/prueba' and method=='GET' and not anonymous
+    require(path!=ENTRY_PROBE_PATH or anonymous or runtime_nonce is not None,'ENTRY_NONCE_REQUIRED')
+    require(runtime_nonce is None or path in {'/api/compra/admin/prueba',ENTRY_PROBE_PATH} and method=='GET' and not anonymous
         and isinstance(runtime_nonce,str) and re.fullmatch(r'[a-f0-9]{64}',runtime_nonce) is not None,'RUNTIME_GET_SCOPE_CHANGED')
     require(type(timeout_seconds) is int and 1<=timeout_seconds<=75,'HTTP_TIMEOUT_SCOPE_CHANGED')
     # The existing GET transport uses Node fetch; retain the same authenticated HTTPS semantics.
@@ -188,10 +194,15 @@ def http(path,method='GET',anonymous=False,diagnostic=None,runtime_nonce=None,ti
 let text='';for await(const c of process.stdin)text+=c;const {path,method,anonymous,runtime_nonce,timeout_seconds}=JSON.parse(text);
 const paths=new Set(['/api/compra/admin/prueba','/api/compra/catalogo','/api/compra/admin/pedidos']);
 if(!paths.has(path)||!(method==='GET'||path==='/api/compra/admin/prueba'&&method==='POST')||anonymous&&path!=='/api/compra/admin/pedidos'||!process.env.PILOT_TOKEN)process.exit(2);
-if(runtime_nonce!==null&&!(path==='/api/compra/admin/prueba'&&method==='GET'&&!anonymous&&/^[a-f0-9]{64}$/.test(runtime_nonce)))process.exit(2);
+if(path==='/api/compra/admin/pedidos'&&!anonymous&&runtime_nonce===null)process.exit(2);
+if(runtime_nonce!==null&&!(['/api/compra/admin/prueba','/api/compra/admin/pedidos'].includes(path)&&method==='GET'&&!anonymous&&/^[a-f0-9]{64}$/.test(runtime_nonce)))process.exit(2);
 if(!Number.isInteger(timeout_seconds)||timeout_seconds<1||timeout_seconds>75)process.exit(2);
 try{const response=await fetch('https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'+path,{method,redirect:'error',cache:'no-store',headers:{Accept:'application/json','Cache-Control':'no-cache, no-store',Pragma:'no-cache',...(!anonymous?{Authorization:'Bearer '+process.env.PILOT_TOKEN}:{}),...(runtime_nonce!==null?{'X-CT-PR396-Nonce':runtime_nonce}:{}),...(path==='/api/compra/catalogo'?{Origin:'https://conectatech-ec.github.io'}:{})},...(method==='POST'?{body:'{}'}:{}),signal:AbortSignal.timeout(timeout_seconds*1000)});
-const chunks=[];let n=0;for await(const part of response.body){n+=part.byteLength;if(n>50000)throw Error();chunks.push(part);}let body={},json=true;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json=false;}process.stdout.write(JSON.stringify({status:response.status,body,json,entry_protocol:response.headers.get('X-CT-PR396-Entry'),store_protocol:response.headers.get('X-CT-PR396-Store')}));}catch{process.exitCode=1;}
+const chunks=[];let n=0;for await(const part of response.body){n+=part.byteLength;if(n>50000)throw Error();chunks.push(part);}let body={},json=true;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{json=false;}
+const h=response.headers;
+process.stdout.write(JSON.stringify({status:response.status,body,json,entry_protocol:h.get('X-CT-PR396-Entry'),store_protocol:h.get('X-CT-PR396-Store'),
+  json_no_store:/^application\/json(?:;|$)/i.test(h.get('Content-Type')||'')&&h.get('Cache-Control')==='no-store',
+  closed_admin_policy:h.get('Referrer-Policy')==='no-referrer'}));}catch{process.exitCode=1;}
 """
     try:
         child=subprocess.run(['node','--input-type=module','-e',code],input=json.dumps({'path':path,'method':method,'anonymous':anonymous,'runtime_nonce':runtime_nonce,'timeout_seconds':timeout_seconds}),capture_output=True,text=True,timeout=timeout_seconds+(2 if runtime_nonce is not None else 10))
@@ -201,9 +212,10 @@ const chunks=[];let n=0;for await(const part of response.body){n+=part.byteLengt
         result=json.loads(child.stdout);body=result['body']
         require(isinstance(result['status'],int) and isinstance(body,dict),'PRIVATE_HTTPS_RESPONSE_INVALID')
         if diagnostic is not None:
-            marker=lambda key: STATE_PROTOCOL if result.get(key)==STATE_PROTOCOL else 'UNRECOGNIZED' if result.get(key) else None
+            marker=lambda key: STATE_PROTOCOL if result.get(key)==STATE_PROTOCOL else 'UNRECOGNIZED' if result.get(key) is not None else None
             error=body.get('error')
             diagnostic.update(path=path,method=method,http_status=result['status'],json=result.get('json') is True,
+                json_no_store=result.get('json_no_store') is True,closed_admin_policy=result.get('closed_admin_policy') is True,
                 entry_protocol=marker('entry_protocol'),store_protocol=marker('store_protocol'),
                 synthetic_test=body.get('syntheticTest') is True,
                 error_code=error if isinstance(error,str) and error in STATE_ERROR_CODES else 'UNRECOGNIZED' if error is not None else None)
@@ -248,7 +260,16 @@ def recover(api,capture,after,report):
     report['recovery_phase']='public_closure';save(report)
     closure()
     report['recovery_phase']='private_route_closure';save(report)
-    status,_=http('/api/compra/admin/prueba');require(status==404,'PRIVATE_ROUTE_CLOSURE_NOT_VERIFIED')
+    # Never invoke an order lookup while waiting for the restored router.
+    # A generic 404 cannot prove recovery on its own.
+    check={}
+    status,body=http(ENTRY_PROBE_PATH,diagnostic=check,runtime_nonce=secrets.token_hex(32),timeout_seconds=RUNTIME_PROBE_SECONDS)
+    require(closed_entry(status,body,check),'ORIGINAL_ADMIN_GATE_NOT_RESTORED')
+    check={}
+    status,body=http('/api/compra/admin/prueba',diagnostic=check,runtime_nonce=secrets.token_hex(32),timeout_seconds=RUNTIME_PROBE_SECONDS)
+    require(status==404 and body=={'error':'Not found'} and check.get('json_no_store') is True
+        and check.get('entry_protocol') is None and check.get('store_protocol') is None,'PRIVATE_ROUTE_CLOSURE_NOT_VERIFIED')
+    exact(api,capture['bundle'],capture['settings'])
     report['public_checkout_http']=503;report['admin_unauthorized_http']=401
     report['private_route_after_reversion_http']=status
     m,_=artifacts();report['restored_sha256']={x['module']:x['before_sha256'] for x in m['modules']}
@@ -354,6 +375,13 @@ def verify_prior_receipt():
     p=json.loads(raw)
     require((p.get('installation_puts'),p.get('synthetic_post_attempts'),p.get('reversion_puts'))==(3,0,3)
         and p.get('other_modules_and_settings_preserved') is True,'PRIOR_COUNTERS_OR_RESTORATION_CHANGED')
+    raw=(path/'resultado-49725346610.json').read_bytes()
+    require(digest(raw)==initial()['previous_receipt_sha256'],'R23_RECEIPT_CHANGED')
+    p=json.loads(raw)
+    require(p.get('run_id')==initial()['previous_attempt_run'] and
+        (p.get('installation_puts'),p.get('synthetic_post_attempts'),p.get('reversion_puts'))==(4,0,4)
+        and p.get('other_modules_and_settings_preserved') is True and p.get('recovery_phase')=='restoration_verified'
+        and p.get('original_module_sha256')==p.get('restored_sha256'),'R23_COUNTERS_OR_RESTORATION_CHANGED')
 
 def claim_continuation_put(report,kind):
     require(kind in {'installation_puts','reversion_puts'},'CONTINUATION_PUT_KIND_INVALID')
@@ -408,6 +436,7 @@ def conclusive_existing_state(report,runtime_check):
         report['existing_test_http']=status;save(report)
         runtime_check()
         require(time.monotonic()<deadline,'EXISTING_SYNTHETIC_ROUTE_GET_BUDGET_EXHAUSTED')
+        require(status!=404,'PRIVATE_STATE_ROUTE_UNRECOGNIZED')
         identified=(diagnostic.get('entry_protocol')==STATE_PROTOCOL and diagnostic.get('store_protocol')==STATE_PROTOCOL
             and diagnostic.get('json') is True)
         if (status==503 and diagnostic.get('entry_protocol')==STATE_PROTOCOL
@@ -417,7 +446,7 @@ def conclusive_existing_state(report,runtime_check):
         if identified and status in {200,503}:
             report['private_state_runtime_identified']=True;save(report)
             return status,existing
-        require(status in {200,404,503} and existing.get('error')!='PRUEBA_PRIVADA_CERRADA',
+        require(status in {200,503} and existing.get('error')!='PRUEBA_PRIVADA_CERRADA',
             'EXISTING_SYNTHETIC_STATE_BLOCKS_CREATION')
         if attempt<STATE_GET_ATTEMPTS:time.sleep(STATE_GET_DELAY_SECONDS)
     if all(d.get('store_state')=='PUBLIC_CHECKOUT_GATE_ACTIVE' for d in report['precreation_get_checks'][-STATE_GET_ATTEMPTS:]):
@@ -450,6 +479,49 @@ def run_once_or_verify(report,runtime_check):
         and result.get('duplicatePrevented') is True and result.get('orderCount')==1,'SYNTHETIC_RESULT_NOT_VERIFIED')
     return result
 
+def closed_entry(status,body,check):
+    # Exact response of the authenticated, disabled checkoutAdmin route.
+    # Never establishes identity, order absence or permission to proceed.
+    return (status==503 and body=={'error':'COMPRA_NO_HABILITADA'}
+        and check.get('path')==ENTRY_PROBE_PATH and check.get('method')=='GET'
+        and check.get('json') is True and check.get('json_no_store') is True
+        and check.get('closed_admin_policy') is True and check.get('entry_protocol') is None
+        and check.get('store_protocol') is None)
+
+def probe_entry(report,runtime_check,expected,reserve,attempt,started,wait_for_adoption):
+    nonce=secrets.token_hex(32)
+    permission(minimum_remaining=reserve);runtime_check()
+    check={}
+    status,body=http(ENTRY_PROBE_PATH,diagnostic=check,runtime_nonce=nonce,timeout_seconds=RUNTIME_PROBE_SECONDS)
+    runtime_check();permission(minimum_remaining=reserve)
+    legacy=closed_entry(status,body,check)
+    identified=(status==200 and check.get('path')==ENTRY_PROBE_PATH and check.get('method')=='GET'
+        and check.get('json') is True and check.get('json_no_store') is True
+        and check.get('entry_protocol')==STATE_PROTOCOL and check.get('store_protocol') is None)
+    challenge_ok=(set(body)=={'protocol','nonce','entrySha256','readOnly','proof'}
+        and body.get('protocol')==ENTRY_PROTOCOL and body.get('nonce')==nonce and body.get('readOnly') is True)
+    observed=body.get('entrySha256')
+    valid_hash=isinstance(observed,str) and re.fullmatch(r'[a-f0-9]{64}',observed) is not None
+    fingerprint_ok=valid_hash and hmac.compare_digest(observed,expected)
+    proof=body.get('proof');token=os.environ.get('PILOT_TOKEN')
+    signed=False
+    if challenge_ok and valid_hash and token and isinstance(proof,str) and re.fullmatch(r'[a-f0-9]{64}',proof):
+        message=json.dumps([ENTRY_PROTOCOL,'response',nonce,observed,ENTRY_PROBE_PATH,
+            '/api/compra/admin/prueba',False,0,True],separators=(',',':'))
+        signed=hmac.compare_digest(proof,hmac.new(token.encode(),('checkout:'+message).encode(),hashlib.sha256).hexdigest())
+    report.setdefault('entry_runtime_checks',[]).append(dict(check,attempt=attempt,
+        elapsed_seconds=round(time.monotonic()-started,3),wait_for_adoption=wait_for_adoption,
+        closed_admin_response=legacy,expected_fingerprint_sha256=expected,
+        observed_fingerprint_sha256=observed if valid_hash else None,challenge_verified=challenge_ok,
+        signature_verified=signed,runtime_verified=identified and challenge_ok and fingerprint_ok and signed))
+    save(report)
+    if legacy:return False
+    require(identified,'ENTRY_RUNTIME_NOT_IDENTIFIED')
+    require(challenge_ok,'ENTRY_RUNTIME_CHALLENGE_NOT_VERIFIED')
+    require(fingerprint_ok,'ENTRY_RUNTIME_FINGERPRINT_MISMATCH')
+    require(signed,'ENTRY_RUNTIME_SIGNATURE_NOT_VERIFIED')
+    return True
+
 def verify_store_runtime(report,runtime_check,wait_for_adoption=True):
     # A fresh, signed response from the real DO is required every time. Never
     # trust an old report flag or the provider's bundle readiness alone.
@@ -457,18 +529,39 @@ def verify_store_runtime(report,runtime_check,wait_for_adoption=True):
     manifest,_=artifacts()
     expected=manifest['runtime_attestation']['expected_fingerprint_sha256']
     require(re.fullmatch(r'[a-f0-9]{64}',expected) is not None,'STORE_RUNTIME_MANIFEST_INVALID')
-    report['phase']='check_store_runtime';save(report)
+    entry=manifest['runtime_attestation']['expected_entry_sha256']
+    require(re.fullmatch(r'[a-f0-9]{64}',entry) is not None,'ENTRY_RUNTIME_MANIFEST_INVALID')
+    report['phase']='check_entry_runtime';save(report)
     budget=RUNTIME_ADOPTION_SECONDS if wait_for_adoption else RUNTIME_RECHECK_SECONDS
     reserve=PRE_STATE_RESERVE_SECONDS if wait_for_adoption else PRE_POST_RESERVE_SECONDS
     started=time.monotonic();deadline=started+budget
-    with readiness_deadline(budget,'STORE_RUNTIME_ADOPTION_TIMEOUT' if wait_for_adoption else 'STORE_RUNTIME_RECHECK_TIMEOUT'):
-        for attempt in range(1,RUNTIME_MAX_ATTEMPTS+1):
-            require(time.monotonic()<deadline,'STORE_RUNTIME_ADOPTION_TIMEOUT')
+    with readiness_deadline(min(budget,RUNTIME_RECHECK_SECONDS),'ENTRY_RUNTIME_ADOPTION_TIMEOUT' if wait_for_adoption else 'ENTRY_RUNTIME_RECHECK_TIMEOUT'):
+        # Share the same wall-clock, total GET cap and recovery reserve. No
+        # second adoption window. The final check is single-shot for both.
+        entry_deadline=min(deadline,started+RUNTIME_RECHECK_SECONDS)
+        for used in range(1,ENTRY_MAX_ATTEMPTS+1):
+            require(time.monotonic()<entry_deadline,'ENTRY_RUNTIME_ADOPTION_TIMEOUT')
+            ready=probe_entry(report,runtime_check,entry,reserve,used,started,wait_for_adoption)
+            require(time.monotonic()<entry_deadline,'ENTRY_RUNTIME_ADOPTION_TIMEOUT')
+            if ready:break
+            require(wait_for_adoption,'ENTRY_RUNTIME_NOT_IDENTIFIED')
+            require(used<ENTRY_MAX_ATTEMPTS,'ENTRY_RUNTIME_ADOPTION_TIMEOUT')
+            delay=RUNTIME_RETRY_SECONDS[used-1]
+            require(time.monotonic()+delay<entry_deadline,'ENTRY_RUNTIME_ADOPTION_TIMEOUT')
+            permission(minimum_remaining=reserve+delay)
+            time.sleep(delay)
+    report['phase']='check_store_runtime';save(report)
+    remaining=deadline-time.monotonic()
+    require(remaining>0,'STORE_RUNTIME_ADOPTION_TIMEOUT' if wait_for_adoption else 'STORE_RUNTIME_RECHECK_TIMEOUT')
+    store_timeout='STORE_RUNTIME_ADOPTION_TIMEOUT' if wait_for_adoption else 'STORE_RUNTIME_RECHECK_TIMEOUT'
+    with readiness_deadline(remaining,store_timeout):
+        for attempt in range(1,RUNTIME_MAX_ATTEMPTS-used+1):
+            require(time.monotonic()<deadline,store_timeout)
             if probe_store_runtime(report,runtime_check,expected,reserve,attempt,started,wait_for_adoption):
-                require(time.monotonic()<deadline,'STORE_RUNTIME_ADOPTION_TIMEOUT')
+                require(time.monotonic()<deadline,store_timeout)
                 return
             require(wait_for_adoption,'STORE_RUNTIME_NOT_IDENTIFIED')
-            if attempt==RUNTIME_MAX_ATTEMPTS:break
+            if attempt+used==RUNTIME_MAX_ATTEMPTS:break
             delay=min(RUNTIME_RETRY_SECONDS[min(attempt-1,len(RUNTIME_RETRY_SECONDS)-1)],max(0,deadline-time.monotonic()))
             permission(minimum_remaining=reserve+delay)
             require(delay>0,'STORE_RUNTIME_ADOPTION_TIMEOUT')
@@ -509,6 +602,7 @@ def probe_store_runtime(report,runtime_check,expected,reserve,attempt,started,wa
         runtime_verified=status==200 and identified and fields_ok and challenge_ok and fingerprint_ok and proof_ok))
     save(report)
     if legacy:return False
+    require(status!=404,'PRIVATE_RUNTIME_ROUTE_UNRECOGNIZED')
     require(status==200 and identified,'STORE_RUNTIME_NOT_IDENTIFIED')
     require(fields_ok and challenge_ok,'STORE_RUNTIME_CHALLENGE_NOT_VERIFIED')
     require(fingerprint_ok,'STORE_RUNTIME_FINGERPRINT_MISMATCH')

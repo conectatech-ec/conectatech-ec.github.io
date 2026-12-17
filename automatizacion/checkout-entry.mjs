@@ -16,6 +16,8 @@ const privateStateProtocol = 'CT_PR396_STATE_V1';
 const runtimeProtocol = 'CT_PR396_RUNTIME_V1';
 const runtimePath = privateStorePath + 'runtime';
 const runtimeNonceHeader = 'X-CT-PR396-Nonce';
+const entryProtocol = 'CT_PR396_ENTRY_V1';
+const entryProbePath = '/api/compra/admin/pedidos';
 const stamped = (response, layer) => {
   const headers = new Headers(response.headers);
   headers.set('X-CT-PR396-' + layer, privateStateProtocol);
@@ -35,16 +37,36 @@ const privateConfig = Object.freeze({...config, enabled: true, privateTest: true
   calendarApprovalReference: 'CALENDARIO_SINTETICO_NO_COMERCIAL', deliveryWeekdays: [0,1,2,3,4,5,6], holidays: []
 }]});
 
+// This path exists even on the permanent closed version. A nonce selects
+// only the Entry challenge, never the order handler or a Durable Object.
+export async function privateEntryFingerprint() {
+  const functions = [handleCheckoutAdmin, privateEntryFingerprint, checkoutDigest, stamped];
+  const text = JSON.stringify([entryProtocol, entryProbePath, privatePath, privateStorePath, runtimePath,
+    runtimeNonceHeader, runtimeProtocol, privateStateProtocol, testUntil, testKey, config,
+    functions.map(fn => Function.prototype.toString.call(fn))]);
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(n => n.toString(16).padStart(2, '0')).join('');
+}
+
 export async function handleCheckoutAdmin(req, env) {
-  if (new URL(req.url).pathname !== privatePath) return checkoutAdmin(req, env, config);
+  const url = new URL(req.url);
+  const nonce = req.headers.get(runtimeNonceHeader);
+  const entryProbe = url.pathname === entryProbePath && nonce !== null;
+  if (!entryProbe && url.pathname !== privatePath) return checkoutAdmin(req, env, config);
   if (new URL(req.url).protocol !== 'https:' || !env.PILOT_TOKEN ||
       req.headers.get('Authorization') !== 'Bearer ' + env.PILOT_TOKEN) return json({error: 'Unauthorized'}, 401);
   if (!['GET', 'POST'].includes(req.method)) return json({error: 'METODO_NO_DISPONIBLE'}, 405);
-  const nonce = req.headers.get(runtimeNonceHeader);
   if (nonce !== null) {
-    if (req.method !== 'GET' || !/^[a-f0-9]{64}$/.test(nonce)) return json({error: 'PRUEBA_RUNTIME_SOLICITUD_INVALIDA'}, 400);
+    if (req.method !== 'GET' || url.search || !/^[a-f0-9]{64}$/.test(nonce)) return json({error: 'PRUEBA_RUNTIME_SOLICITUD_INVALIDA'}, 400);
     if (config.enabled || config.deliveries.length || config.objectName !== 'messenger-development' ||
         env.FREE_TIER_VERIFIED !== 'true' || !env.MESSENGER_TEST_INBOX) return stamped(json({error: 'PRUEBA_PRIVADA_CERRADA'}, 503), 'Entry');
+    if (entryProbe) {
+      if (config.enabled !== false || config.nationalShippingEnabled !== false || !Number.isFinite(testUntil) ||
+          Date.now() >= testUntil) return stamped(json({error: 'PRUEBA_PRIVADA_CERRADA'}, 503), 'Entry');
+      const entrySha256 = await privateEntryFingerprint();
+      const proof = await checkoutDigest(JSON.stringify([entryProtocol, 'response', nonce, entrySha256,
+        entryProbePath, privatePath, false, 0, true]), env.PILOT_TOKEN);
+      return stamped(json({protocol: entryProtocol, nonce, entrySha256, readOnly: true, proof}), 'Entry');
+    }
     const stub = env.MESSENGER_TEST_INBOX.get(env.MESSENGER_TEST_INBOX.idFromName(config.objectName));
     const proof = await checkoutDigest(JSON.stringify([runtimeProtocol, 'request', nonce]), env.PILOT_TOKEN);
     return stamped(await stub.fetch('https://inbox' + runtimePath, {method: 'GET',

@@ -48,7 +48,7 @@ class Propagation(unittest.TestCase):
   self.ns['http']=http;self.f.change=lambda b,n:(200,b)
  def no_post(self):
   self.assertNotIn('POST',[m for m,k in self.f.calls])
-  self.assertEqual([self.f.report[k]for k in ('installation_puts','synthetic_post_attempts','reversion_puts')],[3,0,3])
+  self.assertEqual([self.f.report[k]for k in ('installation_puts','synthetic_post_attempts','reversion_puts')],[4,0,4])
  def legacy(self,*args):return 503,{'error':'COMPRA_NO_HABILITADA'}
 
  def test_01_default_deferred_adoption_at_300_seconds_becomes_verified_before_post(self):
@@ -74,12 +74,12 @@ class Propagation(unittest.TestCase):
  def test_04_attempt_limit_stops_even_if_clock_does_not_advance(self):
   self.f.change=self.legacy;self.clock.sleep=lambda n:None
   with self.assertRaisesRegex(old.Blocked,'ADOPTION_TIMEOUT'):self.f.verify()
-  self.assertEqual(self.f.probes,20);self.no_post()
+  self.assertEqual(self.f.probes,19);self.no_post()
 
  def test_05_opaque_error_and_unauthorized_response_are_not_retried(self):
   for status,body in [(503,{'error':'SYNTHETIC_PRIVATE_BODY'}),(401,{'error':'Unauthorized'}),(404,{})]:
    self.f.calls.clear();self.clock.sleeps.clear();self.f.change=lambda b,n,s=status,v=body:(s,v)
-   with self.assertRaisesRegex(old.Blocked,'NOT_IDENTIFIED'):self.f.verify()
+   with self.assertRaisesRegex(old.Blocked,'ROUTE_UNRECOGNIZED' if status==404 else 'NOT_IDENTIFIED'):self.f.verify()
    self.assertEqual(len(self.f.calls),1);self.assertEqual(self.clock.sleeps,[])
   self.assertNotIn('SYNTHETIC_PRIVATE_BODY',json.dumps(self.f.report));self.no_post()
 
@@ -130,9 +130,9 @@ class Propagation(unittest.TestCase):
   self.ns['verify_prior_receipt']()
   for kind in ('installation_puts','reversion_puts'):
    with self.assertRaisesRegex(old.Blocked,'BUDGET_EXHAUSTED_OR_RESET'):self.ns['claim_continuation_put'](self.f.report,kind)
-  self.f.report['cumulative_maximums']['installation_puts']=4
+  self.f.report['cumulative_maximums']['installation_puts']=5
   with self.assertRaisesRegex(old.Blocked,'BUDGET_EXHAUSTED_OR_RESET'):self.ns['claim_continuation_put'](self.f.report,'installation_puts')
-  self.assertEqual(self.f.report['previous_attempt_run'],'48612697994');self.no_post()
+  self.assertEqual(self.f.report['previous_attempt_run'],'49725346610');self.no_post()
 
  def test_13_provider_ids_are_hashed_and_linked_to_runtime_checks(self):
   ids={'provider_version_id':'a'*32,'provider_deployment_id':'b'*32,'private':'DO_NOT_LOG'}
@@ -167,7 +167,7 @@ class Propagation(unittest.TestCase):
   with self.assertRaisesRegex(old.Blocked,'PRIVATE_HTTPS_TIMEOUT'):ns['http']('/api/compra/admin/prueba',runtime_nonce='b'*64,timeout_seconds=10)
   self.assertEqual(run.call_count,2);self.no_post()
 
- def job_guard(self,message,before='1f316091686144a78a801cbd06ff94d5ff9385fd',attempt=1):
+ def job_guard(self,message,before='366f75ba92b2630d85ab3d65f5ec63de8dffe659',attempt=1):
   text=(FOLDER/'central-propuesto.yml').read_text().split('  prueba_privada_checkout_396:\n',1)[1]
   expr=next(line.strip()[4:] for line in text.splitlines()if line.strip().startswith('if:'))
   expr=expr.replace('&&',' and ').replace('!contains','not contains')

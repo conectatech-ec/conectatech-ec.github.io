@@ -17,7 +17,8 @@ class ExistingReceiptControl(unittest.TestCase):
     if len(reply)>2:diagnostic.update(reply[2])
    return status,body
   import types
-  ns={'require':require,'http':http,'save':lambda report:None,'permission':lambda:None,'Blocked':RuntimeError,
+  ns={'require':require,'http':http,'save':lambda report:None,'permission':lambda **kw:None,
+      'verify_store_runtime':lambda *a,**kw:None,'PRE_POST_RESERVE_SECONDS':480,'Blocked':RuntimeError,
       'time':types.SimpleNamespace(sleep=self.waits.append,monotonic=lambda:0),
       'STATE_PROTOCOL':'CT_PR396_STATE_V1','STATE_GET_ATTEMPTS':6,'STATE_GET_DELAY_SECONDS':2,'STATE_GET_BUDGET_SECONDS':60}
   exec(compile(ast.Module(body=nodes,type_ignores=[]),'new-receipt-control','exec'),ns)
@@ -47,23 +48,15 @@ class ExistingReceiptControl(unittest.TestCase):
   with self.assertRaises(RuntimeError):self.run_once(self.report)
   self.assertEqual([x[1]for x in self.calls],['GET','POST','GET'])
 
- def test_stale_edge_then_stale_store_then_identified_absence_allows_one_post(self):
-  self.replies=[(404,{'error':'Not found'},{'entry_protocol':None,'store_protocol':None}),
-      (404,{'error':'Not found'},{'store_protocol':None}),
-      (503,{'syntheticTest':True,'error':'PEDIDO_PRUEBA_NO_ENCONTRADO'}),
-      (200,{**self.receipt,'quote':200,'confirm':201})]
-  self.run_once(self.report)
-  self.assertEqual([x[1]for x in self.calls],['GET','GET','GET','POST'])
-  self.assertEqual(self.waits,[2,2]);self.assertEqual(self.report['synthetic_post_attempts'],1)
-  self.assertEqual(len(self.report['precreation_get_checks']),3)
-  self.assertGreaterEqual(self.runtime_checks,7)
-
- def test_persistent_404_is_bounded_recorded_and_never_becomes_absence(self):
-  self.replies=[(404,{'error':'Not found'},{'entry_protocol':None,'store_protocol':None})]*6
-  with self.assertRaisesRegex(RuntimeError,'ROUTE_NOT_READY'):self.run_once(self.report)
-  self.assertEqual([x[1]for x in self.calls],['GET']*6);self.assertEqual(self.waits,[2]*5)
-  self.assertEqual(self.report['synthetic_post_attempts'],0)
-  self.assertEqual([x['http_status']for x in self.report['precreation_get_checks']],[404]*6)
+ def test_state_404_after_attestation_cannot_advance_to_absence(self):
+  for marker in (None,'CT_PR396_STATE_V1'):
+   self.calls.clear();self.report={'synthetic_post_attempts':0}
+   self.replies=[(404,{'error':'Not found'},{'entry_protocol':marker,'store_protocol':None}),
+      (503,{'syntheticTest':True,'error':'PEDIDO_PRUEBA_NO_ENCONTRADO'})]
+   with self.assertRaisesRegex(RuntimeError,'PRIVATE_STATE_ROUTE_UNRECOGNIZED'):self.run_once(self.report)
+   self.assertEqual([x[1]for x in self.calls],['GET']);self.assertEqual(self.waits,[])
+   self.assertEqual(self.report['synthetic_post_attempts'],0)
+   self.assertEqual([x['http_status']for x in self.report['precreation_get_checks']],[404])
 
  def test_valid_absence_from_unidentified_runtime_does_not_allow_post(self):
   self.replies=[(503,{'syntheticTest':True,'error':'PEDIDO_PRUEBA_NO_ENCONTRADO'},{'store_protocol':None})]*6
@@ -102,7 +95,7 @@ class ExistingReceiptControl(unittest.TestCase):
   from unittest.mock import Mock
   tree=ast.parse(Path(__file__).with_name('ejecutor-renovado.py').read_text())
   nodes=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='http']
-  constants=[x for x in tree.body if isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='STATE_ERROR_CODES' for t in x.targets)]
+  constants=[x for x in tree.body if isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id in {'STATE_ERROR_CODES','ENTRY_PROBE_PATH'} for t in x.targets)]
   transport=Mock(return_value=types.SimpleNamespace(returncode=0,stdout=json.dumps({
       'status':404,'body':{'error':'PRIVATE_BODY_VALUE'},'json':True,
       'entry_protocol':'PRIVATE_HEADER_VALUE','store_protocol':None})))

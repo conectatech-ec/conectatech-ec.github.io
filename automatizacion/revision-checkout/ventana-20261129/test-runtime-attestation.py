@@ -32,9 +32,11 @@ class RuntimeAttestation(unittest.TestCase):
             ReadinessDeadline=type('ReadinessDeadline',(BaseException,),{}),
             time=types.SimpleNamespace(monotonic=lambda:self.elapsed,sleep=sleep),
             artifacts=lambda:(MANIFEST,{}),permission=lambda **kw:None,save=lambda r:None,
+            # Store unit fixture. Real Entry signatures are exercised in test-entry-404.py.
+            probe_entry=lambda *a:True,
             http=self.http,conclusive_existing_state=lambda *a:self.read_state(),STATE_PROTOCOL='CT_PR396_STATE_V1')
         constants=[n for n in TREE.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and
-            t.id.startswith(('RUNTIME_','RECOVERY_','ORDER_','PRE_','START_')) for t in n.targets)]
+            t.id.startswith(('ENTRY_','RUNTIME_','RECOVERY_','ORDER_','PRE_','START_')) for t in n.targets)]
         exec(compile(ast.Module(body=constants,type_ignores=[]),'runtime-policy-fixture','exec'),self.ns)
         exec(compile(ast.Module(body=[n for n in TREE.body if isinstance(n,ast.FunctionDef) and n.name in names],type_ignores=[]),'actual-runtime-gate','exec'),self.ns)
         self.report={'installation_puts':2,'synthetic_post_attempts':0,'reversion_puts':2}
