@@ -1,4 +1,13 @@
-# Continuidad vigente — adopción progresiva del Store
+# Continuidad vigente · R23 restaurado, 4/0/4
+
+El [recibo de R23](resultado-49725346610.json) y el [cierre](cierre-49725346610.json)
+conservan cuatro instalaciones, cero POST y cuatro restauraciones. Permiso agotado.
+Se entrega a Merchant Center ACTIVACION - WORK la [comprobación firmada de Entry
+antes del Store](ventana-20261129/ENTRADA-49725346610.md). Validación local,
+sin intervención remota. WORK conserva la ejecución exclusiva. La instalación
+permanente sigue cerrada y la prueba privada sigue pendiente de recibo.
+
+# Historial de soporte · adopción progresiva del Store
 
 La instalación permanente inactiva está terminada. El intento `48612697994`
 restauró su base: acumulado **3 instalaciones / 0 POST / 3 restauraciones**.
