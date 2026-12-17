@@ -3,6 +3,14 @@ import json,re,copy
 from pathlib import Path
 from editorial_texto593 import validate
 cfg=json.loads(Path('importacion/editorial/publicados.json').read_text());ps={p['sku']:p for p in json.loads(re.search(r'const products=(\[[\s\S]*?\]);\s*\n',Path('index.html').read_text())[1])};entries={s:e for s,e in cfg['productos'].items()if e.get('verificacionTexto593')};assert len(entries)>=50
+# 593 mantiene la última ficha verificada de cada identidad retenida fuera de la web.
+cut=json.loads(Path('datos-593/corte-comercial-publico-validado.json').read_text())
+held=cut.get('retenciones',{})
+assert sorted(held)==cut.get('cobertura',{}).get('retenidos',[])
+for sku,row in held.items():
+ assert sku not in ps and sku not in cut['productos']
+ assert row['ficha']['sku']==sku and not {'stock','pvp','promo'}.intersection(row['ficha'])
+ ps[sku]=row['ficha']
 for s,e in entries.items():assert validate(s,e,ps[s])
 s,e=next(iter(entries.items()));mutations=[lambda x:x.update(titulo=x['titulo']+' 987654W'),lambda x:x.update(nombre593='Nombre cambiado'),lambda x:x.update(modelo='MODELO-INVENTADO'),lambda x:x.update(fuentes=['fuente no declarada']),lambda x:x['verificacionTexto593'].update(sha256Snapshot='0'*64),lambda x:x['verificacionTexto593'].update(sinAtributosAdicionales=False),lambda x:x['verificacionTexto593'].update(sha256Identidad='0'*64)]
 for change in mutations:
