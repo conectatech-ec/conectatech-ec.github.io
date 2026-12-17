@@ -184,9 +184,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/regl001-regleta-forza-6-tomas/",
-  "fecha_verificacion": "2026-12-17T20:43:43.957644+00:00",
+  "fecha_verificacion": "2026-12-17T21:07:47.118580+00:00",
   "descripcion": "Organiza las conexiones de tu escritorio en una sola regleta. Sus seis tomas te permiten reunir los equipos y el interruptor iluminado permite apagarlos juntos.",
   "descripcion_seo": "Regleta Forza de 6 tomas. Interruptor iluminado · Cable de 90 cm. Organiza las conexiones de tu escritorio en una sola regleta.",
   "contenido_venta": "Una regleta Forza de seis tomas con cable integrado.",
@@ -300,7 +300,7 @@
       "solicitado": "REGL001",
       "sku": "REGL001",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-17T20:49:37.133Z",
+      "fecha": "2026-12-17T21:08:25.151Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -325,7 +325,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/regl001-regleta-forza-6-tomas/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/regl001-regleta-forza-6-tomas/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/regl001-regleta-forza-6-tomas/",
       "archivo_html": "productos/regl001-regleta-forza-6-tomas/index.html",
       "http": 200,
       "sha256_html": "ad3e4a0d8a39397f0e2f9bdd480e08d155eed2cb1718973958f813d7bbaf792a",
@@ -335,7 +335,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/regl001/REGL001-r161-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/regl001/REGL001-r161-01-600.webp?v=87dce2e889521b88",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/regl001/REGL001-r161-01-600.webp?v=87dce2e889521b88",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -345,41 +345,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/regl001-regleta-forza-6-tomas/",
+          "url": "https://conectatech-ec.github.io/productos/regl001-regleta-forza-6-tomas/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/regl001/REGL001-r161-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/regl001/REGL001-r161-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-161/qa-local/capturas/REGL001-390.png",
+      "archivo": "reportes/continuacion-161/qa-publica/capturas/REGL001-390.png",
       "sha256": "33683381405379e921a7119962310f0efa9cd865c790f8f589ef9b56656e9485",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-161/qa-local/capturas/REGL001-1280.png",
+        "archivo": "reportes/continuacion-161/qa-publica/capturas/REGL001-1280.png",
         "sha256": "3927bceed2707b6d4cfc65f1b5194ebd200173590986a53b7e5b1486ac10879b",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-161/http-publicacion.json",
+      "sha256": "715efacc4c4e2393c0c3710ee3fbed885d0901d727ea5c18647d0c62414d1387"
     }
   }
 }
