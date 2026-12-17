@@ -2,7 +2,7 @@
   "version": 1,
   "lote": "editorial-162",
   "maximo": 30,
-  "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+  "estado": "PUBLICADO_VERIFICADO",
   "skus": [
     "AUDI074"
   ],
@@ -63,9 +63,18 @@
       "sha256Foto": "9e8d3fb11e69411710c51f8175c6c22364f7c8b7ec656b61d0dd407a12c1c45d",
       "causa": "Primus ARCUS240 Sith Trooper. Estuche rojo circular cerrado con gráfico y par de audífonos rojos con aletas y puntas negras. Edición asistida autorizada 078 cotejada con fotografías de producto y empaque de CONECTATECH. Sin caja, etiquetas, seriales ni accesorios adicionales.",
       "lote": "editorial-162",
-      "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+      "estado": "PUBLICADO_VERIFICADO",
       "publicacionVerificada": null,
-      "mostrarTituloEnFicha": true
+      "mostrarTituloEnFicha": true,
+      "verificacionAltaSKU": {
+        "fecha": "2026-12-17T21:35:09.611563+00:00",
+        "reporteHTTP": "reportes/continuacion-162/http-publicacion.json",
+        "sha256InformeHTTP": "9d50507e6c32efa42ad9d2780b94471872ee22f2342e489a7e3ac724404f9bf6",
+        "reporteChromium": "reportes/continuacion-162/qa-publica/movil.json",
+        "sha256InformeChromium": "20984c8fecd2d475a39ef19b4b96e7f0d488c9f156802bee052bfa62179430aa",
+        "esAltaNueva": false,
+        "primeraPortada": true
+      }
     }
   }
 }

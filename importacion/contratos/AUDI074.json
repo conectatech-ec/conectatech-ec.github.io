@@ -456,9 +456,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/audi074-audifonos-inalambricos-starwars-primus/",
-  "fecha_verificacion": "2026-12-17T21:17:06.255359+00:00",
+  "fecha_verificacion": "2026-12-17T21:35:09.611563+00:00",
   "descripcion": "Cambia entre el modo de juego y el de música con los Primus ARCUS240. Los controles táctiles te permiten manejar el audio sin sacar el teléfono. Al terminar, guarda los audífonos en el estuche rojo de Sith Trooper para recargarlos.",
   "descripcion_seo": "Audífonos inalámbricos Primus ARCUS240 Star Wars Sith Trooper con modos de música y juego, controles táctiles y estuche de carga.",
   "contenido_venta": "Un par de audífonos inalámbricos con estuche de carga.",
@@ -620,7 +620,7 @@
       "solicitado": "AUDI074",
       "sku": "AUDI074",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-17T21:21:02.078Z",
+      "fecha": "2026-12-17T21:35:30.836Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -645,7 +645,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/audi074-audifonos-inalambricos-starwars-primus/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/audi074-audifonos-inalambricos-starwars-primus/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/audi074-audifonos-inalambricos-starwars-primus/",
       "archivo_html": "productos/audi074-audifonos-inalambricos-starwars-primus/index.html",
       "http": 200,
       "sha256_html": "3b928c0bd35280ae734093c18d2b44b3fce10e45b559005470b59901912664ca",
@@ -655,7 +655,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/audi074/AUDI074-r162-01-600.webp?v=88e6b2bb6a87de7c",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-01-600.webp?v=88e6b2bb6a87de7c",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -671,46 +671,50 @@
       ],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/audi074-audifonos-inalambricos-starwars-primus/",
+          "url": "https://conectatech-ec.github.io/productos/audi074-audifonos-inalambricos-starwars-primus/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/audi074/AUDI074-r162-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-01.webp",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/audi074/AUDI074-r162-02.webp?v=c065465901a44f45",
+          "url": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-02.webp?v=c065465901a44f45",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-162/qa-local/capturas/AUDI074-390.png",
+      "archivo": "reportes/continuacion-162/qa-publica/capturas/AUDI074-390.png",
       "sha256": "b1661a8055a9d182ca72382a031d0340a2620da4ad10db5e5c0de8c8f9a937a6",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-162/qa-local/capturas/AUDI074-1280.png",
+        "archivo": "reportes/continuacion-162/qa-publica/capturas/AUDI074-1280.png",
         "sha256": "883152ae04fa859b7b79293af8ba56eb8e4fa87fc270f6eb0ecb5467d30bdea5",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-162/http-publicacion.json",
+      "sha256": "9d50507e6c32efa42ad9d2780b94471872ee22f2342e489a7e3ac724404f9bf6"
     }
   }
 }
