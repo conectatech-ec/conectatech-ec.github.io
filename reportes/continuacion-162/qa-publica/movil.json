@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "fecha": "2026-12-17T21:35:30.254Z",
+  "base": "https://conectatech-ec.github.io",
+  "alcance": "Validación técnica de navegador y captura. No certifica fidelidad fotográfica, derechos ni publicación.",
+  "resultados": [
+    {
+      "solicitado": "AUDI074",
+      "sku": "AUDI074",
+      "estado": "VERIFICADO",
+      "fecha": "2026-12-17T21:35:30.836Z",
+      "errores": [],
+      "verificaciones": {
+        "http": true,
+        "html_coincide_local": true,
+        "sin_desbordamiento_horizontal": true,
+        "titulo": true,
+        "sku": true,
+        "canonical": true,
+        "promo_contado": true,
+        "pvp": true,
+        "jerarquia_precio": true,
+        "disponibilidad": true,
+        "imagen_principal": true,
+        "imagenes_cargadas": true,
+        "galeria_del_contrato": true,
+        "javascript": true,
+        "beneficios_verificados": true,
+        "detalles_cerrados": true,
+        "detalles_accesibles": true,
+        "enlaces_internos": true,
+        "escritorio": true
+      },
+      "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
+      "url": "https://conectatech-ec.github.io/productos/audi074-audifonos-inalambricos-starwars-primus/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/audi074-audifonos-inalambricos-starwars-primus/",
+      "archivo_html": "productos/audi074-audifonos-inalambricos-starwars-primus/index.html",
+      "http": 200,
+      "sha256_html": "3b928c0bd35280ae734093c18d2b44b3fce10e45b559005470b59901912664ca",
+      "sha256_html_local": "3b928c0bd35280ae734093c18d2b44b3fce10e45b559005470b59901912664ca",
+      "ancho_viewport": 390,
+      "ancho_documento": 390,
+      "alto_viewport": 844,
+      "imagen": {
+        "src": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-01.webp",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-01-600.webp?v=88e6b2bb6a87de7c",
+        "naturalWidth": 351,
+        "naturalHeight": 351,
+        "completa": true,
+        "visible": true
+      },
+      "precio_archivado_por_stock_cero": false,
+      "galeria": [
+        {
+          "ruta": "/imagenes/audi074/AUDI074-r162-02.webp",
+          "miniatura": "/imagenes/audi074/AUDI074-r162-02-300.webp",
+          "cargada": true
+        }
+      ],
+      "enlaces_internos": [
+        {
+          "url": "https://conectatech-ec.github.io/productos/audi074-audifonos-inalambricos-starwars-primus/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-01.webp",
+          "http": 200,
+          "ok": true
+        },
+        {
+          "url": "https://conectatech-ec.github.io/imagenes/audi074/AUDI074-r162-02.webp?v=c065465901a44f45",
+          "http": 200,
+          "ok": true
+        }
+      ],
+      "archivo": "reportes/continuacion-162/qa-publica/capturas/AUDI074-390.png",
+      "sha256": "b1661a8055a9d182ca72382a031d0340a2620da4ad10db5e5c0de8c8f9a937a6",
+      "escritorio": {
+        "ancho_viewport": 1280,
+        "ancho_documento": 1280,
+        "archivo": "reportes/continuacion-162/qa-publica/capturas/AUDI074-1280.png",
+        "sha256": "883152ae04fa859b7b79293af8ba56eb8e4fa87fc270f6eb0ecb5467d30bdea5",
+        "sin_desbordamiento_horizontal": true,
+        "imagen_cargada": true
+      }
+    }
+  ],
+  "errores_herramienta": [],
+  "motor": {
+    "nombre": "Chromium",
+    "playwright": "playwright",
+    "ejecutable_instalado": true,
+    "version": "154.0.8037.57"
+  },
+  "resumen": {
+    "solicitados": 1,
+    "comprobados": 1,
+    "sin_comprobar": 0,
+    "verificados": 1,
+    "revisar": 0,
+    "errores_herramienta": 0
+  }
+}
