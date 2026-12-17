@@ -12,6 +12,12 @@ def validar_cobertura_editorial(productos_por_sku,config,excluidos):
    assert sku in productos_por_sku or sku in excluidos,('SKU editorial ausente sin exclusión expresa',sku)
 policySkus=set(by)|set(cfg['productos'])|set(cfg.get('actualizacionesFicha',{}))
 excludedSkus=set(json.loads(subprocess.check_output(['node','-e',"const fs=require('fs'),p=require('./scripts/politica-publicacion-web.cjs');console.log(JSON.stringify(JSON.parse(fs.readFileSync(0,'utf8')).filter(s=>p.deniedSku(s))))"],input=json.dumps(sorted(policySkus)),text=True)))
+# El publicador 593 conserva la ficha editorial mientras aísla una identidad en revisión.
+cutPath=Path('datos-593/corte-comercial-publico-validado.json')
+if cutPath.is_file():
+ held=json.loads(subprocess.check_output(['node','-e',"const cut=require('./datos-593/corte-comercial-publico-validado.json');console.log(JSON.stringify(require('./scripts/aplicar-corte-comercial-593.cjs').coverage(cut)))"],text=True))
+ assert sorted(held)==sorted(json.loads(Path('datos-593/estado-ultimo-corte.json').read_text()).get('cobertura',{}).get('retenidos',[]))
+ excludedSkus.update(held)
 validar_cobertura_editorial(by,cfg,excludedSkus)
 assert len(manifest['skus'])<=30 and len(set(manifest['skus']))==len(manifest['skus'])
 assert cfg['criterioAprobado'] and cfg['excluirPrefijos']==['TELF','TABL']

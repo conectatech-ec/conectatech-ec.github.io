@@ -3,13 +3,13 @@
     "version": 1,
     "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
     "filas": 1641,
-    "universo_comercial": 1246,
-    "validados": 1245,
+    "universo_comercial": 1253,
+    "validados": 1252,
     "retenidos": [
       "HUB017"
     ],
     "cantidad_retenidos": 1,
-    "fuera_de_alcance": 395,
+    "fuera_de_alcance": 388,
     "estado": "CON_RETENCIONES"
   },
   "catalogo_id": "1036301566100990",
@@ -273,6 +273,8 @@
       "CARG025",
       "CARG028",
       "CARG029",
+      "CARG030",
+      "CARG032",
       "CARG033",
       "CARG034",
       "CARG035",
@@ -402,6 +404,7 @@
       "POWE018",
       "POWE020",
       "POWE022",
+      "REGL001",
       "UPS001",
       "UPS002"
     ],
@@ -438,6 +441,8 @@
       "MOUS045",
       "MOUS047",
       "MOUS048",
+      "MOUS049",
+      "MOUS050",
       "MOUSE046",
       "PADM001",
       "PADM002",
@@ -492,6 +497,7 @@
     "Redes e Internet": [
       "CARP001",
       "EXTE002",
+      "EXTE004",
       "ROUT002",
       "SWIT001",
       "SWIT002"
@@ -880,6 +886,7 @@
       "FOCO003",
       "LAMP001",
       "LAMP003",
+      "LAMP004",
       "LED002",
       "LINT001",
       "LINT005",
@@ -14957,6 +14964,83 @@
       "aprobacion_editorial": true,
       "estados": [
         "AGOTADO",
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "REGL001",
+      "categoria_web": "Cortapicos",
+      "familia_web": "Cargadores y Energía",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "MOUS049",
+      "categoria_web": "Mouse",
+      "familia_web": "Computación y Periféricos",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "MOUS050",
+      "categoria_web": "Mouse",
+      "familia_web": "Computación y Periféricos",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "LAMP004",
+      "categoria_web": "Lamparas",
+      "familia_web": "Iluminación",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "EXTE004",
+      "categoria_web": "Extensores",
+      "familia_web": "Redes e Internet",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "CARG030",
+      "categoria_web": "Cargadores",
+      "familia_web": "Cargadores y Energía",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "CARG032",
+      "categoria_web": "Cargadores",
+      "familia_web": "Cargadores y Energía",
+      "aprobacion_editorial": true,
+      "estados": [
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
