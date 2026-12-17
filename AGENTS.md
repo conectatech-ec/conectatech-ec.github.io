@@ -1,3 +1,9 @@
+## Altas 161 · Inventario R24 del 17 de diciembre de 2026
+
+El alta de REGL001, MOUS049, MOUS050, LAMP004, EXTE004, CARG030 y CARG032 está verificada en la web mediante HTTP y Chromium en 390 y 1280 px. Las pruebas primarias inmutables están en reportes/continuacion-161/http-publicacion.json y qa-publica/movil.json del mismo directorio. Las siete fechas de alta proceden del reporte HTTP del 17 de diciembre a las 21:07:47 UTC. Se conservaron los 1240 SKU visibles de R24 y se añadieron siete. La retención de HUB017 corresponde al corte original de 593. El control editorial usa su ficha histórica sin reactivarlo ni asignarle datos de venta. Conservar el tratamiento normal de retenciones del publicador.
+
+Las cinco novedades del Excel tienen las 19 referencias propias correspondientes. CARG030 y CARG032 recuperan las portadas de la revisión 160, con cuatro fotos de referencia. Conservar los maestros y los 21 WebP de revisión 161. Fábrica recibió las siete referencias mediante el issue 91, comentario 7821032788, request_id ct-signature-altas-161-20261217-a69f888c2010. Evitar repetir la entrega. Los productos publicados figuran en la cola compartida. No se ha confirmado producción de piezas finales de Fábrica.
+
 ## TELF039 PRO158 — 11dic2026, continuación cerrando prioridad
 
 Propietario confirma PRO, sin MAX. TELF039 Redmi Note17Pro5G negro512GB,8GB físicos+hasta8GB virtuales,hasta16GB RAM total. Misma fuente593R20 SHA6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed, stock1,contado425,90,PVP532,38; no actualizar fecha/recepción/vencimiento del corte9dic por este alta.1241web/1049portadas/1246canónicos,1240productos anteriores conservados.
