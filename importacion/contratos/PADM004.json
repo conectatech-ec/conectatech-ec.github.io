@@ -144,9 +144,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/padm004-padmouse-mousepad-env-cuadrados/",
-  "fecha_verificacion": "2026-12-18T05:10:03.913173+00:00",
+  "fecha_verificacion": "2026-12-18T05:25:17.136191+00:00",
   "descripcion": "Reserva un área para mover el mouse al lado del teclado. El diseño de casco sobre fondo negro y rojo destaca en el escritorio, y la costura roja recorre todo el contorno, incluidas las esquinas redondeadas.",
   "descripcion_seo": "Mousepad ENV cuadrado en negro y rojo, con diseño de casco, esquinas redondeadas y costura perimetral.",
   "contenido_venta": "Un mousepad ENV de formato cuadrado.",
@@ -242,7 +242,7 @@
       "solicitado": "PADM004",
       "sku": "PADM004",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-18T05:12:24.480Z",
+      "fecha": "2026-12-18T05:26:32.811Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -267,7 +267,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/padm004-padmouse-mousepad-env-cuadrados/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/padm004-padmouse-mousepad-env-cuadrados/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/padm004-padmouse-mousepad-env-cuadrados/",
       "archivo_html": "productos/padm004-padmouse-mousepad-env-cuadrados/index.html",
       "http": 200,
       "sha256_html": "a90e6c14fd785c8f5d91d7e570a59e9e0a252cde58c4a651ec482a999a16ba91",
@@ -277,7 +277,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/padm004/PADM004-r165-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/padm004/PADM004-r165-01-600.webp?v=8b645d6e6e5291de",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/padm004/PADM004-r165-01-600.webp?v=8b645d6e6e5291de",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -287,41 +287,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/padm004-padmouse-mousepad-env-cuadrados/",
+          "url": "https://conectatech-ec.github.io/productos/padm004-padmouse-mousepad-env-cuadrados/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/padm004/PADM004-r165-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/padm004/PADM004-r165-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-165/qa-local/capturas/PADM004-390.png",
+      "archivo": "reportes/continuacion-165/qa-publica/capturas/PADM004-390.png",
       "sha256": "3d74cbe5129a0843799c9e9ff39e24f6664bef46f9668bc70debcca93aa44756",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-165/qa-local/capturas/PADM004-1280.png",
+        "archivo": "reportes/continuacion-165/qa-publica/capturas/PADM004-1280.png",
         "sha256": "dfc4555afe7ebfe1207e9253ab022b989b4673f17d3b6c487e4bb4cb62dd505f",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-165/http-publicacion.json",
+      "sha256": "872258ae5c2bb7f403dafdb6ea575bbced2f01c2ff99f2c4f104ed2662fdeedb"
     }
   },
   "version_comercial": 165
