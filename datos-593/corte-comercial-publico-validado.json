@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
   "cantidad_sku_original": 1641,
-  "cantidad_sku_web": 1260,
+  "cantidad_sku_web": 1266,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -6304,6 +6304,36 @@
       "stock": 3,
       "promo_centavos": 1835,
       "pvp_centavos": 2110
+    },
+    "CASE001": {
+      "stock": 3,
+      "promo_centavos": 1190,
+      "pvp_centavos": 1368
+    },
+    "KIT004": {
+      "stock": 3,
+      "promo_centavos": 785,
+      "pvp_centavos": 981
+    },
+    "AUDI137": {
+      "stock": 1,
+      "promo_centavos": 2990,
+      "pvp_centavos": 3738
+    },
+    "MICR041": {
+      "stock": 1,
+      "promo_centavos": 4930,
+      "pvp_centavos": 6163
+    },
+    "FLAS026": {
+      "stock": 5,
+      "promo_centavos": 845,
+      "pvp_centavos": 1056
+    },
+    "TECL035": {
+      "stock": 1,
+      "promo_centavos": 2976,
+      "pvp_centavos": 3720
     }
   },
   "verificacion": {
@@ -6335,7 +6365,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "b7fd5795122cfd95dbb831e275fcf8125445837d99a700cd283162b7efd1ad63",
+    "projection_sha256": "aabe481c29b208ed2fe02413ef3c214620f0a1fe3b334e0e66651884fa54e860",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -6536,6 +6566,7 @@
       "AUDI133": "a0fbf0acd8bd5d8d89a03f424aeb7d408da7005830c4e92987cc8610ce9ddc57",
       "AUDI134": "5d2ddbd4b170a810ccbbfba13d68254191bccaa5b2d7c215ab493187713ad7aa",
       "AUDI135": "c8f4e9afa9d2702c96ff3559bff97f028d72a6ad94c2dff5db30416fc05bc6aa",
+      "AUDI137": "57d131853a99a3b659708556119502c8b806ee9a5c87c4b9f5fbd933040ef2a7",
       "AUDI138": "3232be0fc46379ba400dad11a4205b88ea117a59f00cf85c7f8d8463ef029a0a",
       "AUDI139": "55503b4d245749858427ded9bb52b7cf969a8cf428534f175e0fb18f4c30cfee",
       "AUDI140": "e948172df606b95dbdc15a8c87250615200718294897ee2adc09ae25b525140f",
@@ -6774,6 +6805,7 @@
       "CARG071": "8e9abce7b12c931131deeea52379baf0de1873b0bed8717ab942e27c77db726d",
       "CARG072": "8fec2bb9f8aae190d6c74a55f88ef162d99fa6b6eebfb62b6c7de6a671c60d18",
       "CARP001": "c8945d354b78eb9da26e70a4cdd19f672a0ee7df72910cdd3aea1f0aaa4f0008",
+      "CASE001": "e5d7015a0c1f9e2aff9dc00114db4af9e14f95010070adf616f62a7d3dc4ad3d",
       "CASE002": "63795f5926cc0bc623a192e791fbc3505589bd90aab3db0a62c9f04bd412e398",
       "CASE003": "2486de0c1f8396590ca503bc48c220fdb2483bb59f6fb90ef5683bd232104058",
       "CASE004": "914f0aa6c6fc73fd3bf817c0e217dd7c2a48d6dd566c84188d11793fbdc34a79",
@@ -6923,6 +6955,7 @@
       "FLAS022": "bab73e5b1970b53dc0b39354b2eeee89efb5b9cbcd7b0aa8a08cc2e9b6aebf2f",
       "FLAS023": "2da46e37e89c2b4864f5970140aeff98ec9430f0e593732d20b0e5892f11b30c",
       "FLAS024": "f4c51685dc28378c561a33da631324b19fd5bca78282372bf41f34175081630b",
+      "FLAS026": "09f2c0d32478d0a4449d856b922a14320815cd6972a74072684536f76cbdf3f9",
       "FLAS027": "9b44b87c01daeb3ac6e16abc602d0f6250610fe7661224079ca8f48338d29af3",
       "FLAS031": "84545f6bbf34aaa9e0c0f13944cfc35b647287b2bd4a0c698b31f85202128a23",
       "FLAS032": "d18d80fdc57432a1f8228595de3802bc06129980b37efb97ffc20fd110c8a4c9",
@@ -7126,6 +7159,7 @@
       "JUGU177": "4836b393220fd225f587ec7206d6e0fe3c5c1f44a1ce4b4f52ad800d9794a5df",
       "JUGU178": "9aaed4ece5fbba74e1dfe4ef41db52c8c2f91e008945a81c7726120470edc8ee",
       "KIT003": "a2209a18c91808fed7107003b7257cc6fd719e8af1e2e29d90b001ba0d318b7f",
+      "KIT004": "09c10628165b7301591540773276b20aa07aca1b5d12b6a24cacc1cf763ebdae",
       "LAMP001": "85e1826016c3d00da9448697015c69527d1613e9231230e28d0b9bc8110b6aef",
       "LAMP002": "65b8715225fc14e6892869dd013f37f3ae2911e868b1b7c456cae21c59b4ec69",
       "LAMP003": "e9f5ada20342c1a595495f7ed4fcf3399c105f5f3283ae02b9b04622333eee75",
@@ -7169,6 +7203,7 @@
       "MICR038": "d335e87489bbddde323c5a4dd36df6263a456ab70a8a23c978bbd0424831c1a2",
       "MICR039": "4b5e929a4434b925f00a20884918bfc8b2abc5fe5160025b3f0a66fc4065f4e5",
       "MICR040": "066e4e058a4935d012651ab6ea4a2ae5810e31b770ee2e1b8498a1f8387870a7",
+      "MICR041": "b99bd47daadcfaa3da8262ac6322dcb54397c5b41a676a9ff3b0c6519fe4b006",
       "MICR06": "5be5207851e1cc7d6d7c158dfc00603f108abbd8a47d63ccc5b482bf24d8fcb6",
       "MICR07": "383300ca6f219c9fe172709b2ab53a3d2028f0dfd5135fabd1dd86c29ebd49ef",
       "MICR08": "3a981718de6dec093fef1a6d9bb70706b50ce75570fc46d787a5cf0f26d4382b",
@@ -7519,6 +7554,7 @@
       "TECL032": "6b0e418ebdc906d0ca1a2281dd1484c1015fd4f5328c87319c4cfab3ed8daabf",
       "TECL033": "f37c3fc174a95a23e3bf1b3115bf81e25ff556fd424d5e985f6fa8bee9a4c377",
       "TECL034": "d3b6ee3615ed5cefab93829fd5810101759dc01abe7b79794ab1e25b082e214a",
+      "TECL035": "ec00a8c76ee413d6c018ba9d367bbff5bc3648708b5ec5d12823cf3bf812e483",
       "TECL036": "b47dad55e1f1bf5cd3cb1d5f54644e7690b4a5807d56d996e63a76fdc68f3a0e",
       "TELE001": "57b51d78d885755a425861a60619ab402664a8a956fed2e2809f0f49fe95fe2c",
       "TELE002": "fb2258d5c06b0ef9e80ceed763a5ae217d4eea29d4b3d5bd91a3bf3e34c4332a",
@@ -7598,19 +7634,19 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "64671732fb18a6b366c1c16dfac30e4708b314a166531d3d03056b9112b8ab01"
+    "attestation_sha256": "487df520385c3b5a53db3531d413a048548ae2c2f1029cce5853cc00c5bd076f"
   },
   "cobertura": {
     "version": 1,
     "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
     "filas": 1641,
-    "universo_comercial": 1261,
-    "validados": 1260,
+    "universo_comercial": 1267,
+    "validados": 1266,
     "retenidos": [
       "HUB017"
     ],
     "cantidad_retenidos": 1,
-    "fuera_de_alcance": 380,
+    "fuera_de_alcance": 374,
     "estado": "CON_RETENCIONES"
   },
   "retenciones": {
@@ -7812,6 +7848,20 @@
       "fuente": "Reporte-Inventario.xlsx",
       "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
       "evidencia": "reportes/continuacion-164/base-593.json"
+    },
+    {
+      "skus": [
+        "CASE001",
+        "KIT004",
+        "AUDI137",
+        "MICR041",
+        "FLAS026",
+        "TECL035"
+      ],
+      "fecha": "2026-12-17",
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+      "evidencia": "reportes/continuacion-165/base-593.json"
     }
   ],
   "auditoria_cifrada": {

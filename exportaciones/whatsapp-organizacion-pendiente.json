@@ -3,13 +3,13 @@
     "version": 1,
     "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
     "filas": 1641,
-    "universo_comercial": 1261,
-    "validados": 1260,
+    "universo_comercial": 1267,
+    "validados": 1266,
     "retenidos": [
       "HUB017"
     ],
     "cantidad_retenidos": 1,
-    "fuera_de_alcance": 380,
+    "fuera_de_alcance": 374,
     "estado": "CON_RETENCIONES"
   },
   "catalogo_id": "1036301566100990",
@@ -83,6 +83,7 @@
       "REL070"
     ],
     "Almacenamiento": [
+      "CASE001",
       "CASE002",
       "CASE004",
       "CASE005",
@@ -102,6 +103,7 @@
       "FLAS022",
       "FLAS023",
       "FLAS024",
+      "FLAS026",
       "FLAS027",
       "FLAS032",
       "FLAS035",
@@ -127,6 +129,7 @@
       "AUDI001",
       "AUDI002",
       "AUDI003",
+      "AUDI004",
       "AUDI005",
       "AUDI006",
       "AUDI007",
@@ -199,6 +202,7 @@
       "AUDI133",
       "AUDI134",
       "AUDI135",
+      "AUDI137",
       "AUDI138",
       "AUDI139",
       "AUDI140",
@@ -210,6 +214,7 @@
       "MICR038",
       "MICR039",
       "MICR040",
+      "MICR041",
       "MICR06",
       "MICR07",
       "MICR08",
@@ -451,6 +456,7 @@
       "MOUSE046",
       "PADM001",
       "PADM002",
+      "PADM004",
       "PRES001",
       "PRES002",
       "PRES003",
@@ -473,6 +479,7 @@
       "TECL031",
       "TECL032",
       "TECL034",
+      "TECL035",
       "TECL036"
     ],
     "TV y Entretenimiento": [
@@ -854,6 +861,7 @@
       "PROT005"
     ],
     "Hogar y Accesorios": [
+      "ADAP095",
       "ALEX001",
       "ALEX004",
       "AROD02",
@@ -877,6 +885,7 @@
       "GRAM003",
       "GRAM004",
       "KIT003",
+      "KIT004",
       "LINT011",
       "PAD001",
       "PET001",
@@ -1003,6 +1012,7 @@
       "JUGU159",
       "JUGU160",
       "JUGU161",
+      "JUGU162",
       "JUGU163",
       "JUGU164",
       "JUGU165",
@@ -2213,9 +2223,8 @@
       "sku": "AUDI004",
       "categoria_web": "Audifonos",
       "familia_web": "Audio y Audífonos",
-      "aprobacion_editorial": false,
+      "aprobacion_editorial": true,
       "estados": [
-        "PENDIENTE_IMAGEN",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -10832,9 +10841,8 @@
       "sku": "JUGU162",
       "categoria_web": "Juguetes",
       "familia_web": "Juguetes y Coleccionables",
-      "aprobacion_editorial": false,
+      "aprobacion_editorial": true,
       "estados": [
-        "PENDIENTE_IMAGEN",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -11707,9 +11715,8 @@
       "sku": "PADM004",
       "categoria_web": "Padmouse",
       "familia_web": "Computación y Periféricos",
-      "aprobacion_editorial": false,
+      "aprobacion_editorial": true,
       "estados": [
-        "PENDIENTE_IMAGEN",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -13593,9 +13600,8 @@
       "sku": "ADAP095",
       "categoria_web": "Otros",
       "familia_web": "Hogar y Accesorios",
-      "aprobacion_editorial": false,
+      "aprobacion_editorial": true,
       "estados": [
-        "PENDIENTE_IMAGEN",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -15135,6 +15141,72 @@
       "sku": "HUB031",
       "categoria_web": "Hub",
       "familia_web": "Cables y Conectividad",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "CASE001",
+      "categoria_web": "Case",
+      "familia_web": "Almacenamiento",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "KIT004",
+      "categoria_web": "Kits",
+      "familia_web": "Hogar y Accesorios",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "AUDI137",
+      "categoria_web": "Audifonos",
+      "familia_web": "Audio y Audífonos",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "MICR041",
+      "categoria_web": "Microfonos",
+      "familia_web": "Audio y Audífonos",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "FLAS026",
+      "categoria_web": "Flash",
+      "familia_web": "Almacenamiento",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "TECL035",
+      "categoria_web": "Teclados",
+      "familia_web": "Computación y Periféricos",
       "aprobacion_editorial": true,
       "estados": [
         "PENDIENTE_APROBACIÓN"
