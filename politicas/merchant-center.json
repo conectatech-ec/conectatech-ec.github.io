@@ -181,26 +181,29 @@
     "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
   },
   "estado_inventario_checkout": {
-    "cut_date": "2026-12-15",
-    "sha256": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
-    "sequence": 23,
-    "generated_at": "2026-12-16T04:54:37.000Z",
-    "expires_at": "2026-12-17T04:54:37.000Z",
+    "cut_date": "2026-12-17",
+    "sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "sequence": 24,
+    "generated_at": "2026-12-17T20:29:05.000Z",
+    "expires_at": "2026-12-18T20:29:05.000Z",
     "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
-    "attestation_sha256": "547bc908fabb0943d366d32a7dd335a3e20eb83fece093f9825dfc1c27fbc13a",
+    "attestation_sha256": "94d618c177ce818974319274f78430d6db59f9044919c5574c1a4511eaa7afce",
     "adap004": {
       "stock": 11,
       "promo_centavos": 350,
       "pvp_centavos": 402
     },
-    "expiry": "2026-12-17T04:49:37Z",
-    "start_before_exclusive": "2026-12-17T04:32:37Z",
+    "expiry": "2026-12-18T20:24:05Z",
+    "start_before_exclusive": "2026-12-18T20:07:05Z",
     "current_official_source": true,
-    "live_reader_status": "R23_PENDIENTE_CONTROL_PRIVADO_ANTES_DE_PUT",
+    "live_reader_status": "R24_PENDIENTE_CONTROL_PRIVADO_CON_AUTORIZACION",
     "isolated_36_preserved": true,
     "historical_922_conciliations_preserved": true,
     "public_https_equal": true,
-    "pr396_review": "faf24eb5a5bf399c9c3d7945a3ca4c7941e1aec7"
+    "pr396_review": "9b5291d2752fcbbec6d1186054bd687c6671f6b8",
+    "held": [
+      "HUB017"
+    ]
   },
   "aviso_datos_preparado": {
     "ruta": "/compra/privacidad.html",
@@ -248,24 +251,23 @@
   },
   "datos_repartidor_condicionan_ensayo_privado": false,
   "feed_tecnico_preparado": {
-    "commit": "654eb25b1e4dcde8d0270f162248921a5142badf",
-    "source_sha256": "844606ece0ad0aa893f6ee0c966e3bc4ca8aa8294400ead0114ec5ce7aca35b7",
-    "xml_sha256": "f1139ec14d38c3b8931aa5cd193527136e9465f610f89f298e9bdbbc9cf5fca2",
-    "registros": 471,
-    "disponibles_solo_por_stock": 421,
+    "commit": "9173b66ea10eb9f0584b899eee435f99478857f9",
+    "source_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "xml_sha256": "f9dfd4b8ea1cba41937a72228f3c0608d2c61af3c8648ecd025b2dac6abb6ec9",
+    "registros": 478,
+    "disponibles_solo_por_stock": 428,
     "agotados": 50,
     "lista_final_elegible": false,
     "publicacion_habilitada": false,
     "Shopping_ads": "EXCLUIDO",
     "Free_listings": "EXCLUIDO",
-    "regenerado": false,
+    "regenerado": true,
     "agotados_no_habilitables_para_compra": true,
     "aislados_36_y_restricciones_comerciales_conservados": true,
     "disponibilidad_no_implica_aprobacion_google": true,
-    "revision_fuente": 22,
-    "excluidos": 770,
-    "ultima_validacion_acreditada": 49458131483,
-    "requiere_conciliar_siguiente_feed_con_R23": true
+    "revision_fuente": 24,
+    "excluidos": 769,
+    "ultima_validacion_acreditada": 50225955174
   },
   "paquete_apertura_preparado": {
     "estado": "PREPARADO_CERRADO_POR_ENSAYO_REMOTO_NO_SUPERADO_Y_CONDICIONES_REALES_DE_APERTURA",
@@ -376,8 +378,8 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "bloqueos_tecnicos_actuales": [
-    "R23 verificado por HTTPS. Ejecución privada pendiente de autorización específica de PR #396.",
-    "Sin habilitación comercial ni acreditación individual de Google."
+    "R24 verificado por HTTPS. Permiso previo consumido. Falta autorización de intervención privada del PR #396. La verificación remota efectiva sigue pendiente.",
+    "Sin habilitación comercial ni aprobación individual acreditada por Google."
   ],
   "actualizacion_20261208": {
     "checkout_publico": false,
@@ -2188,6 +2190,69 @@
     "destinos_habilitados": false,
     "exclusiones_retiradas": 0,
     "escrituras_merchant": 0,
+    "politicas_sin_cambios": true
+  },
+  "estado_inventario_checkout_R23_historico": {
+    "cut_date": "2026-12-15",
+    "sha256": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
+    "sequence": 23,
+    "generated_at": "2026-12-16T04:54:37.000Z",
+    "expires_at": "2026-12-17T04:54:37.000Z",
+    "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+    "attestation_sha256": "547bc908fabb0943d366d32a7dd335a3e20eb83fece093f9825dfc1c27fbc13a",
+    "adap004": {
+      "stock": 11,
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    },
+    "expiry": "2026-12-17T04:49:37Z",
+    "start_before_exclusive": "2026-12-17T04:32:37Z",
+    "current_official_source": false,
+    "live_reader_status": "R23_PENDIENTE_CONTROL_PRIVADO_ANTES_DE_PUT",
+    "isolated_36_preserved": true,
+    "historical_922_conciliations_preserved": true,
+    "public_https_equal": true,
+    "pr396_review": "faf24eb5a5bf399c9c3d7945a3ca4c7941e1aec7"
+  },
+  "preparacion_R24_por_causa": {
+    "fecha_corte": "2026-12-17",
+    "sha": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "actualizacion": "169e5f3ecb708c6dc06b817d991cc421b5df9797",
+    "productor": 50225955174,
+    "exclusiones": {
+      "enlaces_ficha_no_coinciden": 1,
+      "fotografia_no_aprobada": 4,
+      "identidad_pendiente": 4,
+      "imagen_no_coincide": 548,
+      "producto_no_aprobado": 193,
+      "publicacion_no_verificada": 2,
+      "publicacion_sin_hash_valido": 8,
+      "sin_contrato": 1,
+      "titulo_catalogo_no_coincide": 8
+    },
+    "altas_tecnicas": [
+      "AUDI074",
+      "CARG030",
+      "CARG032",
+      "EXTE004",
+      "LAMP004",
+      "MOUS049",
+      "MOUS050",
+      "REGL001"
+    ],
+    "retirados": [
+      "HUB017"
+    ],
+    "retenido_ausente_de_corte_ventas_y_xml": "HUB017",
+    "discrepancias_precio_o_disponibilidad": 0,
+    "sku_duplicados": 0,
+    "portadas_previamente_conciliadas_con_url_vigente_y_presencia_en_ventas_para_revision": 500,
+    "portadas_pendientes_de_validacion_individual": true,
+    "sku_liberados_para_compra": [],
+    "destinos_google_habilitados": false,
+    "importacion_en_cuenta_verificada": false,
+    "preparacion_webstore": "Compra cerrada. Los enlaces de ficha solo seleccionan una referencia inequívoca, con precio y stock enteros positivos e imagen. Un enlace retirado no añade un sustituto. La autoridad comercial sigue siendo el catálogo del Worker.",
+    "prueba_nueva": "enlace de ficha selecciona únicamente el SKU disponible exacto",
     "politicas_sin_cambios": true
   }
 }

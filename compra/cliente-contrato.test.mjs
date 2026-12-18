@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {checkoutMode,checkoutApiBase,verifiedReceipt} from './cliente-contrato.mjs';
+import {checkoutMode,checkoutApiBase,verifiedReceipt,linkedProduct} from './cliente-contrato.mjs';
 const items=[{sku:'PRUEBA',quantity:2,unitPriceCents:350,lineTotalCents:700}];
 const quote={quoteId:'quote-test',items,subtotalCents:700,shippingCents:350,totalCents:1050};
 const catalog={mode:'datahub',enabled:true};
@@ -26,4 +26,15 @@ test('conserva comprobantes sintéticos sin presentarlos como ventas',()=>{
   const r={...receipt(),mode:'test',liveOrder:false};
   assert.equal(verifiedReceipt(r,quote,{mode:'test'}),'test');
   assert.throws(()=>verifiedReceipt({...r,liveOrder:true},quote,{mode:'test'}));
+});
+
+test('enlace de ficha selecciona únicamente el SKU disponible exacto',()=>{
+  const item={sku:'ADAP004',stock:11,priceCents:350,image:'/imagenes/a.webp'};
+  const select=(products,query='sku=ADAP004')=>linkedProduct(products,new URLSearchParams(query));
+  assert.equal(select([item]),item);
+  assert.equal(select([item],'sku=HUB017'),null);
+  assert.equal(select([item],'sku=ADAP004&sku=HUB017'),null);
+  assert.equal(select([item,item]),null);
+  for(const invalid of [{stock:0},{stock:-1},{stock:'11'},{priceCents:0},{priceCents:0.25},{image:' '}])
+    assert.equal(select([{...item,...invalid}]),null);
 });

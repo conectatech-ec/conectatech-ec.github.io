@@ -21,3 +21,16 @@ export function verifiedReceipt(r, quote, catalog) {
     r.items.some((line,i)=>['sku','quantity','unitPriceCents','lineTotalCents'].some(k=>line[k]!==quote.items[i][k]))) throw Error('El comprobante no coincide con el total aceptado. Conserva la referencia y solicita revisión.');
   return mode;
 }
+
+export function availableForCart(p) {
+  return Number.isSafeInteger(p?.stock) && p.stock > 0 &&
+    Number.isSafeInteger(p.priceCents) && p.priceCents > 0 &&
+    typeof p.image === 'string' && p.image.trim().length > 0;
+}
+
+export function linkedProduct(products, params) {
+  const ids=params.getAll('sku');
+  if(ids.length!==1 || !ids[0]) return null;
+  const matches=products.filter(p=>p.sku===ids[0]);
+  return matches.length===1 && availableForCart(matches[0]) ? matches[0] : null;
+}

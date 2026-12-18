@@ -1,5 +1,5 @@
 'use strict';
-import {checkoutMode,checkoutApiBase,verifiedReceipt} from './cliente-contrato.mjs';
+import {checkoutMode,checkoutApiBase,verifiedReceipt,availableForCart,linkedProduct} from './cliente-contrato.mjs';
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'}).format(n/100);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -33,7 +33,7 @@ function render(){
 }
 function search(){
   const q=$('buscar').value.toLocaleLowerCase('es').trim();$('resultados').replaceChildren();if(!q)return;
-  const rows=data.products.filter(p=>p.stock>0&&p.image&&p.priceCents>0&&(p.name+' '+p.sku).toLocaleLowerCase('es').includes(q)).slice(0,12);
+  const rows=data.products.filter(p=>availableForCart(p)&&(p.name+' '+p.sku).toLocaleLowerCase('es').includes(q)).slice(0,12);
   for(const p of rows){const row=document.createElement('div');row.className='result';row.innerHTML=`<img src="${esc(p.image)}" alt="" loading="lazy"><div><strong>${esc(p.name)}</strong><small>${esc(p.sku)} · ${money(p.priceCents)}</small></div><button class="add" type="button" aria-label="Añadir ${esc(p.sku)}">Añadir</button>`;row.querySelector('button').onclick=()=>{if(busy)return;const n=(cart.get(p.sku)||0)+1;if(n>Math.min(99,p.stock)){$('error').textContent='Has alcanzado la disponibilidad del corte.';return;}cart.set(p.sku,n);invalidate();render();};$('resultados').append(row);}
   if(!rows.length)$('resultados').textContent='No encontramos productos disponibles con esa búsqueda.';
 }
@@ -57,4 +57,11 @@ $('confirmar').onclick=async()=>{if(!quote||busy)return;busy=true;$('checkout').
   const c={name:$('nombre').value,phone:$('telefono').value,email:$('correo').value,city:$('ciudad').value,address:$('direccion').value,...(data.mode==='datahub'?{postalCode:$('codigo-postal').value.trim()}:{})};
   try{const result=await api('pedidos',{quoteId:quote.quoteId,customer:c,consent:$('consentimiento').checked},key);showReceipt(result,c);}catch(error){$('error').textContent=error.message;}finally{busy=false;$('checkout').inert=false;$('confirmar').disabled=false;$('editar').disabled=false;}
 };
-(async()=>{try{apiBase=checkoutApiBase(document.querySelector('meta[name=conectatech-compra-api]')?.content||'',location.origin);data=await api('catalogo');const mode=checkoutMode(data);const test=mode==='test';$('checkout').hidden=false;$('aviso-entorno').hidden=!test;$('datos-prueba').hidden=!test;$('campo-postal').hidden=test;$('codigo-postal').required=!test;$('confirmar').textContent=test?'Registrar pedido de prueba':'Confirmar pedido contraentrega';$('pago-nota').innerHTML=test?'Esta demostración no solicita pagos. <a href="/compra/envios-pagos.html">Condiciones de envío y pago</a>.':'Paga en efectivo al recibir tu pedido en Quito. <a href="/compra/envios-pagos.html">Condiciones de envío y pago</a>.';$('global-status').textContent=test?'Entorno de prueba: catálogo real, entrega ficticia, sin cobros.':'Contraentrega en Quito · sin registro de cuenta · total antes de confirmar.';$('corte').textContent=`Precios y disponibilidad del corte ${data.cutDate} de 593. No representa stock en tiempo real.`;$('entrega').add(new Option('Selecciona una entrega',''));for(const d of data.deliveries)$('entrega').add(new Option(d.label,d.id));const sku=new URLSearchParams(location.search).get('sku');const p=product(sku);if(p?.stock>0&&p.image){cart.set(p.sku,1);$('buscar').value=p.sku;search();}delivery();}catch(error){$('global-status').textContent=error.message;}})();
+(async()=>{try{apiBase=checkoutApiBase(document.querySelector('meta[name=conectatech-compra-api]')?.content||'',location.origin);data=await api('catalogo');const mode=checkoutMode(data);const test=mode==='test';$('checkout').hidden=false;$('aviso-entorno').hidden=!test;$('datos-prueba').hidden=!test;$('campo-postal').hidden=test;$('codigo-postal').required=!test;$('confirmar').textContent=test?'Registrar pedido de prueba':'Confirmar pedido contraentrega';$('pago-nota').innerHTML=test?'Esta demostración no solicita pagos. <a href="/compra/envios-pagos.html">Condiciones de envío y pago</a>.':'Paga en efectivo al recibir tu pedido en Quito. <a href="/compra/envios-pagos.html">Condiciones de envío y pago</a>.';$('global-status').textContent=test?'Entorno de prueba: catálogo real, entrega ficticia, sin cobros.':'Contraentrega en Quito · sin registro de cuenta · total antes de confirmar.';$('corte').textContent=`Precios y disponibilidad del corte ${data.cutDate} de 593. No representa stock en tiempo real.`;$('entrega').add(new Option('Selecciona una entrega',''));for(const d of data.deliveries)$('entrega').add(new Option(d.label,d.id));const params=new URLSearchParams(location.search);
+  const p=linkedProduct(data.products,params);
+  if(p){cart.set(p.sku,1);$('buscar').value=p.sku;search();}
+  delivery();
+  if(params.has('sku')&&!p){
+    $('resultados').textContent='Este producto no está disponible para compra en línea. Puedes buscar otro por nombre o código.';
+    $('buscar').focus();
+  }}catch(error){$('global-status').textContent=error.message;}})();
