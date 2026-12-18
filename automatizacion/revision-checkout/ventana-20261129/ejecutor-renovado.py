@@ -8,11 +8,11 @@ from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = '623201b9a10ed3d7ec7c9d9f6eb72ea45501d873'
-PATCH_SHA = '53329549ee9232425b78fc49a611c1eff97074eb4802bdbb1273c78ba4d2275f'
-SOURCE_SHA = '7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578'
-EXPIRY = 1797482977  # 2026-12-17T04:49:37Z
-SOURCE_GENERATED = '2026-12-16T04:54:37.000Z'
+APPROVED_COMMIT = '565b74cc28421d4a1cb30eb5ae31d42e4108ac00'
+PATCH_SHA = 'a29dee5aa133c4cf17b0487ccc44ae88cce99dcd22fbb11c56b8f17c9612033e'
+SOURCE_SHA = 'bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82'
+EXPIRY = 1797625445  # 2026-12-18T20:24:05Z
+SOURCE_GENERATED = '2026-12-17T20:29:05.000Z'
 BASE = 'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'
 ROOT = Path(os.environ.get('CHECKOUT_APPROVED_REPO', '.')).resolve()
 OUT = Path(os.environ.get('CHECKOUT_EXECUTION_OUTPUT', 'checkout-pr396-evidence')).resolve()
@@ -79,7 +79,7 @@ def permission(fresh=True,minimum_remaining=RECOVERY_RESERVE_SECONDS):
         'APPROVED_COMMIT_MISMATCH')
     executor=Path(os.environ['CHECKOUT_EXECUTOR_REPO'])
     git=lambda *args: subprocess.check_output(['git',*args],cwd=executor,text=True).strip()
-    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='366f75ba92b2630d85ab3d65f5ec63de8dffe659',
+    require(git('rev-parse','HEAD')==os.environ.get('GITHUB_SHA') and git('rev-parse','HEAD^')=='61e3b0a172a067820f0849582387b9150a837621',
         'EXECUTION_COMMIT_OR_PARENT_CHANGED')
     require(set(git('diff-tree','--no-commit-id','--name-only','-r','HEAD').splitlines())=={
         '.github/workflows/central-593.yml','.github/scripts/checkout-pr396-run.py'},'EXECUTION_WRAPPER_SCOPE_CHANGED')
@@ -163,7 +163,7 @@ def source_preflight(capture,report):
     except Exception: raise Blocked('LIVE_SOURCE_EVALUATION_FAILED') from None
     report['effective_source_preflight']=observed;save(report)
     require(result.returncode==0,observed.get('error','LIVE_SOURCE_EVALUATION_FAILED'))
-    require(observed.get('cutDate')=='2026-12-15' and observed.get('sourceHash')==SOURCE_SHA,
+    require(observed.get('cutDate')=='2026-12-17' and observed.get('sourceHash')==SOURCE_SHA,
         'EFFECTIVE_SOURCE_IDENTITY_MISMATCH')
     from scoped_policy import source_time
     require(source_time(observed.get('sourceGeneratedAt'))==source_time(SOURCE_GENERATED),

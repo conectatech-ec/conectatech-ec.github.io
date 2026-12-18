@@ -101,20 +101,21 @@
   "remaining_specific_reversion_authorizations": 0,
   "remaining_synthetic_post_budget": 1,
   "automatic_retry_authorized": false,
-  "status": "R23_CONSUMED_BLOCKED_BEFORE_POST_RESTORATION_VERIFIED",
+  "status": "R24_READY_FOR_SPECIFIC_REVIEW_ONLY",
   "authorization_granted": false,
-  "artifact_commit": "623201b9a10ed3d7ec7c9d9f6eb72ea45501d873",
-  "artifact_parent": "969ef42faba911917f1477f932e5b06b85e7f65d",
-  "execution_parent": "366f75ba92b2630d85ab3d65f5ec63de8dffe659",
-  "module_patch_sha256": "58530738e7a1ca516d86267523a8f2751cedb0bc8df3f8485070d4e3426d9506",
-  "executor_sha256": "ecd26bc67cddfccbf2924e7e4ef64b829e65595c34ab5147900827ffa093edf0",
-  "execution_patch_sha256": "7012d2909226626e2c62c0868412d87ebbc1cae4b8672b137956c7d569df89c2",
-  "workflow_sha256": "7e9e3a8210b93ce66b4a607c7e98553cb24f8e87988b31329a77be673176c721",
+  "artifact_commit": "565b74cc28421d4a1cb30eb5ae31d42e4108ac00",
+  "artifact_parent": "d8e35c27d44d38022902e94a2536898b7b476c67",
+  "execution_parent": "61e3b0a172a067820f0849582387b9150a837621",
+  "execution_parent_tree": "f14af6dc089e55e5a6e813ee8b1c1204f574fbb1",
+  "module_patch_sha256": "a29dee5aa133c4cf17b0487ccc44ae88cce99dcd22fbb11c56b8f17c9612033e",
+  "executor_sha256": "806e831d16721f1b5043b6cca77694f82938f2fc8b5ed5da98d0c63ed254eb0b",
+  "execution_patch_sha256": "be3c34626e64113fa0225b4c5c8f7d085ef3418231ce8b288b6ba57817b30d31",
+  "workflow_sha256": "353712e60450d2696e5627a4430d673b9d96e40a203abe3b67f992aae3ca5058",
   "modules": [
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "35a87c362da279fad23560baf896d21a962873f3f14f153bc6775e77f4475723"
+      "candidate_sha256": "ccf509e6fd675743569b85f8a863c94fe6f186327e25255fdac878cb620a15b9"
     },
     {
       "module": "checkout-store.mjs",
@@ -133,58 +134,72 @@
     }
   ],
   "source": {
-    "cut_date": "2026-12-15",
-    "sha256": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
-    "sequence": 23,
-    "generated_at": "2026-12-16T04:54:37.000Z",
-    "expires_at": "2026-12-17T04:54:37.000Z",
+    "cut_date": "2026-12-17",
+    "sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "sequence": 24,
+    "generated_at": "2026-12-17T20:29:05.000Z",
+    "expires_at": "2026-12-18T20:29:05.000Z",
     "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
-    "attestation_sha256": "547bc908fabb0943d366d32a7dd335a3e20eb83fece093f9825dfc1c27fbc13a",
+    "attestation_sha256": "94d618c177ce818974319274f78430d6db59f9044919c5574c1a4511eaa7afce",
     "adap004": {
       "stock": 11,
       "promo_centavos": 350,
       "pvp_centavos": 402
     },
-    "expiry": "2026-12-17T04:49:37Z",
-    "start_before_exclusive": "2026-12-17T04:32:37Z"
+    "expiry": "2026-12-18T20:24:05Z",
+    "start_before_exclusive": "2026-12-18T20:07:05Z"
   },
-  "source_expires_at": "2026-12-17T04:54:37.000Z",
-  "expires_at": "2026-12-17T04:49:37Z",
-  "expiry_quito": "2026-12-16T23:49:37-05:00",
-  "start_before_exclusive_quito": "2026-12-16T23:32:37-05:00",
-  "source_effective_read_scope": "R23_VERIFIED_BEFORE_PUT_WITH_PINNED_CANDIDATE_IN_MEMORY",
+  "source_expires_at": "2026-12-18T20:29:05.000Z",
+  "expires_at": "2026-12-18T20:24:05Z",
+  "expiry_quito": "2026-12-18T15:24:05-05:00",
+  "start_before_exclusive_quito": "2026-12-18T15:07:05-05:00",
+  "source_effective_read_scope": "REQUIRED_AUTHENTICATED_IN_MEMORY_BEFORE_PUT; NOT_EXECUTED_IN_REVIEW",
   "publication": {
-    "main": "e43248e9804a555f6f8481c2717ad3007eae4a37",
-    "run": 49722250248,
-    "pages": 49723449638,
-    "validated": 1246,
-    "held": 0,
+    "main": "7bcbee725d9870d9dfe88887517ee577a4da4c63",
+    "run": 50150906628,
+    "pages": 50152677883,
+    "validated": 1252,
+    "held": [
+      "HUB017"
+    ],
+    "held_absent_from_cut_identities_sales_and_presentation": true,
     "https_200_exact_sha256": {
-      "datos-593/estado-ultimo-corte.json": "21fc349af1d5ae98d15aec52b26b3c67ea464c3d987a86e52d8ceea9a89c0dd0",
-      "datos-593/corte-comercial-publico-validado.json": "63281ce116edfe1ba7296df40af6cb0bc6ad0fbc1abcc761c774c3bf2e84acec",
-      "exportaciones/catalogo-ventas.json": "c29648fda9c6f6ae05549a8d4e8d90915781bd452aec705d23879f8a9285d3c5"
+      "datos-593/estado-ultimo-corte.json": "d864800caf0e58eeb96e57e1192d3a4a191509dfbc6ad6b3e69f43c8757370da",
+      "datos-593/corte-comercial-publico-validado.json": "2da31d9ed6c29a94ab2a601eacbdd836483f4cd90f823b132994dbadf9e3cef7",
+      "exportaciones/catalogo-ventas.json": "71631ec44699a73ee62c3f065a93717b63603f18be354a64890359bd78c1d7dc"
     }
   },
   "historical_counters": {
-    "installation_puts": 3,
-    "synthetic_post_attempts": 0,
-    "reversion_puts": 3
-  },
-  "cumulative_maximums_if_approved": {
     "installation_puts": 4,
-    "synthetic_post_attempts": 1,
+    "synthetic_post_attempts": 0,
     "reversion_puts": 4
   },
+  "cumulative_maximums_if_approved": {
+    "installation_puts": 5,
+    "synthetic_post_attempts": 1,
+    "reversion_puts": 5
+  },
+  "conditional_execution": {
+    "proposed_executor_sha256": "2cd6d36cb9f9109c90252774a5e2a8c8560271b365fa66145c7d7f944189443d",
+    "proposed_execution_patch_sha256": "57b0a665c9771d6a6b77b36fc5ffc6603679506c95b3f9145b7fb75355a29532",
+    "changed_runner_lines": 1,
+    "active_grant": false,
+    "proposal_file": "ejecucion-R24-solo-tras-permiso.patch",
+    "only_after_explicit_authorization": true,
+    "apply_instead_of_closed_review_patch": true,
+    "only_difference_from_closed_runner": "cumulative_maximums installation_puts 4→5, reversion_puts 4→5. POST total 1 unchanged. Baseline 4/0/4 unchanged.",
+    "proposed_explicit_grant_required": true
+  },
   "previous_attempt": {
-    "run": 48612697994,
-    "review": "d649c6322ce6e68b5e45b1b5fac1557b3a85ff20",
-    "receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
+    "run": 49725346610,
+    "review": "faf24eb5a5bf399c9c3d7945a3ca4c7941e1aec7",
+    "receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a",
     "restoration_verified": true,
-    "history_preserved_at": "969ef42faba911917f1477f932e5b06b85e7f65d"
+    "history_preserved_at": "44f5ea7bd3b091c6a341e9a8b01bb6f4840097bc"
   },
   "runtime_attestation": {
     "protocol": "CT_PR396_RUNTIME_V1",
-    "expected_fingerprint_sha256": "dc460422cc1c922b01a2fa1cd60572074e06bd5c1922a19fe6ba30262b94aab7",
+    "expected_fingerprint_sha256": "a1ace4568f935627fad14e21bbf1d6e45b1cfa35f1acc32f527fe5c3b7a98e6f",
     "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
     "full_module_bytes_verified_separately": true,
     "challenge_bytes": 32,
@@ -192,11 +207,13 @@
     "probe_sql_statements": 0,
     "probe_source_reads": 0,
     "bypasses_existing_host_cleanup_for_probe_only": true,
-    "order_window_renewed": true,
+    "order_window_renewed": false,
     "new_owner_installation_approval_required": true,
     "new_installation_permission_created": false,
-    "status": "STORE_RUNTIME_NOT_IDENTIFIED_HTTP404_NO_ENTRY_OR_STORE",
-    "remote_runtime_verified": false
+    "status": "UNVERIFIED_PENDING_OWNER",
+    "remote_runtime_verified": false,
+    "entry_protocol": "CT_PR396_ENTRY_V1",
+    "expected_entry_sha256": "b9ad5ff31b6db8e3304aa36e9f11dc642c3adcc658d5685ffd37fa5941cde7ca"
   },
   "readiness": {
     "maximum_seconds": 360,
@@ -208,7 +225,7 @@
       16,
       30
     ],
-    "retry_only": "JSON503_COMPRA_NO_HABILITADA_ENTRY_IDENTIFIED_STORE_ABSENT",
+    "retry_only": "Entry: exact closed 503 without marks. Store: exact legacy 503 with Entry only. No retry for 404.",
     "hard_read_only_deadline": true,
     "fresh_nonce_each_attempt": true,
     "hmac_and_exact_fingerprint_required": true,
@@ -220,46 +237,34 @@
     "pre_post_reserve_seconds": 480,
     "recovery_reserve_seconds": 300,
     "job_timeout_minutes": 35,
-    "job_operation_deadline_minutes": 29
+    "job_operation_deadline_minutes": 29,
+    "entry_max_gets": 5,
+    "entry_max_seconds": 60,
+    "combined_initial_max_gets": 20,
+    "combined_initial_max_seconds": 360,
+    "combined_pre_post_max_gets": 2,
+    "combined_pre_post_max_seconds": 60
   },
   "restoration_message": "Restaurar job y wrapper protegidos PR396 [skip ci]",
   "module_and_execution_patch_inverses_exact": true,
   "definitive_package_preparation": {
     "direction_comment": 7659149127,
-    "static_commit": "969ef42faba911917f1477f932e5b06b85e7f65d",
-    "derivation_sha256": "39bc69e0418ac3c8ae87ac3c283041ca73d8f5c146d982294dd6b373a452eac1",
-    "prior_readiness_commit": "f935032b7db85bc9174b680e8f0de20087069ce3",
-    "support_receipt": 7609428125,
-    "tests_reused": 20,
-    "checks_static": [
-      "only_job_396",
-      "counters_and_parent",
-      "reject_R22",
-      "reject_mixed_pages",
-      "reject_pilot_drift",
-      "reject_receipt_drift",
-      "reject_configuration_drift"
-    ],
+    "handoff": 7721715915,
+    "code_commit": "0a8bddc5008bc731fe97ab880a1af39dac3eeb63",
+    "derivation_sha256": "c384fff969c139a7848eeee63fa8cd548cb11d08dbe7e3a62ec88a7956ff54b1",
+    "support_receipt": 7824477956,
+    "tests_reused": 17,
+    "prior_propagation_cases_reused": 20,
     "protected_checks_unchanged": true,
     "only_job_modified_in_proposal": "prueba_privada_checkout_396",
     "live_pilot_changed": false,
-    "worker_calls": 0,
-    "scope": "PREPARATION_ONLY_SEE_CLOSURE_FOR_EXECUTION"
+    "worker_calls": 0
   },
   "public_checkout_enabled": false,
-  "remote_installation_executed": true,
+  "remote_installation_executed": false,
   "remote_test_completed": false,
   "synthetic_post_executed": false,
   "store_runtime_verified": false,
-  "restoration_verified": true,
-  "expected_synthetic_total_cents": 850,
-  "approved_review_commit": "faf24eb5a5bf399c9c3d7945a3ca4c7941e1aec7",
-  "attempt_run": 49725346610,
-  "execution_commit": "3e5719f1a3380557a08762be3ab1cdeff2a03c36",
-  "original_runner_restored_commit": "61e3b0a172a067820f0849582387b9150a837621",
-  "historical_authorization_granted": true,
-  "source_effective_read_run": 49725346610,
-  "standalone_post_authorized": false,
-  "closure_receipt": "cierre-49725346610.json",
-  "last_receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a"
+  "restoration_verified": null,
+  "expected_synthetic_total_cents": 850
 }

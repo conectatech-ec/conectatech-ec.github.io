@@ -248,7 +248,7 @@ jobs:
           retention-days: 1
 
   prueba_privada_checkout_396:
-    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && startsWith(github.event.head_commit.message, '[checkout-private-396] ') && github.event.before == '366f75ba92b2630d85ab3d65f5ec63de8dffe659' && !contains(github.event.head_commit.message, '[skip ci]')
+    if: github.ref == 'refs/heads/automatizacion/piloto-cloud-3sku-20261015' && github.event_name == 'push' && github.run_attempt == 1 && startsWith(github.event.head_commit.message, '[checkout-private-396] ') && github.event.before == '61e3b0a172a067820f0849582387b9150a837621' && !contains(github.event.head_commit.message, '[skip ci]')
     environment: conectatech-piloto-gratis
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -268,7 +268,7 @@ jobs:
           sparse-checkout: .github/scripts
       - uses: actions/checkout@v4
         with:
-          ref: 623201b9a10ed3d7ec7c9d9f6eb72ea45501d873
+          ref: 565b74cc28421d4a1cb30eb5ae31d42e4108ac00
           path: approved
           persist-credentials: false
           sparse-checkout: automatizacion
