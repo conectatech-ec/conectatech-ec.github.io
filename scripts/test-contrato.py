@@ -22,6 +22,20 @@ validator = pipeline.contracts
 
 
 class ContractTests(unittest.TestCase):
+    def test_fuentes_por_beneficio_sin_cuotas_ni_reapertura(self):
+        v = validator.validar_beneficios_multivista
+        c = {'version_comercial': 163, 'especificaciones': [
+            {'nombre': 'Interfaz', 'estado': 'VERIFICADO', 'fuentes': ['frente']},
+            {'nombre': 'Cable', 'estado': 'VERIFICADO', 'fuentes': ['reverso']}]}
+        self.assertEqual(v(c), [])
+        c['beneficios'] = [{'titulo': 'Conexiones', 'especificaciones': ['Interfaz', 'Cable'],
+                            'fuentes': ['frente', 'reverso']}]
+        self.assertEqual(v(c), [])
+        c['beneficios'][0]['fuentes'] = ['frente']
+        self.assertEqual(v(c)[0]['codigo'], 'beneficio_sin_respaldo')
+        del c['version_comercial']
+        self.assertEqual(v(c), [])
+
     def test_reencuadre_actual_exige_anclaje_y_bytes(self):
         sku='TEST001'; legacy='/imagenes/test001/TEST001-01.webp'; current='/imagenes/test001/TEST001-r26-01.webp'
         file=self.root/current.lstrip('/');file.parent.mkdir(parents=True,exist_ok=True);file.write_bytes(b'fixture de bytes de reencuadre, no evidencia comercial')

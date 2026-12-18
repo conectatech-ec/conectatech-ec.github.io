@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
   "cantidad_sku_original": 1641,
-  "cantidad_sku_web": 1252,
+  "cantidad_sku_web": 1254,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -6264,6 +6264,16 @@
       "stock": 2,
       "promo_centavos": 900,
       "pvp_centavos": 1035
+    },
+    "DISC010": {
+      "stock": 1,
+      "promo_centavos": 14585,
+      "pvp_centavos": 18231
+    },
+    "DISC011": {
+      "stock": 1,
+      "promo_centavos": 18590,
+      "pvp_centavos": 23238
     }
   },
   "verificacion": {
@@ -6295,7 +6305,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "3cbf511dc84fd74a5761bef0ef4d28643bbab9ff11e6d45cd4e808ca77540320",
+    "projection_sha256": "92c9343745d293aa9b2fc2b641b09d50aff21efa919751b97a46893901ea654b",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -6787,6 +6797,8 @@
       "DISC004": "4379afd32617249b270658d39c1f63edbc99e6fff67eacf1fcba379ec95d0ef4",
       "DISC005": "208bbcaa43f148089698fcc3f3685e67a927ea4bf11d11000fbebab146a7d6da",
       "DISC009": "c32f3fff7c2f8509a37a1d9482284868323f44592ad0fcb95a978d8084c4ceae",
+      "DISC010": "ccfb26e4e793f6effefaac18d9dfc247f46823cf6387397eab1a23b168d00c28",
+      "DISC011": "6429c36cec00657ed87782728a11610373a49979ea174eed06b83032027546b0",
       "DISC012": "d056c6ac643ff4db4406ab19d250f94734ecb7407de343bb61b32dd8f28e69ca",
       "ESTA002": "82268749a4f49404957d5ae5e68b95815e8edbdf6bba777ad25de346b9448c44",
       "ESTAB002": "8a9a8439219761b5bf511a8ce87521b47496ddb807ccf8f4cb05cf3344a2ef17",
@@ -7550,19 +7562,19 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "94d618c177ce818974319274f78430d6db59f9044919c5574c1a4511eaa7afce"
+    "attestation_sha256": "e430dc702f1007c612a9cb01384c0b1706bd7c57bdac5e4371984eb1b0fbf681"
   },
   "cobertura": {
     "version": 1,
     "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
     "filas": 1641,
-    "universo_comercial": 1253,
-    "validados": 1252,
+    "universo_comercial": 1255,
+    "validados": 1254,
     "retenidos": [
       "HUB017"
     ],
     "cantidad_retenidos": 1,
-    "fuera_de_alcance": 388,
+    "fuera_de_alcance": 386,
     "estado": "CON_RETENCIONES"
   },
   "retenciones": {
@@ -7740,6 +7752,16 @@
       "fuente": "Reporte-Inventario.xlsx",
       "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
       "evidencia": "reportes/continuacion-161/base-593.json"
+    },
+    {
+      "skus": [
+        "DISC010",
+        "DISC011"
+      ],
+      "fecha": "2026-12-17",
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+      "evidencia": "reportes/continuacion-163/base-593.json"
     }
   ],
   "auditoria_cifrada": {

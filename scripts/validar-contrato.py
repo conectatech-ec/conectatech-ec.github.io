@@ -132,6 +132,26 @@ def artifact(root, evidence):
     return data
 
 
+def validar_beneficios_multivista(contract):
+    """En revisiones comerciales, cada beneficio conserva el respaldo de los datos que cita."""
+    if not contract.get('version_comercial'):
+        return []
+    specs = {s['nombre']: s for s in contract.get('especificaciones', [])
+             if isinstance(s, dict) and nonempty(s.get('nombre')) and s.get('estado') == 'VERIFICADO'
+             and s.get('publicar') is not False}
+    errors = []
+    for b in contract.get('beneficios') or []:
+        if not isinstance(b, dict):
+            continue  # La validación del contrato informa los campos mal formados.
+        refs = b.get('especificaciones') or []
+        fuentes = b.get('fuentes') or []
+        if any(not any(f in fuentes for f in specs.get(name, {}).get('fuentes', []))
+               for name in refs):
+            errors.append({'codigo': 'beneficio_sin_respaldo',
+                           'motivo': 'Falta una fuente de cada atributo citado en ' + str(b.get('titulo'))})
+    return errors
+
+
 def validate(root, contract, sku, r, candidates, ctx, categories=None, require_mobile=True):
     """Prepublicación: devuelve errores de este SKU, nunca modifica el contrato."""
     errors = []
@@ -142,6 +162,7 @@ def validate(root, contract, sku, r, candidates, ctx, categories=None, require_m
         errors.append({'codigo': code, 'motivo': message})
     if not isinstance(contract, dict):
         return [{'codigo': 'contrato', 'motivo': 'Contrato ausente o inválido'}]
+    errors.extend(validar_beneficios_multivista(contract))
     missing = [k for k in CAMPOS if k not in contract]
     if missing:
         fail('campos', 'Campos obligatorios ausentes: ' + ', '.join(missing))
