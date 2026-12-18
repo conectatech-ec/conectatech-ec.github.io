@@ -1,0 +1,108 @@
+{
+  "version": 3,
+  "lote": "continuacion-163",
+  "cantidad_seleccionada": 3,
+  "skus": [
+    "DISC010",
+    "DISC011",
+    "TRIP030"
+  ],
+  "imagenes": {
+    "DISC010": [
+      {
+        "archivo": "importacion/lotes/continuacion-163/editorial-imagenes/DISC010.png",
+        "sha256": "443c9dec302ad0b13e72f65860c5037447332a5106199682e79faeb218cb6348",
+        "posicion": 1,
+        "revision_regla": 1,
+        "revision_publicacion": 163,
+        "modelo_revisado": true,
+        "calidad_revisada": true,
+        "sin_datos_privados": true,
+        "fuente": "reportes/continuacion-163/fuentes-verificadas.json#DISC010",
+        "contiene_caja": false,
+        "fondo_aprobado": true,
+        "referencia_fabricante": false,
+        "referencia_distribuidor": false,
+        "nota_revision": "Seagate Portable Drive 1 TB P/N 2N1AP1-571. Cara negra lisa, indicador superior y emblema en la esquina inferior. Edición asistida 078 con referencia propia cotejada en Drive empresarial. Sin caja, datos privados ni precios impresos.",
+        "ajustes": {}
+      }
+    ],
+    "DISC011": [
+      {
+        "archivo": "importacion/lotes/continuacion-163/editorial-imagenes/DISC011.png",
+        "sha256": "4e9f0bbd681b6887f2987505b90d01a9836baa6c91d77e2b435092b70557f2b5",
+        "posicion": 1,
+        "revision_regla": 1,
+        "revision_publicacion": 163,
+        "modelo_revisado": true,
+        "calidad_revisada": true,
+        "sin_datos_privados": true,
+        "fuente": "reportes/continuacion-163/fuentes-verificadas.json#DISC011",
+        "contiene_caja": false,
+        "fondo_aprobado": true,
+        "referencia_fabricante": false,
+        "referencia_distribuidor": false,
+        "nota_revision": "Kingston XS1000R SXS1000R/1000G. Tapa roja con rebaje central y cuerpo negro, sin añadir conexiones. Edición asistida 078 con referencia propia cotejada en Drive empresarial. Sin caja, datos privados ni precios impresos.",
+        "ajustes": {}
+      }
+    ],
+    "TRIP030": [
+      {
+        "archivo": "importacion/lotes/continuacion-163/editorial-imagenes/TRIP030.png",
+        "sha256": "3e11419daf709646ac88cb9fd2dd45eeceb54a9e62ebe1f290e6649002b03819",
+        "posicion": 1,
+        "revision_regla": 1,
+        "revision_publicacion": 163,
+        "modelo_revisado": true,
+        "calidad_revisada": true,
+        "sin_datos_privados": true,
+        "fuente": "reportes/continuacion-163/fuentes-verificadas.json#TRIP030",
+        "contiene_caja": false,
+        "fondo_aprobado": true,
+        "referencia_fabricante": false,
+        "referencia_distribuidor": false,
+        "nota_revision": "C12, mordaza horizontal vacía, control en el cabezal, collar y cuatro patas texturizadas. Posición elevada recreada a solicitud del propietario con el maestro ya presentado. No representa una medición a escala ni la extensión máxima. Conservar el maestro 153. Edición asistida 078 con referencia propia cotejada en Drive empresarial. Sin caja, datos privados ni precios impresos.",
+        "ajustes": {}
+      }
+    ]
+  },
+  "aprobaciones": {
+    "DISC010": {
+      "estado": "APROBADO",
+      "identidad_verificada": true,
+      "ficha_verificada": true,
+      "uso_comercial_permitido": true
+    },
+    "DISC011": {
+      "estado": "APROBADO",
+      "identidad_verificada": true,
+      "ficha_verificada": true,
+      "uso_comercial_permitido": true
+    },
+    "TRIP030": {
+      "estado": "APROBADO",
+      "identidad_verificada": true,
+      "ficha_verificada": true,
+      "uso_comercial_permitido": true
+    }
+  },
+  "contratos": {
+    "DISC010": "importacion/contratos/DISC010.json",
+    "DISC011": "importacion/contratos/DISC011.json",
+    "TRIP030": "importacion/contratos/TRIP030.json"
+  },
+  "categorias_comerciales": {
+    "Discos": {
+      "nombre": "Almacenamiento",
+      "subcategoria": "Discos",
+      "verificada": true,
+      "fuente": "importacion/categorias-comerciales.json#Discos"
+    },
+    "Tripodes": {
+      "nombre": "Fotografía y Creación de Contenido",
+      "subcategoria": "Tripodes",
+      "verificada": true,
+      "fuente": "importacion/categorias-comerciales.json#Tripodes"
+    }
+  }
+}
