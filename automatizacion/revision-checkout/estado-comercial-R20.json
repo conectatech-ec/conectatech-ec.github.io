@@ -1,0 +1,114 @@
+{
+  "scope": "PRICE_AND_STOCK_COMPARISON_ONLY_NOT_GOOGLE_ELIGIBILITY",
+  "feed_commit": "cfe8f2e9b65c5db83909da82a016e6107c48bb5d",
+  "feed_source_cut": "2026-12-08_R17",
+  "latest_source": {
+    "cut_date": "2026-12-09",
+    "sha256": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "sequence": 20,
+    "generated_at": "2026-12-10T03:14:29.000Z",
+    "expires_at": "2026-12-11T03:14:29.000Z",
+    "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+    "adap004": {
+      "stock": 11,
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    }
+  },
+  "feed_items": 450,
+  "available_in_old_feed": 403,
+  "available_under_R20": 403,
+  "mismatches": [
+    {
+      "sku": "ADAP051",
+      "xml_availability": "out_of_stock",
+      "xml_price_cents": 935,
+      "current": {
+        "stock": 6,
+        "price_cents": 935
+      }
+    },
+    {
+      "sku": "AUDI092",
+      "xml_availability": "in_stock",
+      "xml_price_cents": 4830,
+      "current": {
+        "stock": 0,
+        "price_cents": 4830
+      }
+    },
+    {
+      "sku": "MICR038",
+      "xml_availability": "in_stock",
+      "xml_price_cents": 2680,
+      "current": {
+        "stock": 2,
+        "price_cents": 3590
+      }
+    },
+    {
+      "sku": "MICR039",
+      "xml_availability": "in_stock",
+      "xml_price_cents": 3499,
+      "current": {
+        "stock": 3,
+        "price_cents": 4900
+      }
+    }
+  ],
+  "price_mismatches": [
+    "MICR038",
+    "MICR039"
+  ],
+  "unavailable_under_R20": [
+    "ADAP016",
+    "ANTE001",
+    "AUDI009",
+    "AUDI056",
+    "AUDI092",
+    "AUDI126",
+    "CAMA002",
+    "CAMA010",
+    "CARG062",
+    "CASE003",
+    "CORT03",
+    "ESTAB005",
+    "EXTE003",
+    "FLAS021",
+    "JUGU058",
+    "JUGU084",
+    "JUGU089",
+    "JUGU116",
+    "JUGU154",
+    "LED003",
+    "MONI004",
+    "MOUS011",
+    "MOUS021",
+    "PARL028",
+    "PARL039",
+    "SOPO043",
+    "SOPO047",
+    "SOPO056",
+    "TABL002",
+    "TABL004",
+    "TECL002",
+    "TECL010",
+    "TECL015",
+    "TECL033",
+    "TELF003",
+    "TELF004",
+    "TELF008",
+    "TELF010",
+    "TELF013",
+    "TELF016",
+    "TELF017",
+    "TELF021",
+    "TELF023",
+    "TELF024",
+    "TELF028",
+    "TELF035",
+    "TELF038"
+  ],
+  "feed_regenerated": false,
+  "all_destinations_still_excluded": true
+}
