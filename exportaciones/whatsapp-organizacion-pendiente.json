@@ -3,13 +3,13 @@
     "version": 1,
     "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
     "filas": 1641,
-    "universo_comercial": 1255,
-    "validados": 1254,
+    "universo_comercial": 1261,
+    "validados": 1260,
     "retenidos": [
       "HUB017"
     ],
     "cantidad_retenidos": 1,
-    "fuera_de_alcance": 386,
+    "fuera_de_alcance": 380,
     "estado": "CON_RETENCIONES"
   },
   "catalogo_id": "1036301566100990",
@@ -209,6 +209,7 @@
       "MICR037",
       "MICR038",
       "MICR039",
+      "MICR040",
       "MICR06",
       "MICR07",
       "MICR08",
@@ -224,6 +225,7 @@
       "MICR25",
       "MICR27",
       "MICR28",
+      "MICR30",
       "MICR32",
       "MICR33",
       "MICR34",
@@ -507,6 +509,7 @@
     ],
     "Fotografía y Creación de Contenido": [
       "AROD001",
+      "CAPT001",
       "CAPT002",
       "CAPT003",
       "CAPT004",
@@ -520,7 +523,9 @@
       "TRIP022",
       "TRIP023",
       "TRIP025",
+      "TRIP027",
       "TRIP028",
+      "TRIP029",
       "TRIP030",
       "WEBC001",
       "WEBC002",
@@ -611,6 +616,7 @@
       "ADAP102",
       "ADAP103",
       "ADAP104",
+      "ADAP105",
       "ADAP107",
       "CABL001",
       "CABL002",
@@ -773,6 +779,7 @@
       "HUB028",
       "HUB029",
       "HUB030",
+      "HUB031",
       "HUB032",
       "HUB033",
       "HUB034",
@@ -11262,9 +11269,8 @@
       "sku": "MICR30",
       "categoria_web": "Microfonos",
       "familia_web": "Audio y Audífonos",
-      "aprobacion_editorial": false,
+      "aprobacion_editorial": true,
       "estados": [
-        "PENDIENTE_IMAGEN",
         "PENDIENTE_APROBACIÓN"
       ],
       "verificacion_meta_pendiente": true,
@@ -15063,6 +15069,72 @@
       "sku": "DISC011",
       "categoria_web": "Discos",
       "familia_web": "Almacenamiento",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "ADAP105",
+      "categoria_web": "Adaptadores",
+      "familia_web": "Cables y Conectividad",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "CAPT001",
+      "categoria_web": "Capturadoras",
+      "familia_web": "Fotografía y Creación de Contenido",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "MICR040",
+      "categoria_web": "Microfonos",
+      "familia_web": "Audio y Audífonos",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "TRIP027",
+      "categoria_web": "Tripodes",
+      "familia_web": "Fotografía y Creación de Contenido",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "TRIP029",
+      "categoria_web": "Tripodes",
+      "familia_web": "Fotografía y Creación de Contenido",
+      "aprobacion_editorial": true,
+      "estados": [
+        "PENDIENTE_APROBACIÓN"
+      ],
+      "verificacion_meta_pendiente": true,
+      "visible_whatsapp": null
+    },
+    {
+      "sku": "HUB031",
+      "categoria_web": "Hub",
+      "familia_web": "Cables y Conectividad",
       "aprobacion_editorial": true,
       "estados": [
         "PENDIENTE_APROBACIÓN"
