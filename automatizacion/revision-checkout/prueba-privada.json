@@ -4,7 +4,7 @@
     {
       "module": "checkout-entry.mjs",
       "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
-      "candidate_sha256": "006d39a5fcc8af90b521bc72a804050c184097787834b35cbc83f1fdad3a7d94"
+      "candidate_sha256": "ccf509e6fd675743569b85f8a863c94fe6f186327e25255fdac878cb620a15b9"
     },
     {
       "module": "checkout-store.mjs",
@@ -44,29 +44,29 @@
     "synthetic_post_attempts": 0,
     "reversion_puts": 4
   },
-  "status": "OFFLINE_ENTRY_FIX_R23_EXPIRED_NO_GRANT",
+  "status": "REVIEW_ONLY",
   "authorization_granted": false,
-  "base_commit": "366f75ba92b2630d85ab3d65f5ec63de8dffe659",
-  "expiry_utc": "2026-12-17T04:49:37Z",
+  "base_commit": "61e3b0a172a067820f0849582387b9150a837621",
+  "expiry_utc": "2026-12-18T20:24:05Z",
   "source_preflight": {
-    "cut_date": "2026-12-15",
-    "sha256": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
-    "sequence": 23,
-    "generated_at": "2026-12-16T04:54:37.000Z",
-    "expires_at": "2026-12-17T04:54:37.000Z",
+    "cut_date": "2026-12-17",
+    "sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "sequence": 24,
+    "generated_at": "2026-12-17T20:29:05.000Z",
+    "expires_at": "2026-12-18T20:29:05.000Z",
     "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
-    "attestation_sha256": "547bc908fabb0943d366d32a7dd335a3e20eb83fece093f9825dfc1c27fbc13a",
+    "attestation_sha256": "94d618c177ce818974319274f78430d6db59f9044919c5574c1a4511eaa7afce",
     "adap004": {
       "stock": 11,
       "promo_centavos": 350,
       "pvp_centavos": 402
     },
-    "expiry": "2026-12-17T04:49:37Z",
-    "start_before_exclusive": "2026-12-17T04:32:37Z"
+    "expiry": "2026-12-18T20:24:05Z",
+    "start_before_exclusive": "2026-12-18T20:07:05Z"
   },
   "runtime_attestation": {
     "protocol": "CT_PR396_RUNTIME_V1",
-    "expected_fingerprint_sha256": "5ea0b86413f5b7505a82a12ee683370186f3ed8cf862ff443d8abf729deabbfa",
+    "expected_fingerprint_sha256": "a1ace4568f935627fad14e21bbf1d6e45b1cfa35f1acc32f527fe5c3b7a98e6f",
     "fingerprint_kind": "SHA256_OF_LOADED_FUNCTION_SOURCES_CLASS_AND_CLOSED_CONFIG",
     "full_module_bytes_verified_separately": true,
     "challenge_bytes": 32,
@@ -77,12 +77,12 @@
     "order_window_renewed": false,
     "new_owner_installation_approval_required": true,
     "new_installation_permission_created": false,
-    "status": "OFFLINE_ONLY",
+    "status": "UNVERIFIED_PENDING_OWNER",
     "remote_runtime_verified": false,
     "entry_protocol": "CT_PR396_ENTRY_V1",
-    "expected_entry_sha256": "dde0cf7fd32335c65ed1d9692049cc47a866252f24976cde4754cd7fcb94ff87"
+    "expected_entry_sha256": "b9ad5ff31b6db8e3304aa36e9f11dc642c3adcc658d5685ffd37fa5941cde7ca"
   },
-  "patch_sha256": "53329549ee9232425b78fc49a611c1eff97074eb4802bdbb1273c78ba4d2275f",
+  "patch_sha256": "a29dee5aa133c4cf17b0487ccc44ae88cce99dcd22fbb11c56b8f17c9612033e",
   "previous_attempt": 49725346610,
   "cumulative_maximums_after_approval": {
     "installation_puts": 4,
