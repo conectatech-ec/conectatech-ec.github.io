@@ -1,8 +1,8 @@
 {
   "version": 1,
   "catalog_id": "1036301566100990",
-  "fecha_corte": "2026-12-17",
-  "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+  "fecha_corte": "2026-12-18",
+  "fuente_sha256": "ff717a2cd6ddfd6f6351235aee1be2b9b6fd67a0d9143c09019216f1ad20710d",
   "fuente_categorias": "index.html: categoriaComercial || categoryFamilies[category] || Hogar y Accesorios",
   "groups": [
     {
@@ -564,7 +564,6 @@
         "PARL017",
         "AUDI007",
         "AUDI062",
-        "AUDI140",
         "MICR23",
         "AUDI006",
         "AUDI130",
@@ -575,7 +574,6 @@
         "MICR039",
         "AUDI003",
         "AUDI096",
-        "PARL029",
         "RADI004",
         "AUDI008",
         "AUDI065",
@@ -583,6 +581,7 @@
         "AUDI018",
         "AUDI047",
         "AUDI057",
+        "AUDI140",
         "AUDI073",
         "AUDI015",
         "AUDI053",
@@ -600,7 +599,6 @@
         "PARL032",
         "AUDI081",
         "PARL041",
-        "RADI005",
         "MICR038",
         "PARL035",
         "AUDI002",
@@ -615,6 +613,7 @@
         "PARL009",
         "MICR037",
         "AUDI110",
+        "PARL029",
         "PARL013",
         "PARL043",
         "PARL001",
@@ -653,6 +652,7 @@
         "AUDI137",
         "AUDI025",
         "MICR21",
+        "RADI005",
         "AUDI080",
         "MICR12",
         "MICR34",
@@ -947,7 +947,6 @@
         "PILA045",
         "PILA043",
         "CARG035",
-        "CARG032",
         "CARG030",
         "REGL001",
         "CORT04",
@@ -972,6 +971,7 @@
         "PILA064",
         "PILA066",
         "CUBO011",
+        "CARG032",
         "CUBO010",
         "PILA005",
         "CARG069",
@@ -1257,7 +1257,6 @@
         "CAMA001",
         "CAMA003",
         "CAMA007",
-        "CAMA008",
         "CAMA009",
         "SENS001",
         "TIMB001"
@@ -1265,7 +1264,6 @@
       "prioridad": 11,
       "ordered_sku": [
         "CAMA007",
-        "CAMA008",
         "CAMA003",
         "TIMB001",
         "SENS001",
@@ -1274,8 +1272,8 @@
       ],
       "featured_sku": [
         "CAMA007",
-        "CAMA008",
-        "CAMA003"
+        "CAMA003",
+        "TIMB001"
       ]
     },
     {
@@ -2369,7 +2367,6 @@
         "JUGU051",
         "JUGU054",
         "JUGU061",
-        "JUGU067",
         "JUGU069",
         "JUGU070",
         "JUGU072",
@@ -2471,7 +2468,6 @@
         "BAL001",
         "JUGU177",
         "JUGU040",
-        "JUGU121",
         "JUGU079",
         "JUGU173",
         "JUGU124",
@@ -2482,6 +2478,7 @@
         "JUGU081",
         "JUGU088",
         "JUGU135",
+        "JUGU121",
         "JUGU142",
         "JUGU165",
         "JUGU072",
@@ -2501,7 +2498,6 @@
         "JUGU133",
         "JUGU097",
         "JUGU152",
-        "JUGU129",
         "JUGU160",
         "JUGU110",
         "JUGU007",
@@ -2520,7 +2516,6 @@
         "JUGU167",
         "JUGU175",
         "JUGU149",
-        "JUGU067",
         "JUGU169",
         "JUGU018",
         "JUGU061",
@@ -2547,6 +2542,7 @@
         "JUGU021",
         "JUGU136",
         "JUGU090",
+        "JUGU129",
         "JUGU147",
         "JUGU048",
         "JUGU009",
@@ -2779,6 +2775,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "CAMA008",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "CAMA005",
       "motivo": "AGOTADO"
     },
@@ -2844,6 +2844,10 @@
     },
     {
       "sku": "JUGU014",
+      "motivo": "AGOTADO"
+    },
+    {
+      "sku": "JUGU067",
       "motivo": "AGOTADO"
     },
     {
@@ -3021,15 +3025,15 @@
   "colecciones_whatsapp_verificadas": false,
   "cobertura": {
     "version": 1,
-    "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
-    "filas": 1641,
+    "fuente_sha256": "ff717a2cd6ddfd6f6351235aee1be2b9b6fd67a0d9143c09019216f1ad20710d",
+    "filas": 1645,
     "universo_comercial": 1267,
     "validados": 1266,
     "retenidos": [
       "HUB017"
     ],
     "cantidad_retenidos": 1,
-    "fuera_de_alcance": 374,
+    "fuera_de_alcance": 378,
     "estado": "CON_RETENCIONES"
   }
 }
