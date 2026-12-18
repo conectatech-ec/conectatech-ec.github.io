@@ -1,0 +1,122 @@
+{
+  "sku": "MICR30",
+  "version_comercial": 164,
+  "estado_publicacion": "BORRADOR",
+  "estado_calidad": "PENDIENTE",
+  "presentacion_editorial_verificada": {
+    "titulo": "Micrófono inalámbrico de mano UHF",
+    "subtitulo": "Receptor con conector de 6,35 mm",
+    "estado": "PROPUESTA"
+  },
+  "variante": "Gris metálico y negro",
+  "marca": null,
+  "modelo": null,
+  "contenido_venta": "Un micrófono de mano y un receptor inalámbrico con clavija de 6,35 mm.",
+  "compatibilidad": "El equipo de sonido debe disponer de una entrada de micrófono compatible de 6,35 mm.",
+  "descripcion": "Conecta el receptor a la entrada de micrófono de tu parlante o mezcladora y desplázate sin arrastrar un cable detrás de ti. El control en el mango queda a mano para hacer pausas entre canciones o durante una presentación.",
+  "descripcion_seo": "Micrófono inalámbrico UHF de mano para karaoke y presentaciones. Receptor con clavija de 6,35 mm para equipos compatibles.",
+  "fotografias_fuente": [
+    {
+      "url": "reportes/continuacion-164/fuentes-verificadas.json#MICR30-01",
+      "zona": "Micrófono completo y receptor",
+      "sha256": "d9c169c63f18119bf1acda7f3a5af98213d6bf1b5badc20dbbce2e98c4665562",
+      "tipo": "Referencia propia conservada en Drive empresarial"
+    },
+    {
+      "url": "reportes/continuacion-164/fuentes-verificadas.json#MICR30-02",
+      "zona": "Detalle de la rejilla y clavija mono",
+      "sha256": "4a14dea1b856516aee3e4ee2b22d538aad3c0a8a7b47e5a8ec6928a65f3d9320",
+      "tipo": "Referencia propia conservada en Drive empresarial"
+    },
+    {
+      "url": "reportes/continuacion-164/fuentes-verificadas.json#MICR30-03",
+      "zona": "Control del mango y receptor",
+      "sha256": "f139932e4d37f7eceb3b6c7cc36982aa903eda0aeee9cbee2584c300f41f32bd",
+      "tipo": "Referencia propia conservada en Drive empresarial"
+    },
+    {
+      "url": "reportes/continuacion-164/fuentes-verificadas.json#MICR30-04",
+      "zona": "Cuerpo y acabado metálico",
+      "sha256": "32b7188e2bfa6e8e5d4dbdf30c25793cbebf8b8089104fe1dccf6724d7d44160",
+      "tipo": "Referencia propia conservada en Drive empresarial"
+    }
+  ],
+  "especificaciones": [
+    {
+      "nombre": "Transmisión",
+      "valor": "UHF",
+      "fuentes": [
+        "reportes/continuacion-164/base-593.json"
+      ],
+      "estado": "EN_PREPARACION",
+      "publicar": false
+    },
+    {
+      "nombre": "Conexión del receptor",
+      "valor": "Plug de 6,35 mm",
+      "fuentes": [
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-01",
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-02"
+      ],
+      "estado": "EN_PREPARACION",
+      "publicar": false
+    },
+    {
+      "nombre": "Control",
+      "valor": "Integrado en el mango",
+      "fuentes": [
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-03"
+      ],
+      "estado": "EN_PREPARACION",
+      "publicar": false
+    },
+    {
+      "nombre": "Contenido",
+      "valor": "Micrófono y receptor",
+      "fuentes": [
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-01",
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-03"
+      ],
+      "estado": "EN_PREPARACION",
+      "publicar": false
+    },
+    {
+      "nombre": "Color",
+      "valor": "Gris metálico y negro",
+      "fuentes": [
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-03",
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-04"
+      ],
+      "estado": "EN_PREPARACION",
+      "publicar": false
+    }
+  ],
+  "beneficios": [
+    {
+      "valor": "UHF",
+      "titulo": "Habla sin cable en la mano",
+      "descripcion": "Muévete durante una charla o una sesión de karaoke con el receptor conectado al equipo de sonido.",
+      "especificaciones": [
+        "Transmisión"
+      ],
+      "fuentes": [
+        "reportes/continuacion-164/base-593.json"
+      ],
+      "estado": "EN_PREPARACION"
+    },
+    {
+      "valor": "Plug de 6,35 mm",
+      "titulo": "Conexión directa",
+      "descripcion": "Enchufa el receptor a una entrada de micrófono compatible del parlante o mezcladora.",
+      "especificaciones": [
+        "Conexión del receptor"
+      ],
+      "fuentes": [
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-01",
+        "reportes/continuacion-164/fuentes-verificadas.json#MICR30-02"
+      ],
+      "estado": "EN_PREPARACION"
+    }
+  ],
+  "pendiente": "Completar con el corte vigente de 593, la portada cotejada y los controles del lote antes de publicar."
+}
