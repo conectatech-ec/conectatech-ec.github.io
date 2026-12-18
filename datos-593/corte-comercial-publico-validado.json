@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
   "cantidad_sku_original": 1641,
-  "cantidad_sku_web": 1254,
+  "cantidad_sku_web": 1260,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -6274,6 +6274,36 @@
       "stock": 1,
       "promo_centavos": 18590,
       "pvp_centavos": 23238
+    },
+    "ADAP105": {
+      "stock": 1,
+      "promo_centavos": 1969,
+      "pvp_centavos": 2461
+    },
+    "CAPT001": {
+      "stock": 2,
+      "promo_centavos": 2285,
+      "pvp_centavos": 2628
+    },
+    "MICR040": {
+      "stock": 2,
+      "promo_centavos": 2680,
+      "pvp_centavos": 3350
+    },
+    "TRIP027": {
+      "stock": 37,
+      "promo_centavos": 960,
+      "pvp_centavos": 1200
+    },
+    "TRIP029": {
+      "stock": 2,
+      "promo_centavos": 1937,
+      "pvp_centavos": 2421
+    },
+    "HUB031": {
+      "stock": 3,
+      "promo_centavos": 1835,
+      "pvp_centavos": 2110
     }
   },
   "verificacion": {
@@ -6305,7 +6335,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "92c9343745d293aa9b2fc2b641b09d50aff21efa919751b97a46893901ea654b",
+    "projection_sha256": "b7fd5795122cfd95dbb831e275fcf8125445837d99a700cd283162b7efd1ad63",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -6396,6 +6426,7 @@
       "ADAP102": "2f45612df577df4885f3574805d3815146c9667d3c0edb9a7fb175df2fa7ee47",
       "ADAP103": "1475418ce0cd2ec66a48959c26bc32509567556206fc6f12f50e192c90ddf02a",
       "ADAP104": "aac9a43540a2c8f670f3451a763ddbd4bf39b3b5fbae8defbaceec8ca3fb2243",
+      "ADAP105": "efad000b4c0e74069e5dc6b4b5ef96dbf01039e17941e05ae121e5dbf098c379",
       "ADAP107": "a21880c684664b2cf1ec39314acd4fa6dbee499c07dd763207c9564cbd9968f7",
       "AIRT001": "63d549a2d2c47f3bdfe41a3f4a1c07249d9bea79e09e61b90164a22221f0f21f",
       "AIRT002": "b4c3011603660c76b52a3d3bb33613d1a15c0d1dfb609c60b5c1a6adfb4215f0",
@@ -6686,6 +6717,7 @@
       "CAMA009": "b37b1b33d02146d64b88b9aa05554f1b7bc1e513c11a53a162043a70e7c876ec",
       "CAMA010": "e5d7ae736c17b5647f8b0f9f794b395a81101925f36ca03021388737c36da4a0",
       "CAND001": "0d6de9bcccbaf60f740d47c8eb5dac6d79da3c5b74646fd737d68585ee8ac240",
+      "CAPT001": "9301f7057eea561035efb28f92c796d3752b59b557a6e361f9cca39a7e428898",
       "CAPT002": "3cc6e3714dcfddf2ad75b3f6bc5e321996b624f9879bed7a238f85aad162dee1",
       "CAPT003": "ae60f4ba56909b0d3ca590b79bf6cca926f240571a1296e3b6bd554075511709",
       "CAPT004": "23354daeb4e3b68e9814c2e6169563d6d4d15e826943763bc89f56a2da6d2795",
@@ -6944,6 +6976,7 @@
       "HUB028": "bafee26cae61cd8e02ac663a08ec1999be40ed6353c08360925f87a491c4e208",
       "HUB029": "24ba7a18aa44e0d23387b7b421ea65ea683b26a63af7b2ce77bb22e544a5a1ac",
       "HUB030": "372f5a867e4bff7aca8ccf345ced201e8d57115a1b2a5957235154cd4a00c4fe",
+      "HUB031": "99d6b30c4da464f9441d2c967fd472ff81be24fbed3291a5c3e2c4b6494529ad",
       "HUB032": "751ecc948e19888163f072a3529783e91410ba0745a9eb443332877c7214da78",
       "HUB033": "bfc54799246472a60329cee432239bd3a63945ab14eb977f9184b087fdce7d1f",
       "HUB034": "c426a850e30094fd0236adec761de05699ed551b9a6bc779793f7319af0f72eb",
@@ -7135,6 +7168,7 @@
       "MICR037": "ed5c61ad8db1c7a4eb3589c42348cd32efd160e86c4d6efb85900e3c00d288e0",
       "MICR038": "d335e87489bbddde323c5a4dd36df6263a456ab70a8a23c978bbd0424831c1a2",
       "MICR039": "4b5e929a4434b925f00a20884918bfc8b2abc5fe5160025b3f0a66fc4065f4e5",
+      "MICR040": "066e4e058a4935d012651ab6ea4a2ae5810e31b770ee2e1b8498a1f8387870a7",
       "MICR06": "5be5207851e1cc7d6d7c158dfc00603f108abbd8a47d63ccc5b482bf24d8fcb6",
       "MICR07": "383300ca6f219c9fe172709b2ab53a3d2028f0dfd5135fabd1dd86c29ebd49ef",
       "MICR08": "3a981718de6dec093fef1a6d9bb70706b50ce75570fc46d787a5cf0f26d4382b",
@@ -7540,7 +7574,9 @@
       "TRIP023": "7886328d237b21a56264c870917732eba067a90c67e555635173d0374a8ff8b2",
       "TRIP025": "5cda4acf713557c395afee5806f06b4a43cb309f6f91a2e3b1d3c2c3dbc3cc14",
       "TRIP026": "f3065405afde41f1e3140d31e9222b2355b7194931628a264d9dde1fdead5c58",
+      "TRIP027": "da2fe189f6cdc21a4d34cdae4049b2faaea4dea8fd15964aa21ba46944771088",
       "TRIP028": "2b9aa54a37a525495e8c8e6fe2dfb8205fc9bcdf65eb99375c49b38b1edeec1c",
+      "TRIP029": "41be3aec5b71e3a76e17f0a5057452dbacc494a966472a1e564612a18462c910",
       "TRIP030": "b5cdce6c9a6f7a1339b8fae296e7450da65a2a4ccf398c7212965881a21e42b8",
       "TVBO001": "2c10bb7f2846e4422fcb73e45cd8e55b2b728812d770ec60f89e1ff0aa5d0573",
       "TVBO002": "d8983867d092810cb47c65bbdb5ac4b3ec993b76fb5c1fea1a86b7a5a671e6f1",
@@ -7562,19 +7598,19 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "e430dc702f1007c612a9cb01384c0b1706bd7c57bdac5e4371984eb1b0fbf681"
+    "attestation_sha256": "64671732fb18a6b366c1c16dfac30e4708b314a166531d3d03056b9112b8ab01"
   },
   "cobertura": {
     "version": 1,
     "fuente_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
     "filas": 1641,
-    "universo_comercial": 1255,
-    "validados": 1254,
+    "universo_comercial": 1261,
+    "validados": 1260,
     "retenidos": [
       "HUB017"
     ],
     "cantidad_retenidos": 1,
-    "fuera_de_alcance": 386,
+    "fuera_de_alcance": 380,
     "estado": "CON_RETENCIONES"
   },
   "retenciones": {
@@ -7762,6 +7798,20 @@
       "fuente": "Reporte-Inventario.xlsx",
       "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
       "evidencia": "reportes/continuacion-163/base-593.json"
+    },
+    {
+      "skus": [
+        "ADAP105",
+        "CAPT001",
+        "MICR040",
+        "TRIP027",
+        "TRIP029",
+        "HUB031"
+      ],
+      "fecha": "2026-12-17",
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+      "evidencia": "reportes/continuacion-164/base-593.json"
     }
   ],
   "auditoria_cifrada": {
