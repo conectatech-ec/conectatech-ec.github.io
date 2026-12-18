@@ -185,9 +185,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/capt001-capturadora-hdmi-full-hd-60-usb-c/",
-  "fecha_verificacion": "2026-12-18T04:46:14.150509+00:00",
+  "fecha_verificacion": "2026-12-18T05:06:05.483741+00:00",
   "descripcion": "Lleva la señal HDMI de una cámara o consola a tu equipo para grabar o transmitir con OBS. La entrada admite hasta 4K a 30 Hz y el video se captura hasta en Full HD a 60 fps. El adaptador sujeto al cable te permite alternar entre equipos USB-C y USB-A sin llevar una pieza suelta.",
   "descripcion_seo": "Capturadora HDMI con entrada hasta 4K a 30 Hz y captura hasta 1080p a 60 fps. Conexión USB-C y adaptador USB-A para grabar con OBS.",
   "contenido_venta": "Una capturadora HDMI con cable USB-C y adaptador USB-A sujeto al cable.",
@@ -299,7 +299,7 @@
       "solicitado": "CAPT001",
       "sku": "CAPT001",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-18T04:51:39.353Z",
+      "fecha": "2026-12-18T05:07:07.244Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -324,7 +324,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/capt001-capturadora-hdmi-full-hd-60-usb-c/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/capt001-capturadora-hdmi-full-hd-60-usb-c/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/capt001-capturadora-hdmi-full-hd-60-usb-c/",
       "archivo_html": "productos/capt001-capturadora-hdmi-full-hd-60-usb-c/index.html",
       "http": 200,
       "sha256_html": "fd3d88746e5f117bcd97217bfeeb21e3b2da36739cd838a135ccff6912b2b756",
@@ -334,7 +334,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/capt001/CAPT001-r164-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/capt001/CAPT001-r164-01-600.webp?v=e7f36a91206db7d6",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/capt001/CAPT001-r164-01-600.webp?v=e7f36a91206db7d6",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -344,41 +344,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/capt001-capturadora-hdmi-full-hd-60-usb-c/",
+          "url": "https://conectatech-ec.github.io/productos/capt001-capturadora-hdmi-full-hd-60-usb-c/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/capt001/CAPT001-r164-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/capt001/CAPT001-r164-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-164/qa-local/capturas/CAPT001-390.png",
+      "archivo": "reportes/continuacion-164/qa-publica/capturas/CAPT001-390.png",
       "sha256": "741fbcb9c8729f3c497ecba03167513ba0b32a863103544ca45493286e88145d",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-164/qa-local/capturas/CAPT001-1280.png",
+        "archivo": "reportes/continuacion-164/qa-publica/capturas/CAPT001-1280.png",
         "sha256": "04565f11c95adf3ebb2596a2789988d85842de55a21a7029848cb5e657dde645",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-164/http-publicacion.json",
+      "sha256": "67deb8fcb5991533cfcdd83ee590fded12518ccf2eca99b9ee90838cefa6517c"
     }
   },
   "version_comercial": 164
