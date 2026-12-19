@@ -35,7 +35,6 @@
     "no_defectuoso": "A cargo del comprador cuando la devolución sea por su decisión y legalmente proceda."
   },
   "bloqueos": [
-    "Cierre de prueba privada tras corrección de readiness enPR396 y autorización técnica concreta futura; no habilitar ventas para superarCOMPRA_NO_HABILITADA",
     "Apertura posterior: cobertura, tarifa final, días, hora de corte y plazo real del repartidor; capacidad de acreditar reembolsos en7días ya aprobados",
     "Catálogo final porSKU contra fuente593 vigente, publicar selectivamente páginas preparadas y habilitar únicamenteFree_listings tras autorización comercial"
   ],
@@ -130,16 +129,16 @@
     ]
   },
   "verificacion_cuenta_actual": {
-    "fecha": "2026-11-29",
+    "fecha": "2026-12-19",
     "estado": "VERIFICADO_EN_SESION_EMPRESARIAL",
     "cuenta_objetivo": "5874003439",
     "sesion_empresarial_identificada": true,
     "recuento_actual_no_verificado": false,
-    "productos_en_lista": 439,
-    "registros_ultima_actualizacion": 441,
+    "productos_en_lista": 478,
+    "registros_ultima_actualizacion": 478,
     "productos_visibles": 0,
-    "estado_productos_observado": "EN_PROCESO_DE_REVISION",
-    "ultima_actualizacion_fuente": "2026-11-29T10:00:00-05:00",
+    "estado_productos_observado": "478_NO_SE_MUESTRAN_ADAP004_EN_REVISION",
+    "ultima_actualizacion_fuente": "2026-12-19T10:00:00-05:00",
     "dominio_verificado": true,
     "dominio_reclamado": true,
     "incidencias_de_cuenta": 0,
@@ -169,9 +168,9 @@
     "fuente_pais_idioma_procesamiento": "COMPROBADOS",
     "politicas_y_enlaces_borrador": "CONSERVAR_APROBADOS_SIN_PUBLICAR",
     "configuracion_de_devoluciones_en_google": "RECOMENDADA_OPCIONAL; NO CREAR DATOS NO CONFIRMADOS",
-    "datos_tecnicos_feed": "472_PREPARADOS_R21;424_CON_STOCK;48_AGOTADOS;0_DIFERENCIAS_DE_SKU_PRECIO_STOCK;DESTINOS_EXCLUIDOS;FUENTE_VENCIDA;NO_LISTA_FINAL_ELEGIBLE",
+    "datos_tecnicos_feed": "1018 HTTPS, 919 con stock, 99 agotados. Ningún destino habilitado.",
     "publicacion_final": "REQUIERE FUENTE VIGENTE, COMPRA REAL, COBERTURA_CALENDARIO_CONFIRMADOS_Y_AUTORIZACION",
-    "procesamiento_google": "OBSERVADO_30NOV_10H:442_SIN_ERRORES_BASICOS; IMPORTACION_XML_443_POSTERIOR_NO_ACREDITADA"
+    "procesamiento_google": "19/12 10:00, 478 procesados sin problemas de archivo, cero visibles. Lectura anterior a R26."
   },
   "fichas_locales_gratuitas_ec": {
     "disponible_segun_documentacion_oficial": false,
@@ -196,7 +195,7 @@
     "expiry": "2026-12-20T15:26:41Z",
     "start_before_exclusive": "2026-12-20T15:09:41Z",
     "current_official_source": true,
-    "live_reader_status": "R26_PENDIENTE_CONTROL_PRIVADO_CON_AUTORIZACION",
+    "live_reader_status": "R26_VERIFICADO_EN_MEMORIA_ANTES_DE_PUT_Y_EN_RECIBO_SINTETICO",
     "isolated_36_preserved": true,
     "historical_922_conciliations_preserved": true,
     "public_https_equal": true,
@@ -218,17 +217,17 @@
     "publicado": false
   },
   "comprobacion_privada_checkout": {
-    "run": 49725346610,
-    "status": "STORE_RUNTIME_NOT_IDENTIFIED; FOUR_MODULE_RESTORATION_VERIFIED",
-    "receipt_path": "automatizacion/revision-checkout/resultado-49725346610.json",
-    "receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a",
-    "installation_puts": 4,
-    "synthetic_post_attempts": 0,
-    "reversion_puts": 4,
+    "run": 50515257722,
+    "status": "ENSAYO_VERIFICADO_RECUPERACION_VERIFICADA_GITHUB_FAILURE",
+    "receipt_path": "automatizacion/revision-checkout/resultado-50515257722.json",
+    "receipt_sha256": "7c1b54d29c60ad4ebc768fe2d2b0f2cc50fde56cfefff33636810ea70a056bb9",
+    "installation_puts": 5,
+    "synthetic_post_attempts": 1,
+    "reversion_puts": 5,
     "source": {
-      "cutDate": "2026-12-15",
-      "sourceHash": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
-      "sourceGeneratedAt": "2026-12-16T04:54:37.000Z",
+      "cutDate": "2026-12-19",
+      "sourceHash": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+      "sourceGeneratedAt": "2026-12-19T15:31:41.000Z",
       "sourceTimestampBasis": "original_workbook_core",
       "product": {
         "sku": "ADAP004",
@@ -237,26 +236,56 @@
         "pvpCents": 402
       }
     },
-    "error": "STORE_RUNTIME_NOT_IDENTIFIED",
-    "observed_http": 404,
-    "observed_safe_error": "Not found",
+    "error": "ORIGINAL_ADMIN_GATE_NOT_RESTORED",
+    "observed_http": 200,
+    "observed_safe_error": null,
     "restored_original_modules": true,
     "other_modules_and_settings_preserved": true,
     "public_checkout_http": 503,
     "admin_unauthorized_http": 401,
     "private_route_after_reversion_http": 404,
-    "new_orders_created_by_attempt": 0,
+    "new_orders_created_by_attempt": 1,
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
-    "automatic_repeat_permitted": false
+    "automatic_repeat_permitted": false,
+    "receipt_commit": "2ec209c0c1b6d35a66c62531b7f0e591fb15c59f",
+    "observed_http_scope": "POST sintetico",
+    "real_orders": 0,
+    "synthetic_result": {
+      "id": "CT-4822cde6-ec5e-44f6-97cc-dde81fa99080",
+      "quote": 200,
+      "confirm": 201,
+      "admin": 200,
+      "duplicatePrevented": true,
+      "orderCount": 1,
+      "allocation": "cancelled",
+      "sourceHash": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+      "totalCents": 850
+    },
+    "separate_admin_verification": true,
+    "github_conclusion": "failure",
+    "original_status": "BLOCKED",
+    "recovery_checks": [
+      {
+        "phase": "private_route_closure",
+        "code": "ORIGINAL_ADMIN_GATE_NOT_RESTORED",
+        "verified": false
+      },
+      {
+        "phase": "restoration_verified",
+        "verified": true
+      }
+    ],
+    "post_budget_remaining": 0,
+    "remaining_permission": false
   },
   "datos_repartidor_condicionan_ensayo_privado": false,
   "feed_tecnico_preparado": {
-    "commit": "cd0082e1ddeda723e9447ed3ceef3167e354b7c8",
+    "commit": "b994e5d6b6769cae766a5e09142c5008ad2fffd5",
     "source_sha256": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
-    "xml_sha256": "0b048ad5ef8dffd49cceb561023fdc1a49d504d3531869b878fc36a03c10fe2b",
-    "registros": 1006,
-    "disponibles_solo_por_stock": 908,
-    "agotados": 98,
+    "xml_sha256": "3e2c8ae31edead9328801005bcf6ed052cf87d38c240e602d3d3bf7007b1abab",
+    "registros": 1018,
+    "disponibles_solo_por_stock": 919,
+    "agotados": 99,
     "lista_final_elegible": false,
     "publicacion_habilitada": false,
     "Shopping_ads": "EXCLUIDO",
@@ -266,11 +295,11 @@
     "aislados_36_y_restricciones_comerciales_conservados": true,
     "disponibilidad_no_implica_aprobacion_google": true,
     "revision_fuente": 26,
-    "excluidos": 255,
-    "ultima_validacion_acreditada": 50512608463
+    "excluidos": 243,
+    "ultima_validacion_acreditada": 50515410275
   },
   "paquete_apertura_preparado": {
-    "estado": "PREPARADO_CERRADO_POR_ENSAYO_REMOTO_NO_SUPERADO_Y_CONDICIONES_REALES_DE_APERTURA",
+    "estado": "ENSAYO_PRIVADO_COMPLETADO_Y_RESTAURADO_PENDIENTE_CONDICIONES_Y_AUTORIZACION_COMERCIAL",
     "paginas": [
       "/compra/",
       "/garantias/",
@@ -288,26 +317,44 @@
     "precio_envio_total": "MOSTRAR_ANTES_DE_CONFIRMAR",
     "reembolso_7_dias": "PLAZO_YA_APROBADO; CAPACIDAD_OPERATIVA_SOLO_PARA_APERTURA",
     "activacion_google": "SOLO_Free_listings_PARA_LISTA_FINAL_VERIFICADA; Shopping_ads_EXCLUIDO",
-    "costo_adicional_usd": 0
+    "costo_adicional_usd": 0,
+    "ensayo_396": 7871226386,
+    "propuesta_contraentrega_centavos": 500,
+    "tarifa_aprobada": false,
+    "cobertura_requerida": "Códigos postales de 6 dígitos íntegramente atendidos cerca de Multicentro. No prometer cobertura de zonas parciales.",
+    "calendario_requerido": "Días y plazo mínimo y máximo de reparto. El motor empieza a contar desde el día siguiente en Quito. Confirmar recepción hasta fin del día y respetar cierres.",
+    "cierres_conocidos": [
+      "2026-12-25",
+      "2027-01-01"
+    ],
+    "reembolso": "Confirmar capacidad de acreditación al cliente en 7 días calendario desde la recepción del producto o antes si se exige un plazo menor.",
+    "primer_sku_con_ensayo_remoto": "ADAP004",
+    "sku_habilitados": [],
+    "precondicion_fuente": "Validar el corte vigente al abrir. No renovar artificialmente R26."
   },
   "verificacion_fuente_merchant_actual": {
     "account": "5874003439",
     "source_id": "10791678121",
-    "observation_date_quito": "2026-11-30",
+    "observation_date_quito": "2026-12-19",
     "observed_url": "https://merchants.google.com/mc/products/sources/detail?a=5874003439&afmDataSourceId=10791678121&tab=processing",
-    "last_update_quito": "2026-11-30T10:00:00-05:00",
-    "products_updated": 442,
-    "products_source_link": 442,
-    "new_products_reported": 5,
+    "last_update_quito": "2026-12-19T10:00:00-05:00",
+    "products_updated": 478,
+    "products_source_link": 478,
+    "new_products_reported": 122,
     "attributes": "Todos reconocidos",
     "file_issues": "No se han encontrado problemas",
     "source_update_forced": false,
     "configuration_modified": false,
-    "prepared_xml_records": 443,
-    "prepared_xml_source_generated_quito": "2026-11-30T10:09:45-05:00",
+    "prepared_xml_records": 1018,
+    "prepared_xml_source_generated_quito": "2026-12-19T10:31:41-05:00",
     "prepared_xml_import_confirmed": false,
     "individual_google_eligibility_not_newly_verified": true,
-    "observed_at_utc": "2026-11-30T19:20:00Z"
+    "observed_at_utc": null,
+    "scheduled_local_time": "10:00",
+    "automatic_interval_hours": 24,
+    "feed_label": "EC",
+    "source_url": "https://raw.githubusercontent.com/conectatech-ec/conectatech-ec.github.io/feeds/google-merchant-ec/google-merchant/productos-ec.xml",
+    "observed_free_listings_method": true
   },
   "delta_xml_entre_versiones": {
     "previous_feed_commit": "3338ed07534cb5aa7174bdb9cf232f5f9c217cc2",
@@ -378,8 +425,8 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "bloqueos_tecnicos_actuales": [
-    "R26 verificado por HTTPS. Permiso previo consumido. Falta autorización de intervención privada del PR #396. La verificación remota efectiva sigue pendiente.",
-    "Sin habilitación comercial ni aprobación individual acreditada por Google."
+    "Cruzar las exclusiones individuales y los 36 aislados con la lista de compra permitida, sin asumir que disponibilidad técnica equivale a autorización.",
+    "Publicar sólo tras confirmar condiciones de entrega y reembolso. No consta todavía la importación R26 ni la aprobación individual de Google."
   ],
   "actualizacion_20261208": {
     "checkout_publico": false,
@@ -574,13 +621,17 @@
     "automatic_repeat_permitted": false
   },
   "estado_restauracion_final": {
-    "run": 49725346610,
+    "run": 50515257722,
     "all_four_original_modules": true,
     "alex_and_other_modules_preserved": true,
     "settings_preserved": true,
-    "original_runner_commit": "61e3b0a172a067820f0849582387b9150a837621",
+    "original_runner_commit": "8e3b931382b47824e732cd2369918ff45cd8bfd3",
     "public_checkout_closed": true,
-    "cost_usd": 0
+    "cost_usd": 0,
+    "tree_sha": "f14af6dc089e55e5a6e813ee8b1c1204f574fbb1",
+    "primer_control_administrativo_fallido": true,
+    "recuperacion_independiente_verificada": true,
+    "escrituras_adicionales": 0
   },
   "consulta_metadatos_almacenamiento": {
     "run": 48679499929,
@@ -2420,5 +2471,107 @@
     "destinos_google_habilitados": false,
     "importacion_en_cuenta_verificada": false,
     "politicas_sin_cambios": true
+  },
+  "comprobacion_privada_checkout_R23_historico": {
+    "run": 49725346610,
+    "status": "STORE_RUNTIME_NOT_IDENTIFIED; FOUR_MODULE_RESTORATION_VERIFIED",
+    "receipt_path": "automatizacion/revision-checkout/resultado-49725346610.json",
+    "receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a",
+    "installation_puts": 4,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 4,
+    "source": {
+      "cutDate": "2026-12-15",
+      "sourceHash": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
+      "sourceGeneratedAt": "2026-12-16T04:54:37.000Z",
+      "sourceTimestampBasis": "original_workbook_core",
+      "product": {
+        "sku": "ADAP004",
+        "stock": 11,
+        "priceCents": 350,
+        "pvpCents": 402
+      }
+    },
+    "error": "STORE_RUNTIME_NOT_IDENTIFIED",
+    "observed_http": 404,
+    "observed_safe_error": "Not found",
+    "restored_original_modules": true,
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "private_route_after_reversion_http": 404,
+    "new_orders_created_by_attempt": 0,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "automatic_repeat_permitted": false
+  },
+  "estado_restauracion_R23_historico": {
+    "run": 49725346610,
+    "all_four_original_modules": true,
+    "alex_and_other_modules_preserved": true,
+    "settings_preserved": true,
+    "original_runner_commit": "61e3b0a172a067820f0849582387b9150a837621",
+    "public_checkout_closed": true,
+    "cost_usd": 0
+  },
+  "feed_tecnico_R26_previo": {
+    "commit": "cd0082e1ddeda723e9447ed3ceef3167e354b7c8",
+    "source_sha256": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+    "xml_sha256": "0b048ad5ef8dffd49cceb561023fdc1a49d504d3531869b878fc36a03c10fe2b",
+    "registros": 1006,
+    "disponibles_solo_por_stock": 908,
+    "agotados": 98,
+    "lista_final_elegible": false,
+    "publicacion_habilitada": false,
+    "Shopping_ads": "EXCLUIDO",
+    "Free_listings": "EXCLUIDO",
+    "regenerado": true,
+    "agotados_no_habilitables_para_compra": true,
+    "aislados_36_y_restricciones_comerciales_conservados": true,
+    "disponibilidad_no_implica_aprobacion_google": true,
+    "revision_fuente": 26,
+    "excluidos": 255,
+    "ultima_validacion_acreditada": 50512608463
+  },
+  "preparacion_R26_499": {
+    "fuente": "e06b420cfba602be35c62a108843b962e385f111",
+    "codigo": "01fd888e9767aec724b337feafc0d1a341486337",
+    "integracion_selectiva": "60b1653e5efc7681551788d5ef7310e947d43898",
+    "recibo_pr499": 7871275044,
+    "ejecucion": 50515410275,
+    "disparos": 1,
+    "pruebas_generador_codex": 34,
+    "pruebas_conjunto_productor": 35,
+    "origen_web": 1261,
+    "variacion_neta": 12,
+    "altas": 14,
+    "retenidos_nuevos": [
+      "AUDI015",
+      "REL071"
+    ],
+    "sku_comunes_sin_cambios": 1004,
+    "portadas_recuperadas_de_548": 532,
+    "exclusiones": {
+      "publicacion_no_verificada": 12,
+      "producto_no_aprobado": 188,
+      "identidad_portada_pendiente": 3,
+      "publicacion_sin_hash_valido": 16,
+      "fotografia_no_aprobada": 4,
+      "titulo_catalogo_no_coincide": 7,
+      "identidad_pendiente": 4,
+      "sin_contrato": 1,
+      "enlaces_ficha_no_coinciden": 1,
+      "identidad_comercial_restringida": 7
+    },
+    "prioritarios": {
+      "TELF014": "in_stock",
+      "TELF026": "in_stock",
+      "TABL005": "in_stock",
+      "TABL006": "in_stock",
+      "ADAP004": "in_stock"
+    },
+    "coincidencia_inventario_venta_identidad_precio_stock_url_imagen_sha": 919,
+    "xml_url_google_sha256": "3e2c8ae31edead9328801005bcf6ed052cf87d38c240e602d3d3bf7007b1abab",
+    "visible_en_google_verificado_para_R26": false,
+    "autorizados": []
   }
 }
