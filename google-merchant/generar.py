@@ -35,6 +35,60 @@ DIRECTION_SHA = '4c30afbc61df936c41fad0d2f0db677b4cc0b88edb9aba9b6e16eeefc623557
 PRESENTATION = 'exportaciones/catalogo-ventas.json'
 
 
+QA67 = 'reportes/lote-067/qa-publica-recuperada/movil.json'
+QA67_SHA = '8e804a4d717c4667126dae0d509f61545124859d316cfd6562fa7784bcf1eb0a'
+HTTP67 = {'archivo': 'reportes/lote-067/http-publicacion-recuperada.json',
+          'sha256': 'b6e1251059fc78e8bad4105069c0d3425737a1119734cb1c48e547148f340953'}
+
+
+def with_mobile(root, contract):
+    """Join the original public QA by SKU only for the exact historical HTTP report."""
+    checks = contract['validaciones']
+    if 'movil' in checks or checks.get('publicacion_http') != HTTP67:
+        return contract
+    path = root / QA67
+    if path.resolve() != path.absolute() or not path.is_file():
+        return contract
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != QA67_SHA:
+        return contract
+    report = json.loads(raw)
+    rows = [r for r in report['resultados'] if r.get('sku') == contract['sku']]
+    if report['base'] != BASE or len(rows) != 1:
+        return contract
+    row = rows[0]
+    if (row.get('estado') != 'VERIFICADO' or row.get('errores') != [] or row.get('http') != 200
+            or row.get('solicitado') != contract['sku'] or row.get('url_comprobada') != row.get('url')
+            or row.get('sha256_html') != row.get('sha256_html_local')
+            or row.get('url') != contract.get('url_publica') or not row.get('escritorio')
+            or row.get('imagen', {}).get('src') != BASE + contract['imagen_principal']
+            or not row.get('verificaciones') or not all(x is True for x in row['verificaciones'].values())):
+        return contract
+    # publication_verified still requires both PNG hashes, HTTP images and identical HTML.
+    return dict(contract, validaciones=dict(checks, movil=row))
+
+
+def verify_cover_identity(contract, seo, record):
+    """Contrastar la identidad editorial con el contrato que autorizó la foto anterior."""
+    checks = contract['validaciones']
+    identity = checks['identidad']
+    visual = checks.get('revision_visual', {})
+    if (not contract.get('variante') or identity.get('variante_verificado') is not True
+            or (identity.get('marca_verificado') is not True and identity.get('marca_no_declarada') is not True)
+            or (identity.get('modelo_verificado') is not True and identity.get('modelo_no_declarado') is not True)
+            or contract.get('titulo_comercial') != seo.get('nombre')
+            or not contract.get('tipo') or contract['tipo'] != seo.get('tipo')
+            or any(seo.get(field) and seo[field] != contract.get(field) for field in ('marca', 'modelo', 'variante'))
+            or seo.get('fuenteVerificacion') != 'importacion/contratos/' + contract['sku'] + '.json'
+            or local_url(record.get('pagina')) != contract.get('url_publica')):
+        raise ValueError('identidad_portada_pendiente')
+    if (contract.get('derechos_imagen', {}).get('estado') != 'AUTORIZADO'
+            or visual.get('estado') != 'VERIFICADO'
+            or not re.fullmatch('[a-f0-9]{64}', visual.get('sha256_maestro', ''))
+            or visual['sha256_maestro'] != seo['imagenProfesional'].get('sha256_original')):
+        raise ValueError('maestro_portada_no_acreditado')
+
+
 def direction_files(data):
     if hashlib.sha256(data).hexdigest() != DIRECTION_SHA:
         return []
@@ -65,8 +119,11 @@ def published_covers(root):
             return {}
         raw = (root / path).read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
-        for sku, row in json.loads(raw)['productos'].items():
-            if sku in allowed:
+        registry = json.loads(raw)
+        for sku, row in registry['productos'].items():
+            if registry.get('publicacion_verificada') is not True:
+                selected.pop(sku, None)  # Nunca retroceder a una portada anterior del SKU.
+            elif sku in allowed:
                 selected[sku] = (row, view['products'].get(sku, {}).get('approved_media'), path, digest)
     return selected
 
@@ -201,6 +258,9 @@ def materialize_publication_evidence(root):
         if isinstance(evidence, dict) and evidence.get('estado') == 'VERIFICADO':
             continue
         try:
+            if evidence == HTTP67 and 'movil' not in contract['validaciones']:
+                materialize(QA67, source_bytes(QA67))
+                contract = with_mobile(root, contract)
             mobile = contract.get('validaciones', {}).get('movil', {})
             artifacts = [(evidence, ('.json',)), (mobile, ('.png',))]
             if isinstance(mobile, dict) and mobile.get('escritorio'):
@@ -404,6 +464,7 @@ def approved_contract(root, p, o, *, covers=None):
         if not covers or version != info['versiones'].get('1200') or version['url'] != o['imagen']:
             raise ValueError('imagen_no_coincide')
         image, data = replacement(root, sku, version, p['imageUrl'], covers.get(sku))
+        verify_cover_identity(contract, o, covers[sku][0])
         return contract, image, data
     image_bytes = (root / urlsplit(image).path.lstrip('/')).read_bytes()
     if hashlib.sha256(image_bytes).hexdigest() != version.get('sha256'):
@@ -452,7 +513,8 @@ def candidate(root, p, o, slug, master, *, display=None, covers=None):
     title, description = o['nombre'], display.get(sku)
     if not isinstance(description, str) or not description.strip() or len(description) > 5000 or re.search('<[^>]+>', description):
         raise ValueError('descripcion_comercial_no_verificada')
-    publication_verified(root, contract, o.get('galeria') or [o.get('imagenProfesional', {})])
+    publication = with_mobile(root, contract)
+    publication_verified(root, publication, o.get('galeria') or [o.get('imagenProfesional', {})])
     if not master:
         raise ValueError('sin_revision_limitada_corte16')
     price = money(p.get('promo'))
@@ -495,6 +557,8 @@ def candidate(root, p, o, slug, master, *, display=None, covers=None):
             raise ValueError('portada_sin_ficha_o_corte')
         proof['portada_direccion'] = dict(archivo=covers[sku][2], sha256=covers[sku][3],
                                         contrato_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
+    if publication is not contract:
+        proof['qa_publica_recuperada'] = dict(archivo=QA67, sha256=QA67_SHA)
     return row, proof
 
 
