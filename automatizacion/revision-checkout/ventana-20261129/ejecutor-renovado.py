@@ -8,11 +8,11 @@ from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
 
-APPROVED_COMMIT = '565b74cc28421d4a1cb30eb5ae31d42e4108ac00'
-PATCH_SHA = 'a29dee5aa133c4cf17b0487ccc44ae88cce99dcd22fbb11c56b8f17c9612033e'
-SOURCE_SHA = 'bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82'
-EXPIRY = 1797625445  # 2026-12-18T20:24:05Z
-SOURCE_GENERATED = '2026-12-17T20:29:05.000Z'
+APPROVED_COMMIT = '31059bbb448138afd78694a952674f4131daa605'
+PATCH_SHA = '0a8a1fc3f7a60fb37ec1cb9bb277981b0039f13208a51f67b1f9bdc18882b8cb'
+SOURCE_SHA = '9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f'
+EXPIRY = 1797780401  # 2026-12-20T15:26:41Z
+SOURCE_GENERATED = '2026-12-19T15:31:41.000Z'
 BASE = 'https://conectatech-comercial-piloto.conectatech-ecu.workers.dev'
 ROOT = Path(os.environ.get('CHECKOUT_APPROVED_REPO', '.')).resolve()
 OUT = Path(os.environ.get('CHECKOUT_EXECUTION_OUTPUT', 'checkout-pr396-evidence')).resolve()
@@ -163,7 +163,7 @@ def source_preflight(capture,report):
     except Exception: raise Blocked('LIVE_SOURCE_EVALUATION_FAILED') from None
     report['effective_source_preflight']=observed;save(report)
     require(result.returncode==0,observed.get('error','LIVE_SOURCE_EVALUATION_FAILED'))
-    require(observed.get('cutDate')=='2026-12-17' and observed.get('sourceHash')==SOURCE_SHA,
+    require(observed.get('cutDate')=='2026-12-19' and observed.get('sourceHash')==SOURCE_SHA,
         'EFFECTIVE_SOURCE_IDENTITY_MISMATCH')
     from scoped_policy import source_time
     require(source_time(observed.get('sourceGeneratedAt'))==source_time(SOURCE_GENERATED),
