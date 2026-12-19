@@ -67,6 +67,13 @@ class FeedTest(unittest.TestCase):
         self.o['imagen'] = self.contract['imagen_principal'] = old['url']
         self.o['imagenProfesional']['versiones'] = {'1200': old}
         self.contract['url_publica'] = self.schema['offers']['url']
+        self.contract.update(variante='verde', modelo='A', tipo='generico', titulo_comercial=self.p['name'],
+                             derechos_imagen={'estado': 'AUTORIZADO'})
+        self.contract['validaciones']['identidad'].update(variante_verificado=True, modelo_verificado=True,
+                                                         marca_no_declarada=True)
+        self.contract['validaciones']['revision_visual'] = dict(estado='VERIFICADO', sha256_maestro='d' * 64)
+        self.o.update(tipo='generico', fuenteVerificacion='importacion/contratos/TEST1.json')
+        self.o['imagenProfesional']['sha256_original'] = 'd' * 64
         self.p['imageUrl'] = new['url']
         self.schema['image'] = [feed.BASE + new['url']]
         self.master['_sha256_fuente'] = 'a' * 64
@@ -74,6 +81,7 @@ class FeedTest(unittest.TestCase):
         before = copy.deepcopy((self.o, self.contract, self.p))
         row = dict(sku='TEST1', revisado_visual=True, autorizacion='prueba', portada_anterior=old,
                    imagenProfesional=dict(posicion=1, contiene_caja=False, revision_visual=True, versiones=sizes))
+        row['pagina'] = '/productos/test1-producto/'
         media = dict(url=feed.BASE + new['url'], sha256=new['sha256'])
         def resolve(r, m):
             return feed.candidate(self.root, self.p, self.o, 'test1-producto', self.master,
@@ -83,6 +91,15 @@ class FeedTest(unittest.TestCase):
         self.assertEqual(proof['imagen_sha256'], new['sha256'])
         self.assertEqual(item['excluded_destination'], ['Shopping_ads', 'Free_listings'])
         self.assertEqual(before, (self.o, self.contract, self.p))
+        for field in ['variante', 'modelo', 'marca', 'tipo', 'fuenteVerificacion']:
+            with self.assertRaisesRegex(ValueError, 'identidad_portada_pendiente'):
+                feed.verify_cover_identity(self.contract, dict(self.o, **{field: 'otro'}), row)
+        with self.assertRaisesRegex(ValueError, 'maestro_portada_no_acreditado'):
+            feed.verify_cover_identity(self.contract, dict(self.o, imagenProfesional={}), row)
+        with self.assertRaisesRegex(ValueError, 'maestro_portada_no_acreditado'):
+            feed.verify_cover_identity(dict(self.contract, derechos_imagen={}), self.o, row)
+        with self.assertRaisesRegex(ValueError, 'identidad_portada_pendiente'):
+            resolve(dict(row, pagina='/productos/otro/'), media)
         for change in [dict(sku='TEST2'), dict(revisado_visual=False), dict(autorizacion=''),
                        dict(portada_anterior=dict(old, sha256='b' * 64))]:
             with self.assertRaisesRegex(ValueError, 'imagen_no_coincide'):
@@ -98,6 +115,81 @@ class FeedTest(unittest.TestCase):
         (directory / 'new-300.webp').write_bytes(b'wrong variant')
         with self.assertRaisesRegex(ValueError, 'hash_fotografia_no_coincide'):
             resolve(row, media)
+
+    def test_unpublished_revision_blocks_only_its_own_sku_without_fallback(self):
+        source = b"const allowed=new Set(['TEST1','TEST2']);"
+        source += b"const a='importacion/fotografia-publicada/direccion-1-1.json';"
+        source += b"const b='importacion/fotografia-publicada/direccion-1-2.json';"
+        self.addCleanup(setattr, feed, 'DIRECTION_SHA', feed.DIRECTION_SHA)
+        feed.DIRECTION_SHA = hashlib.sha256(source).hexdigest()
+        (self.root / feed.DIRECTION).write_bytes(source)
+        state = dict(fecha_corte='2026-12-19', origen_sha256='a' * 64)
+        sales = dict(presentation_status='PRESENTATION_READY', fecha_corte=state['fecha_corte'],
+                     fuente_sha256=state['origen_sha256'],
+                     presentation=dict(cut_date=state['fecha_corte'], source_sha256=state['origen_sha256'], products={}))
+        first, second = feed.direction_files(source)
+        for name, data in [('datos-593/estado-ultimo-corte.json', state), (feed.PRESENTATION, sales),
+                           (first, dict(publicacion_verificada=True, productos={'TEST1': {}, 'TEST2': {}})),
+                           (second, dict(publicacion_verificada=False, productos={'TEST1': {}}))]:
+            path = self.root / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(json.dumps(data))
+        self.assertEqual(set(feed.published_covers(self.root)), {'TEST2'})
+
+    def mobile_archive(self):
+        self.referenced()
+        checks = self.contract['validaciones']
+        mobile = checks.pop('movil')
+        mobile.update(solicitado='TEST1', http=200, errores=[], url_comprobada=mobile['url'],
+                      verificaciones={'http': True}, sha256_html_local=mobile['sha256_html'],
+                      imagen={'src': feed.BASE + self.contract['imagen_principal']},
+                      escritorio={'archivo': 'reportes/escritorio.png', 'sha256': mobile['sha256']})
+        (self.root / 'reportes/escritorio.png').write_bytes((self.root / mobile['archivo']).read_bytes())
+        self.save()
+        path = self.root / feed.QA67
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(dict(base=feed.BASE, resultados=[mobile])))
+        for key, value in [('QA67_SHA', hashlib.sha256(path.read_bytes()).hexdigest()),
+                           ('HTTP67', checks['publicacion_http'])]:
+            self.addCleanup(setattr, feed, key, getattr(feed, key))
+            setattr(feed, key, value)
+        return path
+
+    def test_archive_reuses_public_artifacts_without_editing_contract(self):
+        path = self.mobile_archive()
+        self.source_commit()
+        for item in (path, self.root / 'reportes/movil.png', self.root / 'reportes/escritorio.png'):
+            item.unlink()
+        result = feed.materialize_publication_evidence(self.root)
+        self.assertEqual(result['rejected_publication'], [])
+        row, proof = self.run_candidate()
+        self.assertEqual(proof['qa_publica_recuperada']['sha256'], feed.QA67_SHA)
+        self.assertEqual(row['excluded_destination'], ['Shopping_ads', 'Free_listings'])
+        self.assertNotIn('movil', json.loads((self.root / 'importacion/contratos/TEST1.json').read_text())['validaciones'])
+        (self.root / 'reportes/escritorio.png').write_bytes(b'modificado')
+        with self.assertRaises(ValueError):
+            self.run_candidate()
+
+    def test_archive_never_overrides_a_different_receipt_or_existing_check(self):
+        path = self.mobile_archive()
+        for patch in [{'movil': {}}, {'publicacion_http': dict(feed.HTTP67, sha256='f' * 64)}]:
+            updated = dict(self.contract, validaciones=dict(self.contract['validaciones'], **patch))
+            self.assertIs(feed.with_mobile(self.root, updated), updated)
+        path.write_bytes(path.read_bytes() + b' ')
+        with self.assertRaisesRegex(ValueError, 'publicacion_sin_hash_valido'):
+            self.run_candidate()
+
+    def test_archive_rejects_duplicate_wrong_or_incomplete_evidence(self):
+        path = self.mobile_archive()
+        row = json.loads(path.read_text())['resultados'][0]
+        for change in [dict(sku='OTRO'), dict(url='http://localhost'), dict(escritorio=None),
+                       dict(imagen={'src': feed.BASE + '/otra.webp'}), dict(verificaciones={'sku': False}),
+                       dict(sha256_html_local='a' * 64), dict(http=503), None]:
+            with self.subTest(change=change):
+                rows = [dict(row, **change)] if change else [row, row]
+                path.write_text(json.dumps(dict(base=feed.BASE, resultados=rows)))
+                feed.QA67_SHA = hashlib.sha256(path.read_bytes()).hexdigest()
+                self.assertIs(feed.with_mobile(self.root, self.contract), self.contract)
 
     def test_commercial_restrictions_preserved(self):
         self.o['reglaSKU'] = {'marcas_excluidas_imagen': ['Yantech']}
