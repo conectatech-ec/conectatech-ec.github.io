@@ -99,8 +99,15 @@ def replacement(root, sku, old, current, approval):
             and media and media.get('url') == local_url(current) and media.get('sha256') == target.get('sha256')):
         raise ValueError('imagen_no_coincide')
     cover_bytes(root, sku, old)
+    # Sólo la portada se envía a Google. La miniatura puede ser 300 × 200.
     for size in ('300', '600'):
-        picture(cover_bytes(root, sku, versions[size]))
+        variant = versions[size]
+        with Image.open(io.BytesIO(cover_bytes(root, sku, variant))) as thumb:
+            if (thumb.format != 'WEBP' or thumb.width != int(size)
+                    or thumb.size != (variant.get('ancho'), variant.get('alto'))
+                    or not 0 < thumb.height <= 1200):
+                raise ValueError('miniatura_no_coincide')
+            thumb.verify()
     data = cover_bytes(root, sku, target)
     picture(data)
     return local_url(current), data

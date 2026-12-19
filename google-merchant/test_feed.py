@@ -57,8 +57,10 @@ class FeedTest(unittest.TestCase):
         directory.mkdir()
         def photo(name, color, size):
             path = directory / (name + '.webp')
-            Image.new('RGB', (size, size), color).save(path)
-            return dict(url='/imagenes/test1/' + path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            height = size * 2 // 3
+            Image.new('RGB', (size, height), color).save(path)
+            return dict(url='/imagenes/test1/' + path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                        ancho=size, alto=height)
         old = photo('old', 'blue', 1200)
         sizes = {str(n): photo('new-' + str(n), 'green', n) for n in [300, 600, 1200]}
         new = sizes['1200']
@@ -87,6 +89,12 @@ class FeedTest(unittest.TestCase):
                 resolve(dict(row, **change), media)
         with self.assertRaisesRegex(ValueError, 'imagen_no_coincide'):
             resolve(row, dict(media, sha256='c' * 64))
+        sizes['300']['alto'] = 300
+        with self.assertRaisesRegex(ValueError, 'miniatura_no_coincide'):
+            resolve(row, media)
+        sizes['300']['alto'] = 200
+        with self.assertRaisesRegex(ValueError, 'fotografia_no_valida'):
+            feed.picture((directory / 'new-300.webp').read_bytes())
         (directory / 'new-300.webp').write_bytes(b'wrong variant')
         with self.assertRaisesRegex(ValueError, 'hash_fotografia_no_coincide'):
             resolve(row, media)
