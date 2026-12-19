@@ -52,6 +52,55 @@ class FeedTest(unittest.TestCase):
         (self.root / 'importacion/contratos/TEST1.json').write_text(json.dumps(self.contract))
         (self.root / 'productos/test1-producto/index.html').write_text('<script type="application/ld+json">' + json.dumps(self.schema) + '</script><div class="price">$12,34</div>')
 
+    def test_direction_approved_replacement_preserves_original_and_destinations(self):
+        directory = self.root / 'imagenes/test1'
+        directory.mkdir()
+        def photo(name, color, size):
+            path = directory / (name + '.webp')
+            Image.new('RGB', (size, size), color).save(path)
+            return dict(url='/imagenes/test1/' + path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        old = photo('old', 'blue', 1200)
+        sizes = {str(n): photo('new-' + str(n), 'green', n) for n in [300, 600, 1200]}
+        new = sizes['1200']
+        self.o['imagen'] = self.contract['imagen_principal'] = old['url']
+        self.o['imagenProfesional']['versiones'] = {'1200': old}
+        self.contract['url_publica'] = self.schema['offers']['url']
+        self.p['imageUrl'] = new['url']
+        self.schema['image'] = [feed.BASE + new['url']]
+        self.master['_sha256_fuente'] = 'a' * 64
+        self.save()
+        before = copy.deepcopy((self.o, self.contract, self.p))
+        row = dict(sku='TEST1', revisado_visual=True, autorizacion='prueba', portada_anterior=old,
+                   imagenProfesional=dict(posicion=1, contiene_caja=False, revision_visual=True, versiones=sizes))
+        media = dict(url=feed.BASE + new['url'], sha256=new['sha256'])
+        def resolve(r, m):
+            return feed.candidate(self.root, self.p, self.o, 'test1-producto', self.master,
+                                  covers={'TEST1': (r, m, 'direccion.json', 'c' * 64)})
+        item, proof = resolve(row, media)
+        self.assertEqual(item['image_link'], media['url'])
+        self.assertEqual(proof['imagen_sha256'], new['sha256'])
+        self.assertEqual(item['excluded_destination'], ['Shopping_ads', 'Free_listings'])
+        self.assertEqual(before, (self.o, self.contract, self.p))
+        for change in [dict(sku='TEST2'), dict(revisado_visual=False), dict(autorizacion=''),
+                       dict(portada_anterior=dict(old, sha256='b' * 64))]:
+            with self.assertRaisesRegex(ValueError, 'imagen_no_coincide'):
+                resolve(dict(row, **change), media)
+        with self.assertRaisesRegex(ValueError, 'imagen_no_coincide'):
+            resolve(row, dict(media, sha256='c' * 64))
+        (directory / 'new-300.webp').write_bytes(b'wrong variant')
+        with self.assertRaisesRegex(ValueError, 'hash_fotografia_no_coincide'):
+            resolve(row, media)
+
+    def test_commercial_restrictions_preserved(self):
+        self.o['reglaSKU'] = {'marcas_excluidas_imagen': ['Yantech']}
+        with self.assertRaisesRegex(ValueError, 'identidad_comercial_restringida'):
+            self.run_candidate()
+        self.o.pop('reglaSKU')
+        self.contract['marca'] = 'STEREN'
+        self.save()
+        with self.assertRaisesRegex(ValueError, 'identidad_comercial_restringida'):
+            self.run_candidate()
+
     def run_candidate(self):
         return feed.candidate(self.root, self.p, self.o, 'test1-producto', self.master)
 

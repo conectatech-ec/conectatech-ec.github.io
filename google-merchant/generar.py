@@ -28,6 +28,84 @@ ET.register_namespace('g', NS)
 PUBLICATION_HELPERS = ('scripts/validar-contrato.py', 'scripts/reglas_sku.py', 'scripts/presentacion_sellada.py', 'scripts/claridad-tecnica-comercial.cjs')
 
 
+# Fotografía de Dirección, mismo orden de sustitución que usa la web.
+# Nunca se ejecuta el controlador ni se modifican el contrato o la galería.
+DIRECTION = 'scripts/fotografia-direccion.cjs'
+DIRECTION_SHA = '4c30afbc61df936c41fad0d2f0db677b4cc0b88edb9aba9b6e16eeefc623557f'
+PRESENTATION = 'exportaciones/catalogo-ventas.json'
+
+
+def direction_files(data):
+    if hashlib.sha256(data).hexdigest() != DIRECTION_SHA:
+        return []
+    return re.findall(r"'(importacion/fotografia-publicada/direccion-[0-9]+-[0-9]+\.json)'", data.decode())
+
+
+def published_covers(root):
+    """Sólo decisiones visuales ya publicadas en la misma revisión de 593."""
+    if not (root / DIRECTION).is_file() or not (root / PRESENTATION).is_file():
+        return {}
+    controller = (root / DIRECTION).read_bytes()
+    paths = direction_files(controller)
+    if not paths:
+        return {}
+    state = json.loads((root / 'datos-593/estado-ultimo-corte.json').read_bytes())
+    sales = json.loads((root / PRESENTATION).read_bytes())
+    view = sales.get('presentation', {})
+    if not (sales.get('presentation_status') == 'PRESENTATION_READY'
+            and view.get('cut_date') == sales.get('fecha_corte') == state['fecha_corte']
+            and view.get('source_sha256') == sales.get('fuente_sha256') == state['origen_sha256']
+            and re.fullmatch('[a-f0-9]{64}', state['origen_sha256'])):
+        return {}
+    allowed = set(re.findall(r"'([A-Za-z0-9_-]+)'", controller.decode().split('const allowed=new Set(')[1].split(');')[0]))
+    selected = {}
+    for path in paths:
+        # No volver a un registro anterior si falta una revisión de Dirección.
+        if not (root / path).is_file():
+            return {}
+        raw = (root / path).read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        for sku, row in json.loads(raw)['productos'].items():
+            if sku in allowed:
+                selected[sku] = (row, view['products'].get(sku, {}).get('approved_media'), path, digest)
+    return selected
+
+
+def cover_bytes(root, sku, version):
+    url = version['url']
+    if not re.fullmatch('/imagenes/' + re.escape(sku.lower()) + '/[A-Za-z0-9_.-]+[.]webp', url):
+        raise ValueError('ruta_portada_no_admitida')
+    path = root / url.lstrip('/')
+    if path.resolve() != path.absolute():
+        raise ValueError('ruta_portada_no_admitida')
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != version['sha256']:
+        raise ValueError('hash_fotografia_no_coincide')
+    return data
+
+
+def replacement(root, sku, old, current, approval):
+    if not approval:
+        raise ValueError('imagen_no_coincide')
+    row, media, path, digest = approval
+    photo = row.get('imagenProfesional') or row.get('portada_conservada_profesional') or {}
+    versions = photo.get('versiones', {})
+    target = versions.get('1200', {})
+    previous = [row['portada_anterior'], *row.get('portadas_previas_autorizadas', [])]
+    if not (row.get('sku') == sku and row.get('revisado_visual') is True and row.get('autorizacion')
+            and any(v.get('url') == old['url'] and v.get('sha256') == old['sha256'] for v in previous)
+            and photo.get('posicion') == 1 and photo.get('contiene_caja') is False and photo.get('revision_visual')
+            and set(versions) == {'1200', '600', '300'} and target.get('url') == current
+            and media and media.get('url') == local_url(current) and media.get('sha256') == target.get('sha256')):
+        raise ValueError('imagen_no_coincide')
+    cover_bytes(root, sku, old)
+    for size in ('300', '600'):
+        picture(cover_bytes(root, sku, versions[size]))
+    data = cover_bytes(root, sku, target)
+    picture(data)
+    return local_url(current), data
+
+
 def publication_reference(root, evidence, suffixes=('.json',)):
     """Accept only hashed report artifacts inside the source checkout."""
     if not isinstance(evidence, dict) or not re.fullmatch(r'[a-f0-9]{64}', str(evidence.get('sha256', ''))):
@@ -90,6 +168,15 @@ def materialize_publication_evidence(root):
         materialize(helper, payload)
     products = json.loads(re.search(r'const products=(\[[\s\S]*?\]);\s*\n', (root / 'index.html').read_text())[1])
     seo = json.loads((root / 'seo-contenido.json').read_text())
+    # Materializar sólo los insumos de lectura del mismo commit de la web.
+    if any(p.get('imageUrl') and p['imageUrl'] != seo.get(p.get('sku'), {}).get('imagen') for p in products):
+        try:
+            controller = source_bytes(DIRECTION)
+            for relative in [DIRECTION, PRESENTATION, *direction_files(controller)]:
+                materialize(relative, source_bytes(relative))
+        except PublicationDataError:
+            pass  # Sin trazabilidad el comparador mantiene la exclusión original.
+    covers = published_covers(root)
     references, rejected = set(), []
     for product in products:
         sku = product.get('sku')
@@ -100,7 +187,7 @@ def materialize_publication_evidence(root):
             continue
         try:
             contract = json.loads(path.read_text())
-            approved_contract(root, product, seo.get(sku, {}))
+            approved_contract(root, product, seo.get(sku, {}), covers=covers)
         except (ValueError, OSError, KeyError, TypeError, AttributeError):
             continue
         evidence = contract.get('validaciones', {}).get('publicacion_http', {})
@@ -267,7 +354,7 @@ def check_page(document, row):
     return obj
 
 
-def approved_contract(root, p, o):
+def approved_contract(root, p, o, *, covers=None):
     sku = p.get('sku')
     if not isinstance(sku, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,50}', sku):
         raise ValueError('sku_no_valido')
@@ -287,18 +374,30 @@ def approved_contract(root, p, o):
         raise ValueError('ficha_o_unidad_pendiente')
     if contract.get('estado_calidad') != 'APROBADO' or contract.get('estado_publicacion') != 'PUBLICADO_VERIFICADO':
         raise ValueError('publicacion_no_verificada')
+    identity_text = ' '.join(str(x) for x in (contract.get('marca'), contract.get('modelo'),
+                                              contract.get('nombre_original'), o.get('nombre'), o.get('descripcion')))
+    if (sku in {'ENCH003', 'FLAS013', 'FLAS014', 'FLAS017', 'FLAS033', 'FOCO004'}
+            or re.search(r'\b(?:ster[eé]n|yan[ -]?tech)\b', identity_text, re.I)
+            or any(re.fullmatch(r'yan[ -]?tech', brand, re.I)
+                   for brand in (o.get('reglaSKU') or {}).get('marcas_excluidas_imagen', []))):
+        raise ValueError('identidad_comercial_restringida')
     title, description = o.get('nombre'), o.get('descripcion')
     if not title or not description or len(title) > 150 or len(description) > 5000 or re.search('<[^>]+>', title + description):
         raise ValueError('texto_incompleto_o_no_valido')
     if p.get('name') != title:
         raise ValueError('titulo_catalogo_no_coincide')
     image = local_url(o.get('imagen'))
-    if not o.get('imagen') or image != local_url(p.get('imageUrl')) or image != local_url(contract.get('imagen_principal')):
+    if not o.get('imagen') or image != local_url(contract.get('imagen_principal')):
         raise ValueError('imagen_no_coincide')
     info = o.get('imagenProfesional', {})
     version = next((v for v in info.get('versiones', {}).values() if local_url(v.get('url')) == image), None)
     if info.get('contiene_caja') is not False or not info.get('revision_visual') or not version:
         raise ValueError('fotografia_no_aprobada')
+    if image != local_url(p.get('imageUrl')):
+        if not covers or version != info['versiones'].get('1200') or version['url'] != o['imagen']:
+            raise ValueError('imagen_no_coincide')
+        image, data = replacement(root, sku, version, p['imageUrl'], covers.get(sku))
+        return contract, image, data
     image_bytes = (root / urlsplit(image).path.lstrip('/')).read_bytes()
     if hashlib.sha256(image_bytes).hexdigest() != version.get('sha256'):
         raise ValueError('hash_fotografia_no_coincide')
@@ -337,8 +436,8 @@ process.stdout.write(JSON.stringify(Object.fromEntries(entries)));
     return copies
 
 
-def candidate(root, p, o, slug, master, *, display=None):
-    contract, image, image_bytes = approved_contract(root, p, o)
+def candidate(root, p, o, slug, master, *, display=None, covers=None):
+    contract, image, image_bytes = approved_contract(root, p, o, covers=covers)
     sku = p['sku']
     cp = root / 'importacion/contratos' / (sku + '.json')
     if display is None:
@@ -382,6 +481,13 @@ def candidate(root, p, o, slug, master, *, display=None):
                  inventario_sha256=master.get('_sha256_fuente'),
                  contrato=str(cp.relative_to(root)), precio_fuente='precio web sin modificar = corte corregido 593.promo_contado = ficha.offers.price = precio visible',
                  html_sha256=hashlib.sha256(document.encode()).hexdigest(), imagen_sha256=hashlib.sha256(image_bytes).hexdigest())
+    if image != local_url(o['imagen']):
+        # El informe HTTP histórico sigue validándose con sus fotos originales.
+        # También exigimos la variante vigente en la ficha y en el GET público.
+        if contract.get('url_publica') != row['link'] or not re.fullmatch('[a-f0-9]{64}', master.get('_sha256_fuente', '')):
+            raise ValueError('portada_sin_ficha_o_corte')
+        proof['portada_direccion'] = dict(archivo=covers[sku][2], sha256=covers[sku][3],
+                                        contrato_sha256=hashlib.sha256(cp.read_bytes()).hexdigest())
     return row, proof
 
 
@@ -443,10 +549,11 @@ def generate(root, out, public=False, inventory=None):
     if len(master) != len(master_rows) or len({p['sku'] for p in products}) != len(products):
         raise ValueError('SKU duplicado; se cancela toda la exportación')
     display = display_descriptions(root, seo)
+    covers = published_covers(root)
     pairs, exclusions = [], []
     for p in sorted(products, key=lambda p: p['sku']):
         try:
-            pairs.append(candidate(root, p, seo.get(p['sku'], {}), urls.get(p['sku']), master.get(p['sku']), display=display))
+            pairs.append(candidate(root, p, seo.get(p['sku'], {}), urls.get(p['sku']), master.get(p['sku']), display=display, covers=covers))
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
             exclusions.append(dict(sku=p['sku'], motivo=str(exc)))
     if public:
