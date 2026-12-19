@@ -181,26 +181,26 @@
     "nota": "Ecuador consta para anuncios de inventario local, no en la lista de fichas locales sin coste; mantener Ads deshabilitado."
   },
   "estado_inventario_checkout": {
-    "cut_date": "2026-12-17",
-    "sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
-    "sequence": 24,
-    "generated_at": "2026-12-17T20:29:05.000Z",
-    "expires_at": "2026-12-18T20:29:05.000Z",
+    "cut_date": "2026-12-19",
+    "sha256": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+    "sequence": 26,
+    "generated_at": "2026-12-19T15:31:41.000Z",
+    "expires_at": "2026-12-20T15:31:41.000Z",
     "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
-    "attestation_sha256": "94d618c177ce818974319274f78430d6db59f9044919c5574c1a4511eaa7afce",
+    "attestation_sha256": "98f7c9d21e0205699c470146d2016efb7728fa418a7882e29a20aaa4dbf59e17",
     "adap004": {
       "stock": 11,
       "promo_centavos": 350,
       "pvp_centavos": 402
     },
-    "expiry": "2026-12-18T20:24:05Z",
-    "start_before_exclusive": "2026-12-18T20:07:05Z",
+    "expiry": "2026-12-20T15:26:41Z",
+    "start_before_exclusive": "2026-12-20T15:09:41Z",
     "current_official_source": true,
-    "live_reader_status": "R24_PENDIENTE_CONTROL_PRIVADO_CON_AUTORIZACION",
+    "live_reader_status": "R26_PENDIENTE_CONTROL_PRIVADO_CON_AUTORIZACION",
     "isolated_36_preserved": true,
     "historical_922_conciliations_preserved": true,
     "public_https_equal": true,
-    "pr396_review": "9b5291d2752fcbbec6d1186054bd687c6671f6b8",
+    "pr396_review": "fe00ca1f945380d9c0b05b519c88168fe13a6a23",
     "held": [
       "HUB017"
     ]
@@ -218,17 +218,17 @@
     "publicado": false
   },
   "comprobacion_privada_checkout": {
-    "run": 48612697994,
+    "run": 49725346610,
     "status": "STORE_RUNTIME_NOT_IDENTIFIED; FOUR_MODULE_RESTORATION_VERIFIED",
-    "receipt_path": "automatizacion/revision-checkout/resultado-48612697994.json",
-    "receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
-    "installation_puts": 3,
+    "receipt_path": "automatizacion/revision-checkout/resultado-49725346610.json",
+    "receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a",
+    "installation_puts": 4,
     "synthetic_post_attempts": 0,
-    "reversion_puts": 3,
+    "reversion_puts": 4,
     "source": {
-      "cutDate": "2026-12-09",
-      "sourceHash": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
-      "sourceGeneratedAt": "2026-12-10T03:14:29.000Z",
+      "cutDate": "2026-12-15",
+      "sourceHash": "7bc845919f4b549461124fb1890bec9e10ac819ae843c89dda4b8aad93ed3578",
+      "sourceGeneratedAt": "2026-12-16T04:54:37.000Z",
       "sourceTimestampBasis": "original_workbook_core",
       "product": {
         "sku": "ADAP004",
@@ -238,8 +238,8 @@
       }
     },
     "error": "STORE_RUNTIME_NOT_IDENTIFIED",
-    "observed_http": 503,
-    "observed_safe_error": "COMPRA_NO_HABILITADA",
+    "observed_http": 404,
+    "observed_safe_error": "Not found",
     "restored_original_modules": true,
     "other_modules_and_settings_preserved": true,
     "public_checkout_http": 503,
@@ -251,12 +251,12 @@
   },
   "datos_repartidor_condicionan_ensayo_privado": false,
   "feed_tecnico_preparado": {
-    "commit": "9173b66ea10eb9f0584b899eee435f99478857f9",
-    "source_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
-    "xml_sha256": "f9dfd4b8ea1cba41937a72228f3c0608d2c61af3c8648ecd025b2dac6abb6ec9",
-    "registros": 478,
-    "disponibles_solo_por_stock": 428,
-    "agotados": 50,
+    "commit": "cd0082e1ddeda723e9447ed3ceef3167e354b7c8",
+    "source_sha256": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+    "xml_sha256": "0b048ad5ef8dffd49cceb561023fdc1a49d504d3531869b878fc36a03c10fe2b",
+    "registros": 1006,
+    "disponibles_solo_por_stock": 908,
+    "agotados": 98,
     "lista_final_elegible": false,
     "publicacion_habilitada": false,
     "Shopping_ads": "EXCLUIDO",
@@ -265,9 +265,9 @@
     "agotados_no_habilitables_para_compra": true,
     "aislados_36_y_restricciones_comerciales_conservados": true,
     "disponibilidad_no_implica_aprobacion_google": true,
-    "revision_fuente": 24,
-    "excluidos": 769,
-    "ultima_validacion_acreditada": 50225955174
+    "revision_fuente": 26,
+    "excluidos": 255,
+    "ultima_validacion_acreditada": 50512608463
   },
   "paquete_apertura_preparado": {
     "estado": "PREPARADO_CERRADO_POR_ENSAYO_REMOTO_NO_SUPERADO_Y_CONDICIONES_REALES_DE_APERTURA",
@@ -378,7 +378,7 @@
     "idempotency_key": "CT_PRIVATE_TEST_20261119_V1"
   },
   "bloqueos_tecnicos_actuales": [
-    "R24 verificado por HTTPS. Permiso previo consumido. Falta autorización de intervención privada del PR #396. La verificación remota efectiva sigue pendiente.",
+    "R26 verificado por HTTPS. Permiso previo consumido. Falta autorización de intervención privada del PR #396. La verificación remota efectiva sigue pendiente.",
     "Sin habilitación comercial ni aprobación individual acreditada por Google."
   ],
   "actualizacion_20261208": {
@@ -574,11 +574,11 @@
     "automatic_repeat_permitted": false
   },
   "estado_restauracion_final": {
-    "run": 48612697994,
+    "run": 49725346610,
     "all_four_original_modules": true,
     "alex_and_other_modules_preserved": true,
     "settings_preserved": true,
-    "original_runner_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
+    "original_runner_commit": "61e3b0a172a067820f0849582387b9150a837621",
     "public_checkout_closed": true,
     "cost_usd": 0
   },
@@ -2253,6 +2253,172 @@
     "importacion_en_cuenta_verificada": false,
     "preparacion_webstore": "Compra cerrada. Los enlaces de ficha solo seleccionan una referencia inequívoca, con precio y stock enteros positivos e imagen. Un enlace retirado no añade un sustituto. La autoridad comercial sigue siendo el catálogo del Worker.",
     "prueba_nueva": "enlace de ficha selecciona únicamente el SKU disponible exacto",
+    "politicas_sin_cambios": true
+  },
+  "estado_inventario_checkout_R24_historico": {
+    "cut_date": "2026-12-17",
+    "sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "sequence": 24,
+    "generated_at": "2026-12-17T20:29:05.000Z",
+    "expires_at": "2026-12-18T20:29:05.000Z",
+    "validator_commit": "79f4e4fb77e30fd3a8a7ebac009cd8204a3b4c95",
+    "attestation_sha256": "94d618c177ce818974319274f78430d6db59f9044919c5574c1a4511eaa7afce",
+    "adap004": {
+      "stock": 11,
+      "promo_centavos": 350,
+      "pvp_centavos": 402
+    },
+    "expiry": "2026-12-18T20:24:05Z",
+    "start_before_exclusive": "2026-12-18T20:07:05Z",
+    "current_official_source": false,
+    "live_reader_status": "R24_PENDIENTE_CONTROL_PRIVADO_CON_AUTORIZACION",
+    "isolated_36_preserved": true,
+    "historical_922_conciliations_preserved": true,
+    "public_https_equal": true,
+    "pr396_review": "9b5291d2752fcbbec6d1186054bd687c6671f6b8",
+    "held": [
+      "HUB017"
+    ]
+  },
+  "comprobacion_privada_checkout_48612697994_historico": {
+    "run": 48612697994,
+    "status": "STORE_RUNTIME_NOT_IDENTIFIED; FOUR_MODULE_RESTORATION_VERIFIED",
+    "receipt_path": "automatizacion/revision-checkout/resultado-48612697994.json",
+    "receipt_sha256": "d34c801b8413250562a1bed1f0079b9cc84edc54d92e84203e83c2b92064dfa4",
+    "installation_puts": 3,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 3,
+    "source": {
+      "cutDate": "2026-12-09",
+      "sourceHash": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+      "sourceGeneratedAt": "2026-12-10T03:14:29.000Z",
+      "sourceTimestampBasis": "original_workbook_core",
+      "product": {
+        "sku": "ADAP004",
+        "stock": 11,
+        "priceCents": 350,
+        "pvpCents": 402
+      }
+    },
+    "error": "STORE_RUNTIME_NOT_IDENTIFIED",
+    "observed_http": 503,
+    "observed_safe_error": "COMPRA_NO_HABILITADA",
+    "restored_original_modules": true,
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "private_route_after_reversion_http": 404,
+    "new_orders_created_by_attempt": 0,
+    "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+    "automatic_repeat_permitted": false
+  },
+  "estado_restauracion_48612697994_historico": {
+    "run": 48612697994,
+    "all_four_original_modules": true,
+    "alex_and_other_modules_preserved": true,
+    "settings_preserved": true,
+    "original_runner_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
+    "public_checkout_closed": true,
+    "cost_usd": 0
+  },
+  "feed_tecnico_R24_historico": {
+    "commit": "9173b66ea10eb9f0584b899eee435f99478857f9",
+    "source_sha256": "bf3af68132a646f89b61e1aecb664047498f6559711588f7c0f105ac40b60f82",
+    "xml_sha256": "f9dfd4b8ea1cba41937a72228f3c0608d2c61af3c8648ecd025b2dac6abb6ec9",
+    "registros": 478,
+    "disponibles_solo_por_stock": 428,
+    "agotados": 50,
+    "lista_final_elegible": false,
+    "publicacion_habilitada": false,
+    "Shopping_ads": "EXCLUIDO",
+    "Free_listings": "EXCLUIDO",
+    "regenerado": true,
+    "agotados_no_habilitables_para_compra": true,
+    "aislados_36_y_restricciones_comerciales_conservados": true,
+    "disponibilidad_no_implica_aprobacion_google": true,
+    "revision_fuente": 24,
+    "excluidos": 769,
+    "ultima_validacion_acreditada": 50225955174
+  },
+  "preparacion_R26_por_causa": {
+    "fecha_corte": "2026-12-19",
+    "sha": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+    "main": "e06b420cfba602be35c62a108843b962e385f111",
+    "actualizacion": "34c7820639385bc0e217a91c4657ba909028f389",
+    "productor": 50512608463,
+    "pruebas_productor": 31,
+    "origen_web": 1261,
+    "exclusiones": {
+      "publicacion_no_verificada": 12,
+      "producto_no_aprobado": 188,
+      "publicacion_sin_hash_valido": 28,
+      "http_publico: HTTP Error 503: Service Unavailable": 2,
+      "fotografia_no_aprobada": 4,
+      "titulo_catalogo_no_coincide": 7,
+      "identidad_pendiente": 4,
+      "fotografia_no_valida": 1,
+      "sin_contrato": 1,
+      "enlaces_ficha_no_coinciden": 1,
+      "identidad_comercial_restringida": 7
+    },
+    "delta_neto_R24": 528,
+    "altas_tecnicas": [
+      "ADAP105",
+      "CAPT001",
+      "DISC010",
+      "DISC011",
+      "HUB031",
+      "MICR040",
+      "TRIP027",
+      "TRIP029"
+    ],
+    "recuperados_R24": {
+      "imagen_no_coincide": 523,
+      "producto_no_aprobado": 1
+    },
+    "retirados_xml": [
+      "SOPO015",
+      "SOPO059",
+      "SOPO060",
+      "TABL004"
+    ],
+    "pendientes_del_grupo_imagen_R24": {
+      "publicacion_sin_hash_valido": 20,
+      "http_publico: HTTP Error 503: Service Unavailable": 1,
+      "fotografia_no_valida": 1,
+      "identidad_comercial_restringida": 3
+    },
+    "pendientes_del_grupo_aprobacion_R24": {
+      "publicacion_no_verificada": 4,
+      "producto_no_aprobado": 188
+    },
+    "prioridad_verificada": {
+      "TELF014": "in_stock",
+      "TELF026": "in_stock",
+      "TABL005": "in_stock",
+      "TABL006": "in_stock",
+      "ADAP004": "in_stock"
+    },
+    "retenido_ausente_de_corte_ventas_y_xml": "HUB017",
+    "discrepancias_precio_o_disponibilidad": 0,
+    "sku_duplicados": 0,
+    "portadas_verificadas_con_contrato_registro_y_sha": 523,
+    "coordinacion_produccion_sku_91": 7870803263,
+    "coordinacion_593_codex_396": 7870753929,
+    "en_espera_de_integracion_editorial_497": "9e23c5466aebf1b9847b4fea87063f59f6dd7b9c",
+    "control_focal_posterior_sin_otra_generacion": {
+      "http_posterior_verificado": [
+        "AUDI049",
+        "TABL004",
+        "HUB016"
+      ],
+      "agotado": "TABL004",
+      "ajuste_miniatura_del_proximo_corte": "8128a5641a5796269779c30ff9820349629f61c2",
+      "incluidos_en_xml_R26": false
+    },
+    "sku_liberados_para_compra": [],
+    "destinos_google_habilitados": false,
+    "importacion_en_cuenta_verificada": false,
     "politicas_sin_cambios": true
   }
 }
