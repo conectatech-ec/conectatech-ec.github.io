@@ -95,28 +95,40 @@ def direction_files(data):
     return re.findall(r"'(importacion/fotografia-publicada/direccion-[0-9]+-[0-9]+\.json)'", data.decode())
 
 
-def published_covers(root):
+def published_covers(root, *, inventory=None):
     """Sólo decisiones visuales ya publicadas en la misma revisión de 593."""
-    if not (root / DIRECTION).is_file() or not (root / PRESENTATION).is_file():
+    # Al preparar el checkout se pueden sondear fuentes opcionales. Al generar
+    # nunca convertir una dependencia común ausente en cientos de bajas de SKU.
+    def unavailable(reason):
+        if inventory is not None:
+            raise SourceIntegrityError(reason)
         return {}
+
+    if not (root / DIRECTION).is_file() or not (root / PRESENTATION).is_file():
+        return unavailable('portadas_fuente_comun_ausente')
     controller = (root / DIRECTION).read_bytes()
     paths = direction_files(controller)
     if not paths:
-        return {}
+        return unavailable('portadas_controlador_no_acreditado')
     state = json.loads((root / 'datos-593/estado-ultimo-corte.json').read_bytes())
     sales = json.loads((root / PRESENTATION).read_bytes())
-    view = sales.get('presentation', {})
+    view = sales.get('presentation') or {}
     if not (sales.get('presentation_status') == 'PRESENTATION_READY'
             and view.get('cut_date') == sales.get('fecha_corte') == state['fecha_corte']
             and view.get('source_sha256') == sales.get('fuente_sha256') == state['origen_sha256']
             and re.fullmatch('[a-f0-9]{64}', state['origen_sha256'])):
-        return {}
+        return unavailable('portadas_presentacion_desfasada')
+    if inventory is not None and (inventory.get('fecha_corte') != state['fecha_corte']
+                                  or inventory.get('sha256_xlsx_privado') != state['origen_sha256']):
+        raise SourceIntegrityError('portadas_inventario_desfasado')
+    if inventory is not None and (not isinstance(view.get('products'), dict) or not view['products']):
+        return unavailable('portadas_presentacion_vacia')
     allowed = set(re.findall(r"'([A-Za-z0-9_-]+)'", controller.decode().split('const allowed=new Set(')[1].split(');')[0]))
     selected = {}
     for path in paths:
         # No volver a un registro anterior si falta una revisión de Dirección.
         if not (root / path).is_file():
-            return {}
+            return unavailable('portadas_registro_incompleto')
         raw = (root / path).read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         registry = json.loads(raw)
@@ -126,6 +138,24 @@ def published_covers(root):
             elif sku in allowed:
                 selected[sku] = (row, view['products'].get(sku, {}).get('approved_media'), path, digest)
     return selected
+
+
+def covers_for_cut(root, products, seo, inventory):
+    changed = {p['sku'] for p in products
+               if seo.get(p['sku'], {}).get('comercialVerificado') is True
+               and seo[p['sku']].get('imagenPendiente') is False
+               and p.get('imageUrl') and seo[p['sku']].get('imagen')
+               and p['imageUrl'] != seo[p['sku']]['imagen']}
+    if not changed:
+        return {}
+    covers = published_covers(root, inventory=inventory)
+    registered = changed.intersection(covers)
+    if not covers:
+        raise SourceIntegrityError('portadas_registro_vacio')
+    media = (covers[sku][1] for sku in registered)
+    if len(registered) > 1 and not any(isinstance(m, dict) and m.get('url') and m.get('sha256') for m in media):
+        raise SourceIntegrityError('portadas_sin_medios_en_presentacion')
+    return covers
 
 
 def cover_bytes(root, sku, version):
@@ -191,6 +221,22 @@ class SourceIntegrityError(ValueError):
 
 class PublicationDataError(ValueError):
     """A source report for one candidate cannot establish publication."""
+
+
+def shared_publication_reports(source_bytes):
+    # Sólo para el par fijado del lote 067. Las capturas individuales siguen
+    # aisladas por SKU y se comprueban con el validador original.
+    def checked(path, expected):
+        try:
+            data = source_bytes(path)
+        except PublicationDataError as exc:
+            raise SourceIntegrityError('informe_comun_067_ausente') from exc
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise SourceIntegrityError('informe_comun_067_modificado')
+        return data
+
+    checked(HTTP67['archivo'], HTTP67['sha256'])
+    return checked(QA67, QA67_SHA)
 
 
 def materialize_publication_evidence(root):
@@ -259,7 +305,7 @@ def materialize_publication_evidence(root):
             continue
         try:
             if evidence == HTTP67 and 'movil' not in contract['validaciones']:
-                materialize(QA67, source_bytes(QA67))
+                materialize(QA67, shared_publication_reports(source_bytes))
                 contract = with_mobile(root, contract)
             mobile = contract.get('validaciones', {}).get('movil', {})
             artifacts = [(evidence, ('.json',)), (mobile, ('.png',))]
@@ -620,13 +666,14 @@ def generate(root, out, public=False, inventory=None):
     if len(master) != len(master_rows) or len({p['sku'] for p in products}) != len(products):
         raise ValueError('SKU duplicado; se cancela toda la exportación')
     display = display_descriptions(root, seo)
-    covers = published_covers(root)
+    covers = covers_for_cut(root, products, seo, inventory_metadata)
     pairs, exclusions = [], []
     for p in sorted(products, key=lambda p: p['sku']):
         try:
             pairs.append(candidate(root, p, seo.get(p['sku'], {}), urls.get(p['sku']), master.get(p['sku']), display=display, covers=covers))
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
             exclusions.append(dict(sku=p['sku'], motivo=str(exc)))
+    local_covers = sum('portada_direccion' in proof for _, proof in pairs)
     if public:
         verified = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
@@ -649,6 +696,11 @@ def generate(root, out, public=False, inventory=None):
                    source_commit=source_commit, validacion='local_y_http_publico' if public else 'local; HTTP público pendiente',
                    inventario_corregido={k: v for k, v in inventory_metadata.items() if k != 'productos'},
                    productos_origen=len(products), incluidos=len(rows), excluidos=len(exclusions),
+                   disponibles=sum(r['availability'] == 'in_stock' for r in rows),
+                   agotados=sum(r['availability'] == 'out_of_stock' for r in rows),
+                   portadas_locales=local_covers,
+                   portadas_incluidas=sum('portada_direccion' in proof for _, proof in pairs),
+                   qa_recuperadas_incluidas=sum('qa_publica_recuperada' in proof for _, proof in pairs),
                    motivos=dict(sorted(Counter(e['motivo'] for e in exclusions).items())),
                    feed_sha256=hashlib.sha256(data).hexdigest(),
                    advertencias=['Stock registrado: no implica inventario en tiempo real.',
