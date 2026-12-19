@@ -93,15 +93,15 @@
     }
   },
   "consumed_counters": {
-    "installation_puts": 4,
-    "synthetic_post_attempts": 0,
-    "reversion_puts": 4
+    "installation_puts": 5,
+    "reversion_puts": 5,
+    "synthetic_post_attempts": 1
   },
   "remaining_installation_authorizations": 0,
   "remaining_specific_reversion_authorizations": 0,
-  "remaining_synthetic_post_budget": 1,
+  "remaining_synthetic_post_budget": 0,
   "automatic_retry_authorized": false,
-  "status": "R26_READY_FOR_SPECIFIC_REVIEW_ONLY",
+  "status": "R26_CONSUMED_SYNTHETIC_VERIFIED_RECOVERY_VERIFIED_JOB_FAILED",
   "authorization_granted": false,
   "artifact_commit": "31059bbb448138afd78694a952674f4131daa605",
   "artifact_parent": "9b5291d2752fcbbec6d1186054bd687c6671f6b8",
@@ -153,7 +153,7 @@
   "expires_at": "2026-12-20T15:26:41Z",
   "expiry_quito": "2026-12-20T10:26:41-05:00",
   "start_before_exclusive_quito": "2026-12-20T10:09:41-05:00",
-  "source_effective_read_scope": "REQUIRED_AUTHENTICATED_IN_MEMORY_BEFORE_PUT; NOT_EXECUTED_IN_REVIEW",
+  "source_effective_read_scope": "R26_AUTHENTICATED_IN_MEMORY_VERIFIED_BEFORE_PUT",
   "publication": {
     "main": "e06b420cfba602be35c62a108843b962e385f111",
     "run": 50505997334,
@@ -210,10 +210,10 @@
     "probe_source_reads": 0,
     "bypasses_existing_host_cleanup_for_probe_only": true,
     "order_window_renewed": false,
-    "new_owner_installation_approval_required": true,
+    "new_owner_installation_approval_required": false,
     "new_installation_permission_created": false,
-    "status": "UNVERIFIED_PENDING_OWNER",
-    "remote_runtime_verified": false,
+    "status": "VERIFIED_AND_RESTORED",
+    "remote_runtime_verified": true,
     "entry_protocol": "CT_PR396_ENTRY_V1",
     "expected_entry_sha256": "7a22ee61123eea8f60f16652ec85be1f43f9a0fdbbf08d5f301f5d5ad79f39f0"
   },
@@ -263,10 +263,56 @@
     "worker_calls": 0
   },
   "public_checkout_enabled": false,
-  "remote_installation_executed": false,
-  "remote_test_completed": false,
-  "synthetic_post_executed": false,
-  "store_runtime_verified": false,
-  "restoration_verified": null,
-  "expected_synthetic_total_cents": 850
+  "remote_installation_executed": true,
+  "remote_test_completed": true,
+  "synthetic_post_executed": true,
+  "store_runtime_verified": true,
+  "restoration_verified": true,
+  "expected_synthetic_total_cents": 850,
+  "execution_receipt": {
+    "review": "fe00ca1f945380d9c0b05b519c88168fe13a6a23",
+    "comment": 7870753929,
+    "execution": "ee192cb7d2476e97353685a022e73a0a9ac0441b",
+    "recovery_commit": "8e3b931382b47824e732cd2369918ff45cd8bfd3",
+    "original_tree_verified": "f14af6dc089e55e5a6e813ee8b1c1204f574fbb1",
+    "run": 50515257722,
+    "job": 155868193551,
+    "github_conclusion": "failure",
+    "receipt": "automatizacion/revision-checkout/resultado-50515257722.json",
+    "receipt_sha256": "7c1b54d29c60ad4ebc768fe2d2b0f2cc50fde56cfefff33636810ea70a056bb9",
+    "artifact_id": 17320822157,
+    "artifact_digest": "sha256:796d0a1355fcdad86333d0aa3ff103325ae32e7e775f0b759969303eb6b8f22f",
+    "original_status": "BLOCKED",
+    "first_closure_error": "ORIGINAL_ADMIN_GATE_NOT_RESTORED",
+    "recovery_checks": [
+      {
+        "phase": "private_route_closure",
+        "code": "ORIGINAL_ADMIN_GATE_NOT_RESTORED",
+        "verified": false
+      },
+      {
+        "phase": "restoration_verified",
+        "verified": true
+      }
+    ],
+    "verified_after_independent_recovery": true,
+    "second_recovery_write": false,
+    "synthetic_result": {
+      "id": "CT-4822cde6-ec5e-44f6-97cc-dde81fa99080",
+      "quote": 200,
+      "confirm": 201,
+      "admin": 200,
+      "duplicatePrevented": true,
+      "orderCount": 1,
+      "allocation": "cancelled",
+      "sourceHash": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+      "totalCents": 850
+    },
+    "separate_admin_verification": true,
+    "automatic_retries_allowed": false,
+    "remaining_executions": 0,
+    "public_closed": true,
+    "admin_protected": true,
+    "temporary_route_removed": true
+  }
 }
