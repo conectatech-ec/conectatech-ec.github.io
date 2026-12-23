@@ -1,8 +1,8 @@
 {
   "version": 1,
   "catalog_id": "1036301566100990",
-  "fecha_corte": "2026-12-21",
-  "fuente_sha256": "8b3fb3c5340ec9ececc7cd1ff01277f10b3ab13bbd193df7dbd0c6c485487b45",
+  "fecha_corte": "2026-12-22",
+  "fuente_sha256": "9ceab3818b8ec39792bffa57e9f4c20c3e09c0218e0dd7d2dd0f50c8797c42a9",
   "fuente_categorias": "index.html: categoriaComercial || categoryFamilies[category] || Hogar y Accesorios",
   "groups": [
     {
@@ -30,6 +30,7 @@
       },
       "sku": [
         "TELF001",
+        "TELF002",
         "TELF005",
         "TELF008",
         "TELF011",
@@ -44,7 +45,8 @@
         "TELF027",
         "TELF034",
         "TELF037",
-        "TELF038"
+        "TELF038",
+        "TELF039"
       ],
       "prioridad": 1,
       "ordered_sku": [
@@ -63,7 +65,9 @@
         "TELF017",
         "TELF038",
         "TELF005",
-        "TELF037"
+        "TELF002",
+        "TELF037",
+        "TELF039"
       ],
       "featured_sku": [
         "TELF018",
@@ -100,14 +104,14 @@
       "prioridad": 2,
       "ordered_sku": [
         "TABL001",
-        "TABL005",
         "TABL006",
+        "TABL005",
         "TABL007"
       ],
       "featured_sku": [
         "TABL001",
-        "TABL005",
-        "TABL006"
+        "TABL006",
+        "TABL005"
       ]
     },
     {
@@ -319,7 +323,6 @@
         "TARJ003",
         "TARJ004",
         "TARJ005",
-        "TARJ007",
         "TARJ010",
         "TARJ012",
         "TARJ014",
@@ -358,7 +361,6 @@
         "FLAS032",
         "FLAS037",
         "TARJ005",
-        "TARJ007",
         "CASE002",
         "CASE005",
         "TARJ014",
@@ -575,7 +577,6 @@
         "AUDI073",
         "AUDI015",
         "AUDI053",
-        "AUDI100",
         "AUDI088",
         "AUDI130",
         "AUDI139",
@@ -617,6 +618,7 @@
         "PARL002",
         "AUDI122",
         "REPR001",
+        "AUDI100",
         "MICR33",
         "RADI001",
         "AUDI127",
@@ -848,7 +850,6 @@
         "POWE017",
         "POWE018",
         "POWE020",
-        "POWE022",
         "REGL001",
         "UPS001",
         "UPS002"
@@ -993,7 +994,6 @@
         "CARG055",
         "CARG070",
         "POWE018",
-        "POWE022",
         "CARG058",
         "ESTAB006",
         "CARG059",
@@ -1186,7 +1186,6 @@
         "PROY001",
         "PROY006",
         "TVBO002",
-        "TVBO004",
         "TVBO005",
         "TVBO006",
         "TVBO007",
@@ -1201,7 +1200,6 @@
         "CONT001",
         "CONT004",
         "TVBO002",
-        "TVBO004",
         "TVBO006",
         "PROY001",
         "TVBO005",
@@ -1997,19 +1995,19 @@
         "SOPO001",
         "SOPO002",
         "SOPO028",
-        "SOPO019",
         "STYL001",
         "SOPO030",
-        "SOPO060",
         "SOPO040",
         "SOPO041",
         "SOPO029",
         "SOPO036",
+        "SOPO019",
         "SOPO012",
         "SOPO007",
         "STYL004",
         "SOPO057",
         "SOPO014",
+        "SOPO060",
         "SOPO027",
         "SOPO061",
         "STYL003",
@@ -2149,7 +2147,6 @@
         "TERM001",
         "TOMA001",
         "TRIP026",
-        "VENT001",
         "VENT003",
         "VENT006",
         "VENT008"
@@ -2174,7 +2171,6 @@
         "AROD03",
         "ADAP095",
         "COBE010",
-        "VENT001",
         "VENT003",
         "CABL171",
         "GRAM003",
@@ -2430,9 +2426,9 @@
         "JUGU172",
         "JUGU080",
         "JUGU043",
-        "JUGU091",
         "JUGU092",
         "JUGU143",
+        "JUGU091",
         "JUGU051",
         "BAL002",
         "JUGU109",
@@ -2447,25 +2443,23 @@
         "JUGU150",
         "JUGU164",
         "JUGU036",
-        "JUGU081",
         "JUGU088",
         "JUGU121",
-        "JUGU142",
         "JUGU165",
         "JUGU072",
         "JUGU076",
         "JUGU093",
         "JUGU042",
         "JUGU082",
-        "JUGU115",
         "JUGU108",
         "JUGU112",
-        "JUGU141",
         "JUGU087",
+        "JUGU081",
         "JUGU133",
         "JUGU097",
         "JUGU152",
         "JUGU160",
+        "JUGU142",
         "JUGU110",
         "JUGU007",
         "JUGU139",
@@ -2479,12 +2473,14 @@
         "JUGU041",
         "JUGU168",
         "JUGU163",
+        "JUGU115",
         "JUGU101",
         "JUGU175",
         "JUGU149",
         "JUGU069",
         "JUGU169",
         "JUGU018",
+        "JUGU141",
         "JUGU061",
         "JUGU174",
         "JUGU105",
@@ -2638,6 +2634,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "TVBO004",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "TABL004",
       "motivo": "AGOTADO"
     },
@@ -2662,6 +2662,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "TARJ007",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "TELF023",
       "motivo": "AGOTADO"
     },
@@ -2683,10 +2687,6 @@
     },
     {
       "sku": "TELF025",
-      "motivo": "AGOTADO"
-    },
-    {
-      "sku": "TELF002",
       "motivo": "AGOTADO"
     },
     {
@@ -2982,6 +2982,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "VENT001",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "WEBC004",
       "motivo": "AGOTADO"
     },
@@ -3030,6 +3034,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "POWE022",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "AUDI133",
       "motivo": "AGOTADO"
     },
@@ -3040,10 +3048,6 @@
     {
       "sku": "JUGU178",
       "motivo": "AGOTADO"
-    },
-    {
-      "sku": "TELF039",
-      "motivo": "AGOTADO"
     }
   ],
   "prioridad_colecciones_whatsapp_verificada": false,
@@ -3052,7 +3056,7 @@
   "colecciones_whatsapp_verificadas": false,
   "cobertura": {
     "version": 1,
-    "fuente_sha256": "8b3fb3c5340ec9ececc7cd1ff01277f10b3ab13bbd193df7dbd0c6c485487b45",
+    "fuente_sha256": "9ceab3818b8ec39792bffa57e9f4c20c3e09c0218e0dd7d2dd0f50c8797c42a9",
     "filas": 1643,
     "universo_comercial": 1267,
     "validados": 1265,
