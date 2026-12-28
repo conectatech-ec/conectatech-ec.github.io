@@ -88,7 +88,9 @@
     document.documentElement.style.setProperty('--pw-season',theme.acento);
     document.documentElement.style.setProperty('--pw-season-secondary',theme.secundario);
     if(brandCampaign&&brandCampaign.dataset.tema!==theme.id){
-      const art=theme.id==='navidad'
+      const art=theme.id==='ano-nuevo'
+        ?{src:'/assets/presentacion-web/fin-ano-marca-dorada.webp',size:512,label:'Fin de Año y Año Nuevo en CONECTATECH'}
+        :theme.id==='navidad'
         ?{src:'/assets/presentacion-web/navidad-marca-realista-20261129.webp',size:512,label:'Navidad en CONECTATECH: regalos por tus compras'}
         :theme.id==='black-month'?{src:'/assets/presentacion-web/black-month-emblema-negro-dorado-rojo-20261103.webp',size:1254,label:'Black Month: regalos por tus compras'}:null;
       brandCampaign.dataset.tema=theme.id;
@@ -99,12 +101,19 @@
     if(copy&&heading&&intro&&originalHeroCopy){
       const blackFriday=theme.id==='black-friday'||theme.id==='black-month';
       const christmas=theme.id==='navidad';
+      const newYear=theme.id==='ano-nuevo';
       copy.querySelector('span.pw-season-label')?.remove();
       heading.classList.toggle('pw-bf-title',blackFriday);intro.classList.toggle('pw-bf-intro',blackFriday);
       heading.classList.toggle('pw-christmas-title',christmas);intro.classList.toggle('pw-christmas-intro',christmas);
+      heading.classList.toggle('pw-newyear-title',newYear);intro.classList.toggle('pw-newyear-intro',newYear);
       if(blackFriday){
         heading.setAttribute('data-pw-season-name','');
         intro.innerHTML='<strong>Tu próximo favorito está aquí.</strong><span>Consulta su Promo Contado y compra con asesoría por WhatsApp.</span>';
+      }else if(newYear){
+        heading.removeAttribute('data-pw-season-name');
+        heading.insertAdjacentHTML('beforebegin','<span class="pw-season-label" data-pw-season-name></span>');
+        heading.innerHTML='Un nuevo año.<strong>Más conectados.</strong>';
+        intro.innerHTML='<strong>Estrena nuevas posibilidades.</strong><span>Encuentra tu próxima tecnología, consulta su Promo Contado y compra con asesoría por WhatsApp.</span>';
       }else if(christmas){
         heading.removeAttribute('data-pw-season-name');
         heading.innerHTML='Esta Navidad,<strong>regala conexión.</strong>';

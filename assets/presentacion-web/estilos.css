@@ -666,3 +666,51 @@ footer.pw-footer{padding:40px 24px 18px;text-align:left;font-family:var(--ct-fon
 @media(max-width:900px){[data-ct-temporada=navidad] .pw-hero{background-size:100% 100%,auto 540px;background-position:center,right top}[data-ct-temporada=navidad] .pw-hero .pw-christmas-title{font-size:49px;max-width:620px}}
 @media(max-width:600px){[data-ct-temporada=navidad] .pw-hero{background-image:linear-gradient(90deg,#031c1c8c,#031c1c66),url('./navidad-escenario.svg');background-size:100% 100%,auto 430px}[data-ct-temporada=navidad] .pw-hero .pw-christmas-title{font-size:37px;letter-spacing:-1.25px}[data-ct-temporada=navidad] .pw-hero .pw-christmas-intro{font-size:11px}[data-ct-temporada=navidad] .pw-christmas-intro strong{font-size:14px}}
 @media(max-width:359px){[data-ct-temporada=navidad] .pw-hero .pw-christmas-title{font-size:32px;letter-spacing:-1px}}
+
+/* Fin de Año / Año Nuevo: negro y oro, fuegos estáticos y producto protagonista. */
+[data-ct-temporada=ano-nuevo] .pw-hero{background:linear-gradient(90deg,#070809bd,transparent 75%),url('./fin-ano-escenario-dorado.webp') center 24%/cover no-repeat,#090a0c;border-color:#c5a36599;box-shadow:0 16px 38px #0b0b1029,inset 0 1px 0 #f4dcaa33}
+[data-ct-temporada=ano-nuevo] .pw-hero:before{height:2px;background:linear-gradient(90deg,#6f5429,#f5dfa5 48%,#a7813d)}
+[data-ct-temporada=ano-nuevo] .pw-hero:after{display:none}
+[data-ct-temporada=ano-nuevo] .pw-hero .eyebrow{color:#dbd1b7;letter-spacing:1.3px}
+[data-ct-temporada=ano-nuevo] .pw-hero .pw-season-label{display:inline-flex!important;margin:18px 0 0;padding:8px 12px;background:#171510b3;border-color:#c7a4697a;border-radius:6px;color:#f0d79d;font-size:9px;letter-spacing:1.7px;text-transform:uppercase}
+[data-ct-temporada=ano-nuevo] .pw-season-label:before{background:#ecd199;box-shadow:none;width:4px;height:4px}
+[data-ct-temporada=ano-nuevo] .pw-hero .pw-newyear-title{font-size:clamp(38px,4.2vw,59px);line-height:1.12;letter-spacing:-1.9px;max-width:530px;margin:18px 0;color:#fffaf0;text-wrap:initial;text-shadow:0 4px 18px #0007}
+[data-ct-temporada=ano-nuevo] .pw-newyear-title strong{display:block;color:#f1d59a;text-shadow:0 1px 0 #fff0c5,0 3px 0 #98713b,0 8px 20px #0007}
+[data-ct-temporada=ano-nuevo] .pw-hero .pw-newyear-intro{color:#e3dfd5;max-width:395px;font-size:12px;line-height:1.85}
+[data-ct-temporada=ano-nuevo] .pw-newyear-intro strong{display:block;margin-bottom:6px;color:#fff3d8;font-size:16px;line-height:1.5;font-weight:650}
+[data-ct-temporada=ano-nuevo] .pw-hero .ct-hero-secondary{color:#f2e3c5;border-color:#be9d625e;background:#14110da1}
+[data-ct-temporada=ano-nuevo] .pw-hero .ct-hero-proof{color:#e2d3b4}
+[data-ct-temporada=ano-nuevo] .pw-showcase-heading{color:#f5dfaf;text-shadow:0 2px 6px #000b}
+[data-ct-temporada=ano-nuevo] .pw-slide{background:linear-gradient(120deg,#181817ef,#0b1013f2);border-color:#c4a26194;box-shadow:0 16px 30px #0006,inset 0 1px 0 #f0d49c26}
+[data-ct-temporada=ano-nuevo] .pw-slide-photo{border:1px solid #ddc18b;box-shadow:0 3px 0 #b39150,0 7px 0 #51412b,0 15px 24px #0007}
+[data-ct-temporada=ano-nuevo] .pw-slide-prices>span{color:#e9d9b7}
+[data-ct-temporada=ano-nuevo] .pw-slide-prices strong{color:#f5dba1}
+[data-ct-temporada=ano-nuevo] .pw-slide-link{border-color:#c3a16870;background:#ffffff05}
+[data-ct-temporada=ano-nuevo] .pw-carousel-controls button{border-color:#cfb57966;background:#0f1114d9}
+[data-ct-temporada=ano-nuevo] .pw-carousel-dots button[aria-pressed=true] span{background:#efd59c}
+/* Misma geometría y esfera original; el adorno se coloca detrás de la marca. */
+[data-ct-temporada=ano-nuevo] header .brandrow{padding-bottom:calc(var(--pw-logo-size) * .32)}
+[data-ct-temporada=ano-nuevo] .pw-brand-campaign{display:block;left:calc(var(--pw-logo-size) * -.16);top:calc(50% - var(--pw-logo-size) * .82);width:calc(var(--pw-logo-size) * 1.32);height:calc(var(--pw-logo-size) * 1.32);mask-image:none;z-index:1}
+[data-ct-temporada=ano-nuevo] .pw-daily-featured{border-color:#b79658;background:radial-gradient(ellipse at 85% 0,#b68b3926,transparent 65%),linear-gradient(120deg,#0c0e12,#22211e 60%,#101719);box-shadow:0 14px 34px #0d101626,inset 0 0 0 1px #e0be7929}
+[data-ct-temporada=ano-nuevo] .pw-featured-heading>p{color:#e8ddc8}
+[data-ct-temporada=ano-nuevo] .pw-featured-heading>a{background:#ffffff06;color:#f4dfad;border-color:#c4a46780}
+[data-ct-temporada=ano-nuevo] .pw-daily-featured .pw-featured-card .promo{color:#79541c}
+[data-ct-temporada=ano-nuevo] .pw-daily-featured .pw-featured-card .promo-badge{color:#79541c}
+[data-ct-temporada=ano-nuevo] .pw-catalog-frame{background:radial-gradient(ellipse at 100% 0,#a78b4821,transparent 50%),linear-gradient(115deg,#10161d,#18252c 65%,#192c26);border-color:#9f8553;box-shadow:0 12px 32px #10151a24}
+[data-ct-temporada=ano-nuevo] .pw-catalog-frame:before{background:linear-gradient(90deg,#8a6b35,#efdbac 60%,#ae8944)}
+/* La promoción conserva su formato compacto y el banner original sin adornos añadidos. */
+[data-ct-temporada=ano-nuevo] .pw-campaign.pw-campaign--compact{background:#111113;border-color:#b99c65}
+[data-ct-temporada=ano-nuevo] .pw-campaign.pw-campaign--compact .pw-campaign-heading{background:linear-gradient(110deg,#171717,#29241b);border-bottom-color:#b89a5b45}
+[data-ct-temporada=ano-nuevo] .pw-campaign.pw-campaign--compact .pw-campaign-content{background:radial-gradient(ellipse at 50% 0,#ab853325,transparent 70%),linear-gradient(120deg,#1e1b18,#0d0e11)}
+[data-ct-temporada=ano-nuevo] .pw-campaign.pw-campaign--compact .pw-banner-open>span{background:#171512;color:#f0dec0}
+@media(max-width:900px){
+ [data-ct-temporada=ano-nuevo] .pw-hero{background-position:center,78% top;background-size:100% 100%,auto 680px}
+ [data-ct-temporada=ano-nuevo] .pw-hero .pw-newyear-title{font-size:49px;max-width:620px}
+}
+@media(max-width:600px){
+ [data-ct-temporada=ano-nuevo] .pw-hero{background-image:linear-gradient(90deg,#070809c4,#0708097a 55%,#0708093d),url('./fin-ano-escenario-dorado.webp');background-size:100% 100%,auto 600px;background-position:center,73% top}
+ [data-ct-temporada=ano-nuevo] .pw-hero .pw-season-label{margin-top:13px;padding:7px 10px;font-size:8px;letter-spacing:1.25px}
+ [data-ct-temporada=ano-nuevo] .pw-hero .pw-newyear-title{font-size:clamp(31px,8.8vw,40px);letter-spacing:-1.25px;margin:16px 0}
+ [data-ct-temporada=ano-nuevo] .pw-hero .pw-newyear-intro{font-size:11px}
+ [data-ct-temporada=ano-nuevo] .pw-newyear-intro strong{font-size:14px}
+}
