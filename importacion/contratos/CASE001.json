@@ -177,9 +177,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/case001-case-aluminio-sata-2-5-usb-3/",
-  "fecha_verificacion": "2026-12-18T05:10:03.913173+00:00",
+  "fecha_verificacion": "2026-12-18T05:25:17.136191+00:00",
   "descripcion": "Aprovecha el disco SATA de 2,5″ que retiraste de tu laptop para guardar copias de tus archivos. La carcasa de aluminio lo convierte en una unidad externa que puedes conectar por USB. Verifica el tamaño de tu disco antes de elegir el case.",
   "descripcion_seo": "Case negro de aluminio con interfaz USB 3.0 para convertir una unidad SATA de 2,5″ en almacenamiento externo.",
   "contenido_venta": "Una carcasa externa para disco SATA de 2,5″. El disco se adquiere por separado.",
@@ -290,7 +290,7 @@
       "solicitado": "CASE001",
       "sku": "CASE001",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-18T05:12:15.159Z",
+      "fecha": "2026-12-18T05:26:16.091Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -315,7 +315,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/case001-case-aluminio-sata-2-5-usb-3/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/case001-case-aluminio-sata-2-5-usb-3/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/case001-case-aluminio-sata-2-5-usb-3/",
       "archivo_html": "productos/case001-case-aluminio-sata-2-5-usb-3/index.html",
       "http": 200,
       "sha256_html": "d6c0dbe52650638f1c1d31c60f386cd1de2dfda51c5515f66d152c1c6680b16d",
@@ -325,7 +325,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/case001/CASE001-r165-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/case001/CASE001-r165-01-600.webp?v=a96e6d447bd98639",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/case001/CASE001-r165-01-600.webp?v=a96e6d447bd98639",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -335,41 +335,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/case001-case-aluminio-sata-2-5-usb-3/",
+          "url": "https://conectatech-ec.github.io/productos/case001-case-aluminio-sata-2-5-usb-3/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/case001/CASE001-r165-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/case001/CASE001-r165-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-165/qa-local/capturas/CASE001-390.png",
+      "archivo": "reportes/continuacion-165/qa-publica/capturas/CASE001-390.png",
       "sha256": "13a8c89ff7c56ecfe99b440eb70d47d5c6ac29608f4c5ec54d76e99b0b0f683b",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-165/qa-local/capturas/CASE001-1280.png",
+        "archivo": "reportes/continuacion-165/qa-publica/capturas/CASE001-1280.png",
         "sha256": "34f3462f6d1ac999bdcee0c758085756aadbbdc3dd735ebf607ac0db15cb8b9a",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-165/http-publicacion.json",
+      "sha256": "872258ae5c2bb7f403dafdb6ea575bbced2f01c2ff99f2c4f104ed2662fdeedb"
     }
   },
   "version_comercial": 165
