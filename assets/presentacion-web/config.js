@@ -1,5 +1,5 @@
 /* PRESENTACIÓN WEB. Una sola opción cambia el ambiente de toda la portada.
-   tema: automatico | identidad | halloween | black-month | black-friday | navidad.
+   tema: automatico | identidad | halloween | black-month | black-friday | navidad | ano-nuevo.
    No contiene precios ni inventario. Lee los productos publicados en la tienda. */
 window.CONECTATECH_PRESENTACION = {
   version: 2,
@@ -44,7 +44,8 @@ window.CONECTATECH_PRESENTACION = {
   calendario: [
     { desde: '10-01', hasta: '10-31', tema: 'halloween' },
     { desde: '11-01', hasta: '11-28', tema: 'black-month' },
-    { desde: '11-29', hasta: '12-31', tema: 'navidad' }
+    { desde: '11-29', hasta: '12-25', tema: 'navidad' },
+    { desde: '12-26', hasta: '01-06', tema: 'ano-nuevo' }
   ],
   blackFridayAutomatico: false,
   temas: {
@@ -52,6 +53,7 @@ window.CONECTATECH_PRESENTACION = {
     halloween: { nombre: 'Edición Halloween', acento: '#ffae43', secundario: '#ac87ff' },
     'black-month': { nombre: 'Black Month', acento: '#e8cb84', secundario: '#8bd12f' },
     'black-friday': { nombre: 'Black Friday', acento: '#e8cb84', secundario: '#8bd12f' },
-    navidad: { nombre: 'Navidad CONECTATECH', acento: '#f1d496', secundario: '#cc3449' }
+    navidad: { nombre: 'Navidad CONECTATECH', acento: '#f1d496', secundario: '#cc3449' },
+    'ano-nuevo': { nombre: 'Fin de Año · Año Nuevo', acento: '#e8ca87', secundario: '#ba9854' }
   }
 };
