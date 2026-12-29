@@ -185,9 +185,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/mous051-mouse-inalambrico-monster-silencioso/",
-  "fecha_verificacion": "2026-12-29T03:15:54.205078+00:00",
+  "fecha_verificacion": "2026-12-29T03:50:10.927290+00:00",
   "descripcion": "Elige entre tres niveles de sensibilidad para ajustar el movimiento del puntero. Los botones laterales quedan al alcance del pulgar y el clic silencioso es práctico en espacios compartidos.",
   "descripcion_seo": "Mouse inalámbrico Monster con clic silencioso, seis botones y sensibilidad ajustable entre 800, 1200 y 1600 DPI.",
   "contenido_venta": "Un mouse inalámbrico Monster de seis botones.",
@@ -284,7 +284,7 @@
       "solicitado": "MOUS051",
       "sku": "MOUS051",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-29T03:21:20.464Z",
+      "fecha": "2026-12-29T03:53:20.991Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -309,7 +309,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/mous051-mouse-inalambrico-monster-silencioso/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/mous051-mouse-inalambrico-monster-silencioso/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/mous051-mouse-inalambrico-monster-silencioso/",
       "archivo_html": "productos/mous051-mouse-inalambrico-monster-silencioso/index.html",
       "http": 200,
       "sha256_html": "40eec0dc45387b4a04744ff1dfb4140c6c71a2ca6f33987c219c86d5c8909ca6",
@@ -319,7 +319,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/mous051/MOUS051-r169-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/mous051/MOUS051-r169-01-600.webp?v=d50403a064e82ced",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/mous051/MOUS051-r169-01-600.webp?v=d50403a064e82ced",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -329,41 +329,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/mous051-mouse-inalambrico-monster-silencioso/",
+          "url": "https://conectatech-ec.github.io/productos/mous051-mouse-inalambrico-monster-silencioso/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/mous051/MOUS051-r169-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/mous051/MOUS051-r169-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-169/qa-local/capturas/MOUS051-390.png",
+      "archivo": "reportes/continuacion-169/qa-publica/capturas/MOUS051-390.png",
       "sha256": "5b4b3389ee9f0cee84651d2675335eafafc7ef8083b63375c6f5a73679e2dcef",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-169/qa-local/capturas/MOUS051-1280.png",
+        "archivo": "reportes/continuacion-169/qa-publica/capturas/MOUS051-1280.png",
         "sha256": "da4f7c8be8b31893720613fd62e5793168bc6e2a6ea74faa02fa1fd9ed366b88",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-169/http-publicacion.json",
+      "sha256": "1747e8acdc8cd72362b6172a998ae64cd5b590421a8e4e1369d05bc817b5e3ee"
     }
   },
   "version_comercial": 169
