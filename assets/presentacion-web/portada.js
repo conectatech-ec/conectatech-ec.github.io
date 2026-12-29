@@ -210,13 +210,16 @@
     featuredSection.hidden=!items.length;
     featured.innerHTML=items.map(p=>`<article class="featured-card pw-featured-card" data-sku="${escape(p.sku)}"><a class="product-img product-link" href="${escape(productHref(p))}" aria-label="Ver ${escape(p.name)}">${productImage(p)}</a><div class="pw-featured-content"><div class="cat">${escape(p.commercialCategory||p.category)}</div>${window.CONECTATECH_TITULOS_PRO?.nameHTML(p,productHref(p))||`<a class="name product-link" href="${escape(productHref(p))}">${escape(p.name)}</a>`}${statusHTML(availabilityFor(p))}<div class="pw-featured-commerce"><div class="promo-badge">PROMO CONTADO</div><div class="promo">${money(p.promo)}</div><div class="pvp">PVP ${money(p.pvp)}</div><a class="wa" href="${escape(availabilityContact(p))}" target="_blank" rel="noopener" aria-label="Consultar ${escape(p.name)} por WhatsApp">Consultar por WhatsApp</a><a class="pw-featured-detail" href="${escape(productHref(p))}">Ver ficha <span aria-hidden="true">→</span></a></div></div></article>`).join('');
   }
+  // La vitrina y los destacados requieren saldo positivo en 593.
+  // El catálogo conserva los pedidos autorizados con su disponibilidad real.
+  const dailyEligible=p=>eligible(p)&&p.stock>0;
   function refreshSelection(){
-    const date=calendar.fechaLocal(new Date(),config.zonaHoraria),rotationOptions={...config.rotacionDiaria,...(commercialPriority?config.prioridadComercial.rotacion:{})},pins=[...(rotationOptions.fijadosVitrina||[]),...(rotationOptions.fijadosDestacados||[])],candidates=products.filter(eligible).filter(p=>!commercialPriority||commercial.protagonista(p)||pins.includes(p.sku)).map(p=>({sku:p.sku,commercialCategory:p.commercialCategory||p.category,familiaPrioritaria:commercialPriority?commercial.familia(p):undefined,promo:p.promo,pvp:p.pvp,imagen:imageSource(p),actualizadoEn:updatedAt(p)}));
+    const date=calendar.fechaLocal(new Date(),config.zonaHoraria),rotationOptions={...config.rotacionDiaria,...(commercialPriority?config.prioridadComercial.rotacion:{})},pins=[...(rotationOptions.fijadosVitrina||[]),...(rotationOptions.fijadosDestacados||[])],candidates=products.filter(dailyEligible).filter(p=>!commercialPriority||commercial.protagonista(p)||pins.includes(p.sku)).map(p=>({sku:p.sku,commercialCategory:p.commercialCategory||p.category,familiaPrioritaria:commercialPriority?commercial.familia(p):undefined,promo:p.promo,pvp:p.pvp,imagen:imageSource(p),actualizadoEn:updatedAt(p)}));
     const key=JSON.stringify([date,rotationOptions,candidates]);if(key===selectionKey)return;selectionKey=key;
     const automatic=config.rotacionDiaria?.activa!==false&&window.CONECTATECH_ROTACION;
     const resolveRotation=commercialPriority?(window.CONECTATECH_ROTACION?.resolverPrioritario||window.CONECTATECH_ROTACION?.resolver):window.CONECTATECH_ROTACION?.resolver;
-    const plan=automatic?resolveRotation(candidates,rotationOptions,date):{fecha:date,vitrina:[...new Set(config.productosPortada||[])].filter(s=>eligible(bySku.get(s))),destacados:[]};
-    const selected=plan.vitrina.map(s=>bySku.get(s)).filter(eligible),extra=automatic?plan.destacados.map(s=>bySku.get(s)).filter(eligible):products.filter(p=>eligible(p)&&!plan.vitrina.includes(p.sku)).slice(0,5);
+    const plan=automatic?resolveRotation(candidates,rotationOptions,date):{fecha:date,vitrina:[...new Set(config.productosPortada||[])].filter(s=>dailyEligible(bySku.get(s))),destacados:[]};
+    const selected=plan.vitrina.map(s=>bySku.get(s)).filter(dailyEligible),extra=automatic?plan.destacados.map(s=>bySku.get(s)).filter(dailyEligible):products.filter(p=>dailyEligible(p)&&!plan.vitrina.includes(p.sku)).slice(0,5);
     state.fechaSeleccion=date;state.destacados=extra.map(p=>p.sku);renderShowcase(selected);renderFeaturedSelection(extra);
     document.dispatchEvent(new CustomEvent('conectatech:seleccion-diaria',{detail:{fecha:date,vitrina:state.productos.slice(),destacados:state.destacados.slice()}}));
   }

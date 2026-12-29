@@ -344,7 +344,7 @@ render();
 function renderFeatured(){
  const wanted=["TELF024","TELF023","PARL042","REL050"];
  const bySku=new Map(products.map(p=>[p.sku,p]));
- const featuredEligible=p=>p&&availabilityFor(p).commercial_eligible&&p.imageUrl&&p.imageUrl.startsWith("/imagenes/");
+ const featuredEligible=p=>p&&p.stock>0&&availabilityFor(p).commercial_eligible&&p.imageUrl&&p.imageUrl.startsWith("/imagenes/");
  const f=wanted.map(s=>bySku.get(s)).filter(featuredEligible);
  const categoryPriority=["Celulares y Smartphones","Tablets","TV y Entretenimiento","Almacenamiento","Smartwatches y Wearables","Audio y Audífonos","Computación y Periféricos"];
  const fill=products.filter(p=>featuredEligible(p)&&!f.includes(p)).sort((a,b)=>{
@@ -407,5 +407,5 @@ document.querySelectorAll('[data-quick-cat]').forEach(button=>button.addEventLis
 <script src="/assets/presentacion-web/rotacion.js?v=10"></script>
 <script src="/assets/editorial-prioridad.js?v=2861eba6084f"></script>
 <script src="/assets/presentacion-web/comercial.js?v=1"></script>
-<script src="/assets/presentacion-web/portada.js?v=27"></script>
+<script src="/assets/presentacion-web/portada.js?v=28"></script>
 </body></html>
