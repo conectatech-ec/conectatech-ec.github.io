@@ -201,9 +201,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/cama012-pack-2-camaras-tapo-c210p2-2k/",
-  "fecha_verificacion": "2026-12-29T00:01:17.859352+00:00",
+  "fecha_verificacion": "2026-12-29T00:18:45.352014+00:00",
   "descripcion": "Coloca una cámara en la sala y otra en el pasillo para vigilar dos espacios desde la app Tapo. Cada unidad puede seguir el movimiento, reconocer personas y avisarte si detecta el llanto de un bebé. Define áreas privadas en la imagen para excluirlas de la vigilancia.",
   "descripcion_seo": "Pack Tapo C210P2 de dos cámaras Wi-Fi 2K de interior con seguimiento de movimiento, visión nocturna y audio bidireccional.",
   "contenido_venta": "Un paquete de dos cámaras Tapo C210. El precio corresponde al par.",
@@ -312,7 +312,7 @@
       "solicitado": "CAMA012",
       "sku": "CAMA012",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-29T00:05:17.560Z",
+      "fecha": "2026-12-29T00:20:12.887Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -337,7 +337,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/cama012-pack-2-camaras-tapo-c210p2-2k/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/cama012-pack-2-camaras-tapo-c210p2-2k/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/cama012-pack-2-camaras-tapo-c210p2-2k/",
       "archivo_html": "productos/cama012-pack-2-camaras-tapo-c210p2-2k/index.html",
       "http": 200,
       "sha256_html": "53dcab146fd0f7c37416805ef6ed61880554ca5d6fca0c6988b1ea7c1446d0db",
@@ -347,7 +347,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/cama012/CAMA012-r168-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/cama012/CAMA012-r168-01-600.webp?v=144305520f6f3eba",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/cama012/CAMA012-r168-01-600.webp?v=144305520f6f3eba",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -357,41 +357,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/cama012-pack-2-camaras-tapo-c210p2-2k/",
+          "url": "https://conectatech-ec.github.io/productos/cama012-pack-2-camaras-tapo-c210p2-2k/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/cama012/CAMA012-r168-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/cama012/CAMA012-r168-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-168/qa-local/capturas/CAMA012-390.png",
+      "archivo": "reportes/continuacion-168/qa-publica/capturas/CAMA012-390.png",
       "sha256": "51b0d5746159077ff8addd355c1cafeb8b98f0516da841a5903dd060ddf25482",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-168/qa-local/capturas/CAMA012-1280.png",
+        "archivo": "reportes/continuacion-168/qa-publica/capturas/CAMA012-1280.png",
         "sha256": "a1a46c6f65c443bfb2213e87d2cda4837bf7c698463273861f38b598a84c93e3",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-168/http-publicacion.json",
+      "sha256": "f7add8e5ee60c0f224d9752dfc60c0271b2f151a34907a72d5130947b51be038"
     }
   },
   "version_comercial": 168

@@ -215,9 +215,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/cama014-camara-tapo-c230-3k-interior/",
-  "fecha_verificacion": "2026-12-29T00:01:17.859352+00:00",
+  "fecha_verificacion": "2026-12-29T00:18:45.352014+00:00",
   "descripcion": "Distingue si la alerta corresponde a una persona, una mascota o un vehículo. La Tapo C230 sigue el movimiento y te permite revisar en 3K lo que ocurre en la habitación. Configura zonas de actividad para centrar las notificaciones donde las necesitas y oculta áreas privadas del encuadre.",
   "descripcion_seo": "Cámara Tapo C230 de interior con video 3K de 5 MP, seguimiento de movimiento, audio bidireccional y detección de personas, mascotas y vehículos.",
   "contenido_venta": "Una cámara Tapo C230 de interior.",
@@ -340,7 +340,7 @@
       "solicitado": "CAMA014",
       "sku": "CAMA014",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-29T00:05:06.636Z",
+      "fecha": "2026-12-29T00:20:02.307Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -365,7 +365,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/cama014-camara-tapo-c230-3k-interior/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/cama014-camara-tapo-c230-3k-interior/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/cama014-camara-tapo-c230-3k-interior/",
       "archivo_html": "productos/cama014-camara-tapo-c230-3k-interior/index.html",
       "http": 200,
       "sha256_html": "a932217dbb8bf5d3d7af662c030b9d1e6c56de9248516a564d9dfbe948ee2736",
@@ -375,7 +375,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/cama014/CAMA014-r168-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/cama014/CAMA014-r168-01-600.webp?v=f54f7c6f78dc5b1e",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/cama014/CAMA014-r168-01-600.webp?v=f54f7c6f78dc5b1e",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -385,41 +385,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/cama014-camara-tapo-c230-3k-interior/",
+          "url": "https://conectatech-ec.github.io/productos/cama014-camara-tapo-c230-3k-interior/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/cama014/CAMA014-r168-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/cama014/CAMA014-r168-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-168/qa-local/capturas/CAMA014-390.png",
+      "archivo": "reportes/continuacion-168/qa-publica/capturas/CAMA014-390.png",
       "sha256": "e1fde85455307340ef222cc32ef7b6ccac93b60c7ba6b2f010122ba23ee77cdf",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-168/qa-local/capturas/CAMA014-1280.png",
+        "archivo": "reportes/continuacion-168/qa-publica/capturas/CAMA014-1280.png",
         "sha256": "8d7d8342142a0cb809dd44fa5a6d54d433404f0773972bfa989a54bd5f0a833a",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-168/http-publicacion.json",
+      "sha256": "f7add8e5ee60c0f224d9752dfc60c0271b2f151a34907a72d5130947b51be038"
     }
   },
   "version_comercial": 168
