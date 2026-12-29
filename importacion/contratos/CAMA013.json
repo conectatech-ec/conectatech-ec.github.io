@@ -193,9 +193,9 @@
     }
   ],
   "estado_calidad": "APROBADO",
-  "estado_publicacion": "APROBADO_LOCAL",
+  "estado_publicacion": "PUBLICADO_VERIFICADO",
   "url_publica": "https://conectatech-ec.github.io/productos/cama013-camara-exterior-tapo-c310-2k/",
-  "fecha_verificacion": "2026-12-29T00:01:17.859352+00:00",
+  "fecha_verificacion": "2026-12-29T00:18:45.352014+00:00",
   "descripcion": "Vigila la entrada de tu casa o negocio y recibe avisos cuando se detecten personas o movimiento. Si la señal inalámbrica llega débil al lugar de instalación, usa el puerto Ethernet para conectar la cámara al router. El micrófono y el altavoz permiten hablar con quien está en la puerta.",
   "descripcion_seo": "Tapo C310 de exterior con protección IP66, video 2K de 3 MP, visión nocturna infrarroja y conexión por Wi-Fi o Ethernet.",
   "contenido_venta": "Una cámara Tapo C310 para exterior.",
@@ -317,7 +317,7 @@
       "solicitado": "CAMA013",
       "sku": "CAMA013",
       "estado": "VERIFICADO",
-      "fecha": "2026-12-29T00:05:13.917Z",
+      "fecha": "2026-12-29T00:20:09.565Z",
       "errores": [],
       "verificaciones": {
         "http": true,
@@ -342,7 +342,7 @@
       },
       "revision_visual_producto": "NO_REALIZADA_POR_ESTA_HERRAMIENTA",
       "url": "https://conectatech-ec.github.io/productos/cama013-camara-exterior-tapo-c310-2k/",
-      "url_comprobada": "http://127.0.0.1:8766/productos/cama013-camara-exterior-tapo-c310-2k/",
+      "url_comprobada": "https://conectatech-ec.github.io/productos/cama013-camara-exterior-tapo-c310-2k/",
       "archivo_html": "productos/cama013-camara-exterior-tapo-c310-2k/index.html",
       "http": 200,
       "sha256_html": "bb04df396200f189d8d02266cd6d3ba476641c22f80273ab9a05fc589d1a78db",
@@ -352,7 +352,7 @@
       "alto_viewport": 844,
       "imagen": {
         "src": "https://conectatech-ec.github.io/imagenes/cama013/CAMA013-r168-01.webp",
-        "url_cargada": "http://127.0.0.1:8766/imagenes/cama013/CAMA013-r168-01-600.webp?v=6c562c7d93e5476d",
+        "url_cargada": "https://conectatech-ec.github.io/imagenes/cama013/CAMA013-r168-01-600.webp?v=6c562c7d93e5476d",
         "naturalWidth": 351,
         "naturalHeight": 351,
         "completa": true,
@@ -362,41 +362,45 @@
       "galeria": [],
       "enlaces_internos": [
         {
-          "url": "http://127.0.0.1:8766/productos/cama013-camara-exterior-tapo-c310-2k/",
+          "url": "https://conectatech-ec.github.io/productos/cama013-camara-exterior-tapo-c310-2k/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/logo-conectatech.png",
+          "url": "https://conectatech-ec.github.io/logo-conectatech.png",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/assets/disponibilidad-web.css?v=1",
+          "url": "https://conectatech-ec.github.io/assets/disponibilidad-web.css?v=1",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/",
+          "url": "https://conectatech-ec.github.io/",
           "http": 200,
           "ok": true
         },
         {
-          "url": "http://127.0.0.1:8766/imagenes/cama013/CAMA013-r168-01.webp",
+          "url": "https://conectatech-ec.github.io/imagenes/cama013/CAMA013-r168-01.webp",
           "http": 200,
           "ok": true
         }
       ],
-      "archivo": "reportes/continuacion-168/qa-local/capturas/CAMA013-390.png",
+      "archivo": "reportes/continuacion-168/qa-publica/capturas/CAMA013-390.png",
       "sha256": "37625f1e70ef9ae64195952e132aa8c02e52c9825a503e3cf1cdfb32e45edcd7",
       "escritorio": {
         "ancho_viewport": 1280,
         "ancho_documento": 1280,
-        "archivo": "reportes/continuacion-168/qa-local/capturas/CAMA013-1280.png",
+        "archivo": "reportes/continuacion-168/qa-publica/capturas/CAMA013-1280.png",
         "sha256": "3f09fcfcacf0aa41d58d63ac2e78296f85641c5b2ed2fabe756f9bae46fbb0f6",
         "sin_desbordamiento_horizontal": true,
         "imagen_cargada": true
       }
+    },
+    "publicacion_http": {
+      "archivo": "reportes/continuacion-168/http-publicacion.json",
+      "sha256": "f7add8e5ee60c0f224d9752dfc60c0271b2f151a34907a72d5130947b51be038"
     }
   },
   "version_comercial": 168
