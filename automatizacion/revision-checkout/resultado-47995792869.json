@@ -1,0 +1,133 @@
+{
+  "schema": "conectatech.pr396.remote.v1",
+  "approved_commit": "0df12bb1be8fd9dedd46e8bf46a9c022fbd45a7e",
+  "patch_sha256": "481a981bb16c3a7711a590a3dc5fce3acabecb23be1515e5792091ca9a46bad0",
+  "run_id": "47995792869",
+  "worker": "conectatech-comercial-piloto",
+  "installation_puts": 2,
+  "reversion_puts": 2,
+  "synthetic_post_attempts": 0,
+  "continuation_installation_puts": 1,
+  "continuation_reversion_puts": 1,
+  "continuation_synthetic_post_attempts": 0,
+  "previous_attempt_run": "46487571615",
+  "previous_receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+  "cumulative_maximums": {
+    "installation_puts": 2,
+    "reversion_puts": 2,
+    "synthetic_post_attempts": 1
+  },
+  "public_checkout_enabled": false,
+  "cost_additional_usd": 0,
+  "original_module_sha256": {
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+  },
+  "live_baseline_verified": true,
+  "closure_preflight": [
+    {
+      "path": "/api/compra/catalogo",
+      "http_status": 503,
+      "error_code": "COMPRA_NO_HABILITADA"
+    },
+    {
+      "path": "/api/compra/admin/pedidos",
+      "http_status": 401,
+      "error_code": "Unauthorized"
+    }
+  ],
+  "effective_source_preflight": {
+    "cutDate": "2026-12-07",
+    "sourceHash": "d2c18c97de869e9235d4857d86094afb1ca5bdb80fea865a27e733dfb018fced",
+    "sourceGeneratedAt": "2026-12-08T03:31:11.000Z",
+    "sourceTimestampBasis": "original_workbook_core",
+    "product": {
+      "sku": "ADAP004",
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    }
+  },
+  "status": "BLOCKED",
+  "backup_sealed_sha256": "31de2881abfe219666f46813f4aef81d2aa7c801c7efe82d625d6eb06e6c9b3b",
+  "phase": "check_existing_synthetic_test",
+  "precreation_get_checks": [
+    {
+      "attempt": 1,
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "UNRECOGNIZED"
+    },
+    {
+      "attempt": 2,
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "UNRECOGNIZED"
+    },
+    {
+      "attempt": 3,
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "UNRECOGNIZED"
+    },
+    {
+      "attempt": 4,
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "UNRECOGNIZED"
+    },
+    {
+      "attempt": 5,
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "UNRECOGNIZED"
+    },
+    {
+      "attempt": 6,
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "UNRECOGNIZED"
+    }
+  ],
+  "existing_test_http": 503,
+  "error": "PRIVATE_ROUTE_CLOSURE_NOT_VERIFIED",
+  "reversion": "original_bundle_verified_no_put_needed",
+  "public_checkout_http": 503,
+  "admin_unauthorized_http": 401,
+  "private_route_after_reversion_http": 404,
+  "restored_sha256": {
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea"
+  },
+  "other_modules_and_settings_preserved": true
+}

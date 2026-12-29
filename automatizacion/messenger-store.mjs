@@ -30,6 +30,7 @@ export class MessengerTestInbox {
  cleanup(now){this.sql.exec('DELETE FROM events WHERE expires <= ?',now);this.sql.exec('DELETE FROM reviews WHERE k NOT IN (SELECT k FROM events)');this.sql.exec('DELETE FROM counters WHERE day < ?',Math.floor(now/86400000)-6);controlCleanup(this,now);sellerCleanup(this,now);alexCleanup(this,now);commercialCleanup(this,now);}
  async fetch(req) {
   const path=new URL(req.url).pathname;
+  if(path==='/web-checkout/private-test/runtime')return handleCheckoutStore(path,req,this);
   this.cleanup(Date.now());
   const checkout=await handleCheckoutStore(path,req,this);if(checkout)return checkout;
   const commercial=await commercialFetch(path,req,this);if(commercial)return commercial;

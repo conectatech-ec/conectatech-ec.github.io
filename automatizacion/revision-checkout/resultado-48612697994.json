@@ -1,0 +1,111 @@
+{
+  "schema": "conectatech.pr396.remote.v1",
+  "approved_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
+  "patch_sha256": "b2eee2174de3dc777f0c867bebe416b4ca1d39c19b5c26dd0412029c4b1c03ab",
+  "run_id": "48612697994",
+  "worker": "conectatech-comercial-piloto",
+  "installation_puts": 3,
+  "reversion_puts": 3,
+  "synthetic_post_attempts": 0,
+  "continuation_installation_puts": 1,
+  "continuation_reversion_puts": 1,
+  "continuation_synthetic_post_attempts": 0,
+  "previous_attempt_run": "47995792869",
+  "previous_receipt_sha256": "581d18d5420df277ee3ff957372a29d32d1b1bde60d555ea2aa0e7fde398846c",
+  "cumulative_maximums": {
+    "installation_puts": 3,
+    "reversion_puts": 3,
+    "synthetic_post_attempts": 1
+  },
+  "public_checkout_enabled": false,
+  "cost_additional_usd": 0,
+  "store_binding_check": {
+    "binding_unique": true,
+    "durable_namespace": true,
+    "expected_class": true,
+    "self_script": true,
+    "no_other_environment": true,
+    "target_verified": true
+  },
+  "original_module_sha256": {
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+  },
+  "live_baseline_verified": true,
+  "closure_preflight": [
+    {
+      "path": "/api/compra/catalogo",
+      "http_status": 503,
+      "error_code": "COMPRA_NO_HABILITADA"
+    },
+    {
+      "path": "/api/compra/admin/pedidos",
+      "http_status": 401,
+      "error_code": "Unauthorized"
+    }
+  ],
+  "source_preflight_reader": "APPROVED_CANDIDATE_IN_MEMORY",
+  "source_preflight_reader_sha256": "c063dedaf0482e653f2bf6f1e7e2794713e3069873466483f6e8abf0e176d9f2",
+  "effective_source_preflight": {
+    "cutDate": "2026-12-09",
+    "sourceHash": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "sourceGeneratedAt": "2026-12-10T03:14:29.000Z",
+    "sourceTimestampBasis": "original_workbook_core",
+    "product": {
+      "sku": "ADAP004",
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    }
+  },
+  "status": "BLOCKED",
+  "backup_sealed_sha256": "6e9db8934fdf044c7555d75ec1422169082befd0b742eac780738d3b94ef6340",
+  "phase": "check_store_runtime",
+  "store_runtime_checks": [
+    {
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "COMPRA_NO_HABILITADA",
+      "expected_fingerprint_sha256": "3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596",
+      "observed_fingerprint_sha256": null,
+      "challenge_verified": false,
+      "signature_verified": false,
+      "runtime_verified": false
+    }
+  ],
+  "initial_failure": {
+    "phase": "check_store_runtime",
+    "code": "STORE_RUNTIME_NOT_IDENTIFIED"
+  },
+  "error": "STORE_RUNTIME_NOT_IDENTIFIED",
+  "recovery_phase": "restoration_verified",
+  "reversion": "original_bundle_verified_no_put_needed",
+  "recovery_checks": [
+    {
+      "phase": "private_route_closure",
+      "code": "PRIVATE_ROUTE_CLOSURE_NOT_VERIFIED",
+      "verified": false
+    },
+    {
+      "phase": "restoration_verified",
+      "verified": true
+    }
+  ],
+  "public_checkout_http": 503,
+  "admin_unauthorized_http": 401,
+  "private_route_after_reversion_http": 404,
+  "restored_sha256": {
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+  },
+  "other_modules_and_settings_preserved": true
+}

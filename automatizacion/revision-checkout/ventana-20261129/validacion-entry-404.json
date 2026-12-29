@@ -1,0 +1,62 @@
+{
+  "status": "OFFLINE_VALIDATED_NO_EXECUTION_GRANT",
+  "execution_owner": "Merchant Center ACTIVACION - WORK",
+  "reviewed_receipt_run": "49725346610",
+  "original_review_base": "44f5ea7bd3b091c6a341e9a8b01bb6f4840097bc",
+  "code_input_commit": "0a8bddc5008bc731fe97ab880a1af39dac3eeb63",
+  "pilot_reference": "61e3b0a172a067820f0849582387b9150a837621",
+  "counters": {
+    "installation_puts": 4,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 4
+  },
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "permissions_granted": 0,
+  "remote_worker_requests": 0,
+  "synthetic_post_attempts": 0,
+  "public_checkout_enabled": false,
+  "additional_cost_usd": 0,
+  "historical_404_cause_proven": false,
+  "local_404_reproduced_without_store": true,
+  "unknown_path_also_reproduces_404": true,
+  "dispatcher_sha256": "191f36e0a34b65033616592e95a733766ac633202d550f451eaefe13e701496d",
+  "local_transition": [
+    "ENTRY_CLOSED_503",
+    "ENTRY_PROOF_200",
+    "STORE_CLOSED_503",
+    "STORE_PROOF_200"
+  ],
+  "entry_max_gets": 5,
+  "entry_max_seconds": 60,
+  "combined_initial_max_gets": 20,
+  "combined_initial_max_seconds": 360,
+  "combined_pre_post_max_gets": 2,
+  "combined_pre_post_max_seconds": 60,
+  "expired_reference_only": {
+    "expires": "2026-12-17T04:49:37Z",
+    "entry_sha256": "dde0cf7fd32335c65ed1d9692049cc47a866252f24976cde4754cd7fcb94ff87",
+    "store_sha256": "5ea0b86413f5b7505a82a12ee683370186f3ed8cf862ff443d8abf729deabbfa"
+  },
+  "new_tests_passed": 16,
+  "updated_state_404_case_passed": 1,
+  "remote_runtime_verified": false,
+  "checks": {
+    "module_patch_roundtrip": true,
+    "offline_executor_workflow_roundtrip": true,
+    "synthetic_past_window_derives_both_hashes": true,
+    "prior_receipts_unchanged": true
+  },
+  "static_preview_sha256": "4213fede503ed74bf2a632c9ac5b99e69bbc5a0cab63254d96b6edd9492b66d4",
+  "file_sha256": {
+    "../resultado-49725346610.json": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a",
+    "../cierre-49725346610.json": "055dfd9ca21100e4795a99d32987a171cf8ea9427a059210cb5a970efa8cb94a",
+    "../../checkout-entry.mjs": "006d39a5fcc8af90b521bc72a804050c184097787834b35cbc83f1fdad3a7d94",
+    "../prueba-privada.json": "3a0e449a17995f7737dc0a8169d669d65f97e3fb093b140edb50db15029286cd",
+    "../prueba-privada.patch": "53329549ee9232425b78fc49a611c1eff97074eb4802bdbb1273c78ba4d2275f",
+    "ejecutor-renovado.py": "c73e768ee878a8333f7f81d8649c03a73c0f2bdb881ab8773b46ee7855ab18ed",
+    "preparar-siguiente.py": "c384fff969c139a7848eeee63fa8cd548cb11d08dbe7e3a62ec88a7956ff54b1",
+    "fixture-entry-404.mjs": "29d4afc0325df966cb60c83db1d5b68db15fac812496d9653f2b56a990e45bcc",
+    "test-entry-404.py": "e582985bd43f68ea4018c97dc8dcb5490a45092b63cdfc554892aeb119198369",
+    "test-existing-receipt.py": "9a10cfa6c6ec407537ebdbc7378655fcf440cc4eb6a0118d41e3d8c7171061a3"
+  }
+}

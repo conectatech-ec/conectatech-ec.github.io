@@ -1,0 +1,224 @@
+{
+  "schema": "conectatech.pr396.remote.v1",
+  "approved_commit": "31059bbb448138afd78694a952674f4131daa605",
+  "patch_sha256": "0a8a1fc3f7a60fb37ec1cb9bb277981b0039f13208a51f67b1f9bdc18882b8cb",
+  "run_id": "50515257722",
+  "worker": "conectatech-comercial-piloto",
+  "installation_puts": 5,
+  "reversion_puts": 5,
+  "synthetic_post_attempts": 1,
+  "continuation_installation_puts": 1,
+  "continuation_reversion_puts": 1,
+  "continuation_synthetic_post_attempts": 1,
+  "previous_attempt_run": "49725346610",
+  "previous_receipt_sha256": "4343b29da235b863ccd44d584313c8154271c30f85daa335218be4b3acebd68a",
+  "cumulative_maximums": {
+    "installation_puts": 5,
+    "reversion_puts": 5,
+    "synthetic_post_attempts": 1
+  },
+  "public_checkout_enabled": false,
+  "cost_additional_usd": 0,
+  "store_binding_check": {
+    "binding_unique": true,
+    "durable_namespace": true,
+    "expected_class": true,
+    "self_script": true,
+    "no_other_environment": true,
+    "target_verified": true
+  },
+  "original_module_sha256": {
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+  },
+  "live_baseline_verified": true,
+  "closure_preflight": [
+    {
+      "path": "/api/compra/catalogo",
+      "http_status": 503,
+      "error_code": "COMPRA_NO_HABILITADA"
+    },
+    {
+      "path": "/api/compra/admin/pedidos",
+      "http_status": 401,
+      "error_code": "Unauthorized"
+    }
+  ],
+  "source_preflight_reader": "APPROVED_CANDIDATE_IN_MEMORY",
+  "source_preflight_reader_sha256": "c063dedaf0482e653f2bf6f1e7e2794713e3069873466483f6e8abf0e176d9f2",
+  "effective_source_preflight": {
+    "cutDate": "2026-12-19",
+    "sourceHash": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+    "sourceGeneratedAt": "2026-12-19T15:31:41.000Z",
+    "sourceTimestampBasis": "original_workbook_core",
+    "product": {
+      "sku": "ADAP004",
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    }
+  },
+  "status": "BLOCKED",
+  "backup_sealed_sha256": "f4eb4fdc8c6e9544ece32551d9342ae4558c6c8e395badd38479eb95d60b5bf1",
+  "phase": "synthetic_test",
+  "provider_writes": [
+    {
+      "operation": "installation",
+      "identities_observed": true,
+      "identity_set_sha256": "fac8fababb8dc3bb457edf080f53d7b06bb5850e19f7d5e05aac6fbadafb2374",
+      "provider_deployment_id_sha256": "518a750f36845a33debd08143c35cbf7b985437bd65b2b0d4a2a0416caf43167"
+    },
+    {
+      "operation": "recovery",
+      "identities_observed": true,
+      "identity_set_sha256": "f8e8ff28367dececd830d4ca28300fd5a04e27fb851ffd3bacdadfaa9d1284d2",
+      "provider_deployment_id_sha256": "d41f293f0f725726d62afc825c9e81469d816bc18f37d4adae4f15df649fbc64"
+    }
+  ],
+  "entry_runtime_checks": [
+    {
+      "path": "/api/compra/admin/pedidos",
+      "method": "GET",
+      "http_status": 200,
+      "json": true,
+      "json_no_store": true,
+      "closed_admin_policy": false,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": null,
+      "attempt": 1,
+      "elapsed_seconds": 1.419,
+      "wait_for_adoption": true,
+      "closed_admin_response": false,
+      "expected_fingerprint_sha256": "7a22ee61123eea8f60f16652ec85be1f43f9a0fdbbf08d5f301f5d5ad79f39f0",
+      "observed_fingerprint_sha256": "7a22ee61123eea8f60f16652ec85be1f43f9a0fdbbf08d5f301f5d5ad79f39f0",
+      "challenge_verified": true,
+      "signature_verified": true,
+      "runtime_verified": true
+    },
+    {
+      "path": "/api/compra/admin/pedidos",
+      "method": "GET",
+      "http_status": 200,
+      "json": true,
+      "json_no_store": true,
+      "closed_admin_policy": false,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": null,
+      "attempt": 1,
+      "elapsed_seconds": 1.723,
+      "wait_for_adoption": false,
+      "closed_admin_response": false,
+      "expected_fingerprint_sha256": "7a22ee61123eea8f60f16652ec85be1f43f9a0fdbbf08d5f301f5d5ad79f39f0",
+      "observed_fingerprint_sha256": "7a22ee61123eea8f60f16652ec85be1f43f9a0fdbbf08d5f301f5d5ad79f39f0",
+      "challenge_verified": true,
+      "signature_verified": true,
+      "runtime_verified": true
+    }
+  ],
+  "store_runtime_checks": [
+    {
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 200,
+      "json": true,
+      "json_no_store": true,
+      "closed_admin_policy": false,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": "CT_PR396_STATE_V1",
+      "synthetic_test": false,
+      "error_code": null,
+      "attempt": 1,
+      "elapsed_seconds": 3.648,
+      "wait_for_adoption": true,
+      "legacy_permanent_gate": false,
+      "provider_write_identity_sha256": "fac8fababb8dc3bb457edf080f53d7b06bb5850e19f7d5e05aac6fbadafb2374",
+      "expected_fingerprint_sha256": "cba039a1ac74579c23182b948d969f374beaa8f7924de79b95cb718fb6f5079d",
+      "observed_fingerprint_sha256": "cba039a1ac74579c23182b948d969f374beaa8f7924de79b95cb718fb6f5079d",
+      "challenge_verified": true,
+      "signature_verified": true,
+      "runtime_verified": true
+    },
+    {
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 200,
+      "json": true,
+      "json_no_store": true,
+      "closed_admin_policy": false,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": "CT_PR396_STATE_V1",
+      "synthetic_test": false,
+      "error_code": null,
+      "attempt": 1,
+      "elapsed_seconds": 3.821,
+      "wait_for_adoption": false,
+      "legacy_permanent_gate": false,
+      "provider_write_identity_sha256": "fac8fababb8dc3bb457edf080f53d7b06bb5850e19f7d5e05aac6fbadafb2374",
+      "expected_fingerprint_sha256": "cba039a1ac74579c23182b948d969f374beaa8f7924de79b95cb718fb6f5079d",
+      "observed_fingerprint_sha256": "cba039a1ac74579c23182b948d969f374beaa8f7924de79b95cb718fb6f5079d",
+      "challenge_verified": true,
+      "signature_verified": true,
+      "runtime_verified": true
+    }
+  ],
+  "precreation_get_checks": [
+    {
+      "attempt": 1,
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "json_no_store": true,
+      "closed_admin_policy": false,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": "CT_PR396_STATE_V1",
+      "synthetic_test": true,
+      "error_code": "PEDIDO_PRUEBA_NO_ENCONTRADO"
+    }
+  ],
+  "existing_test_http": 503,
+  "private_state_runtime_identified": true,
+  "test_http": 200,
+  "synthetic_result": {
+    "id": "CT-4822cde6-ec5e-44f6-97cc-dde81fa99080",
+    "quote": 200,
+    "confirm": 201,
+    "admin": 200,
+    "duplicatePrevented": true,
+    "orderCount": 1,
+    "allocation": "cancelled",
+    "sourceHash": "9a5328ff2a18642d75b711ee3df89893cc2b9bbfcdf9dd9f9067b3afdfc09b9f",
+    "totalCents": 850
+  },
+  "separate_admin_verification": true,
+  "recovery_phase": "restoration_verified",
+  "reversion": "original_bundle_verified_no_put_needed",
+  "recovery_checks": [
+    {
+      "phase": "private_route_closure",
+      "code": "ORIGINAL_ADMIN_GATE_NOT_RESTORED",
+      "verified": false
+    },
+    {
+      "phase": "restoration_verified",
+      "verified": true
+    }
+  ],
+  "error": "ORIGINAL_ADMIN_GATE_NOT_RESTORED",
+  "public_checkout_http": 503,
+  "admin_unauthorized_http": 401,
+  "private_route_after_reversion_http": 404,
+  "restored_sha256": {
+    "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+    "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+    "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+    "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+  },
+  "other_modules_and_settings_preserved": true
+}

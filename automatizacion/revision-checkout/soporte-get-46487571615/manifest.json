@@ -1,0 +1,52 @@
+{
+  "schema": "conectatech.pr396.get-readiness-fix.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "previous_attempt": {
+    "run_id": "46487571615",
+    "execution_commit": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+    "receipt_sha256": "e8d85610d48482f398e645ee462b400e90d30774a2df25a0f9566b31f7cbbc86",
+    "installation_puts": 1,
+    "reversion_puts": 1,
+    "synthetic_post_attempts": 0,
+    "restoration_verified": true
+  },
+  "protocol": "CT_PR396_STATE_V1",
+  "get_max_attempts": 6,
+  "get_budget_seconds": 60,
+  "get_delay_seconds": 2,
+  "requires_entry_and_store_markers": true,
+  "post_allowed_only_for_identified_absence": true,
+  "reuse_completed_verified_receipt": true,
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "modules": [
+    {
+      "module": "checkout-entry.mjs",
+      "before_sha256": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "candidate_sha256": "4548751f51b13dae70c46168ee1afa0a77e9d66a9bc168626365542b74240b6e"
+    },
+    {
+      "module": "checkout-store.mjs",
+      "before_sha256": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "candidate_sha256": "ff71a6caa354900b742c5b4be0a2f9c06ed2116b4b64f9947ddceaa9de4a295d"
+    }
+  ],
+  "patch_sha256": "c27090d32f856fba1e78b889ba217850d7b1ba1a85b0baa2ffebf5aefed323c3",
+  "source_conditions_reused_from_execution": "476c0a40a415717cb88dfe975ccd29fa38aa5cdd",
+  "source_expiry_or_window_renewed": false,
+  "public_checkout_enabled": false,
+  "remote_executions_by_support": 0,
+  "worker_puts_by_support": 0,
+  "owner_of_execution": "Merchant Center ACTIVACION - WORK",
+  "targeted_python_checks_passed": 12,
+  "targeted_node_checks_passed": 8,
+  "cost_additional_usd": 0,
+  "automatic_repeat_permitted": false,
+  "consumed_counters_not_reset": true,
+  "execution_continuation_requires_work_scope_reconciliation": true,
+  "artifact_commit": "bc8037057919b7224a49e92ea7ac82951120a728",
+  "executor_sha256": "d51f4305bbf5e7c0c622d4d57b48c9427fcbf0be6ac72dbf3552cf84be072f2e",
+  "executor_patch_sha256": "48cafada78000896458696206d0e6dd9684503669e0952c7d84445da74f9d3fe",
+  "workflow_ref_patch_sha256": "fc1a0587a2af120a1d0c9b0206eca40d9e1baddbc68f74e1d45ba5e4d520bfa7",
+  "work_state_preserved_from_commit": "839bcf7a7cbd922b1d3f3167d7c88f2f156f4c75",
+  "execution_parent_not_rearmed": true
+}

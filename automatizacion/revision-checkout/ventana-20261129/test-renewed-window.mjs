@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const localEntry=new URL('./checkout-entry.mjs',import.meta.url);
+const source=fs.readFileSync(fs.existsSync(localEntry)?localEntry:new URL('../../checkout-entry.mjs',import.meta.url),'utf8');
+const expiry=Date.parse(source.match(/const testUntil = Date.parse\('([^']+)'\)/)[1]);
+assert.equal(Date.parse('2026-12-09T03:31:11Z')-expiry,300000);
+const start=source.indexOf('export async function handleCheckoutAdmin');
+const end=source.indexOf('\nexport const initCheckoutStore',start);
+const fn=source.slice(start,end).replace(/^export /,'');let calls=0;
+const json=(body,status=200)=>Response.json(body,{status});
+const stamped=(response,layer)=>{const h=new Headers(response.headers);h.set('X-CT-PR396-'+layer,'CT_PR396_STATE_V1');return new Response(response.body,{status:response.status,headers:h});};
+const factory=new Function('config','testUntil','Date','privatePath','privateStorePath','json','stamped','checkoutAdmin',fn+';return handleCheckoutAdmin;');
+const handle=factory({enabled:false,deliveries:[],objectName:'messenger-development'},expiry,{now:()=>expiry},'/api/compra/admin/prueba','/web-checkout/private-test/',json,stamped,()=>{throw Error('wrong route');});
+const env={PILOT_TOKEN:'synthetic-only',FREE_TIER_VERIFIED:'true',MESSENGER_TEST_INBOX:{get(){calls++;throw Error('storage must not be reached');}}};
+const response=await handle(new Request('https://example.test/api/compra/admin/prueba',{headers:{Authorization:'Bearer synthetic-only'}}),env);
+assert.equal(response.status,503);assert.equal((await response.json()).error,'PRUEBA_PRIVADA_CERRADA');assert.equal(calls,0);
+console.log('Ventana renovada: cierra en el límite exacto antes de almacenamiento; margen de cinco minutos respecto del inventario conservado.');

@@ -1,0 +1,81 @@
+{
+  "schema": "conectatech.checkout-combined-intervention-closure.v1",
+  "run": 48612697994,
+  "execution_commit": "9b807efa3c4f7d7850d19f193d68c7938f11f592",
+  "approved_review": "d649c6322ce6e68b5e45b1b5fac1557b3a85ff20",
+  "artifact_commit": "298de07d62f9e438c247d1ac84e20a5a6ce39401",
+  "status": "STORE_RUNTIME_NOT_IDENTIFIED_BEFORE_POST_ALL_FOUR_MODULES_RESTORED",
+  "counters": {
+    "installation_puts": 3,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 3
+  },
+  "additional_intervention": {
+    "installation_puts": 1,
+    "synthetic_post_attempts": 0,
+    "reversion_puts": 1
+  },
+  "source": {
+    "cutDate": "2026-12-09",
+    "sourceHash": "6dc387eaa73ace6a3aa4255573f43d04993efb2e3a794241d8525cbbb58251ed",
+    "sourceGeneratedAt": "2026-12-10T03:14:29.000Z",
+    "sourceTimestampBasis": "original_workbook_core",
+    "product": {
+      "sku": "ADAP004",
+      "stock": 11,
+      "priceCents": 350,
+      "pvpCents": 402
+    }
+  },
+  "store_probe": [
+    {
+      "path": "/api/compra/admin/prueba",
+      "method": "GET",
+      "http_status": 503,
+      "json": true,
+      "entry_protocol": "CT_PR396_STATE_V1",
+      "store_protocol": null,
+      "synthetic_test": false,
+      "error_code": "COMPRA_NO_HABILITADA",
+      "expected_fingerprint_sha256": "3f1ee3a413d2fd70cb7caccdee07d56ee04e5f33efd29de7e953541bd2b3a596",
+      "observed_fingerprint_sha256": null,
+      "challenge_verified": false,
+      "signature_verified": false,
+      "runtime_verified": false
+    }
+  ],
+  "initial_failure": {
+    "phase": "check_store_runtime",
+    "code": "STORE_RUNTIME_NOT_IDENTIFIED"
+  },
+  "store_setting_fields_consistent": true,
+  "namespace_provider_identity_not_yet_verified": true,
+  "order_creation_executed": false,
+  "quotation_executed": false,
+  "persistence_check_executed": false,
+  "deduplication_check_executed": false,
+  "order_cancellation_executed": false,
+  "idempotency_key": "CT_PRIVATE_TEST_20261119_V1",
+  "restoration": {
+    "verified": true,
+    "original_module_sha256": {
+      "checkout-entry.mjs": "218f1495d3c1f4c03166bc3cfb9280810bfd088a23c45aab40e9f221351f7cb5",
+      "checkout-store.mjs": "23a4fe7631fedee65fc487f773b7ca4d79386d61b0d2192a1d91caa154b732ea",
+      "messenger-store.mjs": "f77dd1a5e253beef8a52fdd3a43b01f4e995c68953566f7c3052c6eb099c3047",
+      "shared-hub.mjs": "10ebe491335d008fec039e43b1ce7547d9ed45c69f2b6230b92ff8125b7018a9"
+    },
+    "other_modules_and_settings_preserved": true,
+    "public_checkout_http": 503,
+    "admin_unauthorized_http": 401,
+    "temporary_route_http": 404,
+    "final_recovery_check_passed": true,
+    "additional_put_in_final_recovery_check": false
+  },
+  "original_runner_restored_commit": "4b0d8b268ad7742dd79c487dd56478f974fcb515",
+  "remaining_installation_authorizations": 0,
+  "remaining_reversion_authorizations": 0,
+  "remaining_synthetic_post_budget": 1,
+  "automatic_retry_authorized": false,
+  "public_checkout_enabled": false,
+  "cost_usd": 0
+}
