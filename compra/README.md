@@ -1,3 +1,17 @@
+# Paquete de apertura local del 28 de diciembre
+
+Este cierre sustituye los pendientes históricos. [Lista máxima y sectores](config.json) · [Control de publicación y evidencias](../politicas/merchant-center.json) · [Cierre de R26](https://github.com/conectatech-ec/conectatech-ec.github.io/pull/396#issuecomment-8173270235).
+
+La dirección aprobó la operación local. La publicación sigue cerrada. Quedan prohibidos el parche histórico de instalación completa, la fusión íntegra de ramas y otra ejecución de R26.
+
+1. Servir la misma web en un origen de comercio admitido. GitHub Pages no admite operar la tienda. Verificar la cuenta, el dominio, el nivel gratuito y la continuidad de la publicación original sin ampliar permisos. Conservar un solo escaparate, sin publicar código interno, credenciales o documentación de revisión.
+2. Validar el corte actual de 593 y el inventario efectivo. El lote máximo de 788 se reduce ante cualquier diferencia y no se amplía automáticamente. Aplicar solo si hace falta el ajuste de lectura de #396 para los negativos de #508 sobre la huella exacta indicada. Preservar los saldos, la evidencia y los bloqueos por producto. Respaldar y revertir el delta ante fallo.
+3. Integrar en el Worker existente solo los tres módulos de checkout identificados en el control. Fijar el origen comercial verificado en ambas propiedades del origen, sin comodines. Preparar las entregas mediante prepareQuitoDeliveries con el subconjunto válido. Cambiar a la fuente posterior únicamente al validar el nuevo corte. Mantener fuera de compra cualquier producto agotado, bloqueado, no identificado o sin precio e imagen coincidentes. Ninguna bandera se enciende con este paquete.
+4. Aplicar el parche de enlace SEO sobre la versión vigente compatible. Conectar la dirección de API en la etiqueta de compra. Conservar los textos aprobados y publicar sin rótulos de revisión. Incluir enlaces de políticas también en el pie de la portada. Comprobar el total desglosado, los cambios de fecha y la protección administrativa. No emitir pedidos para probar. Registrar a diario devoluciones y acreditaciones para cumplir siete días calendario o el máximo obligatorio menor.
+5. Tras la verificación HTTPS del dominio comercial y de las fichas habilitadas, actualizar los enlaces canónicos y del feed por el productor original. Usar la selección de #363 con controles de #500 y protección del resto. El productor vigente exige todos los destinos excluidos. Adaptar esa comprobación solo al subconjunto autorizado, rechazando cualquier diferencia de IDs y conservando el bloqueo general por defecto. Mantener Shopping_ads excluido en cada fila. Retirar solo el servicio nacional incompleto de Merchant, sin prometer USD 5 fuera de la zona. Verificar el procesamiento posterior de Google. Ante fallo, restituir destino excluido y cerrar compra antes de retirar enlaces.
+
+## Historial conservado
+
 # Compra directa — continuidad del 07/12/2026
 
 La corrección del GET está entregada en PR #396, con 20 comprobaciones del soporte conservadas. La revisión 43dd9651af28a604849ad604804ad0078a56bf64 prepara su continuación sobre el corte 593 del 07/12, secuencia 16, generado a las 22:31:11 Quito y verificado en lectura autenticada 47986811441. Compra pública cerrada; esta lectura no instaló módulos ni creó pedidos.

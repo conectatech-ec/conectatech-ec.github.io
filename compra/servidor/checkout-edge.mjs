@@ -18,7 +18,13 @@ export async function checkoutPublic(req, env, config) {
   const url = new URL(req.url);
   if (!url.pathname.startsWith('/api/compra/') || url.pathname.startsWith('/api/compra/admin/')) return null;
   const origin = req.headers.get('Origin');
-  if (url.protocol !== 'https:' || origin !== config.storefrontOrigin || origin !== 'https://conectatech-ec.github.io') return json({error: 'ORIGEN_NO_AUTORIZADO'}, 403);
+  // Bind the first commercial rollout to a single verified HTTPS storefront.
+  // Never transfer authority to a caller-supplied host or a wildcard.
+  const local = config.deliveries?.some(d => d.schedule === 'quito_same_day');
+  const allowed = local ? config.commercialOrigin : 'https://conectatech-ec.github.io';
+  if (local && (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/.test(allowed || '') ||
+      /(?:^|\.)(?:github\.io|workers\.dev)$/.test(allowed.slice(8)))) return json({error:'ORIGEN_NO_AUTORIZADO'}, 403);
+  if (url.protocol !== 'https:' || origin !== config.storefrontOrigin || origin !== allowed) return json({error: 'ORIGEN_NO_AUTORIZADO'}, 403);
   const headers = {'Access-Control-Allow-Origin': origin, 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Idempotency-Key', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'};
   const reply = response => { const out = new Response(response.body, response); for (const [k, v] of Object.entries(headers)) out.headers.set(k, v); return out; };

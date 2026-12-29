@@ -226,3 +226,74 @@ test('calendario debe estar aprobado explícitamente y puede incluir días disti
   d.holidays = ['2026-11-08']; q = await s.quote();
   assert.equal(q.delivery.earliest, '2026-11-15'); assert.equal(q.delivery.latest, '2026-11-22');
 });
+
+async function quitoPilot(t) {
+  const s = await setup(t);
+  Object.assign(s.config.deliveries[0], {schedule: 'quito_same_day', cutoffHourQuito: 16, sourceHash: s.data.sourceHash,
+    minBusinessDays: 0, maxBusinessDays: 0, costCents: 500, deliveryWeekdays: [0,1,2,3,4,5,6]});
+  s.setNow('2026-11-02T20:59:59Z');
+  return s;
+}
+test('Quito DG · 15:59:59 y cruce del corte sin confirmar condiciones anteriores', async t => {
+  const s = await quitoPilot(t), q = await s.quote();
+  assert.equal(q.shippingCents, 500);
+  assert.equal(q.totalCents, 1000);
+  assert.equal(q.expiresAt, '2026-11-02T21:00:00.000Z');
+  assert.equal(q.delivery.latest, '2026-11-02');
+  s.setNow('2026-11-02T21:00:00Z');
+  assert.equal((await s.order(q)).body.error, 'COTIZACION_VENCIDA');
+  const later = await s.quote();
+  assert.equal(later.delivery.latest, null);
+  assert.match(later.delivery.eta, /disponibilidad/);
+  assert.equal(s.rows('SELECT id FROM checkout_orders').length, 0);
+});
+test('Quito DG · el calendario especial no promete fecha y la cotización vence a medianoche', async t => {
+  const s = await quitoPilot(t);
+  s.config.deliveries[0].holidays.push('2026-11-02');
+  assert.equal((await s.quote()).delivery.earliest, null);
+  s.setNow('2026-11-03T04:57:00Z');
+  assert.equal((await s.quote()).expiresAt, '2026-11-03T05:00:00.000Z');
+});
+test('Quito DG · solo se exponen SKU de la lista y se rechazan códigos y pagos externos', async t => {
+  const s = await quitoPilot(t);
+  s.data.products.push({...s.data.products[0], sku:'OTRO001'});
+  assert.deepEqual((await s.call('catalogo')).body.products.map(p=>p.sku), ['ADAP005']);
+  for (const override of [{items:[{sku:'OTRO001',quantity:1}]},{postalCode:'090101'},{payment:'transfer'}])
+    assert.equal((await s.call('cotizacion', {...quoteBody, ...override})).status, 409);
+});
+test('Quito DG · detención al cambiar la fuente o vencer las 24 horas', async t => {
+  const s = await quitoPilot(t);
+  s.setNow('2026-11-03T13:58:00Z');
+  const q = await s.quote();
+  assert.equal(q.expiresAt,'2026-11-03T14:00:00.000Z');
+  s.setNow(q.expiresAt);
+  assert.equal((await s.call('catalogo')).status,503);
+  assert.equal((await s.order(q)).status,503);
+  s.setNow('2026-11-03T13:59:00Z');
+  s.data.sourceHash = hex('c');
+  assert.equal((await s.call('cotizacion', quoteBody)).status,503);
+});
+test('Quito DG · domingo incluido y tarifa incorrecta rechazada', async t => {
+  const s=await quitoPilot(t);
+  Object.assign(s.data,{cutDate:'2026-11-01',sourceGeneratedAt:'2026-11-01T14:00:00Z'});
+  s.setNow('2026-11-01T18:10:00Z');
+  assert.equal((await s.quote()).delivery.latest,'2026-11-01');
+  s.config.deliveries[0].costCents=690;
+  assert.equal((await s.call('catalogo')).status,503);
+});
+test('Quito DG · selección de lote, enlace de origen y cierre de la compra pública', async () => {
+  const {prepareQuitoDeliveries} = await import('../servidor/checkout-config.mjs');
+  const plan=JSON.parse(await fs.readFile(new URL('../config.json',import.meta.url),'utf8'));
+  assert.equal(CHECKOUT_CONFIG.enabled,false);
+  assert.equal(plan.enabled,false);
+  assert.throws(()=>prepareQuitoDeliveries(plan,['ENCH003']),/ALCANCE/);
+  const deliveries=prepareQuitoDeliveries(plan,['ADAP004']);
+  assert.ok(deliveries.length>0 && deliveries.every(d=>d.costCents===500 && d.allowedSkus.length===1));
+  const origin='https://tienda.example.org';
+  const request=o=>new Request('https://worker.example.org/api/compra/catalogo',{headers:{Origin:o}});
+  const conf={...CHECKOUT_CONFIG,deliveries,commercialOrigin:origin,storefrontOrigin:origin};
+  assert.equal((await checkoutPublic(request(origin),{},conf)).status,503);
+  for (const addr of ['https://conectatech-ec.github.io','https://otro.example.org','http://tienda.example.org'])
+    assert.equal((await checkoutPublic(request(addr),{},conf)).status,403);
+  assert.equal((await checkoutPublic(request(CHECKOUT_CONFIG.storefrontOrigin),{},{...CHECKOUT_CONFIG,deliveries,commercialOrigin:CHECKOUT_CONFIG.storefrontOrigin})).status,403);
+});

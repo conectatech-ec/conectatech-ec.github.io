@@ -27,13 +27,25 @@ function validDelivery(d) {
     Array.isArray(d.postalCodes) && d.postalCodes.length > 0 && d.postalCodes.every(p => /^\d{6}$/.test(p)) &&
     Array.isArray(d.allowedSkus) && d.allowedSkus.length > 0 && d.allowedSkus.every(s => /^[A-Z0-9_-]{3,40}$/.test(s)) &&
     d.payments?.length === 1 && d.payments[0] === 'cod' &&
-    Number.isInteger(d.minBusinessDays) && d.minBusinessDays >= 1 && Number.isInteger(d.maxBusinessDays) &&
+    (d.schedule === 'quito_same_day'
+      ? d.costCents === 500 && d.cutoffHourQuito === 16 && d.minBusinessDays === 0 && d.maxBusinessDays === 0 &&
+        d.deliveryWeekdays?.length === 7 && /^[a-f0-9]{64}$/.test(d.sourceHash || '')
+      : d.schedule === undefined && Number.isInteger(d.minBusinessDays) && d.minBusinessDays >= 1) &&
+    Number.isInteger(d.maxBusinessDays) &&
     d.maxBusinessDays >= d.minBusinessDays && d.maxBusinessDays <= 30 &&
     d.calendarApproved === true && clean(d.calendarApprovalReference, 3, 200) &&
     Array.isArray(d.deliveryWeekdays) && d.deliveryWeekdays.length > 0 && new Set(d.deliveryWeekdays).size === d.deliveryWeekdays.length && d.deliveryWeekdays.every(v => Number.isInteger(v) && v >= 0 && v <= 6) &&
     Array.isArray(d.holidays) && d.holidays.length <= 366 && d.holidays.every(v => /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v);
 }
 function estimate(d, now) {
+  if (d.schedule === 'quito_same_day') {
+    const local = new Date(now - 5 * 3600000);
+    const day = local.toISOString().slice(0, 10);
+    const flexible = local.getUTCHours() >= d.cutoffHourQuito || d.holidays.includes(day);
+    return {earliest: flexible ? null : day, latest: flexible ? null : day, quotedDay: day,
+      eta: flexible ? 'Entrega por coordinar. Hoy solo si hay disponibilidad. Si no, acordaremos otra fecha.'
+                    : 'Entrega hoy (' + day + ') al confirmar antes de las 16:00 de Quito.'};
+  }
   function advance(days) {
     const date = new Date(new Date(now - 5 * 3600000).toISOString().slice(0, 10) + 'T12:00:00Z');
     let scanned = 0;
@@ -50,6 +62,13 @@ function delivery(config, id, payment, postalCode, items, now) {
   if (!Array.isArray(d.allowedSkus) || !d.allowedSkus.length || items.some(i => !d.allowedSkus.includes(i.sku))) fail('ENVIO_NO_APROBADO_PARA_PRODUCTO', 409);
   return {id: d.id, label: d.label, city: d.city, costCents: d.costCents, postalCode,
     postalCodes: clone(d.postalCodes), payments: ['cod'], ...estimate(d, now)};
+}
+function commercialScope(config, data, now) {
+  const local = config.deliveries.filter(d => d.schedule === 'quito_same_day');
+  if (!local.length) return;
+  if (local.length !== config.deliveries.length || local.some(d => d.sourceHash !== data.sourceHash) ||
+      data.sourceTimestampBasis !== 'original_workbook_core' || now >= sourceTime(data) + 86400000)
+    fail('CORTE_COMERCIAL_NO_VIGENTE', 503);
 }
 function sourceTime(data) {
   const time = Date.parse(data?.sourceGeneratedAt);
@@ -100,9 +119,14 @@ export async function checkoutFetch(path, req, box, {config, sourceProvider, sea
     box.sql.exec('UPDATE checkout_orders SET customer_sealed=NULL WHERE closed IS NOT NULL AND closed<?', now - config.customerRetentionDays * 86400000);
     if (path === '/web-checkout/catalogo') {
       const data = await sourceProvider();
-      box.state.storage.transactionSync(() => sourceFence(box, data, clock()));
+      box.state.storage.transactionSync(() => {
+        const at = clock();
+        commercialScope(config, data, at);
+        sourceFence(box, data, at);
+      });
       const pendingOrders = pending(box);
-      const products = data.products.map(p => ({...p, stock: Math.max(0, p.stock - pendingOrders.reduce((n, o) => n + o.receipt.items.filter(i => i.sku === p.sku).reduce((m, i) => m + i.quantity, 0), 0))}));
+      const allowed = new Set(config.deliveries.flatMap(d => d.allowedSkus));
+      const products = data.products.filter(p => allowed.has(p.sku)).map(p => ({...p, stock: Math.max(0, p.stock - pendingOrders.reduce((n, o) => n + o.receipt.items.filter(i => i.sku === p.sku).reduce((m, i) => m + i.quantity, 0), 0))}));
       return json({mode: 'datahub', enabled: true, cutDate: data.cutDate, products,
         deliveries: config.deliveries.map(d => ({id: d.id, label: d.label, costCents: d.costCents, postalCodes: d.postalCodes, payments: ['cod'], ...estimate(d, now)}))});
     }
@@ -111,19 +135,24 @@ export async function checkoutFetch(path, req, box, {config, sourceProvider, sea
       if (!only(b, ['items', 'deliveryId', 'payment', 'postalCode'])) fail('COTIZACION_INVALIDA');
       const data = await sourceProvider();
       const quote = box.state.storage.transactionSync(() => {
-        sourceFence(box, data, clock());
+        const at = clock();
+        commercialScope(config, data, at);
+        sourceFence(box, data, at);
         const items = calculate(b.items, data, pending(box));
-        const shipping = delivery(config, b.deliveryId, b.payment, b.postalCode, items, now);
+        const shipping = delivery(config, b.deliveryId, b.payment, b.postalCode, items, at);
         const subtotalCents = items.reduce((n, i) => n + i.lineTotalCents, 0);
         const totalCents = subtotalCents + shipping.costCents;
         if (!Number.isSafeInteger(totalCents) || totalCents <= 0) fail('IMPORTE_INVALIDO');
         if (row(box, 'SELECT COUNT(*) AS n FROM checkout_quotes').n >= 1000) fail('LIMITE_TEMPORAL_ALCANZADO', 429);
+        const deadline = shipping.quotedDay ? Math.min(now + config.quoteTtlMs, sourceTime(data) + 86400000,
+          Date.parse(shipping.quotedDay + (shipping.earliest ? 'T16:00:00-05:00' : 'T00:00:00-05:00')) + (shipping.earliest ? 0 : 86400000)) : now + config.quoteTtlMs;
+        if (deadline <= at) fail('COTIZACION_VENCIDA', 409);
         const q = {quoteId: crypto.randomUUID(), mode: 'datahub', items, delivery: shipping, payment: 'cod',
           subtotalCents, shippingCents: shipping.costCents, totalCents, currency: 'USD',
           sourceHash: data.sourceHash, version: data.version, cutDate: data.cutDate,
           sourceGeneratedAt: data.sourceGeneratedAt, sourceTimestampBasis: data.sourceTimestampBasis,
-          expiresAt: new Date(now + config.quoteTtlMs).toISOString()};
-        box.sql.exec('INSERT INTO checkout_quotes VALUES (?,?,?)', q.quoteId, JSON.stringify(q), now + config.quoteTtlMs);
+          expiresAt: new Date(deadline).toISOString()};
+        box.sql.exec('INSERT INTO checkout_quotes VALUES (?,?,?)', q.quoteId, JSON.stringify(q), deadline);
         return q;
       });
       return json(quote);
@@ -141,6 +170,7 @@ export async function checkoutFetch(path, req, box, {config, sourceProvider, sea
         const commitNow = clock();
         const again = row(box, 'SELECT digest,receipt FROM checkout_orders WHERE request_key=?', key);
         if (again) { if (again.digest !== digest) fail('CLAVE_REINTENTO_CONFLICTO', 409); return JSON.parse(again.receipt); }
+        commercialScope(config, data, commitNow);
         sourceFence(box, data, commitNow);
         if (row(box, 'SELECT id FROM checkout_orders WHERE quote_id=?', b.quoteId)) fail('COTIZACION_YA_CONFIRMADA', 409);
         const stored = row(box, 'SELECT payload,expires FROM checkout_quotes WHERE id=?', b.quoteId);
@@ -151,7 +181,7 @@ export async function checkoutFetch(path, req, box, {config, sourceProvider, sea
         const items = calculate(q.items.map(i => ({sku: i.sku, quantity: i.quantity})), data, pending(box));
         const shipping = delivery(config, q.delivery.id, q.payment, contact.postalCode, items, commitNow);
         const subtotal = items.reduce((n, i) => n + i.lineTotalCents, 0);
-        if (subtotal !== q.subtotalCents || shipping.costCents !== q.shippingCents || shipping.earliest !== q.delivery.earliest || shipping.latest !== q.delivery.latest) fail('CONDICIONES_CAMBIARON_COTIZAR_NUEVAMENTE', 409);
+        if (subtotal !== q.subtotalCents || shipping.costCents !== q.shippingCents || shipping.earliest !== q.delivery.earliest || shipping.latest !== q.delivery.latest || shipping.quotedDay !== q.delivery.quotedDay || shipping.eta !== q.delivery.eta) fail('CONDICIONES_CAMBIARON_COTIZAR_NUEVAMENTE', 409);
         if (row(box, 'SELECT COUNT(*) AS n FROM checkout_orders WHERE created>=?', Math.floor(commitNow / 86400000) * 86400000).n >= config.maxOrdersPerDay || row(box, "SELECT COUNT(*) AS n FROM checkout_orders WHERE allocation='pending_web'").n >= config.maxOpenOrders) fail('LIMITE_TEMPORAL_ALCANZADO', 429);
         const r = {...q, id: 'CT-' + crypto.randomUUID(), createdAt: new Date(commitNow).toISOString(), status: 'pedido_recibido_contraentrega',
           paymentStatus: 'pending_cod', liveOrder: true, paid: false, stockReservedIn593: false, estimatedDelivery: q.delivery.eta};

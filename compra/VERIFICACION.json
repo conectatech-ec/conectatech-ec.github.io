@@ -52,9 +52,9 @@
     "costo_adicional": 0
   },
   "pendientes_tecnicos": [
-    "Corregir offline enPR396 la espera y acreditación del DO tras publicación; namespace real correcto y una versión actual100% comprobados en48679499929",
-    "No repetir instalación con permisos3/0/3 consumidos; misma clave y una prueba sintética restante sin autorización de instalación nueva",
-    "FeedR17 requiere regeneración por productor original contraR20: cuatro diferencias porSKU ya coordinadas enPR363; conservar exclusiones"
+    "Alojamiento de comercio permitido con dominio verificado en Merchant y sin ampliar permisos. GitHub Pages excluido.",
+    "Ajuste #508 únicamente tras autorización. Comprobar lector activo, integridad, cierre de administración y cruce final en origen comercial. Detener si no hay corte vigente.",
+    "Publicar primero compra local y políticas. Validar HTTPS y después retirar únicamente la exclusión Free_listings para la intersección final. Comprobar importación, diagnóstico y visibilidad individual."
   ],
   "merchant_observado": {
     "cuenta": "5874003439",
@@ -1180,5 +1180,20 @@
     "shipping_and_refund_capacity_gate_only_opening": true,
     "excluded_36_preserved": true,
     "historical_922_preserved": true
+  },
+  "pendientes_tecnicos_historicos": [
+    "Corregir offline enPR396 la espera y acreditación del DO tras publicación; namespace real correcto y una versión actual100% comprobados en48679499929",
+    "No repetir instalación con permisos3/0/3 consumidos; misma clave y una prueba sintética restante sin autorización de instalación nueva",
+    "FeedR17 requiere regeneración por productor original contraR20: cuatro diferencias porSKU ya coordinadas enPR363; conservar exclusiones"
+  ],
+  "cierre_20261228": {
+    "ref": "politicas/merchant-center.json",
+    "pr396": 8173270235,
+    "pr500": 52442658266,
+    "logica_quito_nueva": 6,
+    "autorizado_publicar": false,
+    "origen_comercial_verificado": false,
+    "candidatos": 788,
+    "activados": 0
   }
 }

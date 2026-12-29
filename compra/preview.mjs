@@ -46,7 +46,7 @@ const server=http.createServer(async(req,res)=>{
     if(req.method==='HEAD')return res.end();
     if(path.extname(file)==='.html'){
       let html=fs.readFileSync(file,'utf8');
-      if(pathname.startsWith('/productos/')){const c=await provider(),p=c.products.find(p=>new URL(p.url,'http://localhost').pathname===u.pathname);html=links(html,p,{enabled:true});}
+      if(pathname.startsWith('/productos/')){const c=await provider(),p=c.products.find(p=>new URL(p.url,'http://localhost').pathname===u.pathname);html=links(html,p,{enabled:true,launchScope:{allowedSkus:p?[p.sku]:[]}});}
       if(pathname==='/index.html')html=html.replace('</body>','<p style="text-align:center;padding:18px"><a href="/compra/">Probar compra directa</a> · <a href="/cambios-devoluciones-garantias/">Devoluciones y garantías</a></p></body>');
       return res.end(html);
     }

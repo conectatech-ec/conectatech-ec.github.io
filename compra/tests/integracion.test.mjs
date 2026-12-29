@@ -14,14 +14,14 @@ test('la integración apagada conserva byte por byte todas las fichas existentes
 });
 test('la vista activa añade compra sin sustituir WhatsApp y preserva metadata y precios',()=>{
   const html=read('productos/'+urls.ADAP004+'/index.html');
-  const out=hook(html,{sku:'ADAP004',stock:13},{enabled:true});
+  const out=hook(html,{sku:'ADAP004',stock:13},{enabled:true,launchScope:{allowedSkus:['ADAP004']}});
   assert.ok(out.includes('/compra/?sku=ADAP004'));assert.ok(out.includes('https://wa.me/593998576759'));
   assert.equal(out.split('</head>')[0],html.split('</head>')[0]);
-  assert.equal(hook(out,{sku:'ADAP004',stock:13},{enabled:true}),out);
+  assert.equal(hook(out,{sku:'ADAP004',stock:13},{enabled:true,launchScope:{allowedSkus:['ADAP004']}}),out);
   const removed=out.replace(/<a data-ct-checkout[\s\S]*?<\/a>/,'').replace(require('../../politicas/enlaces.cjs').fragment,'');
-  assert.equal(removed,html);
+  assert.equal(removed.replace('Precio de contado. Envío a Quito y valles cubiertos por $5. Revisa disponibilidad y total antes de confirmar.','Precios y disponibilidad sujetos a confirmación.'),html);
 });
 test('agotados conservan la ficha sin botón que prometa una compra',()=>{
   const html=read('productos/'+urls.ADAP004+'/index.html');
-  assert.ok(!hook(html,{sku:'ADAP004',stock:0},{enabled:true}).includes('data-ct-checkout'));
+  assert.ok(!hook(html,{sku:'ADAP004',stock:0},{enabled:true,launchScope:{allowedSkus:['ADAP004']}}).includes('data-ct-checkout'));
 });
