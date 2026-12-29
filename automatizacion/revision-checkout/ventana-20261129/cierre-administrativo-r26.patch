@@ -1,0 +1,97 @@
+diff --git a/ejecutor-renovado.py b/ejecutor-renovado.py
+index ffd75b9f4..fa3b80dc9 100644
+--- a/ejecutor-renovado.py
++++ b/ejecutor-renovado.py
+@@ -262,12 +262,13 @@ def recover(api,capture,after,report):
+     report['recovery_phase']='private_route_closure';save(report)
+     # Never invoke an order lookup while waiting for the restored router.
+     # A generic 404 cannot prove recovery on its own.
+-    check={}
+-    status,body=http(ENTRY_PROBE_PATH,diagnostic=check,runtime_nonce=secrets.token_hex(32),timeout_seconds=RUNTIME_PROBE_SECONDS)
+-    require(closed_entry(status,body,check),'ORIGINAL_ADMIN_GATE_NOT_RESTORED')
++    verify_admin_restoration(report,lambda:exact(api,capture['bundle'],capture['settings']))
+     check={}
+     status,body=http('/api/compra/admin/prueba',diagnostic=check,runtime_nonce=secrets.token_hex(32),timeout_seconds=RUNTIME_PROBE_SECONDS)
++    report.setdefault('private_route_closure_checks',[]).append(check)
++    save(report)
+     require(status==404 and body=={'error':'Not found'} and check.get('json_no_store') is True
++        and check.get('json') is True and check.get('method')=='GET' and check.get('path')=='/api/compra/admin/prueba'
+         and check.get('entry_protocol') is None and check.get('store_protocol') is None,'PRIVATE_ROUTE_CLOSURE_NOT_VERIFIED')
+     exact(api,capture['bundle'],capture['settings'])
+     report['public_checkout_http']=503;report['admin_unauthorized_http']=401
+@@ -488,13 +489,7 @@ def closed_entry(status,body,check):
+         and check.get('closed_admin_policy') is True and check.get('entry_protocol') is None
+         and check.get('store_protocol') is None)
+
+-def probe_entry(report,runtime_check,expected,reserve,attempt,started,wait_for_adoption):
+-    nonce=secrets.token_hex(32)
+-    permission(minimum_remaining=reserve);runtime_check()
+-    check={}
+-    status,body=http(ENTRY_PROBE_PATH,diagnostic=check,runtime_nonce=nonce,timeout_seconds=RUNTIME_PROBE_SECONDS)
+-    runtime_check();permission(minimum_remaining=reserve)
+-    legacy=closed_entry(status,body,check)
++def entry_proof(status,body,check,nonce,expected):
+     identified=(status==200 and check.get('path')==ENTRY_PROBE_PATH and check.get('method')=='GET'
+         and check.get('json') is True and check.get('json_no_store') is True
+         and check.get('entry_protocol')==STATE_PROTOCOL and check.get('store_protocol') is None)
+@@ -509,10 +504,59 @@ def probe_entry(report,runtime_check,expected,reserve,attempt,started,wait_for_a
+         message=json.dumps([ENTRY_PROTOCOL,'response',nonce,observed,ENTRY_PROBE_PATH,
+             '/api/compra/admin/prueba',False,0,True],separators=(',',':'))
+         signed=hmac.compare_digest(proof,hmac.new(token.encode(),('checkout:'+message).encode(),hashlib.sha256).hexdigest())
++    return identified,challenge_ok,fingerprint_ok,signed,observed if valid_hash else None
++
++def verify_admin_restoration(report,runtime_check):
++    # A candidate signature can ONLY justify waiting for the old, disabled
++    # gate. No state lookup, order, write or renewal is reachable here.
++    timeout='ADMIN_GATE_RESTORATION_TIMEOUT'
++    started=time.monotonic()
++    budget=45
++    deadline=started+budget
++    with readiness_deadline(budget,timeout):
++        for attempt,delay in enumerate((0,2,4),1):
++            if delay:
++                require_remaining(delay+RUNTIME_PROBE_SECONDS+2)
++                require(time.monotonic()+delay+RUNTIME_PROBE_SECONDS<deadline,timeout)
++                time.sleep(delay)
++            runtime_check()
++            if delay:require_remaining(RUNTIME_PROBE_SECONDS+2)
++            require(time.monotonic()+RUNTIME_PROBE_SECONDS<deadline,timeout)
++            nonce=secrets.token_hex(32)
++            check={}
++            status,body=http(ENTRY_PROBE_PATH,diagnostic=check,runtime_nonce=nonce,
++                             timeout_seconds=RUNTIME_PROBE_SECONDS)
++            closed=closed_entry(status,body,check)
++            # 'http' exposes only the allowlisted transport diagnostics.
++            observation=dict(check,attempt=attempt,elapsed_seconds=round(time.monotonic()-started,3),
++                             closed_admin_response=closed,signed_candidate=False)
++            report.setdefault('admin_closure_checks',[]).append(observation)
++            save(report)
++            runtime_check()
++            require(time.monotonic()<deadline,timeout)
++            if closed:return
++            require(status==200,'ORIGINAL_ADMIN_GATE_NOT_RESTORED')
++            manifest,_=artifacts()
++            expected=manifest['runtime_attestation']['expected_entry_sha256']
++            identified,challenge,matching,signed,_=entry_proof(status,body,check,nonce,expected)
++            observation.update(challenge_verified=challenge,fingerprint_verified=matching,
++                               signature_verified=signed,signed_candidate=identified and challenge and matching and signed)
++            save(report)
++            require(observation['signed_candidate'],'ORIGINAL_ADMIN_GATE_NOT_RESTORED')
++    raise Blocked(timeout)
++
++def probe_entry(report,runtime_check,expected,reserve,attempt,started,wait_for_adoption):
++    nonce=secrets.token_hex(32)
++    permission(minimum_remaining=reserve);runtime_check()
++    check={}
++    status,body=http(ENTRY_PROBE_PATH,diagnostic=check,runtime_nonce=nonce,timeout_seconds=RUNTIME_PROBE_SECONDS)
++    runtime_check();permission(minimum_remaining=reserve)
++    legacy=closed_entry(status,body,check)
++    identified,challenge_ok,fingerprint_ok,signed,observed=entry_proof(status,body,check,nonce,expected)
+     report.setdefault('entry_runtime_checks',[]).append(dict(check,attempt=attempt,
+         elapsed_seconds=round(time.monotonic()-started,3),wait_for_adoption=wait_for_adoption,
+         closed_admin_response=legacy,expected_fingerprint_sha256=expected,
+-        observed_fingerprint_sha256=observed if valid_hash else None,challenge_verified=challenge_ok,
++        observed_fingerprint_sha256=observed,challenge_verified=challenge_ok,
+         signature_verified=signed,runtime_verified=identified and challenge_ok and fingerprint_ok and signed))
+     save(report)
+     if legacy:return False
