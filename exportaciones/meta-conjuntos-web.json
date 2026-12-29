@@ -3101,26 +3101,36 @@
     {
       "sku": "CAMA011",
       "motivo": "AGOTADO"
+    },
+    {
+      "sku": "TABL005",
+      "motivo": "AGOTADO"
+    },
+    {
+      "sku": "TELF020",
+      "motivo": "AGOTADO"
     }
   ],
   "prioridad_colecciones_whatsapp_verificada": false,
   "criterio_destacados": "Selección comercial por SKU, aprobación y disponibilidad del corte; sustitución automática al agotarse. No presupone ventas ni altera títulos o precios.",
-  "productos_meta": 1076,
+  "productos_meta": 1078,
   "colecciones_whatsapp_verificadas": false,
   "cobertura": {
     "version": 1,
     "fuente_sha256": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
     "filas": 1653,
     "universo_comercial": 1271,
-    "validados": 1267,
+    "validados": 1269,
     "retenidos": [
       "HUB017",
-      "JUGU167",
-      "TABL005",
-      "TELF020"
+      "JUGU167"
     ],
-    "cantidad_retenidos": 4,
+    "cantidad_retenidos": 2,
     "fuera_de_alcance": 382,
     "estado": "CON_RETENCIONES"
-  }
+  },
+  "reintegrados": [
+    "TABL005",
+    "TELF020"
+  ]
 }

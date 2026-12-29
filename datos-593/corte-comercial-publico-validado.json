@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
   "cantidad_sku_original": 1653,
-  "cantidad_sku_web": 1267,
+  "cantidad_sku_web": 1269,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -5720,6 +5720,11 @@
       "promo_centavos": 7990,
       "pvp_centavos": 9988
     },
+    "TABL005": {
+      "stock": -1,
+      "promo_centavos": 11990,
+      "pvp_centavos": 14988
+    },
     "TABL006": {
       "stock": 1,
       "promo_centavos": 9990,
@@ -6055,6 +6060,11 @@
       "promo_centavos": 22990,
       "pvp_centavos": 28738
     },
+    "TELF020": {
+      "stock": -3,
+      "promo_centavos": 24590,
+      "pvp_centavos": 30738
+    },
     "TELF021": {
       "stock": 0,
       "promo_centavos": 31990,
@@ -6342,11 +6352,11 @@
     }
   },
   "verificacion": {
-    "stock_cambiado": 0,
+    "stock_cambiado": 2,
     "disponibilidad_cambiada": 0,
-    "promo_cambiado": 1,
-    "pvp_cambiado": 1,
-    "precios_productos_cambiados": 1
+    "promo_cambiado": 3,
+    "pvp_cambiado": 3,
+    "precios_productos_cambiados": 3
   },
   "revision_fuente": {
     "version": 1,
@@ -6370,7 +6380,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "fba2367c5e60f0dd6f1706845dd49f5dd0e3025ba2ced1b0ac05b52f6486801f",
+    "projection_sha256": "5009231ef86726e1e6d0650b674e8ad96caf6fa02f201b08adcfba7cdc42c2c0",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -7515,6 +7525,7 @@
       "TABL002": "69923fddcd4fad40376da25470cbd02eae6e877fa070b7bf3fb370c31eeea519",
       "TABL003": "a2e27ca2d6b0153ba31175c20c6299931172633f1d3135b5e51e1dfe46a3e499",
       "TABL004": "a26c2122610a4c46dbf74e5e1f471941918c3c74ba97d060e30a5fdaa5cd5ea2",
+      "TABL005": "219d2428ee7d622f5251b9053327dbf89369f5e4e095e675be569609f8cd49aa",
       "TABL006": "3778fd6e08bacb77558e97f90514dd77b913ee2b669d0cf7eca701241361126c",
       "TABL007": "edca3926e7013a1e997c3df4582aa8eb9b6e4a2b6ff1bd70ced1acd47b7fea89",
       "TARJ001": "16cb133be42b620bdaaa9db39549e0526bd8c810d6f3f724c4726bc8cef1f8e6",
@@ -7582,6 +7593,7 @@
       "TELF017": "80bb6ef3a9db9c5d30323a92d9822979f45806afd495dc059417543096d7ad34",
       "TELF018": "1429f820cdbee39c04b50be40ea3614f0b69bae7460a276bf2c4502b2fdcb2ad",
       "TELF019": "3994ecdac4c67ce881aac93316b15de8a8bb9c6016f1573a4b7054c86723a1d7",
+      "TELF020": "9d9ae1bfa14bfd0f55e9ece4322d4f1a99487f05ba20ac9a533648dec36a28d0",
       "TELF021": "61c10b88919a97cb7d45e3faf3bc4915be8b8957d4f4a41e0855577f724e352f",
       "TELF022": "792e370ae53bac7d9cfb6f1868ded4e72b7998020d6cec3c8c02d97acaaf2e42",
       "TELF023": "193a604b31c4e46533db3957fd2c3793d5ee14f6d31fc2d67ba306c55c85d8dc",
@@ -7640,21 +7652,19 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "56d9480b5646bbcdd7649ee23ac1e70f6e94c5d127a4a000c44fdd93935528ad"
+    "attestation_sha256": "86e299bb2a217a7170052c9ab64449b1af71c4bdcd7cb0507ee45dab8d5bb6b2"
   },
   "cobertura": {
     "version": 1,
     "fuente_sha256": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
     "filas": 1653,
     "universo_comercial": 1271,
-    "validados": 1267,
+    "validados": 1269,
     "retenidos": [
       "HUB017",
-      "JUGU167",
-      "TABL005",
-      "TELF020"
+      "JUGU167"
     ],
-    "cantidad_retenidos": 4,
+    "cantidad_retenidos": 2,
     "fuera_de_alcance": 382,
     "estado": "CON_RETENCIONES"
   },
@@ -7695,67 +7705,16 @@
       },
       "ruta": "jugu167-dinosaurio-coelccionable-varios-modelos",
       "fila": 624
-    },
-    "TABL005": {
-      "identidad_verificada": "df38522fb4ebeb1eecaee3d9badee46d7892fb5ed3a908c495703f8f92584cd2",
-      "ficha": {
-        "sku": "TABL005",
-        "name": "TABLET HYUNDAI 10.1 PULGADAS 64GB 4GB+4GB",
-        "category": "Tablets",
-        "priority": "MEDIA",
-        "role": "CAPTADOR",
-        "imageUrl": "/imagenes/tabl005/TABL005-r132-01.webp",
-        "specs": {
-          "Marca": "Hyundai",
-          "Modelo": "10WC1",
-          "Familia": "HYTAB",
-          "Pantalla": "10,1 pulgadas HD IPS, 1280 × 800",
-          "Almacenamiento": "64 GB",
-          "RAM física": "4 GB",
-          "Sistema": "Android 16",
-          "Procesador": "Pentacore A333, hasta 1,75 GHz",
-          "Conectividad": "Wi-Fi AC/AX y Bluetooth 5.0",
-          "Batería": "6000 mAh",
-          "Cámara frontal": "5 MP",
-          "Cámara trasera": "8 MP",
-          "Conector de carga": "USB-C",
-          "Color y presentación": "Gris grafito; una tablet",
-          "Contenido de venta": "Una tablet Hyundai HYTAB 10WC1."
-        },
-        "searchTerms": "TABL005 TABLET HYUNDAI 10.1 PULGADAS 64GB 4GB+4GB Tablet Hyundai de 10,1″ Hyundai 10WC1"
-      },
-      "ruta": "tabl005-tablet-hyundai-hytab-10wc1-101-64gb",
-      "fila": 1495
-    },
-    "TELF020": {
-      "identidad_verificada": "63c21d78f40fef07ac4f1a018a8b8877316ad9b290edf3cac3fece6a234fc661",
-      "ficha": {
-        "sku": "TELF020",
-        "name": "Teléfono Redmi 15 256 GB | 16 GB RAM total",
-        "category": "Telefonos",
-        "priority": "MEDIA",
-        "role": "CAPTADOR",
-        "imageUrl": "/imagenes/telf020/TELF020-01.webp",
-        "specs": {
-          "Modelo": "15",
-          "Pantalla": "6,9 pulgadas FHD+, hasta 144 Hz",
-          "Batería": "7000 mAh",
-          "Carga máxima": "33 W",
-          "Cámara principal": "50 MP",
-          "Almacenamiento": "256 GB",
-          "RAM física": "8 GB",
-          "Extensión de RAM": "Hasta 16 GB (8 GB físicos + 8 GB virtuales; usa almacenamiento)",
-          "Red móvil": "4G LTE",
-          "RAM total comercial": "16 GB RAM total"
-        },
-        "searchTerms": "TELF020 TELF020 Teléfono Redmi 15 256 GB | 8 GB RAM"
-      },
-      "ruta": "telf020-telefono-redmi-15-256gb-8gb-8gb",
-      "fila": 1576
     }
   },
-  "reintegrados": [],
-  "rutas_reintegradas": {},
+  "reintegrados": [
+    "TABL005",
+    "TELF020"
+  ],
+  "rutas_reintegradas": {
+    "TABL005": "tabl005-tablet-hyundai-hytab-10wc1-101-64gb",
+    "TELF020": "telf020-telefono-redmi-15-256gb-8gb-8gb"
+  },
   "altas_validadas": [
     {
       "fecha": "2026-11-12",
