@@ -11,6 +11,8 @@ import json
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from contextlib import contextmanager
@@ -629,6 +631,43 @@ def verify_public(pair):
     return dict(proof, http_publico='verificado')
 
 
+def verify_batch(pairs, exclusions):
+    """Una sola segunda lectura de una ficha si es el único fallo HTTPS del lote."""
+    verified, failures = [], []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(verify_public, pair): pair for pair in pairs}
+        for future in concurrent.futures.as_completed(futures):
+            pair = futures[future]
+            row = pair[0]
+            try:
+                verified.append((row, future.result()))
+            except Exception as exc:
+                eligible = (isinstance(exc, urllib.error.HTTPError) and exc.code == 503
+                            and exc.url in (row['link'], row['image_link']) and exc.url.startswith(BASE + '/')
+                            and exc.headers is not None and exc.headers.get('Retry-After') is None)
+                failures.append((pair, 'http_publico: ' + str(exc), eligible))
+                if isinstance(exc, urllib.error.HTTPError):
+                    exc.close()
+    recheck = None
+    if len(failures) == 1 and failures[0][2] and verified:
+        pair, _, _ = failures.pop()
+        row = pair[0]
+        recheck = dict(sku=row['id'], estado_inicial=503, verificado=False)
+        time.sleep(2)
+        try:
+            # Releer ficha y foto completas, sin aceptar bytes o precios anteriores.
+            proof = verify_public(pair)
+        except Exception as exc:
+            failures.append((pair, 'http_publico: ' + str(exc), False))
+            if isinstance(exc, urllib.error.HTTPError):
+                exc.close()
+        else:
+            verified.append((row, proof))
+            recheck['verificado'] = True
+    exclusions.extend(dict(sku=row['id'], motivo=reason) for (row, _), reason, _ in failures)
+    return sorted(verified, key=lambda pair: pair[0]['id']), recheck
+
+
 def xml_feed(rows):
     rss = ET.Element('rss', {'version': '2.0'})
     channel = ET.SubElement(rss, 'channel')
@@ -674,17 +713,9 @@ def generate(root, out, public=False, inventory=None):
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
             exclusions.append(dict(sku=p['sku'], motivo=str(exc)))
     local_covers = sum('portada_direccion' in proof for _, proof in pairs)
+    recheck = None
     if public:
-        verified = []
-        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-            futures = {pool.submit(verify_public, pair): pair for pair in pairs}
-            for future in concurrent.futures.as_completed(futures):
-                pair = futures[future]
-                try:
-                    verified.append((pair[0], future.result()))
-                except Exception as exc:
-                    exclusions.append(dict(sku=pair[0]['id'], motivo='http_publico: ' + str(exc)))
-        pairs = sorted(verified, key=lambda pair: pair[0]['id'])
+        pairs, recheck = verify_batch(pairs, exclusions)
     if not pairs:
         raise ValueError('Cero productos verificables; no se reemplaza el feed anterior')
     rows = [pair[0] for pair in pairs]
@@ -707,6 +738,8 @@ def generate(root, out, public=False, inventory=None):
                                  'Faltan verificar compra online, precio final, envíos y devoluciones; XML válido no garantiza aprobación de Google.',
                                  'GTIN/MPN ausentes se omiten; no se declara identifier_exists=no.',
                                  'País e idioma se configuran también en Merchant Center.'])
+    if recheck is not None:
+        summary['relectura_https_503'] = recheck
     (out / 'productos-ec.xml').write_bytes(data)
     for name, value in [('validacion.json', summary), ('exclusiones.json', sorted(exclusions, key=lambda e: e['sku'])), ('evidencias.json', [pair[1] for pair in pairs])]:
         (out / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
