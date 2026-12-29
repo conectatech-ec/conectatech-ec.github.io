@@ -5,13 +5,17 @@
 const STATES=Object.freeze(["available","backorder","out_of_stock","review_required","unknown","discontinued"]);
 const invariant=(ok,message)=>{if(!ok)throw Error(message);};
 const validSKU=s=>typeof s==='string'&&/^[A-Z0-9_-]{3,40}$/.test(s);
-// Venta por pedido autorizada por Dirección para este SKU durante su reposición.
-// La cantidad original de 593 se conserva; no implica existencia física disponible.
-function approvedBackorder(row){return row?.sku==='TELF001' && Number.isInteger(row.stock) && row.stock<0 && row.stock>=-10000;}
+// Excepciones de venta confirmadas por Dirección. Nunca sustituir el saldo de 593.
+// TABL005 tiene recepción física pendiente de registro. TELF020 se ofrece por pedido.
+function approvedBackorder(row){
+ if(!Number.isInteger(row?.stock) || row.stock>=0 || row.stock< -10000)return false;
+ return row.sku==='TELF001' || (row.sku==='TELF020' && row.stock===-3) || (row.sku==='TABL005' && row.stock===-1);
+}
 function stockStatus(row) {
   if (row.discontinued===true) { invariant(typeof row.evidence==='string' && row.evidence.trim(), 'Discontinued requires explicit evidence'); return 'discontinued'; }
   if (row.stock===null) return 'unknown';
   invariant(typeof row.stock==='number' && Number.isFinite(row.stock) && Math.abs(row.stock)<=1e9, 'Invalid stock');
+  if(row.sku==='TABL005' && approvedBackorder(row))return 'available';
   return row.stock>0?'available':row.stock===0?'out_of_stock':approvedBackorder(row)?'backorder':'review_required';
 }
 function publicAvailability(item) {

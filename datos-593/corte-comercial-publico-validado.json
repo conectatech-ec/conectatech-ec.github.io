@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
   "cantidad_sku_original": 1653,
-  "cantidad_sku_web": 1267,
+  "cantidad_sku_web": 1278,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -5720,6 +5720,11 @@
       "promo_centavos": 7990,
       "pvp_centavos": 9988
     },
+    "TABL005": {
+      "stock": -1,
+      "promo_centavos": 11990,
+      "pvp_centavos": 14988
+    },
     "TABL006": {
       "stock": 1,
       "promo_centavos": 9990,
@@ -6055,6 +6060,11 @@
       "promo_centavos": 22990,
       "pvp_centavos": 28738
     },
+    "TELF020": {
+      "stock": -3,
+      "promo_centavos": 24590,
+      "pvp_centavos": 30738
+    },
     "TELF021": {
       "stock": 0,
       "promo_centavos": 31990,
@@ -6339,14 +6349,59 @@
       "stock": 0,
       "promo_centavos": 3631,
       "pvp_centavos": 4176
+    },
+    "TELF041": {
+      "stock": 3,
+      "promo_centavos": 12590,
+      "pvp_centavos": 15738
+    },
+    "AUDI141": {
+      "stock": 1,
+      "promo_centavos": 9922,
+      "pvp_centavos": 12403
+    },
+    "PARL046": {
+      "stock": 2,
+      "promo_centavos": 4520,
+      "pvp_centavos": 5649
+    },
+    "REL072": {
+      "stock": 1,
+      "promo_centavos": 4715,
+      "pvp_centavos": 5894
+    },
+    "AUDI142": {
+      "stock": 1,
+      "promo_centavos": 8915,
+      "pvp_centavos": 11144
+    },
+    "TECL037": {
+      "stock": 1,
+      "promo_centavos": 2185,
+      "pvp_centavos": 2731
+    },
+    "TECL038": {
+      "stock": 1,
+      "promo_centavos": 1346,
+      "pvp_centavos": 1681
+    },
+    "MOUS051": {
+      "stock": 1,
+      "promo_centavos": 1555,
+      "pvp_centavos": 1943
+    },
+    "PARL047": {
+      "stock": 1,
+      "promo_centavos": 1976,
+      "pvp_centavos": 2470
     }
   },
   "verificacion": {
-    "stock_cambiado": 0,
+    "stock_cambiado": 2,
     "disponibilidad_cambiada": 0,
-    "promo_cambiado": 1,
-    "pvp_cambiado": 1,
-    "precios_productos_cambiados": 1
+    "promo_cambiado": 3,
+    "pvp_cambiado": 3,
+    "precios_productos_cambiados": 3
   },
   "revision_fuente": {
     "version": 1,
@@ -6370,7 +6425,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "fba2367c5e60f0dd6f1706845dd49f5dd0e3025ba2ced1b0ac05b52f6486801f",
+    "projection_sha256": "d2e1a614c8f446b2eab2f79021282bcad5e54b1c1a763ef87b77f0bb65fc4a77",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -6575,6 +6630,8 @@
       "AUDI138": "3232be0fc46379ba400dad11a4205b88ea117a59f00cf85c7f8d8463ef029a0a",
       "AUDI139": "55503b4d245749858427ded9bb52b7cf969a8cf428534f175e0fb18f4c30cfee",
       "AUDI140": "e948172df606b95dbdc15a8c87250615200718294897ee2adc09ae25b525140f",
+      "AUDI141": "dcb2440176e3c2f6aa5c5ce1ba266fa20e6cbb51e2a5daec3ab31b688b32ceb7",
+      "AUDI142": "02bc004c36a2cb67b5a20e798c763bc4b6ee9edf0e82d980a9e9dd1f68ecb558",
       "BAL001": "ed7254622a7f17fd02693418f66dd65c31592cfa996482a73470bfa176afa913",
       "BAL002": "6b78f1462dd12df587c6340f530ad4027ed94e07a8189584b50fc7a06ad306c8",
       "BARR002": "11f31da028578cd9d090b90c1a8947f086edcd337283c78f39711eb580c57e86",
@@ -7272,6 +7329,7 @@
       "MOUS048": "5bbe1ddd2fd3a881050ef3429ac2385abc923fd51abc32a79ae54e162f8cd517",
       "MOUS049": "e6140aa7f159c8783c31ebd0f8749855229ad4c714e01b43532f5e78064dc2fe",
       "MOUS050": "9801617fc7f8254b74cf4d16a6af790ab7ef14f4ba025ad75a5f80009a39f673",
+      "MOUS051": "5ef43c5990d14f0f7174ebd2f6f388e0b30c0b20d30c14c088250999e7dcca05",
       "MOUSE046": "5d22fea5f8bbae90c7cde6731fe1b773b04e76027145fae68dc7622afb43c97f",
       "PAD001": "9d6d10b07957892dcd399d358cd787efb2f2f2c81460408633de0e16787ffbf3",
       "PADM001": "6ac53e8a04d51b24f2046f8aa74acc9124158db605b340393827b00f07f3b8f9",
@@ -7309,6 +7367,8 @@
       "PARL042": "290b203910722d0f682a9430306550569f4f8998a43bb34131f086db3af25da1",
       "PARL043": "e66b0a5e934c8435eb8f11d9a63da8ce13900423dbca5d467172a902e2f5c2a6",
       "PARL044": "f687bfb0c82a0e3e98a49c78a085ba524c308771e4f3e860ed36c3e16329a96a",
+      "PARL046": "ad45e357219eae062e7330526a2efdc5509f96bfdc8d6055645555475bd7d1fc",
+      "PARL047": "04c652fa5fba9cb31b9a5b0b5551dcb611d86f749720c20864355f3d289c2290",
       "PET001": "2501d2210359f27b0a9095eeab9db5d7bca9413d0413ae67d2a410d8e3ec7efb",
       "PILA001": "0ba47bc26a1f97e7a9414aa1262db6ff81c644f9e78e702e04e7716e0903529f",
       "PILA003": "a32887e75b004b43eab38119f2406b7e6bc73d9a44a6907eae140c2e023db349",
@@ -7449,6 +7509,7 @@
       "REL069": "6fb35d2a731c6340ec82967580aca8cfbaaf39e0938f49d7e470f4d370ce7385",
       "REL070": "d929d8004349945fce7923e562a50249d5f4465ff6e021d5e3a0397103148005",
       "REL071": "c7f3010a47f021dc60ceccc431d26da6e61cb142de8f806f2d2f17e8a6fb4c94",
+      "REL072": "ec011925d2810af2547d31bf0d85dbbf1b052fe229b3d1582c6d11790ec70f52",
       "REPR001": "3c5333290a2fac0a76936e787445f7dd31106d4de68c34817398a6aa68ac51a6",
       "REPR002": "c919389179867244853a7b08274564fc6f1dd81510f2fc6b6ca1b80be6cafd53",
       "ROUT001": "bbb9d01842fbe861567cd374d6e337fbb6890dc6fdee8c25b31baa0ef1289a85",
@@ -7515,6 +7576,7 @@
       "TABL002": "69923fddcd4fad40376da25470cbd02eae6e877fa070b7bf3fb370c31eeea519",
       "TABL003": "a2e27ca2d6b0153ba31175c20c6299931172633f1d3135b5e51e1dfe46a3e499",
       "TABL004": "a26c2122610a4c46dbf74e5e1f471941918c3c74ba97d060e30a5fdaa5cd5ea2",
+      "TABL005": "219d2428ee7d622f5251b9053327dbf89369f5e4e095e675be569609f8cd49aa",
       "TABL006": "3778fd6e08bacb77558e97f90514dd77b913ee2b669d0cf7eca701241361126c",
       "TABL007": "edca3926e7013a1e997c3df4582aa8eb9b6e4a2b6ff1bd70ced1acd47b7fea89",
       "TARJ001": "16cb133be42b620bdaaa9db39549e0526bd8c810d6f3f724c4726bc8cef1f8e6",
@@ -7563,6 +7625,8 @@
       "TECL034": "d3b6ee3615ed5cefab93829fd5810101759dc01abe7b79794ab1e25b082e214a",
       "TECL035": "ec00a8c76ee413d6c018ba9d367bbff5bc3648708b5ec5d12823cf3bf812e483",
       "TECL036": "b47dad55e1f1bf5cd3cb1d5f54644e7690b4a5807d56d996e63a76fdc68f3a0e",
+      "TECL037": "212913e59f23cd07be87eb3ad2188eda763180e8707e567988107e3c1c131440",
+      "TECL038": "d9e1ceb640efd3662a4cfdaa87d7f26859f02a47207f77066ba26532cc09724b",
       "TELE001": "57b51d78d885755a425861a60619ab402664a8a956fed2e2809f0f49fe95fe2c",
       "TELE002": "fb2258d5c06b0ef9e80ceed763a5ae217d4eea29d4b3d5bd91a3bf3e34c4332a",
       "TELE003": "ceabb8b8a7cdb346b4961cf94119f367215571c2f28d9e1224a1d638f31225f8",
@@ -7582,6 +7646,7 @@
       "TELF017": "80bb6ef3a9db9c5d30323a92d9822979f45806afd495dc059417543096d7ad34",
       "TELF018": "1429f820cdbee39c04b50be40ea3614f0b69bae7460a276bf2c4502b2fdcb2ad",
       "TELF019": "3994ecdac4c67ce881aac93316b15de8a8bb9c6016f1573a4b7054c86723a1d7",
+      "TELF020": "9d9ae1bfa14bfd0f55e9ece4322d4f1a99487f05ba20ac9a533648dec36a28d0",
       "TELF021": "61c10b88919a97cb7d45e3faf3bc4915be8b8957d4f4a41e0855577f724e352f",
       "TELF022": "792e370ae53bac7d9cfb6f1868ded4e72b7998020d6cec3c8c02d97acaaf2e42",
       "TELF023": "193a604b31c4e46533db3957fd2c3793d5ee14f6d31fc2d67ba306c55c85d8dc",
@@ -7596,6 +7661,7 @@
       "TELF037": "16bdc9545deb51102043b696f52f4e096c968e3553cb75430cc4ef9f26887807",
       "TELF038": "633c41a8203f0af8ce89a2c39587367abf8aa26468c1ab90f5ff22ba14a69f73",
       "TELF039": "29ec8aa628ab206a8c20518fca9f5184a273f4b8378e797e9bcecb0cecb91463",
+      "TELF041": "8af79bf2a2a73a988a0cc13a0983f617994ed271908f05c1c8f59adcbde11a4f",
       "TERM001": "c5fb2b2ed32b6be94f96879410273e8286cb8c215dbbf1c444d8839e15a166f9",
       "TIMB001": "39c297a5b0adc25e2a105add04c16363c531da462a7f36a70d1c08a6ad05a005",
       "TOMA001": "78195321691084cc9bb10f0fc7a6cd109c4f28b7f014390896d356b6526036af",
@@ -7640,22 +7706,20 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "56d9480b5646bbcdd7649ee23ac1e70f6e94c5d127a4a000c44fdd93935528ad"
+    "attestation_sha256": "308a9b8c726b130595a853321e755df4089d926b46e0e29a0fea468f5aca1bd2"
   },
   "cobertura": {
     "version": 1,
     "fuente_sha256": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
     "filas": 1653,
-    "universo_comercial": 1271,
-    "validados": 1267,
+    "universo_comercial": 1280,
+    "validados": 1278,
     "retenidos": [
       "HUB017",
-      "JUGU167",
-      "TABL005",
-      "TELF020"
+      "JUGU167"
     ],
-    "cantidad_retenidos": 4,
-    "fuera_de_alcance": 382,
+    "cantidad_retenidos": 2,
+    "fuera_de_alcance": 373,
     "estado": "CON_RETENCIONES"
   },
   "retenciones": {
@@ -7695,67 +7759,16 @@
       },
       "ruta": "jugu167-dinosaurio-coelccionable-varios-modelos",
       "fila": 624
-    },
-    "TABL005": {
-      "identidad_verificada": "df38522fb4ebeb1eecaee3d9badee46d7892fb5ed3a908c495703f8f92584cd2",
-      "ficha": {
-        "sku": "TABL005",
-        "name": "TABLET HYUNDAI 10.1 PULGADAS 64GB 4GB+4GB",
-        "category": "Tablets",
-        "priority": "MEDIA",
-        "role": "CAPTADOR",
-        "imageUrl": "/imagenes/tabl005/TABL005-r132-01.webp",
-        "specs": {
-          "Marca": "Hyundai",
-          "Modelo": "10WC1",
-          "Familia": "HYTAB",
-          "Pantalla": "10,1 pulgadas HD IPS, 1280 × 800",
-          "Almacenamiento": "64 GB",
-          "RAM física": "4 GB",
-          "Sistema": "Android 16",
-          "Procesador": "Pentacore A333, hasta 1,75 GHz",
-          "Conectividad": "Wi-Fi AC/AX y Bluetooth 5.0",
-          "Batería": "6000 mAh",
-          "Cámara frontal": "5 MP",
-          "Cámara trasera": "8 MP",
-          "Conector de carga": "USB-C",
-          "Color y presentación": "Gris grafito; una tablet",
-          "Contenido de venta": "Una tablet Hyundai HYTAB 10WC1."
-        },
-        "searchTerms": "TABL005 TABLET HYUNDAI 10.1 PULGADAS 64GB 4GB+4GB Tablet Hyundai de 10,1″ Hyundai 10WC1"
-      },
-      "ruta": "tabl005-tablet-hyundai-hytab-10wc1-101-64gb",
-      "fila": 1495
-    },
-    "TELF020": {
-      "identidad_verificada": "63c21d78f40fef07ac4f1a018a8b8877316ad9b290edf3cac3fece6a234fc661",
-      "ficha": {
-        "sku": "TELF020",
-        "name": "Teléfono Redmi 15 256 GB | 16 GB RAM total",
-        "category": "Telefonos",
-        "priority": "MEDIA",
-        "role": "CAPTADOR",
-        "imageUrl": "/imagenes/telf020/TELF020-01.webp",
-        "specs": {
-          "Modelo": "15",
-          "Pantalla": "6,9 pulgadas FHD+, hasta 144 Hz",
-          "Batería": "7000 mAh",
-          "Carga máxima": "33 W",
-          "Cámara principal": "50 MP",
-          "Almacenamiento": "256 GB",
-          "RAM física": "8 GB",
-          "Extensión de RAM": "Hasta 16 GB (8 GB físicos + 8 GB virtuales; usa almacenamiento)",
-          "Red móvil": "4G LTE",
-          "RAM total comercial": "16 GB RAM total"
-        },
-        "searchTerms": "TELF020 TELF020 Teléfono Redmi 15 256 GB | 8 GB RAM"
-      },
-      "ruta": "telf020-telefono-redmi-15-256gb-8gb-8gb",
-      "fila": 1576
     }
   },
-  "reintegrados": [],
-  "rutas_reintegradas": {},
+  "reintegrados": [
+    "TABL005",
+    "TELF020"
+  ],
+  "rutas_reintegradas": {
+    "TABL005": "tabl005-tablet-hyundai-hytab-10wc1-101-64gb",
+    "TELF020": "telf020-telefono-redmi-15-256gb-8gb-8gb"
+  },
   "altas_validadas": [
     {
       "fecha": "2026-11-12",
@@ -7957,6 +7970,23 @@
       "fuente": "Reporte-Inventario.xlsx",
       "sha256_original": "9ceab3818b8ec39792bffa57e9f4c20c3e09c0218e0dd7d2dd0f50c8797c42a9",
       "evidencia": "reportes/continuacion-168/base-593.json"
+    },
+    {
+      "skus": [
+        "TELF041",
+        "AUDI141",
+        "PARL046",
+        "REL072",
+        "AUDI142",
+        "TECL037",
+        "TECL038",
+        "MOUS051",
+        "PARL047"
+      ],
+      "fecha": "2026-12-28",
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
+      "evidencia": "reportes/continuacion-169/base-593.json"
     }
   ],
   "auditoria_cifrada": {

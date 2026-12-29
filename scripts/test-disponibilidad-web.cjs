@@ -11,7 +11,7 @@ const stockBySKU=commercial?Object.fromEntries(Object.entries(source.productos).
 const displayDate=prior.fecha_corte.split('-').reverse().join('/');
 // Delegar la validación al importador central vigente: no repetir sus reglas aquí.
 const prepare=commercial?require('./aplicar-corte-comercial-593.cjs').prepare:require('./aplicar-corte-stock.cjs').planificar;
-const planificar=(html,cut,state)=>{const r=prepare(html,cut,state,source);return {summary:r.summary,rendered:r.html||r.rendered,changes:r.changed||r.changes};};
+const planificar=(html,cut,state,baseline=source)=>{const r=prepare(html,cut,state,baseline);return {summary:r.summary,rendered:r.html||r.rendered,changes:r.changed||r.changes};};
 const base=process.argv.find(x=>x.startsWith('--base='))?.slice(7);
 const old=path=>cp.execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:8e6});
 const schemas=h=>JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -51,6 +51,15 @@ assert.equal(web.renderCatalogDate(root,null),root,'Fallo de sincronización con
 const template=stock=>'<html><head></head><body><p class="muted">SKU DEMO001</p><p>⚡ PROMO CONTADO</p><div class="price">$10</div><p class="muted">PVP $12</p><script type="application/ld+json">'+JSON.stringify({sku:'DEMO001',name:'Ejemplo',offers:{price:'10'}})+'</script><a href="https://wa.me/593998576759?text=prueba">Consultar</a></body></html>';
 for(const stock of [5,0,3]){const p={stock,sku:'DEMO001',name:'Ejemplo'},a=core.forProduct(p),h=web.renderPage(template(stock),p,'21/10/2026');assert(h.includes('data-availability-web="'+a.status+'"'));assert.equal(h.includes('data-availability-historical-price'),stock===0);assert.equal(web.renderPage(h,p,'21/10/2026'),h);}
 
+// Saldos de la recepción comercial del 28 de diciembre. Ninguna otra cantidad se altera.
+for (const [sku,stock,expected] of [['TABL005',-1,'available'],['TELF020',-3,'backorder']]) {
+ const current=core.forProduct({sku,stock});
+ assert.equal(current.status,expected);
+ assert(current.main_catalog && current.commercial_eligible && current.requires_stock_confirmation);
+ for(const [qty,status] of [[0,'out_of_stock'],[1,'available'],[-5,'review_required']])
+  assert.equal(core.forProduct({sku,stock:qty}).status,status);
+ assert.equal(core.forProduct({sku:'OTRO001',stock}).status,'review_required');
+}
 const orderedProduct={sku:'TELF001',name:'ZTE A56 Pro',stock:-8};
 assert.equal(core.forProduct(orderedProduct).status,'backorder');
 assert.equal(core.forProduct(orderedProduct).main_catalog,true);
@@ -63,7 +72,7 @@ assert.equal(schemas(orderedHtml).offers.availability,'https://schema.org/BackOr
 assert(!orderedHtml.includes('data-availability-historical-price'));assert.equal(orderedProduct.stock,-8);
 
 // Cortes completos de prueba en memoria: ningún fichero de inventario real se modifica.
-let simulated=root,previous=prior;
+let simulated=root,previous=prior,baseline=source;
 const realNow=Date.now;Date.now=()=>Date.parse(prior.fecha_corte+'T23:00:00Z')+4*86400000;
 const target=products[0].sku;
 for(const [i,stock] of [5,0,3].entries()){
@@ -73,7 +82,9 @@ for(const [i,stock] of [5,0,3].entries()){
  const date=new Date(prior.fecha_corte+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+i+1);
  const next=commercial?{...source,fecha_corte:date.toISOString().slice(0,10),sha256_original:String(i+1).repeat(64),productos:{...source.productos,[target]:{...source.productos[target],stock}},verificacion:{stock_cambiado:changed,disponibilidad_cambiada:stateChanged,promo_cambiado:0,pvp_cambiado:0,precios_productos_cambiados:0}}:{...source,fecha_corte:date.toISOString().slice(0,10),sha256:String(i+1).repeat(64),validacion_web:{sku_web_esperados:products.length},stock_por_sku:{...stockBySKU,[target]:stock}};
  if(commercial)next.revision_fuente={version:1,anterior_sha256:previous.origen_sha256,secuencia:(previous.revision_fuente?.secuencia||0)+1,generado_en:next.fecha_corte+'T12:00:00.000Z',recibido_en:next.fecha_corte+'T12:01:00.000Z',evidencia:'XLSX_CORE_CREATED_EQUALS_MODIFIED'};
- const result=planificar(simulated,next,previous);assert.equal(result.changes.length,changed);if(changed)assert.equal(result.changes[0].sku,target);
+ // La cobertura de cada exportación simulada debe identificar su propio archivo.
+ if(commercial && next.cobertura)next.cobertura={...next.cobertura,fuente_sha256:next.sha256_original};
+ const result=planificar(simulated,next,previous,baseline);baseline=next;assert.equal(result.changes.length,changed);if(changed)assert.equal(result.changes[0].sku,target);
  const item=JSON.parse(result.rendered.match(/const products=(\[[\s\S]*?\]);\s*\n/)[1]).find(p=>p.sku===target);
  assert.equal(core.forProduct(item).main_catalog,stock>0);simulated=result.rendered;previous=result.summary;
 }

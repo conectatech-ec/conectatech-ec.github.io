@@ -45,13 +45,15 @@
         "TELF034",
         "TELF037",
         "TELF038",
-        "TELF039"
+        "TELF039",
+        "TELF041"
       ],
       "prioridad": 1,
       "ordered_sku": [
         "TELF018",
         "TELF011",
         "TELF001",
+        "TELF041",
         "TELF022",
         "TELF012",
         "TELF027",
@@ -225,7 +227,8 @@
         "REL065",
         "REL067",
         "REL069",
-        "REL070"
+        "REL070",
+        "REL072"
       ],
       "prioridad": 5,
       "ordered_sku": [
@@ -246,6 +249,7 @@
         "REL070",
         "REL038",
         "REL057",
+        "REL072",
         "REL017",
         "REL067",
         "REL014",
@@ -466,6 +470,8 @@
         "AUDI138",
         "AUDI139",
         "AUDI140",
+        "AUDI141",
+        "AUDI142",
         "MICR01",
         "MICR02",
         "MICR03",
@@ -517,6 +523,8 @@
         "PARL041",
         "PARL042",
         "PARL044",
+        "PARL046",
+        "PARL047",
         "RADI001",
         "RADI002",
         "RADI004",
@@ -573,6 +581,7 @@
         "PARL041",
         "RADI005",
         "MICR038",
+        "PARL046",
         "PARL035",
         "MICR02",
         "MICR06",
@@ -593,6 +602,7 @@
         "MICR08",
         "MICR28",
         "PARL002",
+        "PARL047",
         "MICR33",
         "RADI001",
         "AUDI127",
@@ -646,11 +656,13 @@
         "AUDI090",
         "AUDI135",
         "AUDI108",
+        "AUDI142",
         "AUDI103",
         "AUDI107",
         "PARL040",
         "PARL028",
         "MICR36",
+        "AUDI141",
         "MICR27",
         "PARL042",
         "PARL044",
@@ -1028,6 +1040,7 @@
         "MOUS048",
         "MOUS049",
         "MOUS050",
+        "MOUS051",
         "MOUSE046",
         "PADM001",
         "PADM002",
@@ -1054,7 +1067,9 @@
         "TECL032",
         "TECL034",
         "TECL035",
-        "TECL036"
+        "TECL036",
+        "TECL037",
+        "TECL038"
       ],
       "prioridad": 9,
       "ordered_sku": [
@@ -1092,9 +1107,11 @@
         "MOUS018",
         "TECL017",
         "MOUS017",
+        "TECL038",
         "MOUS020",
         "MOUS041",
         "MOUS045",
+        "MOUS051",
         "TECL022",
         "MOUS040",
         "MOUS032",
@@ -1103,6 +1120,7 @@
         "TECL034",
         "TECL020",
         "MOUS039",
+        "TECL037",
         "TECL011",
         "TECL021",
         "PRES003",
@@ -3101,26 +3119,36 @@
     {
       "sku": "CAMA011",
       "motivo": "AGOTADO"
+    },
+    {
+      "sku": "TABL005",
+      "motivo": "AGOTADO"
+    },
+    {
+      "sku": "TELF020",
+      "motivo": "AGOTADO"
     }
   ],
   "prioridad_colecciones_whatsapp_verificada": false,
   "criterio_destacados": "Selección comercial por SKU, aprobación y disponibilidad del corte; sustitución automática al agotarse. No presupone ventas ni altera títulos o precios.",
-  "productos_meta": 1076,
+  "productos_meta": 1087,
   "colecciones_whatsapp_verificadas": false,
   "cobertura": {
     "version": 1,
     "fuente_sha256": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
     "filas": 1653,
-    "universo_comercial": 1271,
-    "validados": 1267,
+    "universo_comercial": 1280,
+    "validados": 1278,
     "retenidos": [
       "HUB017",
-      "JUGU167",
-      "TABL005",
-      "TELF020"
+      "JUGU167"
     ],
-    "cantidad_retenidos": 4,
-    "fuera_de_alcance": 382,
+    "cantidad_retenidos": 2,
+    "fuera_de_alcance": 373,
     "estado": "CON_RETENCIONES"
-  }
+  },
+  "reintegrados": [
+    "TABL005",
+    "TELF020"
+  ]
 }
