@@ -3,7 +3,7 @@
   "fuente": "Reporte-Inventario.xlsx",
   "sha256_original": "eedcf7bc989e4f2c73d61c3f40b3cf348853d103e1edd7fbe4acc6c040775bbe",
   "cantidad_sku_original": 1653,
-  "cantidad_sku_web": 1278,
+  "cantidad_sku_web": 1279,
   "productos": {
     "ADAP002": {
       "stock": 3,
@@ -6394,6 +6394,11 @@
       "stock": 0,
       "promo_centavos": 3631,
       "pvp_centavos": 4176
+    },
+    "TELF040": {
+      "stock": 9,
+      "promo_centavos": 6990,
+      "pvp_centavos": 8738
     }
   },
   "verificacion": {
@@ -6425,7 +6430,7 @@
       "normalizar_593.py": "8cac386759763e357100bbb683c2e6008528fcad517ee5b1ec4d4aa15d656a86",
       "data_hub_593.py": "4072336099a31a81a64685b1e2c60b7354246721a815a3d73b1688e6bf0bb50d"
     },
-    "projection_sha256": "e18a247a56c11c65e180a8a4ac9bb2131a4289bf3d4984312f823bcf74c8a08b",
+    "projection_sha256": "309796db01993ca4b63c160c50f55cd38587196cd2ae3f9b371c5dedb3047d5c",
     "identity_signatures": {
       "ADAP002": "c8c68f3ee229b9661fbef8d6f9e5454c47922bbdd3c8308c2b9fb5f5809fc2d6",
       "ADAP004": "21349b58127373878391261e300259654a58fb4374e4785f137eae4d04192791",
@@ -7661,6 +7666,7 @@
       "TELF037": "16bdc9545deb51102043b696f52f4e096c968e3553cb75430cc4ef9f26887807",
       "TELF038": "633c41a8203f0af8ce89a2c39587367abf8aa26468c1ab90f5ff22ba14a69f73",
       "TELF039": "29ec8aa628ab206a8c20518fca9f5184a273f4b8378e797e9bcecb0cecb91463",
+      "TELF040": "adf6a5b3c2e9260cf3396e1eaea8986062219cd90de2c6ad7728dc9af181f9ad",
       "TELF041": "8af79bf2a2a73a988a0cc13a0983f617994ed271908f05c1c8f59adcbde11a4f",
       "TERM001": "c5fb2b2ed32b6be94f96879410273e8286cb8c215dbbf1c444d8839e15a166f9",
       "TIMB001": "39c297a5b0adc25e2a105add04c16363c531da462a7f36a70d1c08a6ad05a005",
@@ -7706,20 +7712,20 @@
       "WEBC003": "3a6ab429bf7cc7de3317935062ca8b6979b2e1cf1a8ade5c6831c5e63619aa77",
       "WEBC004": "e0223d1bd6d30044c31f686eab9d4737e569ecf206276b8e68129fe24109d2c3"
     },
-    "attestation_sha256": "1b156c50b91c9c9e9985ad86880f8367c62009e79c5f5d6d57c3702ae63a3a77"
+    "attestation_sha256": "fcbcc98891a3e3558456b04f5dc7acd6b58e278cb8d01557cc9f7b28b2e2449c"
   },
   "cobertura": {
     "version": 1,
     "fuente_sha256": "eedcf7bc989e4f2c73d61c3f40b3cf348853d103e1edd7fbe4acc6c040775bbe",
     "filas": 1653,
-    "universo_comercial": 1280,
-    "validados": 1278,
+    "universo_comercial": 1281,
+    "validados": 1279,
     "retenidos": [
       "HUB017",
       "JUGU167"
     ],
     "cantidad_retenidos": 2,
-    "fuera_de_alcance": 373,
+    "fuera_de_alcance": 372,
     "estado": "CON_RETENCIONES"
   },
   "retenciones": {
@@ -7981,6 +7987,15 @@
       "fuente": "Reporte-Inventario.xlsx",
       "sha256_original": "3ffc2039b7baaf6cd2142ba1478ede13d45d6fefa0690cdff1d5bae02e2c170c",
       "evidencia": "reportes/continuacion-169/base-593.json"
+    },
+    {
+      "skus": [
+        "TELF040"
+      ],
+      "fecha": "2026-12-30",
+      "fuente": "Reporte-Inventario.xlsx",
+      "sha256_original": "eedcf7bc989e4f2c73d61c3f40b3cf348853d103e1edd7fbe4acc6c040775bbe",
+      "evidencia": "reportes/continuacion-170/base-593.json"
     }
   ],
   "auditoria_cifrada": {
