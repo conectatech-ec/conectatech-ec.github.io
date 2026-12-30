@@ -2,7 +2,7 @@
   "version": 1,
   "lote": "editorial-170",
   "maximo": 30,
-  "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+  "estado": "PUBLICADO_VERIFICADO",
   "skus": [
     "TELF040",
     "AUDI142"
@@ -55,9 +55,18 @@
       "sha256Foto": "ad4b8678537720a184be617fdd9bc94514696ae974ea2f37144957d79fa57b76",
       "causa": "Logic Z3L Kit azul y audífonos TW7 con estuche. Una unidad en vistas abierta y cerrada. Maestro de la referencia de Dirección General, cotejado con teclado M1/M2, acabado, bisagra y SOS del equipo real, caja y etiqueta. Edición asistida según autorización 078.",
       "lote": "editorial-170",
-      "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+      "estado": "PUBLICADO_VERIFICADO",
       "publicacionVerificada": null,
-      "mostrarTituloEnFicha": true
+      "mostrarTituloEnFicha": true,
+      "verificacionAltaSKU": {
+        "fecha": "2026-12-30T23:24:42.583445+00:00",
+        "reporteHTTP": "reportes/continuacion-170/http-publicacion.json",
+        "sha256InformeHTTP": "f68333a6d91cf2906ab7fca2c87b64ec56fc9f4a6bc1b1cf6ad1fe84e82c00e0",
+        "reporteChromium": "reportes/continuacion-170/qa-publica/movil.json",
+        "sha256InformeChromium": "0609cb632e33824fd3a851b17c66a23707038bb3b7d294735e18e2d5737d50ec",
+        "esAltaNueva": true,
+        "primeraPortada": true
+      }
     },
     "AUDI142": {
       "titulo": "Audífonos REDMI Headphones Neo",
@@ -100,9 +109,18 @@
       "sha256Foto": "3cce8c15a33179232a89e2705b9567111b6b712b9e5b379f42a0a866778e2bfa",
       "causa": "REDMI Headphones Neo gris oscuro. Se conservan copas, almohadillas, marca lateral y ángulo del maestro 169. Arco superior reconstruido mediante edición asistida a partir de los brazos visibles, sin añadir controles ni conexiones. Diadema completa, con margen blanco. Edición asistida 078 con referencia propia cotejada en Drive empresarial. Sin caja, datos privados ni precios impresos.",
       "lote": "editorial-170",
-      "estado": "PREPARADO_PENDIENTE_HTTP_CHROMIUM",
+      "estado": "PUBLICADO_VERIFICADO",
       "publicacionVerificada": null,
-      "mostrarTituloEnFicha": true
+      "mostrarTituloEnFicha": true,
+      "verificacionAltaSKU": {
+        "fecha": "2026-12-30T23:24:42.583445+00:00",
+        "reporteHTTP": "reportes/continuacion-170/http-publicacion.json",
+        "sha256InformeHTTP": "f68333a6d91cf2906ab7fca2c87b64ec56fc9f4a6bc1b1cf6ad1fe84e82c00e0",
+        "reporteChromium": "reportes/continuacion-170/qa-publica/movil.json",
+        "sha256InformeChromium": "0609cb632e33824fd3a851b17c66a23707038bb3b7d294735e18e2d5737d50ec",
+        "esAltaNueva": false,
+        "primeraPortada": false
+      }
     }
   }
 }
