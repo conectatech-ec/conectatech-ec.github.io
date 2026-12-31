@@ -2,7 +2,7 @@
   "version": 1,
   "catalog_id": "1036301566100990",
   "fecha_corte": "2026-12-30",
-  "fuente_sha256": "eedcf7bc989e4f2c73d61c3f40b3cf348853d103e1edd7fbe4acc6c040775bbe",
+  "fuente_sha256": "b82a2b9130fb6001a7b6a3995d6028d9d7b8a271d40f944888d05fbb1871180a",
   "fuente_categorias": "index.html: categoriaComercial || categoryFamilies[category] || Hogar y Accesorios",
   "groups": [
     {
@@ -101,19 +101,21 @@
         "TABL001",
         "TABL002",
         "TABL003",
+        "TABL005",
         "TABL006"
       ],
       "prioridad": 2,
       "ordered_sku": [
         "TABL001",
         "TABL002",
+        "TABL005",
         "TABL003",
         "TABL006"
       ],
       "featured_sku": [
         "TABL001",
         "TABL002",
-        "TABL003"
+        "TABL005"
       ]
     },
     {
@@ -444,7 +446,6 @@
         "AUDI090",
         "AUDI091",
         "AUDI093",
-        "AUDI094",
         "AUDI095",
         "AUDI096",
         "AUDI097",
@@ -513,7 +514,6 @@
         "PARL022",
         "PARL025",
         "PARL026",
-        "PARL028",
         "PARL029",
         "PARL031",
         "PARL032",
@@ -549,7 +549,6 @@
         "AUDI082",
         "PARL017",
         "AUDI007",
-        "AUDI062",
         "AUDI063",
         "MICR23",
         "AUDI006",
@@ -562,6 +561,7 @@
         "AUDI008",
         "AUDI065",
         "AUDI085",
+        "AUDI062",
         "AUDI018",
         "AUDI047",
         "AUDI057",
@@ -580,7 +580,6 @@
         "RADI006",
         "AUDI081",
         "PARL041",
-        "RADI005",
         "PARL046",
         "PARL035",
         "MICR02",
@@ -594,7 +593,6 @@
         "MICR037",
         "AUDI110",
         "PARL029",
-        "AUDI094",
         "PARL013",
         "PARL016",
         "AUDI012",
@@ -634,6 +632,7 @@
         "AUDI137",
         "AUDI025",
         "MICR21",
+        "RADI005",
         "AUDI080",
         "MICR12",
         "MICR34",
@@ -662,7 +661,6 @@
         "AUDI103",
         "AUDI107",
         "PARL040",
-        "PARL028",
         "MICR36",
         "AUDI141",
         "MICR27",
@@ -1167,7 +1165,6 @@
         "CONT001",
         "CONT004",
         "PROY001",
-        "PROY006",
         "TVBO002",
         "TVBO004",
         "TVBO005",
@@ -1188,8 +1185,7 @@
         "TVBO006",
         "PROY001",
         "TVBO005",
-        "TVBO007",
-        "PROY006"
+        "TVBO007"
       ],
       "featured_sku": [
         "TVBO010",
@@ -1341,7 +1337,6 @@
         "TRIP011",
         "TRIP020",
         "TRIP023",
-        "TRIP017",
         "TRIP021",
         "TRIP029",
         "CAPT001",
@@ -1349,6 +1344,7 @@
         "TRIP025",
         "TRIP022",
         "CAPT004",
+        "TRIP017",
         "WEBC003",
         "CAPT002",
         "TRIP018",
@@ -2417,7 +2413,6 @@
         "JUGU150",
         "JUGU164",
         "JUGU036",
-        "JUGU121",
         "JUGU165",
         "JUGU072",
         "JUGU076",
@@ -2434,6 +2429,7 @@
         "JUGU097",
         "JUGU152",
         "JUGU160",
+        "JUGU121",
         "JUGU142",
         "JUGU110",
         "JUGU007",
@@ -2541,6 +2537,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "AUDI094",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "AUDI009",
       "motivo": "AGOTADO"
     },
@@ -2602,6 +2602,10 @@
     },
     {
       "sku": "PARL043",
+      "motivo": "AGOTADO"
+    },
+    {
+      "sku": "PARL028",
       "motivo": "AGOTADO"
     },
     {
@@ -2969,6 +2973,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "PROY006",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "PROY007",
       "motivo": "AGOTADO"
     },
@@ -3127,10 +3135,6 @@
     {
       "sku": "CAMA011",
       "motivo": "AGOTADO"
-    },
-    {
-      "sku": "TABL005",
-      "motivo": "AGOTADO"
     }
   ],
   "prioridad_colecciones_whatsapp_verificada": false,
@@ -3139,7 +3143,7 @@
   "colecciones_whatsapp_verificadas": false,
   "cobertura": {
     "version": 1,
-    "fuente_sha256": "eedcf7bc989e4f2c73d61c3f40b3cf348853d103e1edd7fbe4acc6c040775bbe",
+    "fuente_sha256": "b82a2b9130fb6001a7b6a3995d6028d9d7b8a271d40f944888d05fbb1871180a",
     "filas": 1653,
     "universo_comercial": 1281,
     "validados": 1279,
