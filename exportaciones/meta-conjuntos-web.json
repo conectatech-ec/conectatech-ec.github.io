@@ -1,8 +1,8 @@
 {
   "version": 1,
   "catalog_id": "1036301566100990",
-  "fecha_corte": "2026-12-30",
-  "fuente_sha256": "b82a2b9130fb6001a7b6a3995d6028d9d7b8a271d40f944888d05fbb1871180a",
+  "fecha_corte": "2027-01-02",
+  "fuente_sha256": "4cb9e82cf2313f468dc0383a102b5506919eeccd74e612d9569499df37788f3c",
   "fuente_categorias": "index.html: categoriaComercial || categoryFamilies[category] || Hogar y Accesorios",
   "groups": [
     {
@@ -173,14 +173,17 @@
         ]
       },
       "sku": [
+        "MONI004",
         "MONI005"
       ],
       "prioridad": 4,
       "ordered_sku": [
-        "MONI005"
+        "MONI005",
+        "MONI004"
       ],
       "featured_sku": [
-        "MONI005"
+        "MONI005",
+        "MONI004"
       ]
     },
     {
@@ -514,6 +517,7 @@
         "PARL022",
         "PARL025",
         "PARL026",
+        "PARL028",
         "PARL029",
         "PARL031",
         "PARL032",
@@ -521,6 +525,7 @@
         "PARL034",
         "PARL035",
         "PARL037",
+        "PARL038",
         "PARL040",
         "PARL041",
         "PARL042",
@@ -656,11 +661,13 @@
         "MICR041",
         "AUDI090",
         "AUDI135",
+        "PARL038",
         "AUDI108",
         "AUDI142",
         "AUDI103",
         "AUDI107",
         "PARL040",
+        "PARL028",
         "MICR36",
         "AUDI141",
         "MICR27",
@@ -907,6 +914,7 @@
         "CARG048",
         "CARG040",
         "CARG015",
+        "POWE010",
         "CARG068",
         "PILA015",
         "PILA004",
@@ -928,7 +936,6 @@
         "CARG036",
         "CUBO028",
         "CARG051",
-        "POWE010",
         "POWE008",
         "CUBO026",
         "PILA001",
@@ -2206,7 +2213,6 @@
         "LINT007",
         "LINT008",
         "LINT009",
-        "LINT010",
         "LINT012",
         "PANE002",
         "PANE003"
@@ -2218,12 +2224,11 @@
         "LINT012",
         "FOCO001",
         "PANE003",
-        "LINT001",
         "LINT007",
         "LINT008",
         "FOCO002",
         "LINT005",
-        "LINT010",
+        "LINT001",
         "LED002",
         "LINT009",
         "LAMP004",
@@ -2424,7 +2429,6 @@
         "JUGU112",
         "JUGU087",
         "JUGU081",
-        "JUGU088",
         "JUGU133",
         "JUGU097",
         "JUGU152",
@@ -2465,6 +2469,7 @@
         "JUGU161",
         "JUGU104",
         "JUGU022",
+        "JUGU088",
         "JUGU145",
         "JUGU119",
         "JUGU140",
@@ -2589,23 +2594,11 @@
       "motivo": "AGOTADO"
     },
     {
-      "sku": "MONI004",
-      "motivo": "AGOTADO"
-    },
-    {
-      "sku": "PARL038",
-      "motivo": "AGOTADO"
-    },
-    {
       "sku": "PARL001",
       "motivo": "AGOTADO"
     },
     {
       "sku": "PARL043",
-      "motivo": "AGOTADO"
-    },
-    {
-      "sku": "PARL028",
       "motivo": "AGOTADO"
     },
     {
@@ -2929,6 +2922,10 @@
       "motivo": "AGOTADO"
     },
     {
+      "sku": "LINT010",
+      "motivo": "AGOTADO"
+    },
+    {
       "sku": "MICR14",
       "motivo": "AGOTADO"
     },
@@ -3143,8 +3140,8 @@
   "colecciones_whatsapp_verificadas": false,
   "cobertura": {
     "version": 1,
-    "fuente_sha256": "b82a2b9130fb6001a7b6a3995d6028d9d7b8a271d40f944888d05fbb1871180a",
-    "filas": 1653,
+    "fuente_sha256": "4cb9e82cf2313f468dc0383a102b5506919eeccd74e612d9569499df37788f3c",
+    "filas": 1654,
     "universo_comercial": 1281,
     "validados": 1279,
     "retenidos": [
@@ -3152,7 +3149,7 @@
       "JUGU167"
     ],
     "cantidad_retenidos": 2,
-    "fuera_de_alcance": 372,
+    "fuera_de_alcance": 373,
     "estado": "CON_RETENCIONES"
   }
 }
